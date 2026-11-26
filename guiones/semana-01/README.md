@@ -3,7 +3,7 @@
 | Día | Serie | Título | Duración | Estado | Necesito de ti |
 |---|---|---|---|---|---|
 | [1 · lunes](dia-01.md) | DE 0 € A MI PRIMER EURO · Ep. 0 | Quién es Pertx | 37 s | ✅ | Nada |
-| [1b · lunes](dia-01b.md) | PÍLDORA · Números | La camiseta de 40 € | 14 s | ✅ | Nada |
+| [1b · lunes](dia-01b.md) | PÍLDORA · Números | La camiseta de 35 € | 14 s | ✅ | Nada |
 | [2 · martes](dia-02.md) | CONSTRUYO CONTIGO | Así le pido una web a una IA (3 pasos) | 36 s | ✅ | Nada |
 | [2b · martes](dia-02b.md) | PÍLDORA · Sin excusas | Si no lo apuntas, no existe | 14 s | ✅ | Nada |
 | [3 · miércoles](dia-03.md) | NOVATO VS PERTX | Montar una tienda online | 37 s | ✅ | Nada |

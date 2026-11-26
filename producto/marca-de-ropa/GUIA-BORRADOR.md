@@ -39,7 +39,7 @@ Vendía tres cosas:
 2. **Sudaderas** (diseños propios).
 3. **Camisetas de fútbol** con diseños propios de la marca.
 
-**La estrella fueron las camisetas de fútbol:** las vendía a **40 €** y me costaba **15 €** hacerlas. Eso son **25 € por camiseta, un 62 % de margen**.
+**La estrella fueron las camisetas de fútbol:** las vendía a **35 €** y me costaba **16 €** hacerlas. Eso son **19 € por camiseta, un 54 % de margen**.
 
 `[PENDIENTE (opcional): precios de las camisetas y las sudaderas]`
 
@@ -96,7 +96,7 @@ Margen (%)      = Lo que te queda ÷ Precio de venta × 100
 
 **Ejemplo** (números de ejemplo, no los míos): prenda 6 € + estampado 3 € + envío 4,50 € + packaging 0,80 € = 14,30 €. Si vendes a 25 € con un 3 % de comisión, te quedan 9,95 € → **40 % de margen**. Para llegar al 55 % tendrías que venderla a unos 35 €, o bajar costes.
 
-**Mi caso real:** camiseta de fútbol a **40 €**, coste **15 €** → **25 € de margen (62 %)**. En el conjunto de la marca, el margen estuvo en el **50–60 %**.
+**Mi caso real:** camiseta de fútbol a **35 €**, coste **16 €** → **19 € de margen (54 %)**. En el conjunto de la marca, el margen estuvo en el **50–60 %**.
 
 **Plantilla:** la calculadora de márgenes (https://pertx.vercel.app/regalo/calculadora).
 

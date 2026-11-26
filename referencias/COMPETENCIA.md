@@ -25,7 +25,7 @@ Hay muchas cuentas de "emprender joven" y muchas de "IA". Pero apenas hay cuenta
 
 ### Lo que esto cambia en Pertx (ya aplicado)
 - **Píldora a las 13:00** (10–20 s, una sola idea con un número) y **vídeo principal a las 19:00**.
-- Los ganchos de la semana 1 empiezan por **el resultado o el número**: "Se agotó en 2 días", "Vendía esta camiseta a 40 €", "Firmar sin comparar me costó 500 €".
+- Los ganchos de la semana 1 empiezan por **el resultado o el número**: "Se agotó en 2 días", "Vendía esta camiseta a 35 €", "Firmar sin comparar me costó 500 €".
 - El **anuncio de la camiseta de fútbol** fue tu mejor post: el formato "drop con fecha" lo usaremos cuando lances algo (la web para creadores, la guía).
 
 ### Fuentes

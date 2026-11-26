@@ -6,10 +6,10 @@
   "serie": "PÍLDORA · Números",
   "formato": "Píldora",
   "pilar": "Dinero",
-  "titulo": "La camiseta de 40 €",
+  "titulo": "La camiseta de 35 €",
   "duracion": 14,
   "ganchos": [
-    "Vendía esta camiseta a 40 euros. ¿Cuánto me costaba?"
+    "Vendía esta camiseta a 35 euros. ¿Cuánto me costaba?"
   ],
   "gancho_elegido": 0,
   "escenas": [
@@ -19,10 +19,10 @@
         4
       ],
       "quien": "Pertx",
-      "voz": "Vendía esta camiseta a 40 euros. ¿Cuánto me costaba?",
-      "visual": "Camiseta grande con etiqueta 40 €",
+      "voz": "Vendía esta camiseta a 35 euros. ¿Cuánto me costaba?",
+      "visual": "Camiseta grande con etiqueta 35 €",
       "texto": [
-        "40 €"
+        "35 €"
       ],
       "grabar": null,
       "pertx": {
@@ -40,7 +40,7 @@
             "tipo": "camiseta",
             "x": 262,
             "y": 160,
-            "etiqueta": "40 €",
+            "etiqueta": "35 €",
             "anim": "mano",
             "en": 0.1
           }
@@ -53,10 +53,10 @@
         9
       ],
       "quien": "Pertx",
-      "voz": "Quince euros. Me quedaban veinticinco por camiseta.",
-      "visual": "Contadores: PRECIO 40 € · COSTE 15 € · TE QUEDA 25 €",
+      "voz": "Dieciséis euros. Me quedaban diecinueve por camiseta.",
+      "visual": "Contadores: PRECIO 35 € · COSTE 16 € · ME QUEDA 19 €",
       "texto": [
-        "25 €"
+        "19 €"
       ],
       "grabar": null,
       "pertx": {
@@ -71,18 +71,18 @@
         "items": [
           {
             "etiqueta": "PRECIO",
-            "valor": "40 €",
+            "valor": "35 €",
             "nota": "diseño propio"
           },
           {
             "etiqueta": "COSTE",
-            "valor": "15 €",
+            "valor": "16 €",
             "nota": "hacerla"
           },
           {
             "etiqueta": "ME QUEDA",
-            "valor": "25 €",
-            "nota": "62 % de margen"
+            "valor": "19 €",
+            "nota": "54 % de margen"
           }
         ]
       }
@@ -116,7 +116,7 @@
       }
     }
   ],
-  "descripcion": "Camiseta de fútbol (diseño propio) a 40 €. Me costaba 15 €. 25 € de margen, un 62 %. Haz siempre esta cuenta.",
+  "descripcion": "Camiseta de fútbol (diseño propio) a 35 €. Me costaba 16 €. 19 € de margen, un 54 %. Haz siempre esta cuenta.",
   "hashtags": [
     "#marcaderopa",
     "#emprenderjoven",
