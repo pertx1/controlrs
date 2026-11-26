@@ -31,8 +31,8 @@ Para cada día:
 - Pon `"estado": "borrador"`.
 
 ## 3b. Escribe también la píldora de cada día: `guiones/semana-XX/dia-NNb.json`
-Se publica a las **13:00** (el principal, a las 19:00). Mismo formato que el principal, con estos cambios:
-- `"dia": "Nb"` (por ejemplo `"3b"`), `"tipo": "pildora"`, `"hora": "13:00"`, `"formato": "Píldora"` y `"serie": "PÍLDORA · ..."`.
+Se publica a las **14:00** (el principal, a las 19:00). Mismo formato que el principal, con estos cambios:
+- `"dia": "Nb"` (por ejemplo `"3b"`), `"tipo": "pildora"`, `"hora": "14:00"`, `"formato": "Píldora"` y `"serie": "PÍLDORA · ..."`.
 - **Una sola idea** con un número o una frase que se pueda guardar. **3 escenas** y de **10 a 20 s** en total. **1 gancho** (con 1 basta).
 - Que **no repita** el vídeo principal de ese día: un dato de la historia real (ropa, reventa, errores), una regla de mentalidad o un truco con IA.
 - Sin historia ni encuesta: eso va con el vídeo de las 19:00.

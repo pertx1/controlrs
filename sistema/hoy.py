@@ -49,7 +49,7 @@ def calendario() -> dict[int, dict]:
 
 
 def guion(n: int, b: str = "") -> dict | None:
-    """b = "" para el vídeo principal (19:00) o "b" para la píldora (13:00)."""
+    """b = "" para el vídeo principal (19:00) o "b" para la píldora (14:00)."""
     sem = (n - 1) // 7 + 1
     ruta = RAIZ / "guiones" / f"semana-{sem:02d}" / f"dia-{n:02d}{b}.json"
     return json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else None
@@ -144,7 +144,7 @@ def main():
     # 1. Publicar hoy
     linea("\n📤 PUBLICAR HOY " + f"({' + '.join(c.get('redes', []))})")
     hechos = 0
-    for b, hora, nombre in (("b", c.get("hora_pildora", "13:00"), "Píldora"), ("", c.get("hora_publicar", "19:00"), "Vídeo principal")):
+    for b, hora, nombre in (("b", c.get("hora_pildora", "14:00"), "Píldora"), ("", c.get("hora_publicar", "19:00"), "Vídeo principal")):
         gb = guion(n, b)
         if not gb:
             continue

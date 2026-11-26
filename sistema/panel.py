@@ -67,7 +67,7 @@ def datos_semana(sem: int):
         pregunta, opciones = ("", []) if pildora else (g.get("encuesta") or ENCUESTAS.get(n, ("", [])))
         fecha = (inicio + dt.timedelta(days=n - 1)).strftime("%d/%m") if inicio else ""
         dias.append({
-            "n": n, "id": ide, "hora": g.get("hora", cfg.get("hora_pildora", "13:00")) if pildora else hora_a,
+            "n": n, "id": ide, "hora": g.get("hora", cfg.get("hora_pildora", "14:00")) if pildora else hora_a,
             "tipo": "Píldora" if pildora else "Vídeo principal",
             "dia": g.get("dia_semana", DIAS[(n - 1) % 7]), "fecha": fecha, "serie": g["serie"], "titulo": g["titulo"],
             "texto": g["descripcion"] + "\n\n" + " ".join(g["hashtags"]),
@@ -132,7 +132,7 @@ h2{font:700 21px/1.2 var(--display);margin:0;text-wrap:balance}
   <header>
     <span class="kicker">Pertx · semana __SEM__</span>
     <h1>Lo que publicas esta semana</h1>
-    <p class="sub">Cada día hay <b>2 vídeos</b>: la <b>píldora a las 13:00</b> y el <b>vídeo principal a las 19:00</b> (con su historia). Descarga, copia la descripción y publica en TikTok y en Reels de Instagram.</p>
+    <p class="sub">Cada día hay <b>2 vídeos</b>: la <b>píldora a las 14:00</b> y el <b>vídeo principal a las 19:00</b> (con su historia). Descarga, copia la descripción y publica en TikTok y en Reels de Instagram.</p>
     <ul class="pasos">
       <li><b>1</b> Descarga el vídeo</li><li><b>2</b> Súbelo a TikTok y a Reels</li><li><b>3</b> Pega la descripción</li>
       <li><b>4</b> Activa la etiqueta de IA</li><li><b>5</b> Sube la historia con la encuesta o el enlace</li>
