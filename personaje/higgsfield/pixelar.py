@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Pixela la cabeza de Pertx en todas las imágenes, igual en todas (estilo «censura de la tele»).
+
+1. Busca la cara con OpenCV (de frente y de perfil), solo en la parte de arriba de la persona.
+2. Si no la encuentra (cara ya pixelada por el modelo, de lado...), localiza la cabeza por el pelo:
+   la mancha oscura más alta del cuerpo.
+3. Tapa TODA la cabeza (pelo + cara) con un mosaico de bloques grandes (6 de ancho).
+
+  pip install "opencv-python-headless<5"
+  python3 personaje/higgsfield/pixelar.py                 # img/*.jpg → ok/*.jpg
+  python3 personaje/higgsfield/pixelar.py --no 18-espaldas.jpg   # no pixelar esa (de espaldas)
+  python3 personaje/higgsfield/pixelar.py --caja 03-senala-arriba.jpg 300,170,80,95   # cabeza a mano (x,y,w,h)
+También guarda ok/revision.png con todas las cabezas para comprobarlas de un vistazo.
+"""
+import pathlib
+import sys
+
+import cv2
+import numpy as np
+
+AQUI = pathlib.Path(__file__).resolve().parent
+ENTRADA, SALIDA = AQUI / "img", AQUI / "ok"
+CASCADAS = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in
+            ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml", "haarcascade_profileface.xml")]
+BLOQUES = 6
+
+
+def caja_persona(gris):
+    _, m = cv2.threshold(gris, 200, 255, cv2.THRESH_BINARY_INV)
+    pts = cv2.findNonZero(m)
+    return cv2.boundingRect(pts) if pts is not None else (0, 0, gris.shape[1], gris.shape[0])
+
+
+def cara_opencv(gris):
+    px, py, pw, ph = caja_persona(gris)
+    mejores = []
+    for c in CASCADAS:
+        for g, espejo in ((gris, False), (cv2.flip(gris, 1), True)):
+            for (x, y, w, h) in c.detectMultiScale(g, scaleFactor=1.08, minNeighbors=5, minSize=(18, 18)):
+                x = g.shape[1] - x - w if espejo else x
+                if y + h / 2 < py + 0.33 * ph and w < 0.45 * pw:
+                    mejores.append((x, y, w, h))
+    if not mejores:
+        return None
+    # la detección más alta y grande de la zona de la cabeza
+    x, y, w, h = max(mejores, key=lambda b: b[2] * b[3] - 3 * b[1])
+    return (int(x - 0.25 * w), int(y - 0.6 * h), int(1.5 * w), int(1.85 * h))
+
+
+def cabeza_por_pelo(img):
+    """La cabeza = el bloque de pelo oscuro más alto con anchura de cabeza, y la cara justo debajo."""
+    gris = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    px, py, pw, ph = caja_persona(gris)
+    oscuro = (gris < 90).astype(np.uint8)
+    for y in range(py, py + int(0.4 * ph)):
+        fila = np.where(oscuro[y, px:px + pw])[0]
+        if len(fila) < 12:
+            continue
+        # tramo continuo más ancho de esa fila
+        cortes = np.split(fila, np.where(np.diff(fila) > 4)[0] + 1)
+        tramo = max(cortes, key=len)
+        if len(tramo) >= 0.06 * pw:
+            # bajamos unas filas para medir el ancho real de la cabeza
+            y2 = min(y + int(0.03 * ph), img.shape[0] - 1)
+            fila2 = np.where(oscuro[y2, px:px + pw])[0]
+            c2 = np.split(fila2, np.where(np.diff(fila2) > 4)[0] + 1) if len(fila2) else [tramo]
+            t2 = min(c2, key=lambda t: abs(t.mean() - tramo.mean())) if len(c2) else tramo
+            x0, x1 = px + min(tramo.min(), t2.min()), px + max(tramo.max(), t2.max())
+            w = max(x1 - x0, int(0.11 * pw))
+            cx = (x0 + x1) // 2
+            return (int(cx - 0.6 * w), y - 4, int(1.2 * w), int(1.45 * w))
+    return None
+
+
+def pixelar(img, x, y, w, h):
+    H, W = img.shape[:2]
+    x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+    zona = img[y0:y1, x0:x1]
+    bw = max(1, BLOQUES)
+    bh = max(1, round(BLOQUES * (y1 - y0) / max(1, x1 - x0)))
+    peque = cv2.resize(zona, (bw, bh), interpolation=cv2.INTER_AREA)
+    img[y0:y1, x0:x1] = cv2.resize(peque, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
+    return (x0, y0, x1 - x0, y1 - y0)
+
+
+def main():
+    SALIDA.mkdir(exist_ok=True)
+    manual, saltar = {}, set()
+    args = sys.argv[1:]
+    while args:
+        a = args.pop(0)
+        if a == "--caja":
+            manual[args.pop(0)] = tuple(int(v) for v in args.pop(0).split(","))
+        elif a == "--no":
+            saltar.add(args.pop(0))
+    miniaturas = []
+    for f in sorted(ENTRADA.glob("*.jpg")):
+        img = cv2.imread(str(f))
+        if f.name in saltar:
+            caja, como = None, "sin tocar (a mano)"
+        elif f.name in manual:
+            caja, como = manual[f.name], "a mano"
+        else:
+            caja = cara_opencv(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
+            como = "OpenCV"
+            if caja is None:
+                caja, como = cabeza_por_pelo(img), "por el pelo"
+        if caja:
+            caja = pixelar(img, *caja)
+            x, y, w, h = caja
+            m = 40
+            recorte = img[max(0, y - m):y + h + m, max(0, x - m):x + w + m]
+            miniaturas.append(cv2.resize(recorte, (120, 150)))
+        cv2.imwrite(str(SALIDA / (f.stem + ".jpg")), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        print(f"{f.name}: cabeza pixelada ({como})" if caja else f"{f.name}: ⚠️ sin pixelar ({como})")
+    if miniaturas:
+        filas = [np.hstack(miniaturas[i:i + 10] + [np.full((150, 120, 3), 255, np.uint8)] * (10 - len(miniaturas[i:i + 10])))
+                 for i in range(0, len(miniaturas), 10)]
+        cv2.imwrite(str(SALIDA / "revision.png"), np.vstack(filas))
+
+
+if __name__ == "__main__":
+    main()
