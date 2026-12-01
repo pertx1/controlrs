@@ -4,7 +4,8 @@
 1. Busca la cara con OpenCV (de frente y de perfil), solo en la parte de arriba de la persona.
 2. Si no la encuentra (cara ya pixelada por el modelo, de lado...), localiza la cabeza por el pelo:
    la mancha oscura más alta del cuerpo.
-3. Tapa TODA la cabeza (pelo + cara) con un mosaico de bloques grandes (6 de ancho).
+3. Tapa TODA la cabeza (pelo + cara) con un mosaico de 10 bloques de ancho (antes 6).
+4. Quita el fondo con IA (rembg, modelo isnet) sobre la foto original, antes de pixelar.
 
   pip install "opencv-python-headless<5"
   python3 personaje/higgsfield/pixelar.py                 # img/*.jpg → ok/*.jpg (con fondo) y ok/*.webp (fondo transparente, para los vídeos) + ok/cabezas.json
@@ -22,9 +23,8 @@ AQUI = pathlib.Path(__file__).resolve().parent
 ENTRADA, SALIDA = AQUI / "img", AQUI / "ok"
 CASCADAS = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in
             ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml", "haarcascade_profileface.xml")]
-BLOQUES = 6
 # Cabezas puestas a mano (x, y, ancho, alto en píxeles de la imagen de 576x1024) cuando la detección falla
-MANUAL = {"26-pie-senala-arriba.jpg": (252, 160, 110, 125)}
+MANUAL = {"26-pie-senala-arriba.jpg": (252, 160, 110, 125), "02-explica.jpg": (238, 215, 115, 160)}
 
 
 def caja_persona(gris):
@@ -74,20 +74,63 @@ def cabeza_por_pelo(img):
     return None
 
 
-def pixelar(img, x, y, w, h):
+BLOQUES = 10   # bloques de ancho en toda la cabeza (antes 6): se ve el gesto pero no quién es
+
+
+def pixelar(img, x, y, w, h, alfa=None):
+    """Mosaico sobre la cabeza. Con `alfa` (máscara de la persona) los bloques del borde solo usan píxeles de Pertx:
+    así no se mezcla el fondo blanco y no sale halo."""
     H, W = img.shape[:2]
+    h = min(h, int(1.45 * w))     # solo la cabeza, sin bajar al pecho
     x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
-    zona = img[y0:y1, x0:x1]
-    bw = max(1, BLOQUES)
-    bh = max(1, round(BLOQUES * (y1 - y0) / max(1, x1 - x0)))
-    peque = cv2.resize(zona, (bw, bh), interpolation=cv2.INTER_AREA)
-    img[y0:y1, x0:x1] = cv2.resize(peque, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST)
+    zona = img[y0:y1, x0:x1].astype(np.float32)
+    bw = BLOQUES
+    bh = max(1, round(bw * (y1 - y0) / max(1, x1 - x0)))
+    if alfa is not None:
+        a = alfa[y0:y1, x0:x1].astype(np.float32)[:, :, None] / 255
+        suma = cv2.resize(zona * a, (bw, bh), interpolation=cv2.INTER_AREA)
+        peso = cv2.resize(a, (bw, bh), interpolation=cv2.INTER_AREA)[:, :, None] if a.ndim == 3 else None
+        peso = cv2.resize(a[:, :, 0], (bw, bh), interpolation=cv2.INTER_AREA)[:, :, None]
+        media = cv2.resize(zona, (bw, bh), interpolation=cv2.INTER_AREA)
+        peque = np.where(peso > 0.02, suma / np.maximum(peso, 1e-6), media)
+    else:
+        peque = cv2.resize(zona, (bw, bh), interpolation=cv2.INTER_AREA)
+    img[y0:y1, x0:x1] = np.clip(cv2.resize(peque, (x1 - x0, y1 - y0), interpolation=cv2.INTER_NEAREST), 0, 255).astype(np.uint8)
     return (x0, y0, x1 - x0, y1 - y0)
 
 
-def recortar_fondo(img):
-    """Fondo de estudio → transparente: lo claro y sin color conectado con los bordes. Bordes suavizados."""
-    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+def mascara(img):
+    """Máscara de la persona (0–255) con rembg; None si no está instalado."""
+    global _SESION
+    try:
+        from rembg import remove, new_session
+    except ImportError:
+        return None
+    if _SESION is None:
+        _SESION = new_session("isnet-general-use")
+    return remove(img, session=_SESION, only_mask=True)
+
+
+_SESION = None
+
+
+def recortar_fondo(img, original=None, alfa=None):
+    """Fondo → transparente. Con rembg (IA, modelo isnet) si está instalado; si no, lo claro conectado con los bordes.
+    `original` es la foto sin pixelar: la máscara sale mejor de ahí."""
+    global _SESION
+    fuente = img if original is None else original
+    if alfa is not None:
+        return np.dstack([img, cv2.GaussianBlur(alfa, (3, 3), 0)])
+    try:
+        from rembg import remove, new_session
+        if _SESION is None:
+            _SESION = new_session("isnet-general-use")
+        alfa = remove(fuente, session=_SESION, only_mask=True)
+        alfa = cv2.GaussianBlur(alfa, (3, 3), 0)
+        return np.dstack([img, alfa])
+    except ImportError:
+        pass
+    hsv = cv2.cvtColor(fuente, cv2.COLOR_BGR2HSV)
     claro = ((hsv[:, :, 2] > 200) & (hsv[:, :, 1] < 40)).astype(np.uint8)
     n, etiquetas = cv2.connectedComponents(claro)
     bordes = set(np.unique(np.concatenate([etiquetas[0], etiquetas[-1], etiquetas[:, 0], etiquetas[:, -1]]))) - {0}
@@ -111,6 +154,8 @@ def main():
     miniaturas, cabezas = [], {}
     for f in sorted(ENTRADA.glob("*.jpg")):
         img = cv2.imread(str(f))
+        original = img.copy()
+        alfa = mascara(original)
         if f.name in saltar:
             caja, como = None, "sin tocar (a mano)"
         elif f.name in manual:
@@ -128,14 +173,17 @@ def main():
                 if abs(cx1 - cx2) > pelo[2] * 0.8 or abs(cy1 - cy2) > pelo[3] * 0.9:
                     caja, como = pelo, "por el pelo (OpenCV descartado)"
         if caja:
-            caja = pixelar(img, *caja)
+            # con bloques más finos hay que tapar con margen: un poco más ancho y más hacia la barbilla
+            x, y, w, h = caja
+            caja = (int(x - 0.10 * w), int(y - 0.04 * h), int(w * 1.20), int(h * 1.22))
+            caja = pixelar(img, *caja, alfa=alfa)
             cabezas[f.stem] = [round(v / img.shape[0], 4) if i % 2 else round(v / img.shape[1], 4) for i, v in enumerate(caja)]
             x, y, w, h = caja
             m = 40
             recorte = img[max(0, y - m):y + h + m, max(0, x - m):x + w + m]
             miniaturas.append(cv2.resize(recorte, (120, 150)))
         cv2.imwrite(str(SALIDA / (f.stem + ".jpg")), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
-        cv2.imwrite(str(SALIDA / (f.stem + ".webp")), recortar_fondo(img), [cv2.IMWRITE_WEBP_QUALITY, 90])
+        cv2.imwrite(str(SALIDA / (f.stem + ".webp")), recortar_fondo(img, original, alfa), [cv2.IMWRITE_WEBP_QUALITY, 90])
         print(f"{f.name}: cabeza pixelada ({como})" if caja else f"{f.name}: ⚠️ sin pixelar ({como})")
     import json
     (SALIDA / "cabezas.json").write_text(json.dumps(cabezas, indent=1), encoding="utf-8")
