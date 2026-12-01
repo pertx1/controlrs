@@ -125,6 +125,8 @@ def p_contadores(v, s, e, es, p):
                + texto(330, y + 45, valor, tam, GOLD, 900, "end", extra=cuenta or ""))
         v.add(t0, e, svg, a="left", din=0.3)
         v.sfx.append((t0, "pop"))
+        if cuenta:
+            v.sfx += [(t0 + 0.05 * i, "tic") for i in range(14)]
         paradas.append((t0 + 0.35, 300, y + 33))
     if paradas:
         v.add(paradas[0][0] - 0.1, e, punto_ruta([(paradas[0][0] - 0.1, 300, 40)] + paradas), a="fade", din=0.1)
@@ -264,9 +266,13 @@ def poner_objetos(v, s, e, p):
     params.lluvia: {"tipo": "moneda", "n": 8} → caen desde arriba."""
     for o in p.get("objetos", []):
         x, y = o.get("x", 180), o.get("y", 200)
+        if getattr(v, "_espejo", False) and x > 180:
+            x = 360 - x          # Pertx está a la derecha: los objetos van a la izquierda
         t0 = s + (e - s) * o.get("en", 0.15)
         anim = o.get("anim", "pop")
         dx, dy = {"izquierda": (-260, 0), "derecha": (260, 0), "arriba": (0, -320), "abajo": (0, 300)}.get(anim, (0, 0))
+        if anim == "mano" and getattr(v, "_espejo", False):
+            anim = "pop"          # con Pertx quieto a la derecha, el objeto aparece con rebote en su sitio
         if anim == "mano":
             dx, dy = v._mano[0] - x, v._mano[1] - y
         a = "pop" if anim == "pop" else "desde"
@@ -346,6 +352,8 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         prm = es.get("params", {})
         v.fondo(s, e, prm.get("fondo"))
         v.cortes.append(s)
+        v.sfx.append((max(0, s - 0.08), "impacto" if plant == "texto" else "whoosh"))
+        v._espejo = plant == "pertx"
         v._pista = {o.get("tipo") for o in prm.get("objetos", [])} | ({prm["lluvia"].get("tipo")} if prm.get("lluvia") else set())
         v._mano = (191, 324)
         PLANTILLAS[plant](v, s, e, es, prm)
@@ -364,14 +372,15 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
             v.add(s, e, pastilla(" · ".join(es["texto"])), a="down", din=0.2)
         # subtítulos: reparto proporcional a las letras de cada trozo
         trozos = trozos_subtitulo(es["voz"]) if plant != "texto" else []
-        v.sub_y = 262 if plant == "pertx" else 400
+        v.sub_y = 318 if plant == "pertx" else 400
+        v.sub_x = 128 if plant == "pertx" else 180     # Pertx a la derecha: el subtítulo, a su izquierda
         total = sum(len(a) + len(b) + 4 for a, b in trozos) or 1
         t, util = s + 0.05, (e - s) - 0.15
         for peque, clave in trozos:
             d = util * (len(peque) + len(clave) + 4) / total
             v.sub(round(t, 2), round(t + d, 2), peque, limpiar_clave(clave))
             t += d
-        if es.get("sonido"):
+        if es.get("sonido") and es["sonido"] != "whoosh":
             v.sfx.append((max(0, s - 0.1), es["sonido"]))
         if ruta:
             voces.append((s + 0.05, e, ruta, es.get("quien") == "Auro"))

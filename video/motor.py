@@ -48,6 +48,8 @@ class Video:
         self.dur = duracion
         self.capas: list[str] = []
         self.subs: list[str] = []        # subtítulos: fuera de la cámara (no hacen zoom)
+        self.fijos: list[str] = []       # Pertx: quieto, fuera de la cámara
+        self.golpes: list[float] = []    # pequeños «bumps» de cámara (uno por subtítulo)
         self.cortes: list[float] = []    # inicio de cada escena: la cámara hace un «golpe» de zoom
         self.sfx: list[tuple[float, str]] = []   # (segundo, "whoosh" | "ding" | "pop" | "error")
         self.guion: list[tuple[float, float, str, str]] = []  # (inicio, fin, quién, frase)
@@ -71,27 +73,13 @@ class Video:
             filtro = ' filter="url(#gris)" opacity=".45"' if gris else ""
             hx, hy, hw, hh = cab or (0.4, 0.25, 0.2, 0.15)
             if grande:
-                w, h, cabeza_y = 360, 640, 300
-                centro = 120 if centro < 150 else 240 if centro > 210 else 180
+                w, h, cabeza_y, centro = 360, 640, 300, 262
             else:
-                if centro < 120 and not gris:
-                    centro = 180
                 w, h, cabeza_y = 252, 448, 432
+                centro = centro if gris else 272
             fx, fy = centro - (hx + hw / 2) * w, cabeza_y - hy * h
             img = f'<image href="{uri}" x="{fx:.1f}" y="{fy:.1f}" width="{w}" height="{h}"{filtro}/>'
-            if e - s > 2.6 and not gris and not getattr(self, "_sin_cambio", False):
-                # a mitad de escena cambia de pose (como si se moviera)
-                otra = elegir_foto(None, "normal", "idle", set(), sentado=grande, semilla=int(s * 10) + 1)
-                medio = round(s + (e - s) * 0.5, 2)
-                self.add(s, medio + 0.05, img, a=a, din=din, dout=0.05, flota=(1.6, 2.8), extra=f' data-mov="{mov}"')
-                if otra and otra[0] != uri:
-                    uri2, cab2 = otra
-                    hx2, hy2, hw2, hh2 = cab2 or (0.4, 0.25, 0.2, 0.15)
-                    fx2, fy2 = centro - (hx2 + hw2 / 2) * w, cabeza_y - hy2 * h
-                    img = f'<image href="{uri2}" x="{fx2:.1f}" y="{fy2:.1f}" width="{w}" height="{h}"/>'
-                self.add(medio, e, img, a="pop", din=0.08, flota=(1.6, 2.8), extra=' data-mov="idle"')
-                return
-            self.add(s, e, img, a=a, din=din, flota=(1.6, 2.8), extra=f' data-mov="{mov}"')
+            self.fijos.append(f'<g data-s="{s}" data-e="{e}" data-a="fade" data-din="0.12" data-dout="0.08" style="opacity:0">{img}</g>')
             return
         cuerpo = _pertx2.cuerpo("v", prop, ojos)
         filtro = ' filter="url(#gris)" opacity=".5"' if gris else ""
@@ -121,7 +109,7 @@ class Video:
             svg = f'<g transform="translate({x} {y})">{_objetos.objeto(tipo, etiqueta, k)}</g>'
         extra = f' data-dx="{dx}" data-dy="{dy}"' + (f' data-rot="{gira}"' if gira else "")
         self.add(s, e, svg, a=a, din=din, flota=flota, extra=extra)
-        self.sfx.append((s, "pop"))
+        self.sfx.append((s, {"check": "ding", "error": "error", "cohete": "sube"}.get(tipo, "pop")))
 
     def fondo(self, s, e, tipo):
         if tipo and tipo != "noche":
@@ -136,14 +124,18 @@ class Video:
         """Subtítulo estilo referencia: frase corta en negro; si es una palabra sola, grande y en el centro."""
         frase = f"{peque} {grande}".strip()
         y = getattr(self, "sub_y", 400)
+        sx = getattr(self, "sub_x", W / 2)
         if not peque and " " not in grande and 3 <= len(grande) <= 11 and not any(c.isdigit() for c in grande):
-            svg = (f'<text x="{W/2}" y="{y + 6}" font-family="{FUENTE}" font-size="{38 if len(grande) <= 7 else 30}" font-weight="900" fill="#1D1D22" '
+            svg = (f'<text x="{sx}" y="{y + 6}" font-family="{FUENTE}" font-size="{38 if len(grande) <= 7 else 30}" font-weight="900" fill="#1D1D22" '
                    f'text-anchor="middle" letter-spacing="-1.2" stroke="#F6F5F9" stroke-width="7" paint-order="stroke" stroke-linejoin="round">{esc(grande.lower())}</text>')
         else:
             tam = 20 if len(frase) <= 18 else 17 if len(frase) <= 26 else 14.5
-            svg = (f'<text x="{W/2}" y="{y}" font-family="{FUENTE}" font-size="{tam}" font-weight="700" fill="#1D1D22" '
+            svg = (f'<text x="{sx}" y="{y}" font-family="{FUENTE}" font-size="{tam}" font-weight="700" fill="#1D1D22" '
                    f'text-anchor="middle" letter-spacing="-.3" stroke="#F6F5F9" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{esc(frase)}</text>')
-        self.subs.append(f'<g data-s="{s}" data-e="{e}" data-a="pop" data-din="0.08" data-dout="0.03" '
+        self.golpes.append(s)
+        if not peque and " " not in grande:
+            self.sfx.append((s, "clic"))
+        self.subs.append(f'<g data-s="{s}" data-e="{e}" data-a="pop" data-din="0.12" data-dout="0.03" '
                          f'style="opacity:0;transform-box:fill-box;transform-origin:center">{svg}</g>')
 
     def voz(self, s, e, quien, frase):
@@ -159,8 +151,8 @@ class Video:
                 f'<linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFC"/><stop offset=".7" stop-color="#F6F5F9"/><stop offset="1" stop-color="#EFEAF8"/></linearGradient>')
         fondo = f'<rect width="{W}" height="{H}" fill="url(#vbg)"/>'
         return PLANTILLA.replace("%W%", str(W)).replace("%H%", str(H)).replace("%DEFS%", defs) \
-            .replace("%FONDO%", fondo).replace("%CAPAS%", '<g id="cam" style="transform-origin:180px 330px">' + "\n".join(self.capas) + "</g>\n" + "\n".join(self.subs)) \
-            .replace("%CORTES%", json.dumps(sorted(self.cortes)))
+            .replace("%FONDO%", fondo).replace("%CAPAS%", '<g id="cam" style="transform-origin:180px 330px">' + "\n".join(self.capas) + "</g>\n" + "\n".join(self.fijos) + "\n" + "\n".join(self.subs)) \
+            .replace("%CORTES%", json.dumps(sorted(self.cortes))).replace("%GOLPES%", json.dumps(sorted(self.golpes)))
 
     def render(self, carpeta: pathlib.Path, solo_html=False, con_voz=False):
         """con_voz=True mete las voces de video/voz/. Por defecto el vídeo sale SIN voz."""
@@ -414,27 +406,53 @@ def musica(dur):
     return out
 
 
+def _ruido(m, semilla=7):
+    return np.random.default_rng(semilla).standard_normal(m)
+
+
+def _paso_banda(x, bajo, alto):
+    """Filtro paso banda sencillo por FFT."""
+    f = np.fft.rfft(x)
+    fr = np.fft.rfftfreq(len(x), 1 / SR)
+    f[(fr < bajo) | (fr > alto)] = 0
+    return np.fft.irfft(f, len(x))
+
+
 def efecto(tipo):
+    """Efectos de sonido sintetizados (sin música): whoosh, impacto, pop, clic, tic, ding, error, sube."""
     if tipo == "ding":
-        m = int(0.6 * SR)
-        tt = np.arange(m) / SR
-        return 0.22 * (np.sin(2 * np.pi * 1318.5 * tt) + 0.5 * np.sin(2 * np.pi * 1975.5 * tt)) * _env(m, 0.002, 0.18)
+        m = int(0.7 * SR); tt = np.arange(m) / SR
+        return 0.20 * (np.sin(2 * np.pi * 1567.98 * tt) + 0.45 * np.sin(2 * np.pi * 3135.96 * tt) + 0.2 * np.sin(2 * np.pi * 2349.3 * tt)) * _env(m, 0.002, 0.22)
     if tipo == "pop":
-        m = int(0.12 * SR)
-        tt = np.arange(m) / SR
-        return 0.25 * np.sin(2 * np.pi * (600 + 900 * np.exp(-tt * 40)) * tt) * _env(m, 0.001, 0.03)
+        m = int(0.09 * SR); tt = np.arange(m) / SR
+        f = 1200 * np.exp(-tt * 35) + 320
+        return 0.32 * np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(m, 0.0008, 0.03)
+    if tipo == "clic":
+        m = int(0.04 * SR); tt = np.arange(m) / SR
+        return 0.22 * (np.sin(2 * np.pi * 2600 * tt) * _env(m, 0.0004, 0.006) + 0.5 * _ruido(m, 3) * _env(m, 0.0002, 0.003))
+    if tipo == "tic":
+        m = int(0.025 * SR); tt = np.arange(m) / SR
+        return 0.12 * np.sin(2 * np.pi * 4200 * tt) * _env(m, 0.0003, 0.004)
     if tipo == "error":
-        m = int(0.35 * SR)
-        tt = np.arange(m) / SR
-        return 0.15 * np.sign(np.sin(2 * np.pi * 180 * tt)) * _env(m, 0.002, 0.12)
-    # whoosh: ruido filtrado que sube y baja
-    m = int(0.45 * SR)
-    rng = np.random.default_rng(7)
-    ruido = rng.standard_normal(m)
-    k = np.ones(40) / 40
-    suave = np.convolve(ruido, k, mode="same")
-    env = np.sin(np.linspace(0, np.pi, m)) ** 2
-    return 0.35 * (ruido - suave) * env * 0.5 + 0.2 * suave * env
+        m = int(0.32 * SR); tt = np.arange(m) / SR
+        tono = np.where(tt < 0.14, 330, 220)
+        return 0.16 * np.tanh(3 * np.sin(2 * np.pi * np.cumsum(tono) / SR)) * _env(m, 0.002, 0.12)
+    if tipo == "impacto":
+        m = int(0.6 * SR); tt = np.arange(m) / SR
+        golpe = np.sin(2 * np.pi * np.cumsum(45 + 90 * np.exp(-tt * 18)) / SR) * _env(m, 0.001, 0.22)
+        aire = _paso_banda(_ruido(m, 11), 200, 3000) * _env(m, 0.001, 0.06)
+        return 0.55 * golpe + 0.25 * aire / (np.max(np.abs(aire)) or 1)
+    if tipo == "sube":
+        m = int(0.5 * SR); env = np.linspace(0, 1, m) ** 2 * np.minimum(1, (m - np.arange(m)) / (0.03 * SR))
+        x = _paso_banda(_ruido(m, 5), 800, 7000)
+        return 0.25 * x / (np.max(np.abs(x)) or 1) * env
+    # whoosh: ruido que barre de grave a agudo y se va
+    m = int(0.42 * SR)
+    x = _ruido(m, 7)
+    trozos = np.array_split(x, 12)
+    salida = np.concatenate([_paso_banda(tr, 300 + 400 * k, 1200 + 700 * k) for k, tr in enumerate(trozos)])
+    env = np.sin(np.linspace(0, np.pi, m)) ** 3
+    return 0.42 * salida / (np.max(np.abs(salida)) or 1) * env
 
 
 # Filtro de voz de Auro: un poco más aguda, metálica y con eco corto (todo local y gratis).
@@ -455,8 +473,7 @@ def leer_audio(ruta, tempo=1.0, robot=False):
 
 def mezcla(dur, sfx, voces=()):
     n = int(dur * SR)
-    mus = musica(dur)
-    mus = mus / (np.max(np.abs(mus)) or 1)
+    mus = np.zeros(n)   # sin música de fondo (solo voz + efectos)
     voz = np.zeros(n)
     hay_voz = np.zeros(n)
     for v in voces:
@@ -483,7 +500,7 @@ def mezcla(dur, sfx, voces=()):
         m = min(len(e), n - i0)
         if m > 0:
             fx[i0:i0 + m] += e[:m]
-    out = voz + mus * nivel_musica + fx * (0.45 if voces else 0.9)
+    out = voz + mus * nivel_musica + fx * (0.55 if voces else 0.9)
     return np.tanh(out * 1.1) * 0.9
 
 
@@ -508,22 +525,26 @@ PLANTILLA = r"""<!doctype html>
 <script>
 const capas=[...document.querySelectorAll('[data-s]')];
 const CORTES=%CORTES%;
+const GOLPES=%GOLPES%;
+const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 const cam=document.getElementById('cam');
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 window.setT=function(t){
   if(cam&&CORTES.length){
     let k=0;for(let i=0;i<CORTES.length;i++){if(CORTES[i]<=t)k=i;}
     const dt=Math.max(0,t-CORTES[k]);
-    const z=1+0.09*Math.exp(-dt*7)+Math.min(0.05,0.014*dt);
-    const px=(k%2?1:-1)*(3+5*Math.sin(dt*0.9)), py=Math.sin(dt*0.7+k)*2.5;
-    cam.style.transform=`translate(${px}px,${py}px) scale(${z})`;
+    let g=0;for(const b of GOLPES){if(b<=t&&t-b<0.5)g=Math.max(g,0.03*Math.exp(-(t-b)*11));}
+    const z=1+0.15*Math.exp(-dt*9)+Math.min(0.07,0.02*dt)+g;
+    const px=(k%2?1:-1)*(6+9*Math.sin(dt*1.1)), py=Math.sin(dt*0.9+k)*4+(k%3-1)*10*Math.exp(-dt*6);
+    const rot=(k%2?-1:1)*1.4*Math.exp(-dt*6);
+    cam.style.transform=`translate(${px}px,${py}px) scale(${z}) rotate(${rot}deg)`;
   }
   for(const el of capas){
     const s=+el.dataset.s,e=+el.dataset.e,a=el.dataset.a,din=+el.dataset.din,dout=+el.dataset.dout;
     if(t<s||t>e){el.style.opacity=0;continue}
     const pi=ease((t-s)/din),po=ease((e-t)/dout);
     let tf='';
-    if(a==='pop')tf=`scale(${0.82+0.18*pi})`;
+    if(a==='pop')tf=`scale(${0.55+0.45*back((t-s)/din)})`;
     else if(a==='up')tf=`translateY(${(1-pi)*28}px)`;
     else if(a==='left')tf=`translateX(${(1-pi)*-50}px)`;
     else if(a==='right')tf=`translateX(${(1-pi)*50}px)`;
