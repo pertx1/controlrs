@@ -21,12 +21,12 @@ import sys
 import textwrap
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from motor import (CREMA, GOLD, RAIZ, Video, esc, leer_audio, movil, panel,  # noqa: E402
+from motor import (CREMA, GOLD, RAIZ, SERIF, Video, esc, leer_audio, movil, panel,  # noqa: E402
                    perfil_movil, texto, SR)
 
 ROJO = "#E5484D"
-VERDE = "#9FD17A"
-GRIS = "#8A8070"
+VERDE = "#1E9E5A"
+GRIS = "#8C88A0"
 PENDIENTE = re.compile(r"\[[^\]]+\]")
 
 # Palabras "de unión": van pequeñas encima de la palabra clave.
@@ -74,7 +74,7 @@ def limpiar_clave(p: str) -> str:
 def pastilla(t: str, y=50):
     w = min(320, len(t) * 8.2 + 30)
     return (f'<rect x="{180 - w/2}" y="{y}" width="{w}" height="24" rx="12" fill="{GOLD}"/>'
-            + texto(180, y + 16.5, t, 11.5, "#13100C", 900, "middle", extra=' letter-spacing=".5"'))
+            + texto(180, y + 16.5, t, 11.5, "#FFFFFF", 900, "middle", extra=' letter-spacing=".5"'))
 
 
 # ------------------------------------------------------------ plantillas
@@ -105,9 +105,9 @@ def p_contadores(v, s, e, es, p):
     items = p.get("items", [])[:3]
     for k, it in enumerate(items):
         y = 96 + k * 80
-        svg = (f'<rect x="14" y="{y}" width="332" height="66" rx="14" fill="#13100C" stroke="#2E281E" stroke-width="1.5"/>'
+        svg = (f'<rect x="14" y="{y}" width="332" height="66" rx="16" fill="#FFFFFF" filter="url(#sombra)"/>'
                + texto(30, y + 25, it.get("etiqueta", ""), 11, GRIS, 800, extra=' letter-spacing="1.5"')
-               + texto(30, y + 46, it.get("nota", ""), 9.5, "#B3A994", 500)
+               + texto(30, y + 46, it.get("nota", ""), 9.5, "#6E6A78", 500)
                + texto(330, y + 45, it.get("valor", ""), 28 if len(it.get("valor", "")) <= 9 else 20, GOLD, 900, "end"))
         v.add(s + 0.15 + k * 0.45, e, svg, a="left", din=0.3)
         v.sfx.append((s + 0.15 + k * 0.45, "pop"))
@@ -118,10 +118,10 @@ def p_tarjetas(v, s, e, es, p):
     paso = min(0.9, (e - s) * 0.6 / max(1, len(items)))
     for k, it in enumerate(items):
         y = 92 + k * 52
-        svg = (f'<rect x="14" y="{y}" width="332" height="44" rx="10" fill="#13100C" stroke="#2E281E"/>'
-               f'<rect x="14" y="{y}" width="5" height="44" rx="2" fill="{GOLD}"/>'
-               + texto(30, y + 19, it.get("titulo", ""), 11.5, CREMA, 800)
-               + texto(30, y + 35, it.get("sub", ""), 9.5, GOLD, 600))
+        svg = (f'<rect x="14" y="{y}" width="332" height="44" rx="12" fill="#FFFFFF" filter="url(#sombra)"/>'
+               f'<circle cx="30" cy="{y + 22}" r="9" fill="{GOLD}"/>' + texto(30, y + 25.5, str(k + 1), 9, "#FFFFFF", 800, "middle")
+               + texto(48, y + 19, it.get("titulo", ""), 11.5, CREMA, 800)
+               + texto(48, y + 35, it.get("sub", ""), 9.5, GOLD, 600))
         t0 = s + 0.1 + (k * paso if not it.get("ya") else 0)
         v.add(t0, e, svg, a="up", din=0.25)
         if not it.get("ya"):
@@ -151,7 +151,7 @@ def p_chat(v, s, e, es, p):
         h = 16 + len(lin) * 14
         w = min(300, max(len(x) for x in lin) * 6.1 + 26)
         x = 346 - w if yo else 14
-        fondo, color = (GOLD, "#13100C") if yo else ("#1F1E22", CREMA)
+        fondo, color = (GOLD, "#FFFFFF") if yo else ("#F1EEF6", CREMA)
         svg = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fondo}"/>'
                + "".join(texto(x + 13, y + 20 + j * 14, l, 10, color, 600) for j, l in enumerate(lin)))
         v.add(s + 0.1 + k * paso, e, svg, a="right" if yo else "left")
@@ -160,17 +160,17 @@ def p_chat(v, s, e, es, p):
 
 
 def p_partida(v, s, e, es, p):
-    v.add(s, e, '<path d="M180 84 V470" stroke="#D4AF37" stroke-width="1.6" opacity=".65"/>', din=0.05, dout=0.05)
-    v.add(s, e, f'<rect x="48" y="88" width="84" height="20" rx="10" fill="#2C2A30"/>' + texto(90, 102, "NOVATO", 9.5, "#B3A994", 800, "middle")
-          + f'<rect x="228" y="88" width="84" height="20" rx="10" fill="{GOLD}"/>' + texto(270, 102, "PERTX", 9.5, "#13100C", 800, "middle"),
+    v.add(s, e, '<path d="M180 84 V470" stroke="#30009C" stroke-width="1.6" opacity=".65"/>', din=0.05, dout=0.05)
+    v.add(s, e, f'<rect x="48" y="88" width="84" height="20" rx="10" fill="#ECE7F5"/>' + texto(90, 102, "NOVATO", 9.5, "#6E6A78", 800, "middle")
+          + f'<rect x="228" y="88" width="84" height="20" rx="10" fill="{GOLD}"/>' + texto(270, 102, "PERTX", 9.5, "#FFFFFF", 800, "middle"),
           din=0.05, dout=0.05)
-    for lado, x0, col, fondo in (("izquierda", 14, "#B3A994", "#1A1918"), ("derecha", 188, CREMA, "#13100C")):
+    for lado, x0, col, fondo in (("izquierda", 14, "#6E6A78", "#FFFFFF"), ("derecha", 188, CREMA, "#FFFFFF")):
         items = p.get(lado, [])[:5]
         paso = min(0.8, (e - s) * 0.55 / max(1, len(items)))
         for k, it in enumerate(items):
             y = 118 + k * 46
             lin = envolver(it, 24)
-            borde = GOLD if lado == "derecha" else "#2E281E"
+            borde = GOLD if lado == "derecha" else "#E4DEF0"
             svg = (f'<rect x="{x0}" y="{y}" width="158" height="38" rx="8" fill="{fondo}" stroke="{borde}"/>'
                    + "".join(texto(x0 + 79, y + 16 + j * 12 + (6 if len(lin) == 1 else 0), l, 9.5, col, 700, "middle") for j, l in enumerate(lin[:2])))
             t0 = s + 0.1 + k * paso
@@ -189,10 +189,10 @@ def p_movil(v, s, e, es, p):
         return
     filas = p.get("filas", [])[:5]
     cont = (texto(60, 50, p.get("titulo", ""), 11, GOLD, 900, "middle")
-            + "".join(f'<rect x="16" y="{62 + k * 26}" width="88" height="20" rx="5" fill="#1F1E22"/>'
+            + "".join(f'<rect x="16" y="{62 + k * 26}" width="88" height="20" rx="5" fill="#F1EEF6"/>'
                       + texto(22, 76 + k * 26, a, 8, CREMA, 600) + texto(98, 76 + k * 26, b, 8, GOLD, 700, "end")
                       for k, (a, b) in enumerate(filas))
-            + (f'<rect x="20" y="184" width="80" height="22" rx="11" fill="{GOLD}"/>' + texto(60, 199, p["boton"], 9, "#13100C", 800, "middle")
+            + (f'<rect x="20" y="184" width="80" height="22" rx="11" fill="{GOLD}"/>' + texto(60, 199, p["boton"], 9, "#FFFFFF", 800, "middle")
                if p.get("boton") else ""))
     v.add(s, e, movil(120, 90, 1.0, cont), a="up")
 
@@ -200,8 +200,8 @@ def p_movil(v, s, e, es, p):
 def p_auro(v, s, e, es, p):
     lineas = p.get("lineas", [])[:3]
     if lineas:
-        svg = (f'<rect x="40" y="88" width="280" height="{30 + 44 * len(lineas)}" rx="14" fill="#D4AF37" fill-opacity=".07" stroke="{GOLD}" stroke-opacity=".6"/>'
-               + "".join(texto(180, 128 + k * 44, l, 26 if len(l) <= 12 else 18, GOLD if k else "#F5DE9A", 900, "middle") for k, l in enumerate(lineas)))
+        svg = (f'<rect x="40" y="88" width="280" height="{30 + 44 * len(lineas)}" rx="14" fill="#30009C" fill-opacity=".07" stroke="{GOLD}" stroke-opacity=".6"/>'
+               + "".join(texto(180, 128 + k * 44, l, 26 if len(l) <= 12 else 18, GOLD if k else "#6B4BD8", 900, "middle") for k, l in enumerate(lineas)))
         v.add(s + 0.1, e, svg, a="pop")
     v.auro(s, e, 180, 300, .62, es.get("auro") or "feliz")
 
@@ -213,10 +213,10 @@ def p_lista(v, s, e, es, p):
         y = 96 + k * 50
         on = k == activo
         hecho = activo >= 0 and k < activo
-        svg = (f'<rect x="14" y="{y}" width="332" height="42" rx="10" fill="{"#1A1712" if on else "#100E0B"}" stroke="{GOLD if on else "#2E281E"}" stroke-width="{2 if on else 1}"/>'
-               f'<circle cx="38" cy="{y + 21}" r="13" fill="{GOLD if on or hecho else "#2C2A30"}"/>'
-               + texto(38, y + 26, "✓" if hecho else str(k + 1), 12, "#13100C" if on or hecho else "#8A8070", 900, "middle")
-               + texto(62, y + 26, t, 12, CREMA if on else "#8A8070", 800 if on else 600))
+        svg = (f'<rect x="14" y="{y}" width="332" height="42" rx="10" fill="{"#FFFFFF" if on else "#FFFFFF"}" stroke="{GOLD if on else "#E4DEF0"}" stroke-width="{2 if on else 1}"/>'
+               f'<circle cx="38" cy="{y + 21}" r="13" fill="{GOLD if on or hecho else "#ECE7F5"}"/>'
+               + texto(38, y + 26, "✓" if hecho else str(k + 1), 12, "#FFFFFF" if on or hecho else "#8C88A0", 900, "middle")
+               + texto(62, y + 26, t, 12, CREMA if on else "#8C88A0", 800 if on else 600))
         v.add(s, e, svg, a="pop" if on else "fade", din=0.2)
     if es.get("pertx"):
         pe = es["pertx"]
@@ -224,12 +224,20 @@ def p_lista(v, s, e, es, p):
 
 
 def p_texto(v, s, e, es, p):
+    """Pantalla violeta a sangre con frases en blanco; la última, en serif cursiva (estilo de las referencias)."""
+    v.add(s, e, f'<rect width="360" height="640" fill="{GOLD}"/>', a="fade", din=0.12, dout=0.12)
     palabras = p.get("palabras", [])[:4]
     paso = (e - s) * 0.75 / max(1, len(palabras))
+    y0 = 300 - (len(palabras) - 1) * 26
     for k, t in enumerate(palabras):
+        ultima = k == len(palabras) - 1
         tam = 34 if len(t) <= 12 else 26 if len(t) <= 18 else 19
-        v.add(s + k * paso, e, texto(180, 150 + k * 52, t, tam, GOLD if k == len(palabras) - 1 else CREMA, 900, "middle",
-                                     extra=' stroke="#080706" stroke-width="5" paint-order="stroke"'), a="pop", din=0.12)
+        if ultima:
+            svg = (f'<text x="180" y="{y0 + k * 52}" font-family="{SERIF}" font-style="italic" font-size="{tam + 6}" font-weight="700" '
+                   f'fill="#FFFFFF" text-anchor="middle">{esc(t.lower())}</text>')
+        else:
+            svg = texto(180, y0 + k * 52, t, tam, "#FFFFFF", 800, "middle")
+        v.add(s + k * paso, e, svg, a="pop", din=0.12)
         v.sfx.append((s + k * paso, "pop"))
 
 
@@ -335,7 +343,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         if es.get("texto") and plant not in ("texto", "partida"):
             v.add(s, e, pastilla(" · ".join(es["texto"])), a="down", din=0.2)
         # subtítulos: reparto proporcional a las letras de cada trozo
-        trozos = trozos_subtitulo(es["voz"])
+        trozos = trozos_subtitulo(es["voz"]) if plant != "texto" else []
         total = sum(len(a) + len(b) + 4 for a, b in trozos) or 1
         t, util = s + 0.05, (e - s) - 0.15
         for peque, clave in trozos:

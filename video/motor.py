@@ -27,9 +27,13 @@ import objetos as _objetos  # noqa: E402
 
 W, H = 360, 640          # espacio de dibujo (se exporta x3 = 1080x1920)
 FPS = 30
-GOLD, GOLD2, GOLD3 = "#D4AF37", "#F5DE9A", "#8E6E1E"
-CREMA = "#F3EEE3"
+# Estilo «violeta»: fondo blanco lavanda, violeta intenso y tinta casi negra (como las referencias de 2026).
+# GOLD/CREMA se mantienen como nombres para no romper el resto del código: GOLD = acento, CREMA = texto.
+GOLD, GOLD2, GOLD3 = "#30009C", "#6B4BD8", "#B9A6F2"
+CREMA = "#26232E"
+VIOLETA, LILA, FONDO_CLARO, GRIS_T = "#30009C", "#E9E2F8", "#F7F2FA", "#6E6A78"
 FUENTE = "Inter, 'Arial Black', Arial, sans-serif"
+SERIF = "Caladea, 'Bitstream Charter', Georgia, 'Liberation Serif', serif"
 SR = 44100
 
 
@@ -55,7 +59,7 @@ class Video:
     def pertx(self, s, e, x, y, k, prop=None, ojos="normal", gris=False, a="fade", blink_off=0.0, mov="idle", din=0.25):
         """mov: idle (respira), habla (mueve la cabeza), camina (entra andando), salta."""
         cuerpo = _pertx.cuerpo("v", prop, ojos, parpadeo=True).replace('data-o="0"', f'data-o="{blink_off:.2f}"')
-        filtro = ' filter="url(#gris)" opacity=".5"' if gris else ""
+        filtro = ' filter="url(#gris)" opacity=".5"' if gris else ' filter="url(#pegatina)"'
         self.add(s, e, f'<g transform="translate({x} {y}) scale({k})"{filtro}>{cuerpo}</g>', a=a, din=din, extra=f' data-mov="{mov}"')
 
     def objeto(self, s, e, x, y, tipo, etiqueta="", k=1.0, a="pop", dx=0, dy=0, gira=0, flota=None, din=0.35):
@@ -76,10 +80,11 @@ class Video:
 
     def sub(self, s, e, peque, grande):
         """Subtítulo de dos niveles: palabras de unión en crema + palabra clave grande en oro."""
+        # palabras de unión en tinta + palabra clave en serif cursiva violeta (con halo claro para leerse encima de todo)
         svg = (f'<text x="{W/2}" y="384" font-family="{FUENTE}" font-size="15" font-weight="700" fill="{CREMA}" '
-               f'text-anchor="middle" stroke="#080706" stroke-width="4" paint-order="stroke">{esc(peque)}</text>'
-               f'<text x="{W/2}" y="424" font-family="{FUENTE}" font-size="{_tam(grande)}" font-weight="900" fill="{GOLD}" '
-               f'text-anchor="middle" letter-spacing="-.5" stroke="#080706" stroke-width="6" paint-order="stroke">{esc(grande.upper())}</text>')
+               f'text-anchor="middle" stroke="{FONDO_CLARO}" stroke-width="5" paint-order="stroke">{esc(peque)}</text>'
+               f'<text x="{W/2}" y="426" font-family="{SERIF}" font-style="italic" font-size="{_tam(grande) + 4}" font-weight="700" fill="{VIOLETA}" '
+               f'text-anchor="middle" letter-spacing="-.5" stroke="{FONDO_CLARO}" stroke-width="7" paint-order="stroke">{esc(grande.lower())}</text>')
         self.add(s, e, svg, a="pop", din=0.09, dout=0.05)
 
     def voz(self, s, e, quien, frase):
@@ -88,9 +93,14 @@ class Video:
     # ---------- salida ----------
     def html(self) -> str:
         gdefs, _ = _pertx.fondo("v", W, H)
-        defs = _pertx.defs("v") + gdefs + '<filter id="gris"><feColorMatrix type="saturate" values="0"/></filter>'
+        defs = (_pertx.defs("v") + '<filter id="gris"><feColorMatrix type="saturate" values="0"/></filter>'
+                '<filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#30009C" flood-opacity=".10"/></filter>'
+                '<filter id="pegatina"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="b"/><feFlood flood-color="#FFFFFF"/><feComposite in2="b" operator="in" result="borde"/>'
+                '<feDropShadow in="borde" dx="0" dy="3" stdDeviation="3" flood-color="#30009C" flood-opacity=".18" result="bs"/><feMerge><feMergeNode in="bs"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
+                f'<linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8FD"/><stop offset=".6" stop-color="{FONDO_CLARO}"/><stop offset="1" stop-color="#EEE7F8"/></linearGradient>')
         fondo = (f'<rect width="{W}" height="{H}" fill="url(#vbg)"/>'
-                 f'<text x="20" y="38" font-family="Georgia, serif" font-weight="700" font-size="14" fill="{GOLD}" letter-spacing="1.5">PX</text>')
+                 f'<text x="{W/2}" y="34" font-family="{FUENTE}" font-weight="800" font-size="10" fill="{CREMA}" text-anchor="middle" letter-spacing=".5">'
+                 f'<tspan fill="{VIOLETA}">✱</tspan> pertx</text>')
         return PLANTILLA.replace("%W%", str(W)).replace("%H%", str(H)).replace("%DEFS%", defs) \
             .replace("%FONDO%", fondo).replace("%CAPAS%", "\n".join(self.capas))
 
@@ -142,10 +152,11 @@ def _tam(palabra):
 # ---------- piezas de dibujo reutilizables ----------
 
 def panel(x, y, w, h, titulo=""):
-    t = (f'<rect x="{x}" y="{y}" width="{w}" height="22" rx="10" fill="#1A1712"/>'
-         f'<circle cx="{x+12}" cy="{y+11}" r="3" fill="{GOLD3}"/><circle cx="{x+22}" cy="{y+11}" r="3" fill="#3A3428"/><circle cx="{x+32}" cy="{y+11}" r="3" fill="#3A3428"/>'
-         f'<text x="{x+w/2}" y="{y+15}" font-family="{FUENTE}" font-size="9" font-weight="700" fill="#B3A994" text-anchor="middle">{esc(titulo)}</text>') if titulo else ""
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#0E0D0B" stroke="#2E281E" stroke-width="1.5"/>{t}')
+    """Tarjeta blanca con sombra suave (estilo violeta)."""
+    t = (f'<circle cx="{x+14}" cy="{y+13}" r="3" fill="{VIOLETA}"/><circle cx="{x+24}" cy="{y+13}" r="3" fill="{LILA}"/><circle cx="{x+34}" cy="{y+13}" r="3" fill="{LILA}"/>'
+         f'<text x="{x+w/2}" y="{y+17}" font-family="{FUENTE}" font-size="9" font-weight="700" fill="{GRIS_T}" text-anchor="middle">{esc(titulo)}</text>'
+         f'<path d="M{x+10} {y+25} H{x+w-10}" stroke="#EFEAF7"/>') if titulo else ""
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="#FFFFFF" filter="url(#sombra)"/>{t}')
 
 
 def texto(x, y, t, tam=11, color=CREMA, peso=600, anchor="start", mono=False, extra=""):
@@ -160,21 +171,21 @@ def escribiendo(x, y, t, s, e, tam=11, color=CREMA, mono=True):
 
 def etiqueta(x, y, t, oro=True, w=None):
     w = w or (len(t) * 7 + 22)
-    fondo, color = (GOLD, "#13100C") if oro else ("#2C2A30", "#B3A994")
+    fondo, color = (GOLD, "#FFFFFF") if oro else ("#ECE7F5", "#6E6A78")
     return (f'<rect x="{x}" y="{y}" width="{w}" height="18" rx="9" fill="{fondo}"/>'
             + texto(x + w / 2, y + 12.5, t, 9, color, 800, "middle"))
 
 
 def barra(x, y, w, s, e, desde=0.0, hasta=1.0, color=GOLD):
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="8" rx="4" fill="#2C2A30"/>'
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="8" rx="4" fill="#ECE7F5"/>'
             f'<rect x="{x}" y="{y}" width="{w*desde}" height="8" rx="4" fill="{color}" data-w="{s},{e},{w*desde},{w*hasta}"/>')
 
 
 def movil(x, y, k=1.0, contenido=""):
     return (f'<g transform="translate({x} {y}) scale({k})">'
-            f'<rect x="0" y="0" width="120" height="220" rx="18" fill="#0B0B0C" stroke="#3A3640" stroke-width="2"/>'
-            f'<rect x="8" y="10" width="104" height="200" rx="12" fill="#13100C"/>'
-            f'<rect x="45" y="14" width="30" height="5" rx="2.5" fill="#2C2A30"/>{contenido}</g>')
+            f'<rect x="0" y="0" width="120" height="220" rx="18" fill="#FFFFFF" stroke="#DCD5EA" stroke-width="2" filter="url(#sombra)"/>'
+            f'<rect x="8" y="10" width="104" height="200" rx="12" fill="#FFFFFF"/>'
+            f'<rect x="45" y="14" width="30" height="5" rx="2.5" fill="#ECE7F5"/>{contenido}</g>')
 
 
 # ---------- audio ----------
@@ -315,7 +326,7 @@ def escribir_wav(ruta, mono):
 
 PLANTILLA = r"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
-<style>html,body{margin:0;background:#080706}svg{display:block}</style></head>
+<style>html,body{margin:0;background:#F7F2FA}svg{display:block}</style></head>
 <body>
 <svg id="v" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %W% %H%" width="%W%" height="%H%">
 <defs>%DEFS%</defs>
@@ -375,45 +386,38 @@ window.setT(0);
 
 
 def fondo_escena(tipo):
-    """Escenarios de fondo (360x640): habitacion, calle, escenario."""
+    """Escenarios de fondo (360x640) en estilo claro: habitacion, calle, escenario."""
     if tipo == "habitacion":
-        luces = "".join(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{c}" opacity=".7"/>' for x, y, c in
-                        [(40, 120, "#FFC870"), (58, 104, "#F5DE9A"), (76, 132, "#FFB347"), (96, 112, "#F5DE9A"), (112, 138, "#FFC870"),
-                         (48, 148, "#F5DE9A"), (86, 150, "#FFB347"), (104, 92, "#F5DE9A")])
-        return (f'<rect x="22" y="70" width="110" height="110" rx="4" fill="#0B0F18" stroke="#2E281E" stroke-width="3"/>{luces}'
-                f'<path d="M77 70 V180 M22 125 H132" stroke="#1B1814" stroke-width="3"/>'
-                f'<rect x="210" y="96" width="120" height="6" rx="2" fill="#2A2219"/>'
-                f'<rect x="218" y="74" width="12" height="22" fill="#3A3428"/><rect x="234" y="80" width="10" height="16" fill="#2E281E"/><rect x="250" y="70" width="14" height="26" fill="{GOLD3}" opacity=".7"/>'
-                f'<rect x="0" y="470" width="360" height="170" fill="#140F0A"/><rect x="0" y="466" width="360" height="6" fill="#2A2219"/>'
-                f'<radialGradient id="flamp" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB347" stop-opacity=".22"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>'
-                f'<circle cx="310" cy="250" r="120" fill="url(#flamp)"/>'
-                f'<path d="M318 466 V300 L296 278" stroke="#2A2A2A" stroke-width="4" fill="none"/><path d="M282 268 L306 260 L310 284 L290 290 Z" fill="#2A2A2A"/>')
+        return (f'<rect x="26" y="78" width="104" height="104" rx="14" fill="#FFFFFF" filter="url(#sombra)"/>'
+                f'<path d="M78 84 V176 M32 130 H124" stroke="{LILA}" stroke-width="3"/>'
+                f'<rect x="214" y="100" width="116" height="5" rx="2.5" fill="{LILA}"/>'
+                f'<rect x="224" y="78" width="12" height="22" rx="2" fill="#DCD5EA"/><rect x="240" y="84" width="10" height="16" rx="2" fill="{LILA}"/><rect x="254" y="74" width="14" height="26" rx="2" fill="{GOLD3}"/>'
+                f'<rect x="0" y="470" width="360" height="170" fill="#EFE9F8"/><rect x="0" y="468" width="360" height="3" fill="{LILA}"/>')
     if tipo == "calle":
         tiendas = ""
         for k, (x, w, h) in enumerate([(-10, 90, 190), (84, 100, 230), (188, 86, 200), (278, 100, 220)]):
             y = 470 - h
-            tiendas += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#15110D" stroke="#2A2219"/>'
-                        f'<rect x="{x + 10}" y="{470 - 70}" width="{w - 20}" height="52" fill="#F5DE9A" opacity=".10"/>'
-                        f'<path d="M{x} {470 - 84} H{x + w} L{x + w - 6} {470 - 70} H{x + 6} Z" fill="{GOLD if k % 2 else GOLD3}" opacity=".55"/>'
-                        + "".join(f'<rect x="{x + 12 + c * 22}" y="{y + 18 + f * 30}" width="12" height="16" fill="#F5DE9A" opacity="{.18 if (c + f + k) % 3 else .45}"/>'
+            tiendas += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="#FFFFFF" stroke="{LILA}"/>'
+                        f'<path d="M{x} {470 - 84} H{x + w} L{x + w - 6} {470 - 70} H{x + 6} Z" fill="{VIOLETA if k % 2 else GOLD3}" opacity=".85"/>'
+                        + "".join(f'<rect x="{x + 12 + c * 22}" y="{y + 18 + f * 30}" width="12" height="16" rx="2" fill="{LILA}"/>'
                                   for f in range((h - 110) // 30) for c in range(max(1, (w - 20) // 22))))
-        return (f'{tiendas}<rect x="0" y="470" width="360" height="170" fill="#100C08"/><path d="M0 520 H360" stroke="#2A2219" stroke-width="3" stroke-dasharray="26 18"/>'
-                f'<path d="M30 470 V300" stroke="#2A2A2A" stroke-width="4"/><circle cx="30" cy="296" r="7" fill="#F5DE9A" opacity=".8"/>')
+        return f'{tiendas}<rect x="0" y="470" width="360" height="170" fill="#EFE9F8"/><path d="M0 520 H360" stroke="#DCD5EA" stroke-width="3" stroke-dasharray="26 18"/>'
     if tipo == "escenario":
-        return (f'<linearGradient id="fspot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5DE9A" stop-opacity=".28"/><stop offset="1" stop-color="#F5DE9A" stop-opacity=".02"/></linearGradient>'
+        return (f'<linearGradient id="fspot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VIOLETA}" stop-opacity=".10"/><stop offset="1" stop-color="{VIOLETA}" stop-opacity=".02"/></linearGradient>'
                 f'<path d="M150 0 H210 L300 470 H60 Z" fill="url(#fspot)"/>'
-                f'<ellipse cx="180" cy="474" rx="140" ry="18" fill="#D4AF37" opacity=".12" stroke="#D4AF37" stroke-opacity=".5"/>'
-                f'<path d="M0 0 Q30 240 10 640 H0 Z M360 0 Q330 240 350 640 H360 Z" fill="#3A0E0E" opacity=".55"/>')
+                f'<ellipse cx="180" cy="474" rx="140" ry="18" fill="{VIOLETA}" opacity=".06" stroke="{VIOLETA}" stroke-opacity=".25"/>')
+    if tipo == "violeta":
+        return f'<rect width="{W}" height="{H}" fill="{VIOLETA}"/>'
     return ""
 
 
 def perfil_movil(x=176, y=86):
     """Móvil con el perfil de @pertx y el botón Seguir (para el CTA)."""
     return movil(x, y, 1.0,
-                 f'<circle cx="60" cy="56" r="22" fill="#1F1E22" stroke="{GOLD}" stroke-width="2"/>'
+                 f'<circle cx="60" cy="56" r="22" fill="#F1EEF6" stroke="{GOLD}" stroke-width="2"/>'
                  + texto(60, 61, "PX", 12, GOLD, 800, "middle")
                  + texto(60, 96, "@pertx", 11, CREMA, 800, "middle")
-                 + texto(60, 112, "Construyo negocios", 7.5, "#B3A994", 500, "middle")
-                 + texto(60, 122, "con IA desde 0", 7.5, "#B3A994", 500, "middle")
-                 + f'<rect x="20" y="136" width="80" height="24" rx="12" fill="{GOLD}"/>' + texto(60, 152, "Seguir", 10, "#13100C", 800, "middle")
-                 + "".join(f'<rect x="{14+n*32}" y="172" width="28" height="30" rx="4" fill="#1F1E22"/>' for n in range(3)))
+                 + texto(60, 112, "Construyo negocios", 7.5, "#6E6A78", 500, "middle")
+                 + texto(60, 122, "con IA desde 0", 7.5, "#6E6A78", 500, "middle")
+                 + f'<rect x="20" y="136" width="80" height="24" rx="12" fill="{GOLD}"/>' + texto(60, 152, "Seguir", 10, "#FFFFFF", 800, "middle")
+                 + "".join(f'<rect x="{14+n*32}" y="172" width="28" height="30" rx="4" fill="#F1EEF6"/>' for n in range(3)))

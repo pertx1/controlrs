@@ -5,18 +5,18 @@ código SVG; `id` es un prefijo para que los degradados no choquen cuando
 hay varios dibujos en la misma página.
 """
 
-GOLD = "#D4AF37"
+GOLD = "#7B5CFF"
 
 
 def defs(i):
     return f"""
-    <radialGradient id="{i}glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F5DE9A" stop-opacity=".75"/><stop offset=".45" stop-color="#D4AF37" stop-opacity=".35"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
+    <radialGradient id="{i}glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#B9A6F2" stop-opacity=".75"/><stop offset=".45" stop-color="#7B5CFF" stop-opacity=".35"/><stop offset="1" stop-color="#7B5CFF" stop-opacity="0"/></radialGradient>
     <linearGradient id="{i}hood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E0E10"/><stop offset=".55" stop-color="#1F1E22"/><stop offset="1" stop-color="#2E2A24"/></linearGradient>
     <linearGradient id="{i}body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0E0E10"/><stop offset=".5" stop-color="#1F1E22"/><stop offset="1" stop-color="#2A2620"/></linearGradient>
     <linearGradient id="{i}legs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0B0B0C"/><stop offset=".5" stop-color="#18171A"/><stop offset="1" stop-color="#232019"/></linearGradient>
     <radialGradient id="{i}mask" cx="42%" cy="35%" r="70%"><stop offset="0" stop-color="#2C2C2E"/><stop offset="1" stop-color="#0B0B0C"/></radialGradient>
     <linearGradient id="{i}skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A3C2A"/><stop offset=".45" stop-color="#C08E6A"/><stop offset="1" stop-color="#E2BE7A"/></linearGradient>
-    <linearGradient id="{i}gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5DE9A"/><stop offset=".5" stop-color="#D4AF37"/><stop offset="1" stop-color="#8E6E1E"/></linearGradient>
+    <linearGradient id="{i}gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9A6F2"/><stop offset=".5" stop-color="#7B5CFF"/><stop offset="1" stop-color="#4B2DB8"/></linearGradient>
     <pattern id="{i}knit" width="4" height="3.2" patternUnits="userSpaceOnUse"><path d="M0 1.6 Q1 0 2 1.6 T4 1.6" stroke="#000" stroke-opacity=".5" fill="none" stroke-width=".7"/></pattern>
     <filter id="{i}b1"><feGaussianBlur stdDeviation="1"/></filter>
     <filter id="{i}b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>"""
@@ -38,7 +38,7 @@ def brazo_movil(i):
     <path d="M162 176 L146 150" stroke="#1F1E22" stroke-width="15" stroke-linecap="round"/>
     <ellipse cx="136" cy="128" rx="26" ry="20" fill="url(#{i}glow)" filter="url(#{i}b6)"/>
     <rect x="130" y="124" width="16" height="27" rx="3" fill="#0B0B0C" stroke="#3A3640" stroke-width="1"/>
-    <rect x="132" y="127" width="12" height="20" rx="1.5" fill="#F5DE9A" opacity=".85"/>
+    <rect x="132" y="127" width="12" height="20" rx="1.5" fill="#B9A6F2" opacity=".85"/>
     <ellipse cx="146" cy="148" rx="7" ry="7.5" fill="#B98A66"/>"""
 
 
@@ -51,7 +51,7 @@ def brazo_portatil(i):
     <text x="159" y="190" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="10" fill="url(#{i}gold)" text-anchor="middle">PX</text>
     <path d="M126 204 L192 202 L190 208 L128 210 Z" fill="#1F1E22"/>
     <ellipse cx="156" cy="206" rx="8" ry="6" fill="#B98A66"/>
-    <path d="M132 168 L186 166" stroke="#F5DE9A" stroke-width="1.6" filter="url(#{i}b1)" opacity=".9"/>"""
+    <path d="M132 168 L186 166" stroke="#B9A6F2" stroke-width="1.6" filter="url(#{i}b1)" opacity=".9"/>"""
 
 
 def brazo_senalar(i):
@@ -78,7 +78,7 @@ def _ojo_base(dx=0, dy=0, rx=4.8, ry=3.1, pr=2.3):
         out += f"""
     <ellipse cx="{cx}" cy="65.5" rx="{rx}" ry="{ry}" fill="#E4DCD2"/>
     <circle cx="{cx + .6 + dx}" cy="{65.6 + dy}" r="{pr}" fill="#2E2219"/>
-    <circle cx="{cx + 1.4 + dx}" cy="{66.5 + dy}" r=".8" fill="#F5DE9A"/>"""
+    <circle cx="{cx + 1.4 + dx}" cy="{66.5 + dy}" r=".8" fill="#B9A6F2"/>"""
     return out
 
 
@@ -127,8 +127,8 @@ def cuerpo(i, prop=None, ojos="normal", parpadeo=False):
     <!-- zapatillas negras con detalle dorado -->
     <path d="M58 375 Q56 352 74 351 L95 351 Q104 353 104 365 L104 377 L58 377 Z" fill="#141416"/>
     <path d="M142 375 Q144 352 126 351 L105 351 Q96 353 96 365 L96 377 L142 377 Z" fill="#141416"/>
-    <rect x="57" y="372" width="48" height="5" rx="2.5" fill="#8E6E1E"/>
-    <rect x="95" y="372" width="48" height="5" rx="2.5" fill="#8E6E1E"/>
+    <rect x="57" y="372" width="48" height="5" rx="2.5" fill="#4B2DB8"/>
+    <rect x="95" y="372" width="48" height="5" rx="2.5" fill="#4B2DB8"/>
     <path d="M70 362 L90 360 M130 362 L110 360" stroke="url(#{i}gold)" stroke-width="2.4" stroke-linecap="round"/>
 
     <!-- brazo izquierdo: mano al bolsillo -->
@@ -165,7 +165,7 @@ def cuerpo(i, prop=None, ojos="normal", parpadeo=False):
     <path d="M142 120 Q154 30 100 6" stroke="url(#{i}gold)" stroke-width="1.8" fill="none" opacity=".6" filter="url(#{i}b1)"/>
     <path d="M144 118 L152 234" stroke="url(#{i}gold)" stroke-width="1.4" opacity=".35" filter="url(#{i}b1)"/>
     <path d="M134 236 Q137 300 132 352" stroke="url(#{i}gold)" stroke-width="1.2" fill="none" opacity=".3"/>
-    <path d="M78 72 Q100 80 122 72" stroke="#F5DE9A" stroke-width="1.2" fill="none" opacity=".35" filter="url(#{i}b1)"/>"""
+    <path d="M78 72 Q100 80 122 72" stroke="#B9A6F2" stroke-width="1.2" fill="none" opacity=".35" filter="url(#{i}b1)"/>"""
 
 
 def fondo(i, w, h):
@@ -179,7 +179,7 @@ def badge(code, nombre, x=12, y=12):
     w = max(86, len(code) * 16 + 20)
     return f"""
   <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
-    <rect x="{x}" y="{y}" width="{w}" height="44" rx="11" fill="#D4AF37"/>
+    <rect x="{x}" y="{y}" width="{w}" height="44" rx="11" fill="#7B5CFF"/>
     <text x="{x+w/2}" y="{y+28}" font-size="24" font-weight="800" fill="#13100C">{code}</text>
     <text x="{x+w/2}" y="{y+39}" font-size="8" font-weight="700" fill="#3A2C0A" letter-spacing=".6">{nombre}</text>
   </g>"""
@@ -207,7 +207,7 @@ def svg_escenas():
         partes.append(f"""
   <g transform="translate({n * 200} 12)">{cuerpo(i, prop)}
   </g>
-  <text x="{n * 200 + 100}" y="396" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#D4AF37" text-anchor="middle" letter-spacing="1.5">{txt}</text>""")
+  <text x="{n * 200 + 100}" y="396" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#7B5CFF" text-anchor="middle" letter-spacing="1.5">{txt}</text>""")
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
   <!-- Pertx · el objeto cambia según la escena -->
   <defs>{defs(i)}{gdefs}
