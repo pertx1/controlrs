@@ -22,6 +22,7 @@ RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "personaje"))
 import auro as _auro  # noqa: E402
 import pertx_cuerpo as _pertx  # noqa: E402
+import pertx_v2 as _pertx2  # noqa: E402
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import objetos as _objetos  # noqa: E402
 
@@ -58,8 +59,19 @@ class Video:
 
     def pertx(self, s, e, x, y, k, prop=None, ojos="normal", gris=False, a="fade", blink_off=0.0, mov="idle", din=0.25):
         """mov: idle (respira), habla (mueve la cabeza), camina (entra andando), salta."""
-        cuerpo = _pertx.cuerpo("v", prop, ojos, parpadeo=True).replace('data-o="0"', f'data-o="{blink_off:.2f}"')
-        filtro = ' filter="url(#gris)" opacity=".5"' if gris else ' filter="url(#pegatina)"'
+        cuerpo = _pertx2.cuerpo("v", prop, ojos)
+        filtro = ' filter="url(#gris)" opacity=".5"' if gris else ""
+        # Pertx v2 va sentado en su sillón y sale por abajo de la pantalla (como en las referencias):
+        # convertimos las posiciones antiguas (de pie) a las nuevas.
+        centro = x + 150 * k
+        if k < 0.6:                      # pequeño → abajo, más grande y recortado por el borde
+            if centro < 120 and not gris:
+                centro = 180
+            k = 0.72
+            x, y = centro - 150 * k, 452
+        else:                            # grande → ocupa la mitad de abajo
+            k = 1.0
+            x, y = centro - 150 * k + (-25 if centro < 150 else 25 if centro > 210 else 0), 300
         self.add(s, e, f'<g transform="translate({x} {y}) scale({k})"{filtro}>{cuerpo}</g>', a=a, din=din, extra=f' data-mov="{mov}"')
 
     def objeto(self, s, e, x, y, tipo, etiqueta="", k=1.0, a="pop", dx=0, dy=0, gira=0, flota=None, din=0.35):
@@ -79,14 +91,11 @@ class Video:
         self.add(s, e, svg, a=a, flota=(3, 2.2))
 
     def sub(self, s, e, peque, grande):
-        """Subtítulo estilo referencia: una sola línea en minúscula, centrada en el tercio inferior,
-        palabras de unión en tinta y la palabra clave en serif cursiva violeta."""
-        largo = len(peque) + len(grande)
-        tam = 22 if largo <= 16 else 19 if largo <= 24 else 16
-        pq = f'<tspan font-family="{FUENTE}" font-weight="700" fill="{CREMA}">{esc(peque)} </tspan>' if peque else ""
-        svg = (f'<text x="{W/2}" y="{getattr(self, "sub_y", 412)}" font-size="{tam}" text-anchor="middle" letter-spacing="-.3" '
-               f'stroke="{FONDO_CLARO}" stroke-width="6" paint-order="stroke" stroke-linejoin="round">{pq}'
-               f'<tspan font-family="{SERIF}" font-style="italic" font-weight="700" font-size="{tam + 3}" fill="{VIOLETA}">{esc(grande)}</tspan></text>')
+        """Subtítulo como en las referencias: una línea, negro, sans en negrita, sin adornos."""
+        frase = f"{peque} {grande}".strip()
+        tam = 20 if len(frase) <= 18 else 17 if len(frase) <= 26 else 14.5
+        svg = (f'<text x="{W/2}" y="{getattr(self, "sub_y", 412)}" font-family="{FUENTE}" font-size="{tam}" font-weight="700" fill="#1D1D22" '
+               f'text-anchor="middle" letter-spacing="-.3" stroke="#F6F5F9" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{esc(frase)}</text>')
         self.add(s, e, svg, a="fade", din=0.06, dout=0.04)
 
     def voz(self, s, e, quien, frase):
@@ -95,14 +104,12 @@ class Video:
     # ---------- salida ----------
     def html(self) -> str:
         gdefs, _ = _pertx.fondo("v", W, H)
-        defs = (_pertx.defs("v") + '<filter id="gris"><feColorMatrix type="saturate" values="0"/></filter>'
+        defs = (_pertx.defs("v") + _pertx2.defs("v") + '<filter id="gris"><feColorMatrix type="saturate" values="0"/></filter>'
                 '<filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#30009C" flood-opacity=".10"/></filter>'
                 '<filter id="pegatina"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="b"/><feFlood flood-color="#FFFFFF"/><feComposite in2="b" operator="in" result="borde"/>'
                 '<feDropShadow in="borde" dx="0" dy="3" stdDeviation="3" flood-color="#30009C" flood-opacity=".18" result="bs"/><feMerge><feMergeNode in="bs"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
                 f'<linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFC"/><stop offset=".7" stop-color="#F6F5F9"/><stop offset="1" stop-color="#EFEAF8"/></linearGradient>')
-        fondo = (f'<rect width="{W}" height="{H}" fill="url(#vbg)"/>'
-                 f'<text x="{W/2}" y="34" font-family="{FUENTE}" font-weight="800" font-size="10" fill="{CREMA}" text-anchor="middle" letter-spacing=".5">'
-                 f'<tspan fill="{VIOLETA}">✱</tspan> pertx</text>')
+        fondo = f'<rect width="{W}" height="{H}" fill="url(#vbg)"/>'
         return PLANTILLA.replace("%W%", str(W)).replace("%H%", str(H)).replace("%DEFS%", defs) \
             .replace("%FONDO%", fondo).replace("%CAPAS%", "\n".join(self.capas))
 

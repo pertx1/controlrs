@@ -331,7 +331,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         PLANTILLAS[plant](v, s, e, es, prm)
         poner_objetos(v, s, e, prm)
         if plant not in GRANDES:
-            if es.get("pertx") and plant != "lista":
+            if es.get("pertx") and plant not in ("lista", "texto"):
                 pe = es["pertx"]
                 prop = pe.get("objeto") if pe.get("objeto") in ("movil", "portatil") else None
                 v.pertx(s, e, 24, 430, .42, ojos=pe.get("ojos", "normal"), prop=prop, blink_off=s % 2,
@@ -344,7 +344,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
             v.add(s, e, pastilla(" · ".join(es["texto"])), a="down", din=0.2)
         # subtítulos: reparto proporcional a las letras de cada trozo
         trozos = trozos_subtitulo(es["voz"]) if plant != "texto" else []
-        v.sub_y = 505 if plant == "pertx" else 412
+        v.sub_y = 262 if plant == "pertx" else 412
         total = sum(len(a) + len(b) + 4 for a, b in trozos) or 1
         t, util = s + 0.05, (e - s) - 0.15
         for peque, clave in trozos:
