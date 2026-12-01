@@ -18,7 +18,7 @@ export default function Checklist() {
   return (
     <main className="contenedor">
       <p className="kicker">Tu regalo</p>
-      <h1>Checklist para lanzar tu <span className="oro">marca de ropa</span></h1>
+      <h1>Checklist para lanzar tu <span className="acento">marca de ropa</span></h1>
       <p className="sub">Los pasos que seguí yo, en orden. Ve marcándolos.</p>
       <div className="panel">
         {PASOS.map((p, i) => (

@@ -19,7 +19,7 @@ export default function AvisoLegal() {
       <h2>Responsabilidad</h2>
       <p>La información de esta web y de los vídeos de Pertx es experiencia personal y tiene fines informativos. Los resultados y números compartidos son reales, pero no garantizan que tú vayas a obtener los mismos. Nada de lo publicado es asesoramiento financiero, fiscal ni legal: consulta a un profesional antes de tomar decisiones.</p>
       <h2>Propiedad intelectual</h2>
-      <p>Los textos, el personaje Pertx, la mascota Auro, los diseños y el código de esta web pertenecen a su titular. No se pueden copiar ni usar con fines comerciales sin permiso.</p>
+      <p>Los textos, el personaje Pertx, los diseños y el código de esta web pertenecen a su titular. No se pueden copiar ni usar con fines comerciales sin permiso.</p>
       <h2>Compras</h2>
       <p>Los productos digitales se venden a través de Gumroad, que gestiona el pago, la factura y los impuestos. Al tratarse de contenido digital que se entrega al momento, al comprar aceptas que empiece la entrega y pierdes el derecho de desistimiento (art. 103.m del Real Decreto Legislativo 1/2007). Si tienes cualquier problema, escríbenos a {TITULAR.email}.</p>
     </main>

@@ -44,7 +44,7 @@ export default function Calculadora() {
         {campo("margen", "Margen que quiero (%)")}
       </form>
       <p>
-        Para un margen del {v.margen} %, vende a <b className="oro">{precioIdeal > 0 ? euros(Math.ceil(precioIdeal)) : "—"}</b>.
+        Para un margen del {v.margen} %, vende a <b className="fuerte">{precioIdeal > 0 ? euros(Math.ceil(precioIdeal)) : "—"}</b>.
       </p>
       <p className="aviso">Mi marca tenía un margen del 50–60 %. Los valores de ejemplo son orientativos: cambia cada uno por los tuyos.</p>
     </div>

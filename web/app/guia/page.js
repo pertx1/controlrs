@@ -12,7 +12,7 @@ const CAPITULOS = [
   "Bajo demanda y luego stock: cuándo dar el salto",
   "Precios y márgenes del 50–60 % (con calculadora)",
   "La tienda online en Shopify",
-  "Más de 4.000 seguidores sin pagar anuncios",
+  "Crecer en redes sin pagar anuncios",
   "Los números, sin filtros",
   "Mis errores y lo que me costaron",
   "Lo legal, sin rollo",
@@ -24,7 +24,7 @@ export default function Guia() {
     <main className="contenedor">
       <Link className="volver" href="/">← Volver</Link>
       <p className="kicker">Guía · 19 €</p>
-      <h1>De 0 a 5.000 €: cómo lancé mi <span className="oro">marca de ropa</span></h1>
+      <h1>De 0 a 5.000 €: cómo lancé mi <span className="acento">marca de ropa</span></h1>
       <p className="sub">Empecé con 30 € en una imprenta de mi barrio. La primera semana saqué 200 € de beneficio y me compré una plancha. En 3 meses facturé 5.000 € sin pagar anuncios. Aquí está todo, con mis números reales.</p>
       <div className="panel">
         <h2 style={{ marginTop: 0 }}>Lo que hay dentro</h2>

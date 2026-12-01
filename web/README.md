@@ -1,6 +1,6 @@
 # Carpeta `web/` · la web de Pertx (link-in-bio + embudo)
 
-Next.js en Vercel. Negro y oro, pensada para el móvil.
+Next.js en Vercel. Mismo estilo que los vídeos (fondo claro, violeta #30009C, Pertx en foto con la cara pixelada), pensada para el móvil.
 
 | Página | Qué es |
 |---|---|

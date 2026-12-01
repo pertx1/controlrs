@@ -8,7 +8,7 @@ export default function Creadores() {
     <main className="contenedor">
       <Link className="volver" href="/">← Volver</Link>
       <p className="kicker">En construcción</p>
-      <h1>Todas tus redes, <span className="oro">desde un solo sitio</span></h1>
+      <h1>Todas tus redes, <span className="acento">desde un solo sitio</span></h1>
       <p className="sub">Llevaba las redes de mi marca de ropa a mano y perdía horas. Así que estoy construyendo una web para programar, publicar y ver los números de todas tus redes juntas. La construyo en público en mis vídeos.</p>
       <div className="panel">
         <ul className="lista">

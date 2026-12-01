@@ -8,7 +8,7 @@ export default function Regalo() {
     <main className="contenedor">
       <Link className="volver" href="/">← Volver</Link>
       <p className="kicker">Gratis</p>
-      <h1>La calculadora de márgenes de mi <span className="oro">marca de ropa</span></h1>
+      <h1>La calculadora de márgenes de mi <span className="acento">marca de ropa</span></h1>
       <p className="sub">Con ella fijé precios para tener un 50–60 % de margen. Te la mando por email junto con un checklist para lanzar tu marca.</p>
       <div className="panel">
         <ul className="lista">

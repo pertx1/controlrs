@@ -9,7 +9,7 @@ export const SITIO = {
 
 export const DATOS = [
   { cifra: "5.000 €", texto: "facturados con mi marca de ropa" },
-  { cifra: "4.000+", texto: "seguidores sin anuncios" },
+  { cifra: "2.700 €", texto: "limpios en 3 meses" },
   { cifra: "50–60 %", texto: "de margen por prenda" },
 ];
 

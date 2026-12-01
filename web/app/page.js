@@ -2,22 +2,22 @@ import Link from "next/link";
 import { DATOS, SITIO } from "../lib/config";
 
 const ENLACES = [
-  { href: "/regalo", icono: "🎁", titulo: "Regalo: calculadora de márgenes", texto: "La que uso para mi marca de ropa. Gratis.", destacado: true },
-  { href: "/guia", icono: "👕", titulo: "Cómo lancé mi marca de ropa", texto: "De 30 € a 5.000 € facturados en 3 meses. Mis números." },
-  { href: "/servicios", icono: "🛠️", titulo: "¿Tienes un negocio sin web?", texto: "Te la hago. Webs y tiendas online desde 150\u00a0€." },
-  { href: "/creadores", icono: "📲", titulo: "Mi web para creadores", texto: "Lleva todas tus redes desde un sitio. Lista de espera." },
+  { href: "/regalo", icono: "01", titulo: "Regalo: calculadora de márgenes", texto: "La que uso para mi marca de ropa. Gratis.", destacado: true },
+  { href: "/guia", icono: "02", titulo: "Cómo lancé mi marca de ropa", texto: "De 30 € a 5.000 € facturados en 3 meses. Mis números." },
+  { href: "/servicios", icono: "03", titulo: "¿Tienes un negocio sin web?", texto: "Te la hago. Webs y tiendas online desde 150\u00a0€." },
+  { href: "/creadores", icono: "04", titulo: "Mi web para creadores", texto: "Lleva todas tus redes desde un sitio. Lista de espera." },
 ];
 
 export default function Inicio() {
   return (
     <main className="contenedor">
       <header className="cabecera">
-        <img className="avatar" src="/pertx.png" alt="Pertx, el personaje con pasamontañas negro y detalles dorados" width="112" height="112" />
         <p className="kicker">@pertx</p>
         <h1>
-          Construyo negocios <span className="oro">{"desde\u00a00"}</span>
+          construyo negocios <span className="acento">{"desde\u00a00"}</span>
         </h1>
-        <p className="sub">Ropa, reventa y apps con IA. Todos los números, sin humo.</p>
+        <p className="sub">Ropa, reventa y apps con IA. Menor de edad y con todos los números, sin humo.</p>
+        <img className="foto" src="/pertx-explica.webp" alt="Pertx sentado en un sillón negro, con la cara pixelada" width="250" height="444" />
       </header>
 
       <section className="datos" aria-label="Mis números">
