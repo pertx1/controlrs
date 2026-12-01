@@ -1,6 +1,6 @@
 # Día 1 · lunes · Quién es Pertx
 
-**Serie:** DE 0 € A MI PRIMER EURO · Ep. 0 · **Formato:** Presentación · **Pilar:** Emprender · **Duración:** 37 s · **Estado:** ✅ Listo para producir
+**Serie:** DE 0 € A MI PRIMER EURO · Ep. 0 · **Formato:** Presentación · **Pilar:** Emprender · **Duración:** 37 s · **Estado:** ❌ Tiene errores (ver `revisar`)
 
 ## Gancho elegido
 > Menor de edad. 5.000 euros facturados con ropa. Cero con apps.

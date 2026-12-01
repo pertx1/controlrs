@@ -2,153 +2,28 @@
   "dia": 6,
   "dia_semana": "sábado",
   "serie": "MI MARCA DE ROPA",
-  "formato": "Historia con números",
+  "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Emprender",
-  "titulo": "3 errores con mi marca de ropa",
-  "duracion": 39,
+  "titulo": "El error de 500 € con mi marca de ropa",
+  "duracion": 15.5,
   "ganchos": [
-    "Facturé 5.000 euros con una marca de ropa. Y cometí tres errores.",
-    "Tres errores que me comieron el margen de mi marca de ropa.",
-    "5.000 euros facturados. Tres errores que no vuelvo a cometer."
+    "Perdí 500 euros con mi marca de ropa. Por una tontería.",
+    "Este error me costó 500 euros.",
+    "No firmes nada sin ver esto antes."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        4.5
+        4
       ],
+      "parte": "hook",
       "quien": "Pertx",
-      "voz": "Facturé 5.000 euros con una marca de ropa. Y cometí tres errores.",
-      "visual": "Contadores: ROPA 5.000 € facturados · ERRORES 3; habitación",
-      "texto": [
-        "3 ERRORES"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "decidido",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": "whoosh",
-      "plantilla": "contadores",
-      "params": {
-        "fondo": "habitacion",
-        "items": [
-          {
-            "etiqueta": "MARCA DE ROPA",
-            "valor": "5.000 €",
-            "nota": "facturados en 3 meses"
-          },
-          {
-            "etiqueta": "ERRORES",
-            "valor": "3",
-            "nota": "que me comieron margen"
-          }
-        ]
-      }
-    },
-    {
-      "t": [
-        4.5,
-        11.5
-      ],
-      "quien": "Pertx",
-      "voz": "Error uno: no calculé bien el margen de las primeras camisetas. Vendía, pero ganaba menos de lo que creía.",
-      "visual": "Pertx pensativo; una camiseta con etiqueta MARGEN ? y una X roja que cae",
-      "texto": [
-        "MARGEN"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "pensativo",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": "error",
-      "plantilla": "pertx",
-      "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
-        "objetos": [
-          {
-            "tipo": "camiseta",
-            "x": 262,
-            "y": 150,
-            "etiqueta": "MARGEN ?",
-            "anim": "mano",
-            "en": 0.1
-          },
-          {
-            "tipo": "error",
-            "x": 300,
-            "y": 250,
-            "anim": "arriba",
-            "en": 0.55,
-            "k": 0.8
-          }
-        ]
-      }
-    },
-    {
-      "t": [
-        11.5,
-        18.5
-      ],
-      "quien": "Pertx",
-      "voz": "Error dos, el más caro: los envíos. Me comieron 500 euros de margen. Ahora hago las etiquetas desde Shopify.",
-      "visual": "Caja de envío con etiqueta -MARGEN; luego un check verde con SHOPIFY",
+      "voz": "Perdí 500 euros con mi marca de ropa. Por una tontería.",
+      "visual": "Caja con −500 €",
       "texto": [
         "−500 €"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": "pop",
-      "plantilla": "pertx",
-      "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
-        "poses": [
-          {
-            "en": 0.55,
-            "objeto": "senalar",
-            "ojos": "decidido"
-          }
-        ],
-        "objetos": [
-          {
-            "tipo": "caja",
-            "x": 262,
-            "y": 140,
-            "etiqueta": "−500 €",
-            "anim": "derecha",
-            "en": 0.1
-          },
-          {
-            "tipo": "check",
-            "x": 290,
-            "y": 260,
-            "etiqueta": "SHOPIFY",
-            "anim": "pop",
-            "en": 0.6
-          }
-        ]
-      }
-    },
-    {
-      "t": [
-        18.5,
-        25
-      ],
-      "quien": "Pertx",
-      "voz": "Error tres: dejé de publicar. La audiencia se enfría y el hype por la marca desaparece.",
-      "visual": "Móvil con la gráfica bajando; un calendario vacío",
-      "texto": [
-        "NO PARES"
       ],
       "grabar": null,
       "pertx": {
@@ -159,22 +34,52 @@
       "sonido": "error",
       "plantilla": "pertx",
       "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
         "objetos": [
           {
-            "tipo": "calendario",
-            "x": 262,
-            "y": 140,
-            "etiqueta": "SIN PUBLICAR",
-            "anim": "mano",
-            "en": 0.15
+            "tipo": "caja",
+            "etiqueta": "−500 €",
+            "anim": "pop",
+            "en": 0.1
           },
           {
-            "tipo": "movil",
-            "x": 300,
-            "y": 260,
-            "anim": "derecha",
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.45
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        4,
+        8.5
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Firmé un contrato de envíos sin comparar. Cada pedido me comía margen.",
+      "visual": "Contrato y monedas que se van",
+      "texto": [
+        "SIN COMPARAR"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "papel",
+            "etiqueta": "CONTRATO",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "monedas",
+            "anim": "pop",
             "en": 0.5
           }
         ]
@@ -182,69 +87,51 @@
     },
     {
       "t": [
-        25,
-        31
+        8.5,
+        13
       ],
+      "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Lo que haría hoy: publicar todos los días. Cuanto más volumen, más fácil es que algo funcione.",
-      "visual": "Frases grandes en el escenario",
+      "voz": "Ahora hago las etiquetas desde Shopify. Compara siempre antes de firmar.",
+      "visual": "Check con SHOPIFY + calculadora",
       "texto": [
-        "VOLUMEN"
+        "COMPARA"
       ],
       "grabar": null,
       "pertx": {
         "ojos": "decidido",
-        "objeto": null
+        "objeto": "senalar"
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "texto",
+      "plantilla": "pertx",
       "params": {
-        "fondo": "escenario",
-        "palabras": [
-          "PUBLICA CADA DÍA.",
-          "MÁS VOLUMEN,",
-          "MÁS OPORTUNIDADES."
+        "objetos": [
+          {
+            "tipo": "check",
+            "etiqueta": "SHOPIFY",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "calculadora",
+            "anim": "pop",
+            "en": 0.5
+          }
         ]
       }
     },
     {
       "t": [
-        31,
-        36
+        13,
+        15.5
       ],
+      "parte": "cta",
       "quien": "Pertx",
-      "voz": "Facturar no es ganar. Y equivocarte no es fracasar, si apuntas el porqué.",
-      "visual": "Auro apunta en su holograma; Pertx decidido",
+      "voz": "Sígueme y no cometas mis errores.",
+      "visual": "Pertx saluda",
       "texto": [
-        "APUNTA"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "decidido",
-        "objeto": null
-      },
-      "auro": "pensativo",
-      "sonido": null,
-      "plantilla": "texto",
-      "params": {
-        "fondo": "escenario",
-        "palabras": [
-          "FACTURAR ≠ GANAR",
-          "APUNTA EL PORQUÉ"
-        ]
-      }
-    },
-    {
-      "t": [
-        36,
-        39
-      ],
-      "quien": "Pertx",
-      "voz": "¿Cuál te ha pasado a ti?",
-      "visual": "Pertx a cámara, salta un poco",
-      "texto": [
-        "¿Y A TI?"
+        "SÍGUEME"
       ],
       "grabar": null,
       "pertx": {
@@ -254,21 +141,17 @@
       "auro": null,
       "sonido": null,
       "plantilla": "pertx",
-      "params": {
-        "fondo": "habitacion",
-        "mov": "salta"
-      }
+      "params": {}
     }
   ],
-  "descripcion": "5.000 € facturados con una marca de ropa en 3 meses… y 3 errores. El más caro, los envíos: 500 € de margen perdidos. ¿Cuál te ha pasado a ti?",
+  "descripcion": "Perdí 500 € de margen con mi marca de ropa por firmar un contrato de envíos sin comparar. Ahora hago las etiquetas desde Shopify. Compara siempre antes de firmar.",
   "hashtags": [
-    "#emprenderjoven",
     "#marcaderopa",
+    "#emprenderjoven",
     "#errores",
-    "#emprendimiento",
     "#pertx"
   ],
-  "cta": "¿Cuál te ha pasado a ti?",
+  "cta": "Sígueme y no cometas mis errores",
   "necesita_de_ti": [],
   "etiqueta_ia": true,
   "estado": "borrador"

@@ -25,8 +25,8 @@ CALENDARIO = RAIZ / "estrategia" / "calendario-30.csv"
 MAX_PAL_SEG = 3.0        # palabras por segundo como máximo en una escena (la voz va a ~2,5)
 MAX_ESCENA = 7.0         # segundos máximos de una escena (la imagen tiene que cambiar a menudo)
 MAX_GANCHO = 4.5         # la primera escena (gancho) termina antes de esto
-DUR_MIN, DUR_MAX = 20, 60
-DUR_PILDORA = 10, 20     # vídeo B ("tipo": "pildora"): una sola idea, se publica a las 13:00
+DUR_MIN, DUR_MAX = 12, 30          # formato corto: HOOK → PROBLEMA → SOLUCIÓN → CTA
+DUR_PILDORA = 8, 20     # vídeo B ("tipo": "pildora"): una sola idea, se publica a las 13:00
 
 # Líneas rojas (DIRECCION.md). Se buscan como palabras sueltas, sin distinguir mayúsculas.
 PROHIBIDAS = [
@@ -39,6 +39,8 @@ PROHIBIDAS = [
 PENDIENTE = re.compile(r"\[[^\]]+\]")
 sys.path.insert(0, str(RAIZ / "video"))
 from objetos import TIPOS as OBJETOS  # noqa: E402
+from motor import APOYO_TIPOS  # noqa: E402
+OBJETOS = set(OBJETOS) | set(APOYO_TIPOS)   # dibujos + fotos de apoyo (manos, carteles, objetos)
 PLANTILLAS = {"pertx", "contadores", "tarjetas", "terminal", "chat", "partida", "movil", "auro", "lista", "texto"}
 
 
@@ -107,6 +109,9 @@ def revisar_guion(g: dict) -> tuple[list[str], list[str], list[str]]:
         if not e.get("visual"):
             errores.append(f"escena {k}: falta 'visual' (qué se ve)")
         fin_anterior = b
+    partes = [e.get("parte") for e in esc]
+    if any(partes) and [p for p in ("hook", "problema", "solucion", "cta") if p in partes] != ["hook", "problema", "solucion", "cta"]:
+        errores.append("la estructura tiene que ser HOOK → PROBLEMA → SOLUCIÓN → CTA (campo «parte» de cada escena)")
     if esc[0]["t"][1] > MAX_GANCHO:
         errores.append(f"el gancho dura {esc[0]['t'][1]} s (tiene que acabar antes de {MAX_GANCHO} s)")
     dur = esc[-1]["t"][1]

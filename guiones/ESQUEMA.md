@@ -89,3 +89,8 @@ En todas las plantillas salen solos los **subtítulos** (sacados de `voz`), la *
 Cada día hay **2 vídeos**: la **píldora a las 14:00** y el **principal a las 19:00**.
 La píldora usa el mismo formato con `"dia": "1b"`, `"tipo": "pildora"` y `"hora": "14:00"`. Lleva **1 gancho**, unas **3 escenas** y dura **de 10 a 20 s**.
 Se monta con `npm run video -- 1 1b --voz`. Las voces se guardan como `video/voz/semana-01/dia-01b-KK.mp3`.
+
+## Formato corto (desde el 01/12/2026): HOOK → PROBLEMA → SOLUCIÓN → CTA
+
+Cada escena lleva `"parte"`: `hook`, `problema`, `solucion` o `cta`, en ese orden. 4 escenas, de 12 a 30 s en total.
+`guiones/fabrica.py revisar` da error si falta alguna parte o están desordenadas.

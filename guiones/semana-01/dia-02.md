@@ -1,6 +1,6 @@
 # Día 2 · martes · Así le pido una web a una IA (3 pasos)
 
-**Serie:** CONSTRUYO CONTIGO · **Formato:** F2 tutorial (pantallas animadas) · **Pilar:** Construir con IA · **Duración:** 36 s · **Estado:** ✅ Listo para producir
+**Serie:** CONSTRUYO CONTIGO · **Formato:** F2 tutorial (pantallas animadas) · **Pilar:** Construir con IA · **Duración:** 36 s · **Estado:** ❌ Tiene errores (ver `revisar`)
 
 ## Gancho elegido
 > Pedirle una web a una IA tiene truco. Tres pasos.

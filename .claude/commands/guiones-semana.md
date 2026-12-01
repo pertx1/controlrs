@@ -18,6 +18,14 @@ Eres el guionista de **Pertx**. Escribe los guiones de la **semana $ARGUMENTS**.
 ## 2. Prepara la semana
 Ejecuta `python3 guiones/fabrica.py semana $ARGUMENTS` (en Windows, `py` en vez de `python3`). Crea un esqueleto `.json` por día a partir de `estrategia/calendario-30.csv`. Si el calendario no tiene esa semana, propón 7 días siguiendo las series de `ESTRATEGIA.md`, añádelos al CSV y vuelve a ejecutarlo.
 
+## ⚡ Formato obligatorio (desde el 01/12/2026): CORTO y directo
+Cada vídeo son **4 escenas** y nada más, cada una con `"parte"`:
+1. **HOOK** (`"hook"`, 3–4 s): un número o una frase que pica. Nada de presentaciones.
+2. **PROBLEMA** (`"problema"`, 4–5 s): qué pasa / qué hice mal / qué te frena.
+3. **SOLUCIÓN** (`"solucion"`, 4–5 s): qué hacer, concreto.
+4. **CTA** (`"cta"`, 2–3 s): «Sígueme…», «Comenta…», «Guárdalo…».
+Total **12–20 s** (máximo 30). Frases cortas: la voz es la de Dani, rápida y sin silencios. Cada escena con `plantilla: "pertx"` y 1–2 objetos de apoyo (fotos: caja, camiseta, móvil, portátil, calculadora, gráfica, cohete, mano-arriba, manos-cartel…).
+
 ## 3. Rellena cada `guiones/semana-XX/dia-NN.json`
 Para cada día:
 - **3 ganchos** distintos (número o contraste en los 3 primeros segundos). Elige el mejor en `gancho_elegido`.
