@@ -353,7 +353,7 @@ def tiempos(g, sem, dia, con_voz):
         a, b = es["t"]
         ruta = ruta_voz(sem, dia, k)
         if con_voz and ruta.exists():
-            dur = max(1.4, len(leer_audio(ruta, robot=es.get("quien") == "Auro")) / SR + 0.3)
+            dur = max(1.0, len(leer_audio(ruta, robot=es.get("quien") == "Auro")) / SR + 0.06)   # sin huecos entre escenas
         else:
             dur, ruta = b - a, None
         out.append((round(t, 2), round(t + dur, 2), ruta))

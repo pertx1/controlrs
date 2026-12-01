@@ -521,9 +521,16 @@ FILTRO_ROBOT = ("asetrate=44100*1.10,aresample=44100,atempo=0.91,"
                 "aecho=0.8:0.6:12:0.35,aphaser=type=t:speed=2:decay=0.4,highpass=f=180")
 
 
+SIN_SILENCIOS = ("silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.02,"
+                 "silenceremove=stop_periods=-1:stop_duration=0.12:stop_threshold=-42dB:stop_silence=0.07,"
+                 "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.03,areverse,"
+                 "atempo=1.08")
+
+
 def leer_audio(ruta, tempo=1.0, robot=False):
     """Decodifica un audio (mp3, wav...) a mono 44,1 kHz con ffmpeg. tempo>1 lo acelera sin cambiar el tono."""
-    cadena = [FILTRO_ROBOT] if robot else []
+    # voz dinámica: fuera silencios al principio y al final, pausas internas recortadas y un 8 % más rápida
+    cadena = [SIN_SILENCIOS] + ([FILTRO_ROBOT] if robot else [])
     if abs(tempo - 1) > 0.001:
         cadena.append(f"atempo={tempo:.3f}")
     filtros = ["-af", ",".join(cadena)] if cadena else []
