@@ -23,6 +23,8 @@ ENTRADA, SALIDA = AQUI / "img", AQUI / "ok"
 CASCADAS = [cv2.CascadeClassifier(cv2.data.haarcascades + n) for n in
             ("haarcascade_frontalface_default.xml", "haarcascade_frontalface_alt2.xml", "haarcascade_profileface.xml")]
 BLOQUES = 6
+# Cabezas puestas a mano (x, y, ancho, alto en píxeles de la imagen de 576x1024) cuando la detección falla
+MANUAL = {"26-pie-senala-arriba.jpg": (252, 160, 110, 125)}
 
 
 def caja_persona(gris):
@@ -98,7 +100,7 @@ def recortar_fondo(img):
 
 def main():
     SALIDA.mkdir(exist_ok=True)
-    manual, saltar = {}, set()
+    manual, saltar = dict(MANUAL), set()
     args = sys.argv[1:]
     while args:
         a = args.pop(0)
@@ -115,9 +117,16 @@ def main():
             caja, como = manual[f.name], "a mano"
         else:
             caja = cara_opencv(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
+            pelo = cabeza_por_pelo(img)
             como = "OpenCV"
             if caja is None:
-                caja, como = cabeza_por_pelo(img), "por el pelo"
+                caja, como = pelo, "por el pelo"
+            elif pelo is not None:
+                # si OpenCV «ve» la cara lejos del pelo, se ha equivocado: manda el pelo
+                cx1, cy1 = caja[0] + caja[2] / 2, caja[1] + caja[3] / 2
+                cx2, cy2 = pelo[0] + pelo[2] / 2, pelo[1] + pelo[3] / 2
+                if abs(cx1 - cx2) > pelo[2] * 0.8 or abs(cy1 - cy2) > pelo[3] * 0.9:
+                    caja, como = pelo, "por el pelo (OpenCV descartado)"
         if caja:
             caja = pixelar(img, *caja)
             cabezas[f.stem] = [round(v / img.shape[0], 4) if i % 2 else round(v / img.shape[1], 4) for i, v in enumerate(caja)]

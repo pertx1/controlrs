@@ -21,7 +21,7 @@ import sys
 import textwrap
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from motor import (CREMA, GOLD, RAIZ, SERIF, Video, esc, leer_audio, movil, panel,  # noqa: E402
+from motor import (CREMA, GOLD, RAIZ, SERIF, contorno, numero_que_cuenta, punto_ruta, Video, esc, leer_audio, movil, panel,  # noqa: E402
                    perfil_movil, texto, SR)
 
 ROJO = "#E5484D"
@@ -64,7 +64,15 @@ def trozos_subtitulo(voz: str):
             trozos[-1] = (ult[0], ult[1] + " " + " ".join(peque))
         else:
             trozos.append(("", " ".join(peque)))
-    return trozos
+    # frases cortas como en la referencia: como mucho 3 palabras de unión seguidas
+    cortos = []
+    for peque, clave in trozos:
+        pal = peque.split()
+        while len(pal) > 3:
+            cortos.append((" ".join(pal[:3]), ""))
+            pal = pal[3:]
+        cortos.append((" ".join(pal), clave))
+    return cortos
 
 
 def limpiar_clave(p: str) -> str:
@@ -103,14 +111,23 @@ def p_pertx(v, s, e, es, p):
 
 def p_contadores(v, s, e, es, p):
     items = p.get("items", [])[:3]
+    paradas = []
     for k, it in enumerate(items):
         y = 96 + k * 80
+        t0 = s + 0.15 + k * 0.45
+        valor = it.get("valor", "")
+        cuenta = numero_que_cuenta(valor, t0, t0 + 0.9)
+        tam = 28 if len(valor) <= 9 else 20
         svg = (f'<rect x="14" y="{y}" width="332" height="66" rx="16" fill="#FFFFFF" filter="url(#sombra)"/>'
+               + contorno(14, y, 332, 66, t0 + 0.25, t0 + 0.85)
                + texto(30, y + 25, it.get("etiqueta", "").capitalize(), 11.5, CREMA, 700)
                + texto(30, y + 46, it.get("nota", ""), 9.5, "#6E6A78", 500)
-               + texto(330, y + 45, it.get("valor", ""), 28 if len(it.get("valor", "")) <= 9 else 20, GOLD, 900, "end"))
-        v.add(s + 0.15 + k * 0.45, e, svg, a="left", din=0.3)
-        v.sfx.append((s + 0.15 + k * 0.45, "pop"))
+               + texto(330, y + 45, valor, tam, GOLD, 900, "end", extra=cuenta or ""))
+        v.add(t0, e, svg, a="left", din=0.3)
+        v.sfx.append((t0, "pop"))
+        paradas.append((t0 + 0.35, 300, y + 33))
+    if paradas:
+        v.add(paradas[0][0] - 0.1, e, punto_ruta([(paradas[0][0] - 0.1, 300, 40)] + paradas), a="fade", din=0.1)
 
 
 def p_tarjetas(v, s, e, es, p):
@@ -119,7 +136,8 @@ def p_tarjetas(v, s, e, es, p):
     for k, it in enumerate(items):
         y = 92 + k * 52
         svg = (f'<rect x="14" y="{y}" width="332" height="44" rx="12" fill="#FFFFFF" filter="url(#sombra)"/>'
-               f'<circle cx="30" cy="{y + 22}" r="9" fill="{GOLD}"/>' + texto(30, y + 25.5, str(k + 1), 9, "#FFFFFF", 800, "middle")
+               + (contorno(14, y, 332, 44, s + 0.1 + k * paso + 0.2, s + 0.1 + k * paso + 0.7, rx=12) if not it.get("ya") else "")
+               + f'<circle cx="30" cy="{y + 22}" r="9" fill="{GOLD}"/>' + texto(30, y + 25.5, str(k + 1), 9, "#FFFFFF", 800, "middle")
                + texto(48, y + 19, it.get("titulo", ""), 11.5, CREMA, 800)
                + texto(48, y + 35, it.get("sub", ""), 9.5, GOLD, 600))
         t0 = s + 0.1 + (k * paso if not it.get("ya") else 0)
@@ -263,7 +281,7 @@ def poner_objetos(v, s, e, p):
             y = rnd.uniform(140, 330)
             t0 = s + (e - s) * (0.1 + 0.5 * k / max(1, ll.get("n", 8)))
             v.objeto(t0, e, x, y, ll.get("tipo", "moneda"), "", rnd.uniform(.5, .8), a="desde", dx=0, dy=-y - 60,
-                     gira=rnd.choice([-120, 120, 200, -200]), din=0.6)
+                     gira=rnd.choice([-120, 120, 200, -200]), din=0.6, foto=False)
 
 
 PLANTILLAS = {"pertx": p_pertx, "contadores": p_contadores, "tarjetas": p_tarjetas, "terminal": p_terminal,
@@ -327,6 +345,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         plant = es.get("plantilla", "pertx")
         prm = es.get("params", {})
         v.fondo(s, e, prm.get("fondo"))
+        v.cortes.append(s)
         v._pista = {o.get("tipo") for o in prm.get("objetos", [])} | ({prm["lluvia"].get("tipo")} if prm.get("lluvia") else set())
         v._mano = (191, 324)
         PLANTILLAS[plant](v, s, e, es, prm)

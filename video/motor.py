@@ -47,6 +47,8 @@ class Video:
         self.nombre = nombre
         self.dur = duracion
         self.capas: list[str] = []
+        self.subs: list[str] = []        # subtítulos: fuera de la cámara (no hacen zoom)
+        self.cortes: list[float] = []    # inicio de cada escena: la cámara hace un «golpe» de zoom
         self.sfx: list[tuple[float, str]] = []   # (segundo, "whoosh" | "ding" | "pop" | "error")
         self.guion: list[tuple[float, float, str, str]] = []  # (inicio, fin, quién, frase)
 
@@ -77,7 +79,19 @@ class Video:
                 w, h, cabeza_y = 252, 448, 432
             fx, fy = centro - (hx + hw / 2) * w, cabeza_y - hy * h
             img = f'<image href="{uri}" x="{fx:.1f}" y="{fy:.1f}" width="{w}" height="{h}"{filtro}/>'
-            self.add(s, e, img, a=a, din=din, extra=f' data-mov="{mov}"')
+            if e - s > 2.6 and not gris and not getattr(self, "_sin_cambio", False):
+                # a mitad de escena cambia de pose (como si se moviera)
+                otra = elegir_foto(None, "normal", "idle", set(), sentado=grande, semilla=int(s * 10) + 1)
+                medio = round(s + (e - s) * 0.5, 2)
+                self.add(s, medio + 0.05, img, a=a, din=din, dout=0.05, flota=(1.6, 2.8), extra=f' data-mov="{mov}"')
+                if otra and otra[0] != uri:
+                    uri2, cab2 = otra
+                    hx2, hy2, hw2, hh2 = cab2 or (0.4, 0.25, 0.2, 0.15)
+                    fx2, fy2 = centro - (hx2 + hw2 / 2) * w, cabeza_y - hy2 * h
+                    img = f'<image href="{uri2}" x="{fx2:.1f}" y="{fy2:.1f}" width="{w}" height="{h}"/>'
+                self.add(medio, e, img, a="pop", din=0.08, flota=(1.6, 2.8), extra=' data-mov="idle"')
+                return
+            self.add(s, e, img, a=a, din=din, flota=(1.6, 2.8), extra=f' data-mov="{mov}"')
             return
         cuerpo = _pertx2.cuerpo("v", prop, ojos)
         filtro = ' filter="url(#gris)" opacity=".5"' if gris else ""
@@ -91,9 +105,20 @@ class Video:
             x, y = centro - 150 * k + (-25 if centro < 150 else 25 if centro > 210 else 0), 300
         self.add(s, e, f'<g transform="translate({x} {y}) scale({k})"{filtro}>{cuerpo}</g>', a=a, din=din, extra=f' data-mov="{mov}"')
 
-    def objeto(self, s, e, x, y, tipo, etiqueta="", k=1.0, a="pop", dx=0, dy=0, gira=0, flota=None, din=0.35):
-        """Un objeto de video/objetos.py. a='desde' lo trae desde (x+dx, y+dy); gira = grados por segundo."""
-        svg = f'<g transform="translate({x} {y})">{_objetos.objeto(tipo, etiqueta, k)}</g>'
+    def objeto(self, s, e, x, y, tipo, etiqueta="", k=1.0, a="pop", dx=0, dy=0, gira=0, flota=None, din=0.35, foto=True):
+        """Un objeto: en foto (personaje/apoyo/ok) si la hay; si no, el dibujo de video/objetos.py.
+        a='desde' lo trae desde (x+dx, y+dy); gira = grados por segundo."""
+        uri = _apoyo_uri(tipo) if foto else None
+        if uri:
+            t = 104 * k
+            fondo_anillo = anillo(x, y, t * 0.52, s + 0.1, s + 0.7) if not tipo.startswith(("mano", "manos")) else ""
+            svg = fondo_anillo + f'<image href="{uri}" x="{x - t / 2:.1f}" y="{y - t / 2:.1f}" width="{t:.1f}" height="{t:.1f}"/>'
+            if etiqueta:
+                svg += etiqueta_violeta(x, y + t / 2 + 6, etiqueta)
+            if tipo.startswith("cartel") or tipo == "manos-cartel":
+                svg += _texto_cartel(tipo, x, y, t, etiqueta)
+        else:
+            svg = f'<g transform="translate({x} {y})">{_objetos.objeto(tipo, etiqueta, k)}</g>'
         extra = f' data-dx="{dx}" data-dy="{dy}"' + (f' data-rot="{gira}"' if gira else "")
         self.add(s, e, svg, a=a, din=din, flota=flota, extra=extra)
         self.sfx.append((s, "pop"))
@@ -108,12 +133,18 @@ class Video:
         self.add(s, e, svg, a=a, flota=(3, 2.2))
 
     def sub(self, s, e, peque, grande):
-        """Subtítulo como en las referencias: una línea, negro, sans en negrita, sin adornos."""
+        """Subtítulo estilo referencia: frase corta en negro; si es una palabra sola, grande y en el centro."""
         frase = f"{peque} {grande}".strip()
-        tam = 20 if len(frase) <= 18 else 17 if len(frase) <= 26 else 14.5
-        svg = (f'<text x="{W/2}" y="{getattr(self, "sub_y", 412)}" font-family="{FUENTE}" font-size="{tam}" font-weight="700" fill="#1D1D22" '
-               f'text-anchor="middle" letter-spacing="-.3" stroke="#F6F5F9" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{esc(frase)}</text>')
-        self.add(s, e, svg, a="fade", din=0.06, dout=0.04)
+        y = getattr(self, "sub_y", 400)
+        if not peque and " " not in grande and 3 <= len(grande) <= 11 and not any(c.isdigit() for c in grande):
+            svg = (f'<text x="{W/2}" y="{y + 6}" font-family="{FUENTE}" font-size="{38 if len(grande) <= 7 else 30}" font-weight="900" fill="#1D1D22" '
+                   f'text-anchor="middle" letter-spacing="-1.2" stroke="#F6F5F9" stroke-width="7" paint-order="stroke" stroke-linejoin="round">{esc(grande.lower())}</text>')
+        else:
+            tam = 20 if len(frase) <= 18 else 17 if len(frase) <= 26 else 14.5
+            svg = (f'<text x="{W/2}" y="{y}" font-family="{FUENTE}" font-size="{tam}" font-weight="700" fill="#1D1D22" '
+                   f'text-anchor="middle" letter-spacing="-.3" stroke="#F6F5F9" stroke-width="5" paint-order="stroke" stroke-linejoin="round">{esc(frase)}</text>')
+        self.subs.append(f'<g data-s="{s}" data-e="{e}" data-a="pop" data-din="0.08" data-dout="0.03" '
+                         f'style="opacity:0;transform-box:fill-box;transform-origin:center">{svg}</g>')
 
     def voz(self, s, e, quien, frase):
         self.guion.append((s, e, quien, frase))
@@ -128,7 +159,8 @@ class Video:
                 f'<linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFC"/><stop offset=".7" stop-color="#F6F5F9"/><stop offset="1" stop-color="#EFEAF8"/></linearGradient>')
         fondo = f'<rect width="{W}" height="{H}" fill="url(#vbg)"/>'
         return PLANTILLA.replace("%W%", str(W)).replace("%H%", str(H)).replace("%DEFS%", defs) \
-            .replace("%FONDO%", fondo).replace("%CAPAS%", "\n".join(self.capas))
+            .replace("%FONDO%", fondo).replace("%CAPAS%", '<g id="cam" style="transform-origin:180px 330px">' + "\n".join(self.capas) + "</g>\n" + "\n".join(self.subs)) \
+            .replace("%CORTES%", json.dumps(sorted(self.cortes)))
 
     def render(self, carpeta: pathlib.Path, solo_html=False, con_voz=False):
         """con_voz=True mete las voces de video/voz/. Por defecto el vídeo sale SIN voz."""
@@ -215,6 +247,78 @@ def elegir_foto(prop, ojos, mov, pista, sentado=True, semilla=0):
             return _foto_uri(POSES[clave][col])
     lista = POR_DEFECTO[col]
     return _foto_uri(lista[semilla % len(lista)])
+
+
+APOYO = RAIZ / "personaje" / "apoyo" / "ok"
+APOYO_TIPOS = {   # tipo de objeto del guion → foto de apoyo
+    "camiseta": "a-camiseta", "camiseta-futbol": "a-camiseta-futbol", "sudadera": "a-sudadera", "caja": "a-caja",
+    "bolsa": "a-caja", "calendario": "a-calendario", "movil": "a-movil", "portatil": "a-portatil", "web": "a-portatil",
+    "grafica": "a-grafica", "cohete": "a-cohete", "bombilla": "a-bombilla", "tienda": "a-tienda", "monedas": "a-hucha",
+    "hucha": "a-hucha", "calculadora": "a-calculadora", "megafono": "a-megafono", "plancha": "a-plancha",
+    "mano-arriba": "a-mano-arriba", "mano-lado": "a-mano-lado", "mano-pulgar": "a-mano-pulgar", "mano-movil": "a-mano-movil",
+    "mano-monedas": "a-mano-monedas", "mano-abierta": "a-mano-abierta", "mano-tarjeta": "a-mano-tarjeta", "manos-cartel": "a-manos-cartel", "cartel": "a-cartel",
+}
+_CACHE_APOYO: dict[str, str] = {}
+
+
+def _apoyo_uri(tipo):
+    nombre = APOYO_TIPOS.get(tipo)
+    if not nombre or not (APOYO / f"{nombre}.webp").exists():
+        return None
+    if nombre not in _CACHE_APOYO:
+        import base64
+        _CACHE_APOYO[nombre] = "data:image/webp;base64," + base64.b64encode((APOYO / f"{nombre}.webp").read_bytes()).decode()
+    return _CACHE_APOYO[nombre]
+
+
+def etiqueta_violeta(cx, y, t):
+    w = len(t) * 6.6 + 20
+    return (f'<rect x="{cx - w / 2:.1f}" y="{y:.1f}" width="{w:.1f}" height="17" rx="8.5" fill="#30009C"/>'
+            f'<text x="{cx}" y="{y + 12:.1f}" font-family="{FUENTE}" font-size="9" font-weight="800" fill="#FFFFFF" text-anchor="middle">{esc(t)}</text>')
+
+
+def _texto_cartel(tipo, x, y, t, texto_cartel):
+    """Escribe el texto dentro del cartel en blanco de la foto."""
+    cy = y - t * (0.08 if tipo == "manos-cartel" else 0.12)
+    return (f'<text x="{x}" y="{cy:.1f}" font-family="{FUENTE}" font-size="{max(8, t * 0.11):.1f}" font-weight="900" fill="#1D1D22" '
+            f'text-anchor="middle">{esc(texto_cartel)}</text>')
+
+
+# ---------- gráficos animados (motion graphics como en las referencias) ----------
+
+def contorno(x, y, w, h, s, e, rx=16, color="#30009C", grosor=2.2):
+    """Borde violeta que se dibuja solo alrededor de una tarjeta, entre s y e."""
+    largo = 2 * (w + h)
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" stroke="{color}" stroke-width="{grosor}" '
+            f'data-draw="{s},{e},{largo:.0f}" style="stroke-dasharray:{largo:.0f};stroke-dashoffset:{largo:.0f}"/>')
+
+
+def anillo(cx, cy, r, s, e, color="#30009C"):
+    """Anillo violeta que se dibuja alrededor de un objeto."""
+    largo = 2 * math.pi * r
+    return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round" '
+            f'transform="rotate(-90 {cx} {cy})" data-draw="{s},{e},{largo:.0f}" style="stroke-dasharray:{largo:.0f};stroke-dashoffset:{largo:.0f}"/>'
+            f'<circle cx="{cx}" cy="{cy}" r="{r - 7}" fill="#EFEAF8" opacity=".55"/>')
+
+
+def punto_ruta(paradas):
+    """Punto negro que salta de un sitio a otro: paradas = [(segundo, x, y), ...]."""
+    ruta = ";".join(f"{t:.2f},{x:.1f},{y:.1f}" for t, x, y in paradas)
+    t0, x0, y0 = paradas[0]
+    return (f'<circle cx="{x0}" cy="{y0}" r="7" fill="#1D1D22" data-ruta="{ruta}"/>')
+
+
+def numero_que_cuenta(valor, s, e):
+    """'5.000 €' → (prefijo, número, sufijo) para el contador animado, o None si no es un número."""
+    import re as _re
+    m = _re.match(r"^([−\-+]?)([\d.]+)(.*)$", valor.strip())
+    if not m:
+        return None
+    try:
+        n = int(m.group(2).replace(".", ""))
+    except ValueError:
+        return None
+    return f' data-count="{s},{e},0,{n}" data-pre="{m.group(1)}" data-suf="{esc(m.group(3))}"'
 
 
 # ---------- piezas de dibujo reutilizables ----------
@@ -403,8 +507,17 @@ PLANTILLA = r"""<!doctype html>
 </svg>
 <script>
 const capas=[...document.querySelectorAll('[data-s]')];
+const CORTES=%CORTES%;
+const cam=document.getElementById('cam');
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 window.setT=function(t){
+  if(cam&&CORTES.length){
+    let k=0;for(let i=0;i<CORTES.length;i++){if(CORTES[i]<=t)k=i;}
+    const dt=Math.max(0,t-CORTES[k]);
+    const z=1+0.09*Math.exp(-dt*7)+Math.min(0.05,0.014*dt);
+    const px=(k%2?1:-1)*(3+5*Math.sin(dt*0.9)), py=Math.sin(dt*0.7+k)*2.5;
+    cam.style.transform=`translate(${px}px,${py}px) scale(${z})`;
+  }
   for(const el of capas){
     const s=+el.dataset.s,e=+el.dataset.e,a=el.dataset.a,din=+el.dataset.din,dout=+el.dataset.dout;
     if(t<s||t>e){el.style.opacity=0;continue}
@@ -441,7 +554,22 @@ window.setT=function(t){
   }
   for(const el of document.querySelectorAll('[data-count]')){
     const [s,e,a,b]=el.dataset.count.split(',').map(Number);
-    el.textContent=Math.round(a+(b-a)*ease((t-s)/(e-s)))+(el.dataset.suf||'');
+    const n=Math.round(a+(b-a)*ease((t-s)/(e-s)));
+    el.textContent=(el.dataset.pre||'')+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(el.dataset.suf||'');
+  }
+  for(const el of document.querySelectorAll('[data-draw]')){
+    const [s,e,len]=el.dataset.draw.split(',').map(Number);
+    el.style.strokeDasharray=len;el.style.strokeDashoffset=len*(1-ease((t-s)/(e-s)));
+  }
+  for(const el of document.querySelectorAll('[data-ruta]')){
+    const tr=el.dataset.ruta.split(';').map(x=>x.split(',').map(Number));
+    let x=tr[0][1],y=tr[0][2];
+    for(let i=1;i<tr.length;i++){
+      const [t1]=tr[i],[t0]=tr[i-1];
+      if(t>=t1){x=tr[i][1];y=tr[i][2];}
+      else if(t>t0){const u=ease((t-t0)/(t1-t0));x=tr[i-1][1]+(tr[i][1]-tr[i-1][1])*u;y=tr[i-1][2]+(tr[i][2]-tr[i-1][2])*u-Math.sin(u*Math.PI)*18;break;}
+    }
+    el.setAttribute('cx',x);el.setAttribute('cy',y);
   }
   for(const el of document.querySelectorAll('.blink')){
     const ph=(t+(+el.dataset.o))%3.6;el.style.opacity=ph<0.13?1:0;
