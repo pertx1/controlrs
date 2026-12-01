@@ -36,15 +36,16 @@
       "params": {
         "objetos": [
           {
-            "tipo": "portatil",
-            "etiqueta": "HAZME UNA WEB",
+            "tipo": "ej-prompt-malo",
+            "etiqueta": "TU PROMPT",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "error",
+            "tipo": "ej-web-fea",
+            "etiqueta": "LO QUE SALE",
             "anim": "pop",
-            "en": 0.5
+            "en": 0.45
           }
         ]
       }
@@ -109,21 +110,16 @@
       "params": {
         "objetos": [
           {
-            "tipo": "papel",
-            "etiqueta": "5 FRASES",
+            "tipo": "ej-prompt-bueno",
+            "etiqueta": "5 FRASES + PLAN",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "check",
-            "etiqueta": "PLAN",
+            "tipo": "ej-web-bonita",
+            "etiqueta": "LO QUE SALE",
             "anim": "pop",
-            "en": 0.4
-          },
-          {
-            "tipo": "mano-movil",
-            "anim": "pop",
-            "en": 0.7
+            "en": 0.55
           }
         ]
       }

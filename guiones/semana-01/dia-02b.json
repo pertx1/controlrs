@@ -102,21 +102,16 @@
       "params": {
         "objetos": [
           {
-            "tipo": "libreta",
-            "etiqueta": "VENTAS",
+            "tipo": "ej-hoja-cuentas",
+            "etiqueta": "CADA EURO",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "calculadora",
-            "anim": "pop",
-            "en": 0.4
-          },
-          {
             "tipo": "check",
-            "etiqueta": "GASTOS",
+            "etiqueta": "HOY",
             "anim": "pop",
-            "en": 0.7
+            "en": 0.55
           }
         ]
       }

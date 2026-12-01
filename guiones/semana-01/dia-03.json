@@ -71,7 +71,7 @@
       "params": {
         "objetos": [
           {
-            "tipo": "tienda",
+            "tipo": "ej-tienda-cerrada",
             "etiqueta": "SIN PUBLICAR",
             "anim": "pop",
             "en": 0.1
@@ -102,21 +102,16 @@
       "params": {
         "objetos": [
           {
-            "tipo": "camiseta",
-            "etiqueta": "5 PRODUCTOS",
+            "tipo": "ej-tienda-movil",
+            "etiqueta": "PUBLICADA",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "mano-movil",
-            "anim": "pop",
-            "en": 0.35
-          },
-          {
             "tipo": "check",
-            "etiqueta": "PUBLICA",
+            "etiqueta": "5 PRODUCTOS",
             "anim": "pop",
-            "en": 0.65
+            "en": 0.55
           }
         ]
       }

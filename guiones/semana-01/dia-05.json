@@ -36,7 +36,8 @@
       "params": {
         "objetos": [
           {
-            "tipo": "portatil",
+            "tipo": "ej-web-fea",
+            "etiqueta": "WEB MALA",
             "anim": "pop",
             "en": 0.1
           },
@@ -71,8 +72,7 @@
       "params": {
         "objetos": [
           {
-            "tipo": "manos-cartel",
-            "etiqueta": "HAZME UNA WEB BONITA",
+            "tipo": "ej-prompt-malo",
             "anim": "pop",
             "en": 0.1
           }
@@ -102,21 +102,15 @@
       "params": {
         "objetos": [
           {
-            "tipo": "papel",
-            "etiqueta": "PARA QUIÉN",
+            "tipo": "ej-prompt-bueno",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "check",
-            "etiqueta": "QUÉ VENDE",
+            "tipo": "ej-web-bonita",
+            "etiqueta": "RESULTADO",
             "anim": "pop",
-            "en": 0.35
-          },
-          {
-            "tipo": "mano-movil",
-            "anim": "pop",
-            "en": 0.65
+            "en": 0.55
           }
         ]
       }

@@ -108,15 +108,16 @@
       "params": {
         "objetos": [
           {
-            "tipo": "check",
-            "etiqueta": "SHOPIFY",
+            "tipo": "ej-envios",
+            "etiqueta": "COMPARA",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "calculadora",
+            "tipo": "check",
+            "etiqueta": "SHOPIFY",
             "anim": "pop",
-            "en": 0.5
+            "en": 0.55
           }
         ]
       }

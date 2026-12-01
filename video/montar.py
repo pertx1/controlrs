@@ -267,6 +267,8 @@ ORDINALES = {"uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "primero": 
 
 def decorar_escena(v, s, e, es, plant, prm):
     """Motion graphics automáticos al estilo de las referencias, según lo que pasa en la escena."""
+    if any(o.get("tipo", "").startswith("ej-") for o in prm.get("objetos", [])):
+        return     # en las escenas de ejemplo manda la captura del móvil
     voz = es.get("voz", "").lower()
     m = re.match(r"^\s*(?:error|paso|regla|consejo|truco|clave)?\s*(uno|dos|tres|cuatro|cinco|primero|segundo|tercero)\b", voz)
     if plant == "pertx":
@@ -286,6 +288,15 @@ def poner_objetos(v, s, e, p):
     params.lluvia: {"tipo": "moneda", "n": 8} → caen desde arriba."""
     objs = p.get("objetos", [])
     huecos = {1: [(180, 198)], 2: [(122, 200), (238, 200)], 3: [(92, 198), (180, 198), (268, 198)]}
+    ejs = [o for o in objs if o.get("tipo", "").startswith("ej-")]
+    if ejs:
+        # escena de EJEMPLO (como las capturas de las referencias): móviles grandes en el centro, sin Pertx delante
+        sitios = {1: [(180, 262)], 2: [(98, 250), (262, 250)]}[min(len(ejs), 2)]
+        k_ej = 1.95 if len(ejs) == 1 else 1.55
+        ult = sitios[-1]
+        resto = [o for o in objs if o not in ejs]
+        objs = ([dict(o, x=sitios[min(i, 1)][0], y=sitios[min(i, 1)][1], k=k_ej, etiqueta=None, flota=False) for i, o in enumerate(ejs[:2])]
+                + [dict(o, x=ult[0] + (95 if len(ejs) == 1 else 62), y=ult[1] + 95 + 54 * j, k=0.5, etiqueta=None, flota=False) for j, o in enumerate(resto[:2])])
     for idx, o in enumerate(objs):
         x, y = o.get("x", 180), o.get("y", 200)
         if getattr(v, "_espejo", False):
@@ -379,12 +390,16 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         decorar_escena(v, s, e, es, plant, prm)
         # como en la referencia: golpe seco en la pantalla violeta, «boom» sub-grave al arrancar el gancho y cortes sin whoosh
         v.sfx.append((max(0, s - 0.08), "impacto" if plant == "texto" else "boom" if (es.get("parte") == "hook" or s == 0) else "whoosh"))
+        hay_ejemplo = any(o.get("tipo", "").startswith("ej-") for o in prm.get("objetos", []))
+        if hay_ejemplo and plant == "pertx":
+            plant = "ejemplo"
         v._espejo = plant == "pertx"
         v._pista = {o.get("tipo") for o in prm.get("objetos", [])} | ({prm["lluvia"].get("tipo")} if prm.get("lluvia") else set())
         v._mano = (191, 324)
-        PLANTILLAS[plant](v, s, e, es, prm)
+        if plant != "ejemplo":
+            PLANTILLAS[plant](v, s, e, es, prm)
         poner_objetos(v, s, e, prm)
-        if plant not in GRANDES:
+        if plant not in GRANDES and plant != "ejemplo":
             if es.get("pertx") and plant not in ("lista", "texto"):
                 pe = es["pertx"]
                 prop = pe.get("objeto") if pe.get("objeto") in ("movil", "portatil") else None
@@ -398,7 +413,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
             v.fijo(s, e, pastilla(" · ".join(es["texto"])), a="pop", din=0.2)
         # subtítulos: reparto proporcional a las letras de cada trozo
         trozos = trozos_subtitulo(es["voz"]) if plant != "texto" else []
-        v.sub_y = 318 if plant == "pertx" else 400
+        v.sub_y = 318 if plant == "pertx" else 488 if plant == "ejemplo" else 400
         v.sub_x = 128 if plant == "pertx" else 180     # Pertx a la derecha: el subtítulo, a su izquierda
         total = sum(len(a) + len(b) + 4 for a, b in trozos) or 1
         t, util = s + 0.05, (e - s) - 0.15

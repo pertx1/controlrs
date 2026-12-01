@@ -103,8 +103,9 @@ class Video:
         a='desde' lo trae desde (x+dx, y+dy); gira = grados por segundo."""
         uri = _apoyo_uri(tipo) if foto else None
         if uri:
-            t = 104 * k
-            fondo_anillo = anillo(x, y, t * 0.52, s + 0.1, s + 0.7) if not tipo.startswith(("mano", "manos")) else ""
+            ejemplo = tipo.startswith("ej-")
+            t = (200 if ejemplo else 104) * k     # los ejemplos de móvil van grandes y sin anillo
+            fondo_anillo = anillo(x, y, t * 0.52, s + 0.1, s + 0.7) if not (ejemplo or tipo.startswith(("mano", "manos"))) else ""
             svg = fondo_anillo + f'<image href="{uri}" x="{x - t / 2:.1f}" y="{y - t / 2:.1f}" width="{t:.1f}" height="{t:.1f}"/>'
             if tipo.startswith("cartel") or tipo == "manos-cartel":
                 svg += _texto_cartel(tipo, x, y, t, etiqueta)   # en los carteles el texto va solo dentro, sin repetirlo abajo
@@ -255,6 +256,9 @@ APOYO_TIPOS = {   # tipo de objeto del guion → foto de apoyo
     "mano-arriba": "a-mano-arriba", "mano-lado": "a-mano-lado", "mano-pulgar": "a-mano-pulgar", "mano-movil": "a-mano-movil",
     "mano-monedas": "a-mano-monedas", "mano-abierta": "a-mano-abierta", "mano-tarjeta": "a-mano-tarjeta", "manos-cartel": "a-manos-cartel", "cartel": "a-cartel",
     "papel": "a-papel", "contrato": "a-papel", "libreta": "a-libreta",
+    # ejemplos en pantalla de móvil (personaje/apoyo/ejemplos.js)
+    **{n: n for n in ("ej-web-fea", "ej-web-bonita", "ej-prompt-malo", "ej-prompt-bueno", "ej-tienda-cerrada",
+                      "ej-tienda-movil", "ej-maps-sin-web", "ej-hoja-cuentas", "ej-envios")},
 }
 _CACHE_APOYO: dict[str, str] = {}
 

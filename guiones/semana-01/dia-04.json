@@ -101,21 +101,16 @@
       "params": {
         "objetos": [
           {
-            "tipo": "web",
-            "etiqueta": "20 NEGOCIOS",
+            "tipo": "ej-maps-sin-web",
+            "etiqueta": "SIN WEB",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "mano-movil",
+            "tipo": "ej-web-bonita",
+            "etiqueta": "MUESTRA GRATIS",
             "anim": "pop",
-            "en": 0.35
-          },
-          {
-            "tipo": "check",
-            "etiqueta": "3 MUESTRAS",
-            "anim": "pop",
-            "en": 0.65
+            "en": 0.55
           }
         ]
       }
