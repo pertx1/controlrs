@@ -93,6 +93,11 @@ class Video:
             x, y = centro - 150 * k + (-25 if centro < 150 else 25 if centro > 210 else 0), 300
         self.add(s, e, f'<g transform="translate({x} {y}) scale({k})"{filtro}>{cuerpo}</g>', a=a, din=din, extra=f' data-mov="{mov}"')
 
+    def fijo(self, s, e, svg, a="pop", din=0.25):
+        """Elemento que NO se mueve con la cámara (p. ej. la pastilla de arriba)."""
+        self.fijos.append(f'<g data-s="{s}" data-e="{e}" data-a="{a}" data-din="{din}" data-dout="0.1" '
+                          f'style="opacity:0;transform-box:fill-box;transform-origin:center">{svg}</g>')
+
     def objeto(self, s, e, x, y, tipo, etiqueta="", k=1.0, a="pop", dx=0, dy=0, gira=0, flota=None, din=0.35, foto=True):
         """Un objeto: en foto (personaje/apoyo/ok) si la hay; si no, el dibujo de video/objetos.py.
         a='desde' lo trae desde (x+dx, y+dy); gira = grados por segundo."""
@@ -313,6 +318,37 @@ def numero_que_cuenta(valor, s, e):
     return f' data-count="{s},{e},0,{n}" data-pre="{m.group(1)}" data-suf="{esc(m.group(3))}"'
 
 
+def insignia_numero(cx, cy, n, s):
+    """Círculo violeta con un número que salta (Error 1, Paso 2…), con anillo que se dibuja."""
+    return (anillo(cx, cy, 30, s + 0.05, s + 0.55)
+            + f'<circle cx="{cx}" cy="{cy}" r="22" fill="#30009C"/>'
+            f'<text x="{cx}" y="{cy + 8}" font-family="{FUENTE}" font-size="23" font-weight="900" fill="#FFFFFF" text-anchor="middle">{n}</text>')
+
+
+def rejilla_puntos(x0, y0, cols, filas, s, e, paso=19, r=5.5):
+    """Rejilla de puntos lila que se van llenando de violeta (motivo de las referencias)."""
+    out, total = [], cols * filas
+    dur = max(0.6, (e - s) * 0.7)
+    for k in range(total):
+        c, f = k % cols, k // cols
+        x, y = x0 + c * paso, y0 + f * paso
+        t = s + 0.2 + dur * k / total
+        out.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#E4DEF0"/>'
+                   f'<g data-s="{t:.2f}" data-e="{e}" data-a="pop" data-din="0.18" data-dout="0.1" style="opacity:0;transform-box:fill-box;transform-origin:center">'
+                   f'<circle cx="{x}" cy="{y}" r="{r}" fill="#30009C"/></g>')
+    return "".join(out)
+
+
+def grafica_que_sube(x, y, w, h, s, e):
+    """Tarjeta con una línea que se dibuja subiendo (como los gráficos de las referencias)."""
+    pts = [(0, .85), (.18, .7), (.34, .74), (.5, .5), (.66, .55), (.82, .28), (1, .1)]
+    d = "M" + " L".join(f"{x + 14 + px * (w - 28):.1f} {y + 14 + py * (h - 28):.1f}" for px, py in pts)
+    largo = w * 1.6
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="#FFFFFF" filter="url(#sombra)"/>'
+            f'<path d="{d}" fill="none" stroke="#30009C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" '
+            f'data-draw="{s},{e},{largo:.0f}" style="stroke-dasharray:{largo:.0f};stroke-dashoffset:{largo:.0f}"/>')
+
+
 # ---------- piezas de dibujo reutilizables ----------
 
 def panel(x, y, w, h, titulo=""):
@@ -360,47 +396,68 @@ def _env(n, a=0.005, r=0.2):
 
 
 def musica(dur):
-    """Base oscura y tranquila: 84 BPM, La menor, bombo + charles + sub + acordes de pad."""
+    """Música motivadora de negocios, sintetizada: 118 BPM, Do mayor (C–G–Am–F), piano + arpegio + bajo + batería."""
     n = int(dur * SR)
     out = np.zeros(n)
-    bpm = 84
+    bpm = 118
     beat = 60 / bpm
-    # acordes (Am, F, Dm, E) en frecuencias
-    acordes = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [146.83, 174.61, 220.0], [164.81, 207.65, 246.94]]
-    bajos = [55.0, 43.65, 36.71, 41.20]
     t_all = np.arange(n) / SR
+    acordes = [[261.63, 329.63, 392.00], [246.94, 293.66, 392.00], [220.00, 261.63, 329.63], [220.00, 261.63, 349.23]]
+    bajos = [65.41, 49.00, 55.00, 43.65]
     compas = beat * 4
+    rng = np.random.default_rng(3)
+
+    def nota(f, m, dec, brillo=0.35):
+        tt = np.arange(m) / SR
+        onda = np.sin(2 * np.pi * f * tt) + brillo * np.sin(2 * np.pi * 2 * f * tt) + 0.15 * np.sin(2 * np.pi * 3 * f * tt)
+        return onda * np.minimum(1, tt / 0.004) * np.exp(-tt / dec)
+
     for i in range(int(dur / compas) + 1):
         t0 = i * compas
-        a = acordes[i % 4]
-        i0, i1 = int(t0 * SR), min(n, int((t0 + compas) * SR))
+        a, b = acordes[i % 4], bajos[i % 4]
+        i0 = int(t0 * SR)
         if i0 >= n:
             break
-        tt = t_all[i0:i1] - t0
-        env = np.minimum(1, tt / 0.6) * np.minimum(1, (compas - tt) / 0.4)
-        pad = sum(np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.003 * tt) for f in a)
-        out[i0:i1] += 0.035 * pad * env
-        out[i0:i1] += 0.10 * np.sin(2 * np.pi * bajos[i % 4] * tt) * env
+        # acorde de piano en 1 y en el «y» del 3
+        for off in (0, 2.5):
+            j0 = int((t0 + off * beat) * SR)
+            m = min(n - j0, int(1.6 * SR))
+            if m > 0:
+                out[j0:j0 + m] += 0.05 * sum(nota(f, m, 0.55) for f in a)
+        # arpegio en corcheas, una octava arriba
+        for k in range(8):
+            j0 = int((t0 + k * beat / 2) * SR)
+            m = min(n - j0, int(0.28 * SR))
+            if m > 0:
+                f = a[[0, 1, 2, 1, 0, 2, 1, 2][k]] * 2
+                out[j0:j0 + m] += 0.035 * nota(f, m, 0.09, 0.2)
+        # bajo con pulso en negras
+        for k in range(4):
+            j0 = int((t0 + k * beat) * SR)
+            m = min(n - j0, int(beat * 0.9 * SR))
+            if m > 0:
+                out[j0:j0 + m] += 0.12 * nota(b, m, 0.25, 0.5)
+    # batería: bombo en todas las negras, palmada en 2 y 4, charles en corcheas
     for k in range(int(dur / beat) + 1):
         t0 = k * beat
         i0 = int(t0 * SR)
         if i0 >= n:
             break
-        if k % 2 == 0:  # bombo
-            m = min(n - i0, int(0.35 * SR))
-            tt = np.arange(m) / SR
-            f = 50 + 70 * np.exp(-tt * 30)
-            out[i0:i0 + m] += 0.45 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9)
-        for h in (0, 0.5):  # charles en corcheas
+        m = min(n - i0, int(0.3 * SR))
+        tt = np.arange(m) / SR
+        out[i0:i0 + m] += 0.5 * np.sin(2 * np.pi * np.cumsum(48 + 95 * np.exp(-tt * 32)) / SR) * np.exp(-tt * 11)
+        if k % 2 == 1:
+            m2 = min(n - i0, int(0.18 * SR))
+            out[i0:i0 + m2] += 0.13 * rng.standard_normal(m2) * _env(m2, 0.001, 0.05)
+        for h in (0, 0.5):
             j0 = int((t0 + h * beat) * SR)
-            m = min(n - j0, int(0.05 * SR))
-            if m > 0:
-                out[j0:j0 + m] += 0.03 * np.random.default_rng(k * 2 + int(h * 2)).standard_normal(m) * _env(m, 0.001, 0.015)
-        if k % 4 == 2:  # palmada suave
-            m = min(n - i0, int(0.2 * SR))
-            out[i0:i0 + m] += 0.08 * np.random.default_rng(1000 + k).standard_normal(m) * _env(m, 0.001, 0.06)
-    # entrada y salida suaves
-    fade = int(1.0 * SR)
+            m3 = min(n - j0, int(0.04 * SR))
+            if m3 > 0:
+                out[j0:j0 + m3] += (0.035 if h else 0.02) * rng.standard_normal(m3) * _env(m3, 0.0005, 0.012)
+    # «sidechain»: baja un poco con cada bombo para que respire
+    fase = (t_all % beat) / beat
+    out *= 0.72 + 0.28 * np.minimum(1, fase / 0.35)
+    fade = int(0.6 * SR)
     out[:fade] *= np.linspace(0, 1, fade)
     out[-fade:] *= np.linspace(1, 0, fade)
     return out
@@ -473,7 +530,8 @@ def leer_audio(ruta, tempo=1.0, robot=False):
 
 def mezcla(dur, sfx, voces=()):
     n = int(dur * SR)
-    mus = np.zeros(n)   # sin música de fondo (solo voz + efectos)
+    mus = musica(dur)
+    mus = mus / (np.max(np.abs(mus)) or 1)
     voz = np.zeros(n)
     hay_voz = np.zeros(n)
     for v in voces:
@@ -492,7 +550,7 @@ def mezcla(dur, sfx, voces=()):
     # la música baja cuando habla Pertx (con transiciones suaves)
     k = int(0.25 * SR)
     suave = np.convolve(hay_voz, np.ones(k) / k, mode="same") if voces else hay_voz
-    nivel_musica = 0.30 - 0.18 * suave if voces else np.full(n, 0.45)
+    nivel_musica = 0.22 - 0.12 * suave if voces else np.full(n, 0.45)
     fx = np.zeros(n)
     for t, tipo in sfx:
         e = efecto(tipo)

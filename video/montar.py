@@ -21,7 +21,7 @@ import sys
 import textwrap
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from motor import (CREMA, GOLD, RAIZ, SERIF, contorno, numero_que_cuenta, punto_ruta, Video, esc, leer_audio, movil, panel,  # noqa: E402
+from motor import (CREMA, GOLD, RAIZ, SERIF, contorno, grafica_que_sube, insignia_numero, numero_que_cuenta, punto_ruta, rejilla_puntos, Video, esc, leer_audio, movil, panel,  # noqa: E402
                    perfil_movil, texto, SR)
 
 ROJO = "#E5484D"
@@ -261,13 +261,35 @@ def p_texto(v, s, e, es, p):
         v.sfx.append((s + k * paso, "pop"))
 
 
+ORDINALES = {"uno": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "primero": 1, "segundo": 2, "tercero": 3}
+
+
+def decorar_escena(v, s, e, es, plant, prm):
+    """Motion graphics automáticos al estilo de las referencias, según lo que pasa en la escena."""
+    voz = es.get("voz", "").lower()
+    m = re.match(r"^\s*(?:error|paso|regla|consejo|truco|clave)?\s*(uno|dos|tres|cuatro|cinco|primero|segundo|tercero)\b", voz)
+    if plant == "pertx":
+        if m:
+            v.fijo(s + 0.05, e, insignia_numero(48, 118, ORDINALES[m.group(1)], s + 0.05), a="pop", din=0.3)
+            v.sfx.append((s + 0.05, "impacto"))
+        n_obj = len(prm.get("objetos", []))
+        if n_obj <= 1:
+            v.add(s, e, rejilla_puntos(28, 372, 7, 5, s, e), a="fade", din=0.15)
+    if plant == "contadores":
+        v.add(s + 0.4, e, grafica_que_sube(14, 440, 150, 86, s + 0.8, s + 2.0), a="up", din=0.3)
+
+
 def poner_objetos(v, s, e, p):
     """params.objetos: [{"tipo","x","y","etiqueta","k","anim": pop|mano|izquierda|derecha|arriba|abajo,"en": 0.3,"gira","flota"}]
     params.lluvia: {"tipo": "moneda", "n": 8} → caen desde arriba."""
-    for o in p.get("objetos", []):
+    objs = p.get("objetos", [])
+    huecos = {1: [(105, 200)], 2: [(62, 205), (160, 205)], 3: [(55, 150), (150, 150), (102, 250)]}
+    for idx, o in enumerate(objs):
         x, y = o.get("x", 180), o.get("y", 200)
-        if getattr(v, "_espejo", False) and x > 180:
-            x = 360 - x          # Pertx está a la derecha: los objetos van a la izquierda
+        if getattr(v, "_espejo", False):
+            # Pertx está a la derecha: los objetos se ordenan a la izquierda, en fila y sin pisarse
+            x, y = huecos.get(len(objs), huecos[3])[min(idx, 2)]
+            o = dict(o, k=min(o.get("k", 1.0), 0.95 if len(objs) == 1 else 0.8))
         t0 = s + (e - s) * o.get("en", 0.15)
         anim = o.get("anim", "pop")
         dx, dy = {"izquierda": (-260, 0), "derecha": (260, 0), "arriba": (0, -320), "abajo": (0, 300)}.get(anim, (0, 0))
@@ -352,6 +374,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         prm = es.get("params", {})
         v.fondo(s, e, prm.get("fondo"))
         v.cortes.append(s)
+        decorar_escena(v, s, e, es, plant, prm)
         v.sfx.append((max(0, s - 0.08), "impacto" if plant == "texto" else "whoosh"))
         v._espejo = plant == "pertx"
         v._pista = {o.get("tipo") for o in prm.get("objetos", [])} | ({prm["lluvia"].get("tipo")} if prm.get("lluvia") else set())
@@ -369,7 +392,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         elif plant in ("partida", "movil") and es.get("auro"):
             v.auro(s, e, 318, 64, .3, es["auro"])
         if es.get("texto") and plant not in ("texto", "partida"):
-            v.add(s, e, pastilla(" · ".join(es["texto"])), a="down", din=0.2)
+            v.fijo(s, e, pastilla(" · ".join(es["texto"])), a="pop", din=0.2)
         # subtítulos: reparto proporcional a las letras de cada trozo
         trozos = trozos_subtitulo(es["voz"]) if plant != "texto" else []
         v.sub_y = 318 if plant == "pertx" else 400
