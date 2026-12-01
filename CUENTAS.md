@@ -23,7 +23,7 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
   5. `pertxbuild`
 
   *(Desde aquí no puedo comprobar si están libres. Dime cuál ha quedado y actualizo los vídeos, que ahora ponen `@pertx`).*
-- [ ] **Descarga la foto de perfil:** `personaje/png/perfil.png` (1080x1080).
+- [ ] **Descarga la foto de perfil:** `personaje/png/perfil.png` (1080x1080, Pertx en el sillón con la cara pixelada).
 - [ ] **Guardad las contraseñas** en el gestor de contraseñas de su Google o de su móvil.
 
 **Datos del perfil (cópialos tal cual):**
@@ -31,14 +31,21 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
 | Campo | Texto |
 |---|---|
 | Nombre | `Pertx` |
-| Bio (TikTok/IG) | `Construyo negocios desde 0` · `Ropa, reventa y apps con IA` · `Todos los números, sin humo` |
+| Bio (TikTok/IG) | `construyo negocios desde 0` · `ropa, reventa y apps con IA` · `todos los números, sin humo` |
+| Enlace (IG) | `https://pertx-prueba.vercel.app` (web en modo prueba) |
 | Descripción (YouTube) | `Pertx construye apps, webs y negocios con inteligencia artificial y lo cuenta todo: lo que funciona, lo que no y los números reales. Contenido con avatar y voz generados con IA.` |
 
 ---
 
 ## Paso 1 · Crear las cuentas (30 min)
 
-**TikTok e Instagram en el iPad** (limpio: sin otras cuentas, apps reinstaladas). **YouTube, de momento no.** Wifi de casa, **sin VPN**. En todos los registros se usan **el correo de Outlook de la marca y los datos de tu padre o tu madre**.
+**TikTok e Instagram desde tu móvil** (decisión del 01/12/2026; antes era el iPad). **YouTube, de momento no.** Wifi de casa, **sin VPN**. En todos los registros se usan **el correo de Outlook de la marca y los datos de tu padre o tu madre**.
+
+**Para que nadie la relacione con tu cuenta personal (importante en el móvil):**
+- Crea la cuenta con **«Añadir cuenta» → «Crear cuenta nueva»**, nunca «iniciar sesión con» tu cuenta personal.
+- **Instagram:** cuando pregunte si quieres añadirla al **Centro de cuentas** de tu cuenta personal → **No**. No la conectes a tu Facebook ni a tu WhatsApp.
+- **TikTok e Instagram:** desactiva **«Sincronizar contactos»** y **«Sugerir tu cuenta a otras personas»** (contactos, Facebook y personas con enlaces en común). Si no, saldrás sugerido a tus amigos.
+- No sigas desde Pertx a tus amigos ni a tu cuenta personal, ni des like a sus cosas.
 
 ### TikTok
 - [ ] Registrarse → **Usar correo** → correo de Outlook de la marca → **su fecha de nacimiento**.
@@ -62,7 +69,9 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
 
 ---
 
-## Paso 2 · Calentar las cuentas (días 1 a 5)
+## Paso 2 · Calentar las cuentas
+
+> **Plan corto (01/12/2026):** como la semana 1 ya va con retraso, **2 días de calentamiento** (los días 1–2 de la tabla, con lo del 3 incluido) y a publicar al tercer día. Nadie ha demostrado que 5 días funcionen mejor que 2; lo importante es que la cuenta tenga perfil completo y actividad normal antes del primer vídeo.
 
 Usa cada cuenta **20–30 minutos al día** como un usuario normal de tu nicho, en momentos distintos.
 
