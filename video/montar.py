@@ -68,7 +68,7 @@ def trozos_subtitulo(voz: str):
 
 
 def limpiar_clave(p: str) -> str:
-    return re.sub(r"[.,:;…]+$", "", p).strip("«»\"").upper()
+    return re.sub(r"[.,:;…]+$", "", p).strip("«»\"")
 
 
 def pastilla(t: str, y=50):
@@ -106,7 +106,7 @@ def p_contadores(v, s, e, es, p):
     for k, it in enumerate(items):
         y = 96 + k * 80
         svg = (f'<rect x="14" y="{y}" width="332" height="66" rx="16" fill="#FFFFFF" filter="url(#sombra)"/>'
-               + texto(30, y + 25, it.get("etiqueta", ""), 11, GRIS, 800, extra=' letter-spacing="1.5"')
+               + texto(30, y + 25, it.get("etiqueta", "").capitalize(), 11.5, CREMA, 700)
                + texto(30, y + 46, it.get("nota", ""), 9.5, "#6E6A78", 500)
                + texto(330, y + 45, it.get("valor", ""), 28 if len(it.get("valor", "")) <= 9 else 20, GOLD, 900, "end"))
         v.add(s + 0.15 + k * 0.45, e, svg, a="left", din=0.3)
@@ -236,7 +236,7 @@ def p_texto(v, s, e, es, p):
             svg = (f'<text x="180" y="{y0 + k * 52}" font-family="{SERIF}" font-style="italic" font-size="{tam + 6}" font-weight="700" '
                    f'fill="#FFFFFF" text-anchor="middle">{esc(t.lower())}</text>')
         else:
-            svg = texto(180, y0 + k * 52, t, tam, "#FFFFFF", 800, "middle")
+            svg = texto(180, y0 + k * 52, t.lower(), tam, "#FFFFFF", 800, "middle", extra=' letter-spacing="-1"')
         v.add(s + k * paso, e, svg, a="pop", din=0.12)
         v.sfx.append((s + k * paso, "pop"))
 
@@ -344,6 +344,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
             v.add(s, e, pastilla(" · ".join(es["texto"])), a="down", din=0.2)
         # subtítulos: reparto proporcional a las letras de cada trozo
         trozos = trozos_subtitulo(es["voz"]) if plant != "texto" else []
+        v.sub_y = 505 if plant == "pertx" else 412
         total = sum(len(a) + len(b) + 4 for a, b in trozos) or 1
         t, util = s + 0.05, (e - s) - 0.15
         for peque, clave in trozos:

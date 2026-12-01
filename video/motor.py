@@ -79,13 +79,15 @@ class Video:
         self.add(s, e, svg, a=a, flota=(3, 2.2))
 
     def sub(self, s, e, peque, grande):
-        """Subtítulo de dos niveles: palabras de unión en crema + palabra clave grande en oro."""
-        # palabras de unión en tinta + palabra clave en serif cursiva violeta (con halo claro para leerse encima de todo)
-        svg = (f'<text x="{W/2}" y="384" font-family="{FUENTE}" font-size="15" font-weight="700" fill="{CREMA}" '
-               f'text-anchor="middle" stroke="{FONDO_CLARO}" stroke-width="5" paint-order="stroke">{esc(peque)}</text>'
-               f'<text x="{W/2}" y="426" font-family="{SERIF}" font-style="italic" font-size="{_tam(grande) + 4}" font-weight="700" fill="{VIOLETA}" '
-               f'text-anchor="middle" letter-spacing="-.5" stroke="{FONDO_CLARO}" stroke-width="7" paint-order="stroke">{esc(grande.lower())}</text>')
-        self.add(s, e, svg, a="pop", din=0.09, dout=0.05)
+        """Subtítulo estilo referencia: una sola línea en minúscula, centrada en el tercio inferior,
+        palabras de unión en tinta y la palabra clave en serif cursiva violeta."""
+        largo = len(peque) + len(grande)
+        tam = 22 if largo <= 16 else 19 if largo <= 24 else 16
+        pq = f'<tspan font-family="{FUENTE}" font-weight="700" fill="{CREMA}">{esc(peque)} </tspan>' if peque else ""
+        svg = (f'<text x="{W/2}" y="{getattr(self, "sub_y", 412)}" font-size="{tam}" text-anchor="middle" letter-spacing="-.3" '
+               f'stroke="{FONDO_CLARO}" stroke-width="6" paint-order="stroke" stroke-linejoin="round">{pq}'
+               f'<tspan font-family="{SERIF}" font-style="italic" font-weight="700" font-size="{tam + 3}" fill="{VIOLETA}">{esc(grande)}</tspan></text>')
+        self.add(s, e, svg, a="fade", din=0.06, dout=0.04)
 
     def voz(self, s, e, quien, frase):
         self.guion.append((s, e, quien, frase))
@@ -97,7 +99,7 @@ class Video:
                 '<filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#30009C" flood-opacity=".10"/></filter>'
                 '<filter id="pegatina"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="b"/><feFlood flood-color="#FFFFFF"/><feComposite in2="b" operator="in" result="borde"/>'
                 '<feDropShadow in="borde" dx="0" dy="3" stdDeviation="3" flood-color="#30009C" flood-opacity=".18" result="bs"/><feMerge><feMergeNode in="bs"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'
-                f'<linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8FD"/><stop offset=".6" stop-color="{FONDO_CLARO}"/><stop offset="1" stop-color="#EEE7F8"/></linearGradient>')
+                f'<linearGradient id="vbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAFC"/><stop offset=".7" stop-color="#F6F5F9"/><stop offset="1" stop-color="#EFEAF8"/></linearGradient>')
         fondo = (f'<rect width="{W}" height="{H}" fill="url(#vbg)"/>'
                  f'<text x="{W/2}" y="34" font-family="{FUENTE}" font-weight="800" font-size="10" fill="{CREMA}" text-anchor="middle" letter-spacing=".5">'
                  f'<tspan fill="{VIOLETA}">✱</tspan> pertx</text>')
@@ -386,7 +388,12 @@ window.setT(0);
 
 
 def fondo_escena(tipo):
-    """Escenarios de fondo (360x640) en estilo claro: habitacion, calle, escenario."""
+    """Fondos: limpio por defecto (estilo referencia). Los escenarios antiguos solo con prefijo «dibujo-»."""
+    if tipo == "violeta":
+        return f'<rect width="{W}" height="{H}" fill="{VIOLETA}"/>'
+    if not str(tipo).startswith("dibujo-"):
+        return ""
+    tipo = tipo[7:]
     if tipo == "habitacion":
         return (f'<rect x="26" y="78" width="104" height="104" rx="14" fill="#FFFFFF" filter="url(#sombra)"/>'
                 f'<path d="M78 84 V176 M32 130 H124" stroke="{LILA}" stroke-width="3"/>'
