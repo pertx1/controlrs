@@ -4,10 +4,10 @@
   "hora": "14:00",
   "dia_semana": "jueves",
   "serie": "PÍLDORA · Sin excusas",
-  "formato": "Píldora",
+  "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Mentalidad",
   "titulo": "Nadie te da permiso",
-  "duracion": 13.5,
+  "duracion": 13.7,
   "ganchos": [
     "Nadie te va a dar permiso para empezar."
   ],
@@ -16,77 +16,80 @@
     {
       "t": [
         0,
-        3.5
+        2.9
       ],
+      "parte": "hook",
       "quien": "Pertx",
       "voz": "Nadie te va a dar permiso para empezar.",
-      "visual": "Pertx camina decidido por la calle",
+      "visual": "SIN PERMISO",
       "texto": [
         "SIN PERMISO"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "sorprendido",
         "objeto": null
       },
       "auro": null,
       "sonido": "whoosh",
       "plantilla": "pertx",
       "params": {
-        "fondo": "calle",
-        "mov": "camina"
-      }
-    },
-    {
-      "t": [
-        3.5,
-        9
-      ],
-      "quien": "Pertx",
-      "voz": "Yo empecé sin saber nada. Aprendí haciendo y equivocándome.",
-      "visual": "Bombilla y check",
-      "texto": [
-        "HACIENDO"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": "pop",
-      "plantilla": "pertx",
-      "params": {
-        "fondo": "calle",
-        "posicion": "izquierda",
         "objetos": [
           {
-            "tipo": "bombilla",
-            "x": 262,
-            "y": 150,
+            "tipo": "manos-cartel",
+            "etiqueta": "SIN PERMISO",
             "anim": "pop",
             "en": 0.1
-          },
-          {
-            "tipo": "check",
-            "x": 300,
-            "y": 260,
-            "anim": "pop",
-            "en": 0.55
           }
         ]
       }
     },
     {
       "t": [
-        9,
-        13.5
+        2.9,
+        7.2
       ],
+      "parte": "problema",
       "quien": "Pertx",
-      "voz": "Empieza pequeño. Pero empieza hoy.",
-      "visual": "Frases grandes",
+      "voz": "Esperar a saberlo todo es la excusa perfecta para no empezar nunca.",
+      "visual": "NUNCA",
       "texto": [
-        "HOY"
+        "NUNCA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "calendario",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        7.2,
+        10.8
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Yo empecé sin saber nada y aprendí haciendo. Empieza pequeño.",
+      "visual": "EMPIEZA PEQUEÑO",
+      "texto": [
+        "EMPIEZA PEQUEÑO"
       ],
       "grabar": null,
       "pertx": {
@@ -95,21 +98,50 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "texto",
+      "plantilla": "pertx",
       "params": {
-        "fondo": "escenario",
-        "palabras": [
-          "EMPIEZA PEQUEÑO.",
-          "PERO HOY."
+        "objetos": [
+          {
+            "tipo": "cohete",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "check",
+            "etiqueta": "HAZLO",
+            "anim": "pop",
+            "en": 0.5
+          }
         ]
       }
+    },
+    {
+      "t": [
+        10.8,
+        13.7
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Qué vas a empezar hoy? Dímelo en comentarios.",
+      "visual": "¿Y TÚ?",
+      "texto": [
+        "¿Y TÚ?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
     }
   ],
   "descripcion": "Empecé mi marca de ropa con 30 € y sin saber nada. Nadie te da permiso: empieza pequeño, pero hoy.",
   "hashtags": [
     "#emprenderjoven",
     "#mentalidad",
-    "#sinexcusas",
     "#pertx"
   ],
   "cta": "¿Qué empiezas hoy?",

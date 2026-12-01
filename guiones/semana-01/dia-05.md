@@ -1,6 +1,6 @@
 # Día 5 · viernes · El prompt del novato vs el mío
 
-**Serie:** NOVATO VS PERTX · especial · **Formato:** F1 · **Pilar:** Construir con IA · **Duración:** 36 s · **Estado:** ❌ Tiene errores (ver `revisar`)
+**Serie:** NOVATO VS PERTX · especial · **Formato:** F1 · **Pilar:** Construir con IA · **Duración:** 36 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
 > El novato y yo pedimos lo mismo a la IA.

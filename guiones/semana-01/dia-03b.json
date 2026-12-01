@@ -4,10 +4,10 @@
   "hora": "14:00",
   "dia_semana": "miércoles",
   "serie": "PÍLDORA · Mi marca de ropa",
-  "formato": "Píldora",
+  "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Emprender",
   "titulo": "Agotado en 2 días",
-  "duracion": 15,
+  "duracion": 15.0,
   "ganchos": [
     "Pedí stock de camisetas de fútbol. Se agotó en dos días."
   ],
@@ -16,53 +16,79 @@
     {
       "t": [
         0,
-        4.5
+        3.9
       ],
+      "parte": "hook",
       "quien": "Pertx",
       "voz": "Pedí stock de camisetas de fútbol. Se agotó en dos días.",
-      "visual": "Caja que llega y etiqueta AGOTADO",
+      "visual": "AGOTADO",
       "texto": [
         "AGOTADO"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "sorprendido",
         "objeto": null
       },
       "auro": null,
       "sonido": "whoosh",
       "plantilla": "pertx",
       "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
         "objetos": [
           {
-            "tipo": "caja",
-            "x": 262,
-            "y": 150,
-            "etiqueta": "STOCK",
-            "anim": "derecha",
-            "en": 0.1
-          },
-          {
-            "tipo": "etiqueta",
-            "x": 300,
-            "y": 260,
+            "tipo": "camiseta-futbol",
             "etiqueta": "AGOTADO",
             "anim": "pop",
-            "en": 0.6
+            "en": 0.1
           }
         ]
       }
     },
     {
       "t": [
-        4.5,
-        10.5
+        3.9,
+        7.5
       ],
+      "parte": "problema",
       "quien": "Pertx",
-      "voz": "Pero antes las vendí bajo demanda. Así sabía que se iban a vender.",
-      "visual": "Lista: 1 bajo demanda, 2 ver qué se vende, 3 pedir stock",
+      "voz": "Comprar stock sin saber si se vende es tirar dinero.",
+      "visual": "SIN SABER",
+      "texto": [
+        "SIN SABER"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "caja",
+            "etiqueta": "STOCK",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        7.5,
+        11.8
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Yo primero vendí bajo demanda. Cuando vi que se vendían, pedí stock.",
+      "visual": "BAJO DEMANDA",
       "texto": [
         "BAJO DEMANDA"
       ],
@@ -72,44 +98,45 @@
         "objeto": null
       },
       "auro": null,
-      "sonido": "pop",
-      "plantilla": "lista",
+      "sonido": null,
+      "plantilla": "pertx",
       "params": {
-        "fondo": "habitacion",
-        "pasos": [
-          "Vende bajo demanda",
-          "Mira qué se vende",
-          "Pide stock de eso"
-        ],
-        "activo": 0
+        "objetos": [
+          {
+            "tipo": "mano-movil",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "check",
+            "etiqueta": "BAJO DEMANDA",
+            "anim": "pop",
+            "en": 0.5
+          }
+        ]
       }
     },
     {
       "t": [
-        10.5,
-        15
+        11.8,
+        15.0
       ],
+      "parte": "cta",
       "quien": "Pertx",
-      "voz": "No compres stock hasta que los números te lo digan.",
-      "visual": "Frases grandes",
+      "voz": "Sígueme para más trucos de mi marca de ropa.",
+      "visual": "SÍGUEME",
       "texto": [
-        "NÚMEROS"
+        "SÍGUEME"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "feliz",
         "objeto": null
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "texto",
-      "params": {
-        "fondo": "escenario",
-        "palabras": [
-          "PRIMERO VENDE.",
-          "LUEGO COMPRA."
-        ]
-      }
+      "plantilla": "pertx",
+      "params": {}
     }
   ],
   "descripcion": "El stock de camisetas de fútbol (diseño propio) se agotó al 2.º día. La clave: primero vender bajo demanda y luego pedir stock.",

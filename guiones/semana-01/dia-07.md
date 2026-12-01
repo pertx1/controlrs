@@ -1,6 +1,6 @@
 # Día 7 · domingo · Semana 1: números reales
 
-**Serie:** AURO ¿CUÁNTO? · **Formato:** F3 · **Pilar:** Dinero · **Duración:** 35 s · **Estado:** ❌ Tiene errores (ver `revisar`)
+**Serie:** AURO ¿CUÁNTO? · **Formato:** F3 · **Pilar:** Dinero · **Duración:** 35 s · **Estado:** ⏳ Faltan datos tuyos
 
 ## Gancho elegido
 > Auro, ¿cuánto he ganado esta semana?

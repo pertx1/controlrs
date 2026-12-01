@@ -1,6 +1,6 @@
 # Día 3 · miércoles · Montar una tienda online
 
-**Serie:** NOVATO VS PERTX · **Formato:** F1 · **Pilar:** Construir con IA · **Duración:** 37 s · **Estado:** ❌ Tiene errores (ver `revisar`)
+**Serie:** NOVATO VS PERTX · **Formato:** F1 · **Pilar:** Construir con IA · **Duración:** 37 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
 > Un novato y yo montamos la misma tienda online.

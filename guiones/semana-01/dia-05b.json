@@ -4,25 +4,26 @@
   "hora": "14:00",
   "dia_semana": "viernes",
   "serie": "PÍLDORA · Errores",
-  "formato": "Píldora",
-  "pilar": "Emprender",
-  "titulo": "El error de los 500 €",
-  "duracion": 15,
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Dinero",
+  "titulo": "Facturar no es ganar",
+  "duracion": 14.6,
   "ganchos": [
-    "Firmar sin comparar me costó 500 euros."
+    "Facturé 5.000 euros en tres meses. Pero no me quedé 5.000."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        4
+        3.9
       ],
+      "parte": "hook",
       "quien": "Pertx",
-      "voz": "Firmar sin comparar me costó 500 euros.",
-      "visual": "Papel de contrato y −500 €",
+      "voz": "Facturé 5.000 euros en tres meses. Pero no me quedé 5.000.",
+      "visual": "5.000 €",
       "texto": [
-        "−500 €"
+        "5.000 €"
       ],
       "grabar": null,
       "pertx": {
@@ -30,42 +31,29 @@
         "objeto": null
       },
       "auro": null,
-      "sonido": "error",
-      "plantilla": "pertx",
+      "sonido": "whoosh",
+      "plantilla": "contadores",
       "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
-        "objetos": [
+        "items": [
           {
-            "tipo": "papel",
-            "x": 262,
-            "y": 150,
-            "etiqueta": "CONTRATO",
-            "anim": "mano",
-            "en": 0.1
-          },
-          {
-            "tipo": "error",
-            "x": 300,
-            "y": 260,
-            "etiqueta": "−500 €",
-            "anim": "arriba",
-            "en": 0.55,
-            "k": 0.8
+            "etiqueta": "FACTURADO",
+            "valor": "5.000 €",
+            "nota": "en 3 meses"
           }
         ]
       }
     },
     {
       "t": [
-        4,
-        9.5
+        3.9,
+        7.8
       ],
+      "parte": "problema",
       "quien": "Pertx",
-      "voz": "Un contrato de envíos que me comía el margen en cada pedido.",
-      "visual": "Cajas de envío saliendo",
+      "voz": "El material, los envíos y las comisiones se comen una parte.",
+      "visual": "SE COMEN UNA PARTE",
       "texto": [
-        "ENVÍOS"
+        "SE COMEN UNA PARTE"
       ],
       "grabar": null,
       "pertx": {
@@ -73,39 +61,42 @@
         "objeto": null
       },
       "auro": null,
-      "sonido": "pop",
+      "sonido": null,
       "plantilla": "pertx",
       "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
         "objetos": [
           {
-            "tipo": "caja",
-            "x": 262,
-            "y": 150,
-            "anim": "derecha",
+            "tipo": "camiseta",
+            "etiqueta": "MATERIAL",
+            "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "monedas",
-            "x": 300,
-            "y": 260,
-            "anim": "abajo",
-            "en": 0.5
+            "tipo": "caja",
+            "etiqueta": "ENVÍOS",
+            "anim": "pop",
+            "en": 0.35
+          },
+          {
+            "tipo": "mano-tarjeta",
+            "etiqueta": "COMISIONES",
+            "anim": "pop",
+            "en": 0.6
           }
         ]
       }
     },
     {
       "t": [
-        9.5,
-        15
+        7.8,
+        11.7
       ],
+      "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Ahora hago las etiquetas desde Shopify. Compara siempre antes de firmar.",
-      "visual": "Check con SHOPIFY + frase",
+      "voz": "Me quedaron 2.700 limpios. Mira siempre el beneficio, no lo facturado.",
+      "visual": "2.700 €",
       "texto": [
-        "COMPARA"
+        "2.700 €"
       ],
       "grabar": null,
       "pertx": {
@@ -114,24 +105,53 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "texto",
+      "plantilla": "contadores",
       "params": {
-        "fondo": "escenario",
-        "palabras": [
-          "COMPARA",
-          "ANTES DE FIRMAR."
+        "items": [
+          {
+            "etiqueta": "FACTURADO",
+            "valor": "5.000 €",
+            "nota": "lo que entra"
+          },
+          {
+            "etiqueta": "LIMPIO",
+            "valor": "2.700 €",
+            "nota": "lo que queda"
+          }
         ]
       }
+    },
+    {
+      "t": [
+        11.7,
+        14.6
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "Sígueme y te enseño mis números de verdad.",
+      "visual": "NÚMEROS REALES",
+      "texto": [
+        "NÚMEROS REALES"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
     }
   ],
-  "descripcion": "Firmé un contrato de envíos sin comparar y perdí 500 € de margen. Ahora hago las etiquetas desde Shopify. Compara antes de firmar.",
+  "descripcion": "5.000 € facturados en 3 meses con mi marca de ropa. Limpios: 2.700 €. Facturar no es ganar: mira siempre el beneficio.",
   "hashtags": [
     "#marcaderopa",
     "#emprenderjoven",
-    "#envios",
+    "#beneficio",
     "#pertx"
   ],
-  "cta": "Compara antes de firmar",
+  "cta": "Sígueme para ver números reales",
   "necesita_de_ti": [],
   "etiqueta_ia": true,
   "estado": "borrador"

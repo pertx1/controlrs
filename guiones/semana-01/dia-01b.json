@@ -4,44 +4,41 @@
   "hora": "14:00",
   "dia_semana": "lunes",
   "serie": "PÍLDORA · Números",
-  "formato": "Píldora",
+  "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Dinero",
   "titulo": "La camiseta de 35 €",
-  "duracion": 14,
+  "duracion": 13.6,
   "ganchos": [
-    "Vendía esta camiseta a 35 euros. ¿Cuánto me costaba?"
+    "Vendía esta camiseta a 35 euros."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        4
+        2.2
       ],
+      "parte": "hook",
       "quien": "Pertx",
-      "voz": "Vendía esta camiseta a 35 euros. ¿Cuánto me costaba?",
-      "visual": "Camiseta grande con etiqueta 35 €",
+      "voz": "Vendía esta camiseta a 35 euros.",
+      "visual": "35 €",
       "texto": [
         "35 €"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "sorprendido",
         "objeto": null
       },
       "auro": null,
       "sonido": "whoosh",
       "plantilla": "pertx",
       "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
         "objetos": [
           {
-            "tipo": "camiseta",
-            "x": 262,
-            "y": 160,
+            "tipo": "camiseta-futbol",
             "etiqueta": "35 €",
-            "anim": "mano",
+            "anim": "pop",
             "en": 0.1
           }
         ]
@@ -49,12 +46,49 @@
     },
     {
       "t": [
-        4,
-        9
+        2.2,
+        6.1
       ],
+      "parte": "problema",
       "quien": "Pertx",
-      "voz": "Dieciséis euros. Me quedaban diecinueve por camiseta.",
-      "visual": "Contadores: PRECIO 35 € · COSTE 16 € · ME QUEDA 19 €",
+      "voz": "Mucha gente pone el precio sin mirar lo que le cuesta.",
+      "visual": "SIN MIRAR",
+      "texto": [
+        "SIN MIRAR"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "mano-tarjeta",
+            "etiqueta": "PRECIO",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        6.1,
+        10.4
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "A mí me costaba 16. Me quedaban 19, un 54 por ciento.",
+      "visual": "19 €",
       "texto": [
         "19 €"
       ],
@@ -64,10 +98,9 @@
         "objeto": null
       },
       "auro": null,
-      "sonido": "pop",
+      "sonido": null,
       "plantilla": "contadores",
       "params": {
-        "fondo": "habitacion",
         "items": [
           {
             "etiqueta": "PRECIO",
@@ -89,34 +122,28 @@
     },
     {
       "t": [
-        9,
-        14
+        10.4,
+        13.6
       ],
+      "parte": "cta",
       "quien": "Pertx",
-      "voz": "Antes de vender nada, haz esta cuenta. Precio menos coste.",
-      "visual": "Frases grandes",
+      "voz": "Haz esta cuenta antes de vender nada. Y sígueme.",
+      "visual": "HAZ LA CUENTA",
       "texto": [
         "HAZ LA CUENTA"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "feliz",
         "objeto": null
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "texto",
-      "params": {
-        "fondo": "escenario",
-        "palabras": [
-          "PRECIO",
-          "− COSTE",
-          "= LO QUE TE QUEDA"
-        ]
-      }
+      "plantilla": "pertx",
+      "params": {}
     }
   ],
-  "descripcion": "Camiseta de fútbol (diseño propio) a 35 €. Me costaba 16 €. 19 € de margen, un 54 %. Haz siempre esta cuenta.",
+  "descripcion": "Camiseta de fútbol (diseño propio) a 35 €. Me costaba 16 €: 19 € de margen, un 54 %. Haz siempre esta cuenta.",
   "hashtags": [
     "#marcaderopa",
     "#emprenderjoven",

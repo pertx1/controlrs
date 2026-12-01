@@ -1,27 +1,28 @@
-# Día 5b · viernes · El error de los 500 €
+# Día 5b · viernes · Facturar no es ganar
 
-**Serie:** PÍLDORA · Errores · **Formato:** Píldora · **Pilar:** Emprender · **Duración:** 15 s · **Estado:** ✅ Listo para producir
+**Serie:** PÍLDORA · Errores · **Formato:** Hook · Problema · Solución · CTA · **Pilar:** Dinero · **Duración:** 14.6 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
-> Firmar sin comparar me costó 500 euros.
+> Facturé 5.000 euros en tres meses. Pero no me quedé 5.000.
 
 Otros ganchos para probar: 
 
 ## Guion
 | Tiempo | Voz | Qué se ve | Texto en pantalla | Qué grabas tú |
 |---|---|---|---|---|
-| 0–4 s | **Pertx:** Firmar sin comparar me costó 500 euros. | Papel de contrato y −500 € · Pertx: ojos sorprendido | **−500 €** | — |
-| 4–9.5 s | **Pertx:** Un contrato de envíos que me comía el margen en cada pedido. | Cajas de envío saliendo · Pertx: ojos pensativo | **ENVÍOS** | — |
-| 9.5–15 s | **Pertx:** Ahora hago las etiquetas desde Shopify. Compara siempre antes de firmar. | Check con SHOPIFY + frase · Pertx: ojos decidido | **COMPARA** | — |
+| 0–3.9 s | **Pertx:** Facturé 5.000 euros en tres meses. Pero no me quedé 5.000. | 5.000 € · Pertx: ojos sorprendido | **5.000 €** | — |
+| 3.9–7.8 s | **Pertx:** El material, los envíos y las comisiones se comen una parte. | SE COMEN UNA PARTE · Pertx: ojos pensativo | **SE COMEN UNA PARTE** | — |
+| 7.8–11.7 s | **Pertx:** Me quedaron 2.700 limpios. Mira siempre el beneficio, no lo facturado. | 2.700 € · Pertx: ojos decidido | **2.700 €** | — |
+| 11.7–14.6 s | **Pertx:** Sígueme y te enseño mis números de verdad. | NÚMEROS REALES · Pertx: ojos feliz | **NÚMEROS REALES** | — |
 
 ## Para publicar
 **Descripción:**
 ```
-Firmé un contrato de envíos sin comparar y perdí 500 € de margen. Ahora hago las etiquetas desde Shopify. Compara antes de firmar.
+5.000 € facturados en 3 meses con mi marca de ropa. Limpios: 2.700 €. Facturar no es ganar: mira siempre el beneficio.
 
-#marcaderopa #emprenderjoven #envios #pertx
+#marcaderopa #emprenderjoven #beneficio #pertx
 ```
-**CTA:** Compara antes de firmar · **Etiqueta de IA:** sí, actívala
+**CTA:** Sígueme para ver números reales · **Etiqueta de IA:** sí, actívala
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

@@ -127,9 +127,9 @@ def p_contadores(v, s, e, es, p):
         v.sfx.append((t0, "pop"))
         if cuenta:
             v.sfx += [(t0 + 0.05 * i, "tic") for i in range(14)]
-        paradas.append((t0 + 0.35, 300, y + 33))
+        paradas.append((t0 + 0.35, 14, y + 33))   # en el borde izquierdo, sin tapar el número
     if paradas:
-        v.add(paradas[0][0] - 0.1, e, punto_ruta([(paradas[0][0] - 0.1, 300, 40)] + paradas), a="fade", din=0.1)
+        v.add(paradas[0][0] - 0.1, e, punto_ruta([(paradas[0][0] - 0.1, 14, 40)] + paradas), a="fade", din=0.1)
 
 
 def p_tarjetas(v, s, e, es, p):

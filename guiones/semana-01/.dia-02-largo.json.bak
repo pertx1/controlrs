@@ -1,0 +1,239 @@
+{
+  "dia": 2,
+  "dia_semana": "martes",
+  "serie": "CONSTRUYO CONTIGO",
+  "formato": "F2 tutorial (pantallas animadas)",
+  "pilar": "Construir con IA",
+  "titulo": "Así le pido una web a una IA (3 pasos)",
+  "duracion": 36,
+  "ganchos": [
+    "Pedirle una web a una IA tiene truco. Tres pasos.",
+    "Si la IA te hace webs feas, es por esto.",
+    "Tres pasos para que una IA te haga una web decente."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.5
+      ],
+      "quien": "Pertx",
+      "voz": "Pedirle una web a una IA tiene truco. Tres pasos.",
+      "visual": "Pertx grande; tres números dorados 1 · 2 · 3 aparecen",
+      "texto": [
+        "3 PASOS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "lista",
+      "params": {
+        "pasos": [
+          "Explica el negocio",
+          "Pide un plan",
+          "Crea y corrige"
+        ],
+        "activo": -1,
+        "fondo": "habitacion"
+      }
+    },
+    {
+      "t": [
+        3.5,
+        8
+      ],
+      "quien": "Pertx",
+      "voz": "Yo uso Claude Code, que trabaja dentro de la terminal.",
+      "visual": "Mockup animado de terminal con ✻ Claude Code; Pertx pequeño abajo",
+      "texto": [
+        "CLAUDE CODE"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "normal",
+        "objeto": null
+      },
+      "auro": "feliz",
+      "sonido": null,
+      "plantilla": "terminal",
+      "params": {
+        "lineas": [
+          "~/mi-web $ claude",
+          "✻ Claude Code",
+          "¿En qué te ayudo hoy?",
+          "> _"
+        ],
+        "fondo": "habitacion"
+      }
+    },
+    {
+      "t": [
+        8,
+        14
+      ],
+      "quien": "Pertx",
+      "voz": "Paso uno: explícale el negocio en cinco frases. Qué vende y para quién.",
+      "visual": "Mockup: bocadillo dorado con 5 líneas que se escriben solas",
+      "texto": [
+        "5 FRASES"
+      ],
+      "grabar": null,
+      "pertx": null,
+      "auro": null,
+      "sonido": "pop",
+      "plantilla": "chat",
+      "params": {
+        "mensajes": [
+          {
+            "de": "yo",
+            "texto": "Peluquería de barrio. Clientes de 20 a 60 años. Corte, color y barba. Que pidan cita por WhatsApp. Tono cercano."
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        14,
+        20
+      ],
+      "quien": "Pertx",
+      "voz": "Paso dos: pídele un plan antes de tocar nada. Léelo y corrígelo.",
+      "visual": "Mockup: lista de plan con una línea tachada y corregida; Auro señala",
+      "texto": [
+        "PLAN"
+      ],
+      "grabar": null,
+      "pertx": null,
+      "auro": "senalando",
+      "sonido": null,
+      "plantilla": "chat",
+      "params": {
+        "mensajes": [
+          {
+            "de": "ia",
+            "texto": "Plan: 1) Portada 2) Servicios 3) Fotos 4) Horario y mapa 5) Botón de WhatsApp"
+          },
+          {
+            "de": "yo",
+            "texto": "Quita las fotos y añade los precios."
+          },
+          {
+            "de": "ia",
+            "texto": "Hecho. ¿Empiezo?"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        20,
+        26
+      ],
+      "quien": "Pertx",
+      "voz": "Paso tres: que cree los archivos. Ábrelo en el móvil y pide cambios, uno a uno.",
+      "visual": "Mockup: archivos con ✓ apareciendo y un móvil con la web cambiando de color",
+      "texto": [
+        "CAMBIOS"
+      ],
+      "grabar": null,
+      "pertx": null,
+      "auro": null,
+      "sonido": "pop",
+      "plantilla": "terminal",
+      "params": {
+        "titulo": "CLAUDE CODE",
+        "lineas": [
+          "✓ index.html",
+          "✓ estilos.css",
+          "✓ main.js",
+          "> botón de WhatsApp más grande",
+          "✓ cambiado"
+        ]
+      }
+    },
+    {
+      "t": [
+        26,
+        31
+      ],
+      "quien": "Pertx",
+      "voz": "El truco: los primeros minutos son pensar, no programar.",
+      "visual": "Pertx a cámara, cejas bajas",
+      "texto": [
+        "PENSAR"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "fondo": "habitacion",
+        "mov": "habla",
+        "objetos": [
+          {
+            "tipo": "bombilla",
+            "x": 262,
+            "y": 150,
+            "etiqueta": "PIENSA",
+            "anim": "mano",
+            "en": 0.15
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        31,
+        36
+      ],
+      "quien": "Pertx",
+      "voz": "Comenta WEB y te paso mi prompt.",
+      "visual": "Bocadillo de comentario con WEB en oro; Pertx señala",
+      "texto": [
+        "COMENTA WEB"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": "senalar"
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "movil",
+      "params": {
+        "tipo": "perfil",
+        "objetos": [
+          {
+            "tipo": "web",
+            "x": 64,
+            "y": 110,
+            "anim": "mano",
+            "en": 0.2,
+            "k": 0.9
+          }
+        ]
+      }
+    }
+  ],
+  "descripcion": "Los 3 pasos que sigo para que una IA me haga una web que se pueda enseñar a un cliente. Comenta WEB y te paso mi prompt.",
+  "hashtags": [
+    "#claudecode",
+    "#crearweb",
+    "#inteligenciaartificial",
+    "#programacion",
+    "#pertx"
+  ],
+  "cta": "Comenta WEB y te digo el prompt",
+  "necesita_de_ti": [],
+  "etiqueta_ia": true,
+  "estado": "borrador"
+}

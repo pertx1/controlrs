@@ -1,6 +1,6 @@
 # Día 4 · jueves · El plan para mi primer euro con apps
 
-**Serie:** DE 0 € A MI PRIMER EURO · Ep. 1 · **Formato:** Diario + contador · **Pilar:** Emprender · **Duración:** 37 s · **Estado:** ❌ Tiene errores (ver `revisar`)
+**Serie:** DE 0 € A MI PRIMER EURO · Ep. 1 · **Formato:** Diario + contador · **Pilar:** Emprender · **Duración:** 37 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
 > Llevo cero euros con apps. Este es mi plan para treinta días.

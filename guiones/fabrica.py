@@ -26,6 +26,7 @@ MAX_PAL_SEG = 3.0        # palabras por segundo como máximo en una escena (la v
 MAX_ESCENA = 7.0         # segundos máximos de una escena (la imagen tiene que cambiar a menudo)
 MAX_GANCHO = 4.5         # la primera escena (gancho) termina antes de esto
 DUR_MIN, DUR_MAX = 12, 30          # formato corto: HOOK → PROBLEMA → SOLUCIÓN → CTA
+DUR_OTRO = 45           # vídeos con otro formato (sin «parte»)
 DUR_PILDORA = 8, 20     # vídeo B ("tipo": "pildora"): una sola idea, se publica a las 13:00
 
 # Líneas rojas (DIRECCION.md). Se buscan como palabras sueltas, sin distinguir mayúsculas.
@@ -118,6 +119,8 @@ def revisar_guion(g: dict) -> tuple[list[str], list[str], list[str]]:
     if abs(dur - g.get("duracion", dur)) > 0.05:
         avisos.append(f"'duracion' dice {g.get('duracion')} s pero las escenas acaban en {dur} s")
     dmin, dmax = DUR_PILDORA if pildora else (DUR_MIN, DUR_MAX)
+    if not any(partes):
+        dmax = DUR_OTRO   # formatos que no son HPSC (presentación, Novato vs Pertx, diario, números)
     if not dmin <= dur <= dmax:
         errores.append(f"dura {dur} s (entre {dmin} y {dmax})")
     if not 3 <= len(g.get("hashtags", [])) <= 6:

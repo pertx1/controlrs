@@ -254,6 +254,7 @@ APOYO_TIPOS = {   # tipo de objeto del guion → foto de apoyo
     "hucha": "a-hucha", "calculadora": "a-calculadora", "megafono": "a-megafono", "plancha": "a-plancha",
     "mano-arriba": "a-mano-arriba", "mano-lado": "a-mano-lado", "mano-pulgar": "a-mano-pulgar", "mano-movil": "a-mano-movil",
     "mano-monedas": "a-mano-monedas", "mano-abierta": "a-mano-abierta", "mano-tarjeta": "a-mano-tarjeta", "manos-cartel": "a-manos-cartel", "cartel": "a-cartel",
+    "papel": "a-papel", "contrato": "a-papel", "libreta": "a-libreta",
 }
 _CACHE_APOYO: dict[str, str] = {}
 

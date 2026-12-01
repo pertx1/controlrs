@@ -1,0 +1,130 @@
+{
+  "dia": "1b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "lunes",
+  "serie": "PÍLDORA · Números",
+  "formato": "Píldora",
+  "pilar": "Dinero",
+  "titulo": "La camiseta de 35 €",
+  "duracion": 14,
+  "ganchos": [
+    "Vendía esta camiseta a 35 euros. ¿Cuánto me costaba?"
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        4
+      ],
+      "quien": "Pertx",
+      "voz": "Vendía esta camiseta a 35 euros. ¿Cuánto me costaba?",
+      "visual": "Camiseta grande con etiqueta 35 €",
+      "texto": [
+        "35 €"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "fondo": "habitacion",
+        "posicion": "izquierda",
+        "objetos": [
+          {
+            "tipo": "camiseta",
+            "x": 262,
+            "y": 160,
+            "etiqueta": "35 €",
+            "anim": "mano",
+            "en": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        4,
+        9
+      ],
+      "quien": "Pertx",
+      "voz": "Dieciséis euros. Me quedaban diecinueve por camiseta.",
+      "visual": "Contadores: PRECIO 35 € · COSTE 16 € · ME QUEDA 19 €",
+      "texto": [
+        "19 €"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "pop",
+      "plantilla": "contadores",
+      "params": {
+        "fondo": "habitacion",
+        "items": [
+          {
+            "etiqueta": "PRECIO",
+            "valor": "35 €",
+            "nota": "diseño propio"
+          },
+          {
+            "etiqueta": "COSTE",
+            "valor": "16 €",
+            "nota": "hacerla"
+          },
+          {
+            "etiqueta": "ME QUEDA",
+            "valor": "19 €",
+            "nota": "54 % de margen"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        9,
+        14
+      ],
+      "quien": "Pertx",
+      "voz": "Antes de vender nada, haz esta cuenta. Precio menos coste.",
+      "visual": "Frases grandes",
+      "texto": [
+        "HAZ LA CUENTA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "texto",
+      "params": {
+        "fondo": "escenario",
+        "palabras": [
+          "PRECIO",
+          "− COSTE",
+          "= LO QUE TE QUEDA"
+        ]
+      }
+    }
+  ],
+  "descripcion": "Camiseta de fútbol (diseño propio) a 35 €. Me costaba 16 €. 19 € de margen, un 54 %. Haz siempre esta cuenta.",
+  "hashtags": [
+    "#marcaderopa",
+    "#emprenderjoven",
+    "#margen",
+    "#pertx"
+  ],
+  "cta": "Haz la cuenta con tu producto",
+  "necesita_de_ti": [],
+  "etiqueta_ia": true,
+  "estado": "borrador"
+}
