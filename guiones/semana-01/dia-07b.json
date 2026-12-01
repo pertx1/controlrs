@@ -4,10 +4,10 @@
   "hora": "14:00",
   "dia_semana": "domingo",
   "serie": "PÍLDORA · Diario",
-  "formato": "Píldora",
-  "pilar": "Mentalidad",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Diario",
   "titulo": "Semana uno hecha",
-  "duracion": 13,
+  "duracion": 11.2,
   "ganchos": [
     "Siete días publicando. Semana uno hecha."
   ],
@@ -16,38 +16,63 @@
     {
       "t": [
         0,
-        3.5
+        2.2
       ],
+      "parte": "hook",
       "quien": "Pertx",
       "voz": "Siete días publicando. Semana uno hecha.",
-      "visual": "Calendario con check",
+      "visual": "SEMANA 1",
       "texto": [
         "SEMANA 1"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "feliz",
+        "ojos": "sorprendido",
         "objeto": null
       },
       "auro": null,
       "sonido": "whoosh",
       "plantilla": "pertx",
       "params": {
-        "fondo": "habitacion",
-        "posicion": "izquierda",
         "objetos": [
           {
             "tipo": "calendario",
-            "x": 262,
-            "y": 150,
             "etiqueta": "7/7",
-            "anim": "mano",
+            "anim": "pop",
+            "en": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        2.2,
+        5.1
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Lo difícil no es empezar. Es no parar.",
+      "visual": "NO PARAR",
+      "texto": [
+        "NO PARAR"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "mano-arriba",
+            "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "check",
-            "x": 300,
-            "y": 260,
+            "tipo": "error",
             "anim": "pop",
             "en": 0.5
           }
@@ -56,14 +81,15 @@
     },
     {
       "t": [
-        3.5,
-        8.5
+        5.1,
+        9.0
       ],
+      "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Lo difícil no es empezar. Es no parar.",
-      "visual": "Frases grandes",
+      "voz": "Así que sigo: dos vídeos al día, pase lo que pase.",
+      "visual": "2 AL DÍA",
       "texto": [
-        "NO PARAR"
+        "2 AL DÍA"
       ],
       "grabar": null,
       "pertx": {
@@ -72,46 +98,51 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "texto",
+      "plantilla": "pertx",
       "params": {
-        "fondo": "escenario",
-        "palabras": [
-          "EMPEZAR ES FÁCIL.",
-          "NO PARAR, NO."
+        "objetos": [
+          {
+            "tipo": "cohete",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "check",
+            "etiqueta": "SIGO",
+            "anim": "pop",
+            "en": 0.5
+          }
         ]
       }
     },
     {
       "t": [
-        8.5,
-        13
+        9.0,
+        11.2
       ],
+      "parte": "cta",
       "quien": "Pertx",
-      "voz": "Esta tarde, los números reales. Sin filtros.",
-      "visual": "Auro con holograma de números",
+      "voz": "Esta tarde, mis números reales. Sígueme.",
+      "visual": "NÚMEROS",
       "texto": [
         "NÚMEROS"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "feliz",
         "objeto": null
       },
-      "auro": "senalando",
+      "auro": null,
       "sonido": null,
       "plantilla": "pertx",
-      "params": {
-        "fondo": "habitacion",
-        "mov": "salta"
-      }
+      "params": {}
     }
   ],
-  "descripcion": "Primera semana de Pertx: dos vídeos al día, sin saltarme ninguno. Esta tarde, los números reales de la semana.",
+  "descripcion": "Semana 1 hecha: 7 días publicando. Lo difícil no es empezar, es no parar. Esta tarde, los números reales.",
   "hashtags": [
     "#emprenderjoven",
     "#constancia",
-    "#pertx",
-    "#reto"
+    "#pertx"
   ],
   "cta": "Esta tarde, los números",
   "necesita_de_ti": [],

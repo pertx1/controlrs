@@ -2,170 +2,94 @@
   "dia": 3,
   "dia_semana": "miércoles",
   "serie": "NOVATO VS PERTX",
-  "formato": "F1",
-  "pilar": "Construir con IA",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Emprender",
   "titulo": "Montar una tienda online",
-  "duracion": 37,
+  "duracion": 15.8,
   "ganchos": [
-    "Un novato y yo montamos la misma tienda online.",
-    "El novato tarda un mes en montar su tienda. Yo, un fin de semana.",
-    "Por qué tu tienda online no vende (y la mía sí la publico)."
+    "Si llevas semanas con el logo de tu tienda, para.",
+    "Tu tienda no vende por esto.",
+    "Una tienda sin publicar no vende."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        3.5
+        3.6
       ],
+      "parte": "hook",
       "quien": "Pertx",
-      "voz": "Un novato y yo montamos la misma tienda online.",
-      "visual": "Pantalla partida: NOVATO (gris) / PERTX (oro) con Auro; barra DÍA 1",
+      "voz": "Si llevas semanas con el logo de tu tienda, para.",
+      "visual": "PARA",
       "texto": [
-        "NOVATO",
-        "PERTX"
+        "PARA"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "sorprendido",
         "objeto": null
       },
       "auro": null,
-      "sonido": "whoosh",
-      "plantilla": "partida",
+      "sonido": "error",
+      "plantilla": "pertx",
       "params": {
-        "izquierda": [],
-        "derecha": []
-      }
-    },
-    {
-      "t": [
-        3.5,
-        9
-      ],
-      "quien": "Pertx",
-      "voz": "El novato empieza por el logo. Tres días eligiendo colores.",
-      "visual": "Lado novato: paleta de colores girando y un calendario que pasa tres días",
-      "texto": [
-        "LOGO"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "Día 1: el logo",
-          "Día 2: los colores",
-          "Día 3: más colores"
-        ],
-        "derecha": []
-      }
-    },
-    {
-      "t": [
-        9,
-        15
-      ],
-      "quien": "Pertx",
-      "voz": "Yo empiezo por lo que se vende: cinco productos, fotos con el móvil y precios.",
-      "visual": "Lado Pertx: cinco tarjetas de producto con precio entrando una a una",
-      "texto": [
-        "LO QUE SE VENDE"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": "pop",
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "Día 3: más colores"
-        ],
-        "derecha": [
-          "5 productos",
-          "Fotos con el móvil",
-          "Precios"
+        "objetos": [
+          {
+            "tipo": "tienda",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.5
+          }
         ]
       }
     },
     {
       "t": [
-        15,
-        21
+        3.6,
+        7.9
       ],
-      "quien": "Pertx",
-      "voz": "El novato quiere cien funciones. Yo solo tres: ver, comprar y pagar.",
-      "visual": "Lista larga del novato tachándose; tres botones dorados del lado de Pertx",
-      "texto": [
-        "3 FUNCIONES"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "100 funciones"
-        ],
-        "derecha": [
-          "Ver",
-          "Comprar",
-          "Pagar"
-        ]
-      }
-    },
-    {
-      "t": [
-        21,
-        27
-      ],
-      "quien": "Pertx",
-      "voz": "Él espera a que esté perfecta. Yo la publico a medias y pregunto a diez personas.",
-      "visual": "Novato con barra 'perfección 99 %' parada; Pertx con móvil y 10 mensajes llegando",
-      "texto": [
-        "A MEDIAS"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": "movil"
-      },
-      "auro": "feliz",
-      "sonido": "ding",
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "Perfecta al 99 %",
-          "Sin publicar"
-        ],
-        "derecha": [
-          "Publicada a medias",
-          "10 opiniones"
-        ]
-      }
-    },
-    {
-      "t": [
-        27,
-        32
-      ],
+      "parte": "problema",
       "quien": "Pertx",
       "voz": "Una tienda que no está publicada no vende. Ni bonita ni fea.",
-      "visual": "Pertx grande en el centro, cejas bajas",
+      "visual": "NO VENDE",
       "texto": [
-        "PUBLICADA"
+        "NO VENDE"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "tienda",
+            "etiqueta": "SIN PUBLICAR",
+            "anim": "pop",
+            "en": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        7.9,
+        13.6
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Cinco productos, fotos con el móvil y precios. Publícala a medias y pregunta a diez personas.",
+      "visual": "PUBLÍCALA",
+      "texto": [
+        "PUBLÍCALA"
       ],
       "grabar": null,
       "pertx": {
@@ -176,37 +100,38 @@
       "sonido": null,
       "plantilla": "pertx",
       "params": {
-        "fondo": "calle",
         "objetos": [
           {
-            "tipo": "tienda",
-            "x": 262,
-            "y": 140,
-            "etiqueta": "PUBLICADA",
-            "anim": "mano",
-            "en": 0.15
+            "tipo": "camiseta",
+            "etiqueta": "5 PRODUCTOS",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "mano-movil",
+            "anim": "pop",
+            "en": 0.35
           },
           {
             "tipo": "check",
-            "x": 300,
-            "y": 260,
+            "etiqueta": "PUBLICA",
             "anim": "pop",
-            "en": 0.55,
-            "k": 0.8
+            "en": 0.65
           }
         ]
       }
     },
     {
       "t": [
-        32,
-        37
+        13.6,
+        15.8
       ],
+      "parte": "cta",
       "quien": "Pertx",
-      "voz": "¿Tú cuál eres? Comenta NOVATO o PERTX.",
-      "visual": "Los dos personajes con sus etiquetas; botones de comentario",
+      "voz": "¿Eres novato o Pertx? Comenta.",
+      "visual": "¿Y TÚ?",
       "texto": [
-        "¿CUÁL ERES?"
+        "¿Y TÚ?"
       ],
       "grabar": null,
       "pertx": {
@@ -215,26 +140,18 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "¿Novato?"
-        ],
-        "derecha": [
-          "¿Pertx?"
-        ]
-      }
+      "plantilla": "pertx",
+      "params": {}
     }
   ],
-  "descripcion": "La misma tienda online, dos formas de hacerla. Spoiler: la que no se publica no vende. ¿Tú cuál eres?",
+  "descripcion": "Una tienda que no está publicada no vende. 5 productos, fotos con el móvil, precios, y publícala a medias.",
   "hashtags": [
     "#tiendaonline",
-    "#emprender",
-    "#ecommerce",
     "#emprenderjoven",
+    "#shopify",
     "#pertx"
   ],
-  "cta": "¿Tú cuál eres? Comenta",
+  "cta": "Comenta NOVATO o PERTX",
   "necesita_de_ti": [],
   "etiqueta_ia": true,
   "estado": "borrador"

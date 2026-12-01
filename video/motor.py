@@ -106,10 +106,10 @@ class Video:
             t = 104 * k
             fondo_anillo = anillo(x, y, t * 0.52, s + 0.1, s + 0.7) if not tipo.startswith(("mano", "manos")) else ""
             svg = fondo_anillo + f'<image href="{uri}" x="{x - t / 2:.1f}" y="{y - t / 2:.1f}" width="{t:.1f}" height="{t:.1f}"/>'
-            if etiqueta:
-                svg += etiqueta_violeta(x, y + t / 2 + 6, etiqueta)
             if tipo.startswith("cartel") or tipo == "manos-cartel":
-                svg += _texto_cartel(tipo, x, y, t, etiqueta)
+                svg += _texto_cartel(tipo, x, y, t, etiqueta)   # en los carteles el texto va solo dentro, sin repetirlo abajo
+            elif etiqueta:
+                svg += etiqueta_violeta(x, y + t / 2 + 6, etiqueta)
         else:
             svg = f'<g transform="translate({x} {y})">{_objetos.objeto(tipo, etiqueta, k)}</g>'
         extra = f' data-dx="{dx}" data-dy="{dy}"' + (f' data-rot="{gira}"' if gira else "")
@@ -276,10 +276,18 @@ def etiqueta_violeta(cx, y, t):
 
 
 def _texto_cartel(tipo, x, y, t, texto_cartel):
-    """Escribe el texto dentro del cartel en blanco de la foto."""
+    """Escribe el texto dentro del cartel de la foto: en 1 o 2 líneas y del tamaño justo para que no se salga."""
     cy = y - t * (0.08 if tipo == "manos-cartel" else 0.12)
-    return (f'<text x="{x}" y="{cy:.1f}" font-family="{FUENTE}" font-size="{max(8, t * 0.11):.1f}" font-weight="900" fill="#1D1D22" '
-            f'text-anchor="middle">{esc(texto_cartel)}</text>')
+    palabras = str(texto_cartel).split()
+    lineas = [" ".join(palabras)]
+    if len(lineas[0]) > 11 and len(palabras) > 1:
+        corte = min(range(1, len(palabras)), key=lambda i: abs(len(" ".join(palabras[:i])) - len(" ".join(palabras[i:]))))
+        lineas = [" ".join(palabras[:corte]), " ".join(palabras[corte:])]
+    ancho = t * (0.5 if tipo == "manos-cartel" else 0.6)
+    tam = min(t * 0.11, ancho / (0.62 * max(len(l) for l in lineas)))
+    y0 = cy - (len(lineas) - 1) * tam * 0.55
+    return "".join(f'<text x="{x}" y="{y0 + i * tam * 1.1:.1f}" font-family="{FUENTE}" font-size="{max(6, tam):.1f}" font-weight="900" '
+                   f'fill="#1D1D22" text-anchor="middle">{esc(l)}</text>' for i, l in enumerate(lineas))
 
 
 # ---------- gráficos animados (motion graphics como en las referencias) ----------

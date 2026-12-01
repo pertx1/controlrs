@@ -2,231 +2,153 @@
   "dia": 5,
   "dia_semana": "viernes",
   "serie": "NOVATO VS PERTX · especial",
-  "formato": "F1",
-  "pilar": "Construir con IA",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "IA",
   "titulo": "El prompt del novato vs el mío",
-  "duracion": 36,
+  "duracion": 13.9,
   "ganchos": [
-    "El novato y yo pedimos lo mismo a la IA.",
-    "Mismo pedido, dos resultados. La diferencia es una frase.",
-    "Por qué la IA te hace webs genéricas."
+    "Si la IA te hace una web mala, es tu prompt.",
+    "La IA no adivina.",
+    "El prompt del novato vs el mío."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        3.5
+        3.9
       ],
+      "parte": "hook",
       "quien": "Pertx",
-      "voz": "El novato y yo pedimos lo mismo a la IA.",
-      "visual": "Pantalla partida: NOVATO (gris) / PERTX (oro); Auro arriba",
+      "voz": "Si la IA te hace una web mala, es tu prompt.",
+      "visual": "TU PROMPT",
       "texto": [
-        "NOVATO",
-        "PERTX"
+        "TU PROMPT"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "sorprendido",
         "objeto": null
       },
       "auro": null,
-      "sonido": "whoosh",
-      "plantilla": "partida",
+      "sonido": "error",
+      "plantilla": "pertx",
       "params": {
-        "izquierda": [],
-        "derecha": []
-      }
-    },
-    {
-      "t": [
-        3.5,
-        8.5
-      ],
-      "quien": "Pertx",
-      "voz": "Él escribe: hazme una web bonita. Y ya.",
-      "visual": "Lado novato: bocadillo gris con 'hazme una web bonita'",
-      "texto": [
-        "BONITA"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "«Hazme una web bonita»"
-        ],
-        "derecha": []
-      }
-    },
-    {
-      "t": [
-        8.5,
-        14
-      ],
-      "quien": "Pertx",
-      "voz": "Yo escribo para quién es, qué vende y qué tiene que pasar al pulsar cada botón.",
-      "visual": "Lado Pertx: bocadillo dorado largo que se escribe solo",
-      "texto": [
-        "PARA QUIÉN"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": "pop",
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "«Hazme una web bonita»"
-        ],
-        "derecha": [
-          "Para quién es",
-          "Qué vende",
-          "Qué hace cada botón"
+        "objetos": [
+          {
+            "tipo": "portatil",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.5
+          }
         ]
       }
     },
     {
       "t": [
-        14,
-        20
+        3.9,
+        6.8
       ],
+      "parte": "problema",
       "quien": "Pertx",
-      "voz": "Su web: genérica, con textos de relleno. La mía: lista para enseñar al cliente.",
-      "visual": "Dos webs en móviles: gris con 'Lorem ipsum' / dorada con datos reales de ejemplo",
+      "voz": "«Hazme una web bonita» no le dice nada.",
+      "visual": "NO DICE NADA",
       "texto": [
-        "LISTA"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": "feliz",
-      "sonido": "ding",
-      "plantilla": "partida",
-      "params": {
-        "izquierda": [
-          "Web genérica",
-          "Textos de relleno"
-        ],
-        "derecha": [
-          "Lista para el cliente"
-        ]
-      }
-    },
-    {
-      "t": [
-        20,
-        26
-      ],
-      "quien": "Pertx",
-      "voz": "La IA no adivina. Hace exactamente lo que le pides, ni más ni menos.",
-      "visual": "Pertx pensativo; Auro con holograma de un espejo",
-      "texto": [
-        "NO ADIVINA"
+        "NO DICE NADA"
       ],
       "grabar": null,
       "pertx": {
         "ojos": "pensativo",
         "objeto": null
       },
-      "auro": "pensativo",
+      "auro": null,
       "sonido": null,
       "plantilla": "pertx",
       "params": {
-        "fondo": "escenario",
         "objetos": [
           {
-            "tipo": "bombilla",
-            "x": 262,
-            "y": 150,
-            "etiqueta": "NO ADIVINA",
-            "anim": "mano",
-            "en": 0.15
+            "tipo": "manos-cartel",
+            "etiqueta": "HAZME UNA WEB BONITA",
+            "anim": "pop",
+            "en": 0.1
           }
         ]
       }
     },
     {
       "t": [
-        26,
-        31
+        6.8,
+        11.4
       ],
+      "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Si el resultado es malo, casi siempre el pedido era peor.",
-      "visual": "Pertx grande, cejas bajas",
+      "voz": "Dile para quién es, qué vende y qué pasa al pulsar cada botón.",
+      "visual": "PARA QUIÉN",
       "texto": [
-        "EL PEDIDO"
+        "PARA QUIÉN"
       ],
       "grabar": null,
       "pertx": {
         "ojos": "decidido",
-        "objeto": null
+        "objeto": "senalar"
       },
       "auro": null,
       "sonido": null,
       "plantilla": "pertx",
       "params": {
-        "fondo": "escenario",
-        "poses": [
+        "objetos": [
           {
-            "en": 0.5,
-            "objeto": "senalar",
-            "ojos": "decidido"
+            "tipo": "papel",
+            "etiqueta": "PARA QUIÉN",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "check",
+            "etiqueta": "QUÉ VENDE",
+            "anim": "pop",
+            "en": 0.35
+          },
+          {
+            "tipo": "mano-movil",
+            "anim": "pop",
+            "en": 0.65
           }
         ]
       }
     },
     {
       "t": [
-        31,
-        36
+        11.4,
+        13.9
       ],
+      "parte": "cta",
       "quien": "Pertx",
       "voz": "Comenta PROMPT y te paso el mío.",
-      "visual": "Bocadillo de comentario con PROMPT en oro; Pertx señala",
+      "visual": "COMENTA PROMPT",
       "texto": [
         "COMENTA PROMPT"
       ],
       "grabar": null,
       "pertx": {
         "ojos": "feliz",
-        "objeto": "senalar"
+        "objeto": null
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "movil",
-      "params": {
-        "tipo": "perfil",
-        "objetos": [
-          {
-            "tipo": "libro",
-            "x": 64,
-            "y": 110,
-            "etiqueta": "PROMPT",
-            "anim": "mano",
-            "en": 0.2,
-            "k": 0.8
-          }
-        ]
-      }
+      "plantilla": "pertx",
+      "params": {}
     }
   ],
-  "descripcion": "Mismo pedido, dos resultados. La IA hace lo que le pides, ni más ni menos. Comenta PROMPT y te paso el mío.",
+  "descripcion": "La IA no adivina: hace exactamente lo que le pides. Dile para quién es, qué vende y qué pasa al pulsar cada botón.",
   "hashtags": [
-    "#inteligenciaartificial",
-    "#prompts",
+    "#ia",
+    "#prompt",
     "#claudecode",
-    "#crearweb",
     "#pertx"
   ],
   "cta": "Comenta PROMPT y te paso el mío",

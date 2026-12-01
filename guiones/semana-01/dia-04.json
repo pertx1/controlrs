@@ -2,32 +2,32 @@
   "dia": 4,
   "dia_semana": "jueves",
   "serie": "DE 0 € A MI PRIMER EURO · Ep. 1",
-  "formato": "Diario + contador",
-  "pilar": "Emprender",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Diario",
   "titulo": "El plan para mi primer euro con apps",
-  "duracion": 37,
+  "duracion": 14.7,
   "ganchos": [
-    "Llevo cero euros con apps. Este es mi plan para treinta días.",
-    "Treinta días para ganar mi primer euro con apps. Este es el plan.",
-    "Cero euros. Treinta días. Cuatro pasos."
+    "Llevo cero euros con apps. Mi plan para treinta días.",
+    "Mi plan para ganar mi primer euro con apps.",
+    "Día 1: cero euros."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        4.5
+        3.6
       ],
+      "parte": "hook",
       "quien": "Pertx",
-      "voz": "Llevo cero euros con apps. Este es mi plan para treinta días.",
-      "visual": "Contador grande APPS 0 € y un calendario de 30 días",
+      "voz": "Llevo cero euros con apps. Mi plan para treinta días.",
+      "visual": "0 €",
       "texto": [
-        "0 €",
-        "30 DÍAS"
+        "0 €"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
+        "ojos": "sorprendido",
         "objeto": null
       },
       "auro": null,
@@ -36,232 +36,118 @@
       "params": {
         "items": [
           {
-            "etiqueta": "APPS CON IA",
+            "etiqueta": "CON APPS",
             "valor": "0 €",
-            "nota": "hoy"
-          },
-          {
-            "etiqueta": "PLAZO",
-            "valor": "30 días",
-            "nota": "para el primer euro"
-          }
-        ],
-        "fondo": "habitacion"
-      }
-    },
-    {
-      "t": [
-        4.5,
-        10.5
-      ],
-      "quien": "Pertx",
-      "voz": "Uno: no vendo una app. Vendo webs a negocios que no tienen. Es lo más rápido.",
-      "visual": "Tarjeta 1 en oro: VENDER WEBS; escaparates de negocios sin web",
-      "texto": [
-        "WEBS"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "lista",
-      "params": {
-        "pasos": [
-          "Vender webs a negocios",
-          "20 negocios sin web",
-          "Enseñar y cobrar",
-          "Contarlo todo"
-        ],
-        "activo": 0
-      }
-    },
-    {
-      "t": [
-        10.5,
-        16.5
-      ],
-      "quien": "Pertx",
-      "voz": "Dos: busco veinte negocios sin web en Google Maps, y a tres les hago una de muestra gratis.",
-      "visual": "Mapa en negro y oro con 20 chinchetas; 3 se iluminan",
-      "texto": [
-        "20 NEGOCIOS"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": "pop",
-      "plantilla": "lista",
-      "params": {
-        "pasos": [
-          "Vender webs a negocios",
-          "20 negocios sin web",
-          "Enseñar y cobrar",
-          "Contarlo todo"
-        ],
-        "activo": 1
-      }
-    },
-    {
-      "t": [
-        16.5,
-        22.5
-      ],
-      "quien": "Pertx",
-      "voz": "Tres: se la enseñamos. Si le gusta, se la dejo funcionando por un precio de lanzamiento.",
-      "visual": "Móvil enseñando una web de muestra; etiqueta PRECIO DE LANZAMIENTO",
-      "texto": [
-        "PRECIO"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": "movil"
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "lista",
-      "params": {
-        "pasos": [
-          "Vender webs a negocios",
-          "20 negocios sin web",
-          "Enseñar y cobrar",
-          "Contarlo todo"
-        ],
-        "activo": 2
-      }
-    },
-    {
-      "t": [
-        22.5,
-        28
-      ],
-      "quien": "Pertx",
-      "voz": "Y cuatro: te lo enseño todo. Lo que cobre y lo que salga mal.",
-      "visual": "Pertx a cámara; los cuatro pasos en una lista a su lado",
-      "texto": [
-        "TODO"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "decidido",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "lista",
-      "params": {
-        "pasos": [
-          "Vender webs a negocios",
-          "20 negocios sin web",
-          "Enseñar y cobrar",
-          "Contarlo todo"
-        ],
-        "activo": 3
-      }
-    },
-    {
-      "t": [
-        28,
-        30.5
-      ],
-      "quien": "Pertx",
-      "voz": "Auro, apunta: día uno, cero euros.",
-      "visual": "Pertx mira a Auro",
-      "texto": [
-        "DÍA 1"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": null
-      },
-      "auro": "pensativo",
-      "sonido": null,
-      "plantilla": "pertx",
-      "params": {
-        "fondo": "habitacion",
-        "objetos": [
-          {
-            "tipo": "calendario",
-            "x": 262,
-            "y": 150,
-            "etiqueta": "DÍA 1",
-            "anim": "mano",
-            "en": 0.2
+            "nota": "día 1 de 30"
           }
         ]
       }
     },
     {
       "t": [
-        30.5,
-        33
+        3.6,
+        6.1
       ],
-      "quien": "Auro",
-      "voz": "Apuntado. Cero euros.",
-      "visual": "Auro con holograma: DÍA 1 · 0 €",
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Vender una app desde cero es lento.",
+      "visual": "LENTO",
       "texto": [
-        "0 €"
+        "LENTO"
       ],
       "grabar": null,
-      "pertx": null,
-      "auro": "senalando",
-      "sonido": "ding",
-      "plantilla": "auro",
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
       "params": {
-        "lineas": [
-          "DÍA 1",
-          "0 €"
-        ],
-        "fondo": "habitacion"
+        "objetos": [
+          {
+            "tipo": "portatil",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.5
+          }
+        ]
       }
     },
     {
       "t": [
-        33,
-        37
+        6.1,
+        12.5
       ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Hago webs a negocios sin web. Busco veinte en Google Maps y a tres les hago una gratis.",
+      "visual": "3 MUESTRAS",
+      "texto": [
+        "3 MUESTRAS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": "senalar"
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "web",
+            "etiqueta": "20 NEGOCIOS",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "mano-movil",
+            "anim": "pop",
+            "en": 0.35
+          },
+          {
+            "tipo": "check",
+            "etiqueta": "3 MUESTRAS",
+            "anim": "pop",
+            "en": 0.65
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.5,
+        14.7
+      ],
+      "parte": "cta",
       "quien": "Pertx",
       "voz": "Sígueme y comprueba si lo consigo.",
-      "visual": "Contador 0 € con un ? que parpadea; Pertx señala",
+      "visual": "¿LO CONSIGO?",
       "texto": [
         "¿LO CONSIGO?"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "normal",
-        "objeto": "senalar"
+        "ojos": "feliz",
+        "objeto": null
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "movil",
-      "params": {
-        "tipo": "perfil",
-        "objetos": [
-          {
-            "tipo": "moneda",
-            "x": 64,
-            "y": 110,
-            "anim": "mano",
-            "en": 0.2,
-            "gira": 90
-          }
-        ]
-      }
+      "plantilla": "pertx",
+      "params": {}
     }
   ],
-  "descripcion": "Episodio 1 del reto: de 0 € a mi primer euro con apps en 30 días. El plan en 4 pasos. Vuelve el jueves para ver si avanza.",
+  "descripcion": "0 € con apps. Plan de 30 días: webs para negocios que no tienen. 20 negocios de Google Maps, 3 webs de muestra gratis.",
   "hashtags": [
-    "#reto30dias",
+    "#ia",
+    "#webs",
     "#emprenderjoven",
-    "#negociodigital",
-    "#numerosreales",
     "#pertx"
   ],
   "cta": "Sígueme y comprueba si lo consigo",

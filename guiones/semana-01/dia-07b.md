@@ -1,6 +1,6 @@
 # Día 7b · domingo · Semana uno hecha
 
-**Serie:** PÍLDORA · Diario · **Formato:** Píldora · **Pilar:** Mentalidad · **Duración:** 13 s · **Estado:** ✅ Listo para producir
+**Serie:** PÍLDORA · Diario · **Formato:** Hook · Problema · Solución · CTA · **Pilar:** Diario · **Duración:** 11.2 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
 > Siete días publicando. Semana uno hecha.
@@ -10,16 +10,17 @@ Otros ganchos para probar:
 ## Guion
 | Tiempo | Voz | Qué se ve | Texto en pantalla | Qué grabas tú |
 |---|---|---|---|---|
-| 0–3.5 s | **Pertx:** Siete días publicando. Semana uno hecha. | Calendario con check · Pertx: ojos feliz | **SEMANA 1** | — |
-| 3.5–8.5 s | **Pertx:** Lo difícil no es empezar. Es no parar. | Frases grandes · Pertx: ojos decidido | **NO PARAR** | — |
-| 8.5–13 s | **Pertx:** Esta tarde, los números reales. Sin filtros. | Auro con holograma de números · Pertx: ojos decidido · Auro: senalando | **NÚMEROS** | — |
+| 0–2.2 s | **Pertx:** Siete días publicando. Semana uno hecha. | SEMANA 1 · Pertx: ojos sorprendido | **SEMANA 1** | — |
+| 2.2–5.1 s | **Pertx:** Lo difícil no es empezar. Es no parar. | NO PARAR · Pertx: ojos pensativo | **NO PARAR** | — |
+| 5.1–9 s | **Pertx:** Así que sigo: dos vídeos al día, pase lo que pase. | 2 AL DÍA · Pertx: ojos decidido | **2 AL DÍA** | — |
+| 9–11.2 s | **Pertx:** Esta tarde, mis números reales. Sígueme. | NÚMEROS · Pertx: ojos feliz | **NÚMEROS** | — |
 
 ## Para publicar
 **Descripción:**
 ```
-Primera semana de Pertx: dos vídeos al día, sin saltarme ninguno. Esta tarde, los números reales de la semana.
+Semana 1 hecha: 7 días publicando. Lo difícil no es empezar, es no parar. Esta tarde, los números reales.
 
-#emprenderjoven #constancia #pertx #reto
+#emprenderjoven #constancia #pertx
 ```
 **CTA:** Esta tarde, los números · **Etiqueta de IA:** sí, actívala
 

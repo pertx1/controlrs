@@ -2,27 +2,58 @@
   "dia": 7,
   "dia_semana": "domingo",
   "serie": "AURO ¿CUÁNTO?",
-  "formato": "F3",
-  "pilar": "Dinero",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Números",
   "titulo": "Semana 1: números reales",
-  "duracion": 35,
+  "duracion": 12.2,
   "ganchos": [
-    "Auro, ¿cuánto he ganado esta semana?",
-    "Semana uno de Pertx. Todos los números.",
-    "Esto es lo que he ganado en mi primera semana. Sin filtros."
+    "Semana uno. Mis números reales, sin filtros.",
+    "Esto he ganado en mi primera semana.",
+    "Números reales de la semana 1."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        3
+        2.6
       ],
+      "parte": "hook",
       "quien": "Pertx",
-      "voz": "Auro, ¿cuánto he ganado esta semana?",
-      "visual": "Pertx pensativo mira a Auro",
+      "voz": "Semana uno. Mis números reales, sin filtros.",
+      "visual": "NÚMEROS",
       "texto": [
-        "¿CUÁNTO?"
+        "NÚMEROS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "grafica",
+            "anim": "pop",
+            "en": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        2.6,
+        5.8
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Con apps: cero euros. Con webs: [EUROS SEMANA] euros.",
+      "visual": "[EUROS SEMANA] €",
+      "texto": [
+        "[EUROS SEMANA] €"
       ],
       "grabar": null,
       "pertx": {
@@ -30,139 +61,34 @@
         "objeto": null
       },
       "auro": null,
-      "sonido": "whoosh",
-      "plantilla": "pertx",
-      "params": {}
-    },
-    {
-      "t": [
-        3,
-        5
-      ],
-      "quien": "Auro",
-      "voz": "Calculando…",
-      "visual": "Auro con un ? en el holograma",
-      "texto": [
-        "…"
-      ],
-      "grabar": null,
-      "pertx": null,
-      "auro": "pensativo",
       "sonido": null,
-      "plantilla": "auro",
-      "params": {
-        "lineas": [
-          "CALCULANDO…"
-        ]
-      }
-    },
-    {
-      "t": [
-        5,
-        11
-      ],
-      "quien": "Auro",
-      "voz": "Con apps: cero euros. Con webs: [EUROS SEMANA] euros.",
-      "visual": "Holograma: APPS 0 € · WEBS [EUROS SEMANA] €",
-      "texto": [
-        "0 €",
-        "[EUROS SEMANA] €"
-      ],
-      "grabar": null,
-      "pertx": null,
-      "auro": "celebrando",
-      "sonido": "ding",
       "plantilla": "contadores",
       "params": {
         "items": [
           {
-            "etiqueta": "APPS CON IA",
+            "etiqueta": "CON APPS",
             "valor": "0 €",
-            "nota": "esta semana"
+            "nota": "semana 1"
           },
           {
-            "etiqueta": "WEBS",
+            "etiqueta": "CON WEBS",
             "valor": "[EUROS SEMANA] €",
-            "nota": "esta semana"
+            "nota": "semana 1"
           }
         ]
       }
     },
     {
       "t": [
-        11,
-        17
+        5.8,
+        8.7
       ],
-      "quien": "Auro",
-      "voz": "Seguidores nuevos: [SEGUIDORES]. Vídeo con más visitas: [MEJOR VÍDEO].",
-      "visual": "Holograma con seguidores y la portada del mejor vídeo",
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Seguidores nuevos: [SEGUIDORES]. Lo que he aprendido: [APRENDIZAJE].",
+      "visual": "[SEGUIDORES]",
       "texto": [
         "[SEGUIDORES]"
-      ],
-      "grabar": null,
-      "pertx": null,
-      "auro": "feliz",
-      "sonido": "ding",
-      "plantilla": "contadores",
-      "params": {
-        "items": [
-          {
-            "etiqueta": "SEGUIDORES NUEVOS",
-            "valor": "[SEGUIDORES]",
-            "nota": "TikTok + Instagram"
-          },
-          {
-            "etiqueta": "MEJOR VÍDEO",
-            "valor": "[MEJOR VÍDEO]",
-            "nota": "el que más visitas tuvo"
-          }
-        ]
-      }
-    },
-    {
-      "t": [
-        17,
-        22
-      ],
-      "quien": "Pertx",
-      "voz": "Negocios contactados: [NEGOCIOS]. Respuestas: [RESPUESTAS].",
-      "visual": "Mapa con chinchetas; las que han respondido en oro",
-      "texto": [
-        "[NEGOCIOS]"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "normal",
-        "objeto": "movil"
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "contadores",
-      "params": {
-        "items": [
-          {
-            "etiqueta": "NEGOCIOS CONTACTADOS",
-            "valor": "[NEGOCIOS]",
-            "nota": ""
-          },
-          {
-            "etiqueta": "RESPUESTAS",
-            "valor": "[RESPUESTAS]",
-            "nota": ""
-          }
-        ]
-      }
-    },
-    {
-      "t": [
-        22,
-        28
-      ],
-      "quien": "Pertx",
-      "voz": "Lo que he aprendido: [APRENDIZAJE].",
-      "visual": "Pertx a cámara",
-      "texto": [
-        "[APRENDIZAJE]"
       ],
       "grabar": null,
       "pertx": {
@@ -171,45 +97,26 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "texto",
+      "plantilla": "contadores",
       "params": {
-        "palabras": [
-          "LO QUE HE APRENDIDO:",
-          "[APRENDIZAJE]"
+        "items": [
+          {
+            "etiqueta": "SEGUIDORES",
+            "valor": "[SEGUIDORES]",
+            "nota": "nuevos"
+          }
         ]
       }
     },
     {
       "t": [
-        28,
-        31
+        8.7,
+        12.2
       ],
-      "quien": "Auro",
-      "voz": "Próximo informe en siete días.",
-      "visual": "Auro con calendario",
-      "texto": [
-        "7 DÍAS"
-      ],
-      "grabar": null,
-      "pertx": null,
-      "auro": "senalando",
-      "sonido": null,
-      "plantilla": "auro",
-      "params": {
-        "lineas": [
-          "PRÓXIMO INFORME",
-          "7 DÍAS"
-        ]
-      }
-    },
-    {
-      "t": [
-        31,
-        35
-      ],
+      "parte": "cta",
       "quien": "Pertx",
-      "voz": "¿Qué número quieres que te enseñe la semana que viene?",
-      "visual": "Los dos juntos",
+      "voz": "¿Qué número quieres ver la semana que viene?",
+      "visual": "¿QUÉ NÚMERO?",
       "texto": [
         "¿QUÉ NÚMERO?"
       ],
@@ -218,21 +125,19 @@
         "ojos": "feliz",
         "objeto": null
       },
-      "auro": "feliz",
+      "auro": null,
       "sonido": null,
       "plantilla": "pertx",
       "params": {}
     }
   ],
-  "descripcion": "Semana 1 de Pertx: todos los números, aunque sean pequeños. No es consejo financiero.",
+  "descripcion": "Semana 1 en números reales: euros con apps y con webs, seguidores y lo que he aprendido.",
   "hashtags": [
-    "#numerosreales",
     "#emprenderjoven",
-    "#reto30dias",
-    "#negociodigital",
+    "#numeros",
     "#pertx"
   ],
-  "cta": "¿Qué número quieres ver la semana que viene?",
+  "cta": "¿Qué número quieres ver?",
   "necesita_de_ti": [
     "Tus números de la semana: euros con webs, seguidores nuevos, vídeo con más visitas, negocios contactados y respuestas",
     "Lo que has aprendido esta semana (una frase)"
