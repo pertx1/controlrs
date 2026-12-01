@@ -488,41 +488,52 @@ def _paso_banda(x, bajo, alto):
     return np.fft.irfft(f, len(x))
 
 
+def _toc(f, dur=0.07, vol=0.30, caida=0.045):
+    """«Toc» suave de interfaz (como en las referencias): tono corto que baja un poco + un clic mínimo."""
+    m = int(dur * SR); tt = np.arange(m) / SR
+    fr = f * (1 + 0.35 * np.exp(-tt * 90))
+    tono = np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-tt / (caida / 3))
+    clic = _paso_banda(_ruido(m, 3), 1500, 6000) * np.exp(-tt / 0.002)
+    return vol * (tono + 0.15 * clic / (np.max(np.abs(clic)) or 1)) * _env(m, 0.0006, dur * 0.9)
+
+
+def _sub(f=64, dur=0.55, vol=0.75, caida=0.25, desde=110):
+    """Golpe sub-grave: seno que cae de `desde` a `f` Hz y se apaga en ~`caida` s (el «boom» de las referencias)."""
+    m = int(dur * SR); tt = np.arange(m) / SR
+    fr = f + (desde - f) * np.exp(-tt * 45)
+    x = np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(fr) / SR)) * np.exp(-tt / (caida / 2.3))
+    return vol * x * np.minimum(1, tt / 0.004)
+
+
 def efecto(tipo):
-    """Efectos de sonido sintetizados (sin música): whoosh, impacto, pop, clic, tic, ding, error, sube."""
-    if tipo == "ding":
-        m = int(0.7 * SR); tt = np.arange(m) / SR
-        return 0.20 * (np.sin(2 * np.pi * 1567.98 * tt) + 0.45 * np.sin(2 * np.pi * 3135.96 * tt) + 0.2 * np.sin(2 * np.pi * 2349.3 * tt)) * _env(m, 0.002, 0.22)
-    if tipo == "pop":
-        m = int(0.09 * SR); tt = np.arange(m) / SR
-        f = 1200 * np.exp(-tt * 35) + 320
-        return 0.32 * np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(m, 0.0008, 0.03)
-    if tipo == "clic":
-        m = int(0.04 * SR); tt = np.arange(m) / SR
-        return 0.22 * (np.sin(2 * np.pi * 2600 * tt) * _env(m, 0.0004, 0.006) + 0.5 * _ruido(m, 3) * _env(m, 0.0002, 0.003))
-    if tipo == "tic":
-        m = int(0.025 * SR); tt = np.arange(m) / SR
-        return 0.12 * np.sin(2 * np.pi * 4200 * tt) * _env(m, 0.0003, 0.004)
-    if tipo == "error":
-        m = int(0.32 * SR); tt = np.arange(m) / SR
-        tono = np.where(tt < 0.14, 330, 220)
-        return 0.16 * np.tanh(3 * np.sin(2 * np.pi * np.cumsum(tono) / SR)) * _env(m, 0.002, 0.12)
+    """Efectos copiados de los vídeos de referencia (medidos en su audio): pocos, graves y suaves.
+    - boom: sub-grave ~64 Hz, cae en ~0,25 s (cuando aparece algo grande)
+    - impacto: golpe seco ~145 Hz + sub (pantalla violeta, insignias)
+    - pop / clic / tic: «toc» suave ~780 Hz (tarjetas, objetos, palabras grandes), más flojo en tic
+    - burbuja: «bloop» que sube (el punto que salta, el check)
+    - whoosh: en las referencias los cortes van sin whoosh → silencio
+    """
+    if tipo == "whoosh":
+        return np.zeros(int(0.05 * SR))
+    if tipo in ("boom", "error"):
+        return _sub(64, 0.6, 0.8 if tipo == "boom" else 0.7, 0.26)
     if tipo == "impacto":
-        m = int(0.6 * SR); tt = np.arange(m) / SR
-        golpe = np.sin(2 * np.pi * np.cumsum(45 + 90 * np.exp(-tt * 18)) / SR) * _env(m, 0.001, 0.22)
-        aire = _paso_banda(_ruido(m, 11), 200, 3000) * _env(m, 0.001, 0.06)
-        return 0.55 * golpe + 0.25 * aire / (np.max(np.abs(aire)) or 1)
+        return _sub(145, 0.5, 0.55, 0.23, desde=230) + _sub(64, 0.5, 0.35, 0.2)
+    if tipo == "pop":
+        return _toc(780)
+    if tipo == "clic":
+        return _toc(950, 0.05, 0.20, 0.03)
+    if tipo == "tic":
+        return _toc(1650, 0.03, 0.07, 0.015)
+    if tipo in ("burbuja", "ding"):
+        m = int(0.09 * SR); tt = np.arange(m) / SR
+        fr = 520 + 900 * (1 - np.exp(-tt * 60))
+        return (0.30 if tipo == "burbuja" else 0.34) * np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-tt / 0.03) * np.minimum(1, tt / 0.002)
     if tipo == "sube":
-        m = int(0.5 * SR); env = np.linspace(0, 1, m) ** 2 * np.minimum(1, (m - np.arange(m)) / (0.03 * SR))
-        x = _paso_banda(_ruido(m, 5), 800, 7000)
-        return 0.25 * x / (np.max(np.abs(x)) or 1) * env
-    # whoosh: ruido que barre de grave a agudo y se va
-    m = int(0.42 * SR)
-    x = _ruido(m, 7)
-    trozos = np.array_split(x, 12)
-    salida = np.concatenate([_paso_banda(tr, 300 + 400 * k, 1200 + 700 * k) for k, tr in enumerate(trozos)])
-    env = np.sin(np.linspace(0, np.pi, m)) ** 3
-    return 0.42 * salida / (np.max(np.abs(salida)) or 1) * env
+        m = int(0.45 * SR); env = np.linspace(0, 1, m) ** 2.5 * np.minimum(1, (m - np.arange(m)) / (0.02 * SR))
+        x = _paso_banda(_ruido(m, 5), 300, 2500)
+        return 0.16 * x / (np.max(np.abs(x)) or 1) * env
+    return _toc(780)
 
 
 # Filtro de voz de Auro: un poco más aguda, metálica y con eco corto (todo local y gratis).

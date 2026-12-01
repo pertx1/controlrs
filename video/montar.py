@@ -126,9 +126,10 @@ def p_contadores(v, s, e, es, p):
         v.add(t0, e, svg, a="left", din=0.3)
         v.sfx.append((t0, "pop"))
         if cuenta:
-            v.sfx += [(t0 + 0.05 * i, "tic") for i in range(14)]
+            v.sfx += [(t0 + 0.07 * i, "tic") for i in range(10)]
         paradas.append((t0 + 0.35, 14, y + 33))   # en el borde izquierdo, sin tapar el número
     if paradas:
+        v.sfx += [(t, "burbuja") for t, _, _ in paradas]   # el punto que salta suena «bloop», como en la referencia
         v.add(paradas[0][0] - 0.1, e, punto_ruta([(paradas[0][0] - 0.1, 14, 40)] + paradas), a="fade", din=0.1)
 
 
@@ -276,6 +277,7 @@ def decorar_escena(v, s, e, es, plant, prm):
         if n_obj == 0 and not m:
             v.add(s, e, rejilla_puntos(123, 130, 7, 5, s, e), a="fade", din=0.15)   # centrada
     if plant == "contadores" and len(prm.get("items", [])) <= 2:
+        v.sfx.append((s + 0.4, "boom"))
         v.add(s + 0.4, e, grafica_que_sube(105, 284, 150, 80, s + 0.8, s + 2.0), a="pop", din=0.3)   # centrada
 
 
@@ -375,7 +377,8 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         v.fondo(s, e, prm.get("fondo"))
         v.cortes.append(s)
         decorar_escena(v, s, e, es, plant, prm)
-        v.sfx.append((max(0, s - 0.08), "impacto" if plant == "texto" else "whoosh"))
+        # como en la referencia: golpe seco en la pantalla violeta, «boom» sub-grave al arrancar el gancho y cortes sin whoosh
+        v.sfx.append((max(0, s - 0.08), "impacto" if plant == "texto" else "boom" if (es.get("parte") == "hook" or s == 0) else "whoosh"))
         v._espejo = plant == "pertx"
         v._pista = {o.get("tipo") for o in prm.get("objetos", [])} | ({prm["lluvia"].get("tipo")} if prm.get("lluvia") else set())
         v._mano = (191, 324)
