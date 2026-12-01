@@ -396,71 +396,75 @@ def _env(n, a=0.005, r=0.2):
 
 
 def musica(dur):
-    """Música motivadora de negocios, sintetizada: 118 BPM, Do mayor (C–G–Am–F), piano + arpegio + bajo + batería."""
+    """Música épica y chulona, sintetizada: trap a 140 BPM (medio tiempo) en Re menor (Dm–B♭–F–C),
+    808 con caída, charles con redobles, cuerdas épicas, metales en cada compás y un «boom» cada 4."""
     n = int(dur * SR)
     out = np.zeros(n)
-    bpm = 118
+    bpm = 140
     beat = 60 / bpm
-    t_all = np.arange(n) / SR
-    acordes = [[261.63, 329.63, 392.00], [246.94, 293.66, 392.00], [220.00, 261.63, 329.63], [220.00, 261.63, 349.23]]
-    bajos = [65.41, 49.00, 55.00, 43.65]
-    compas = beat * 4
-    rng = np.random.default_rng(3)
+    compas = 4 * beat
+    rng = np.random.default_rng(9)
+    acordes = [[146.83, 174.61, 220.00], [116.54, 146.83, 174.61], [174.61, 220.00, 261.63], [130.81, 164.81, 196.00]]
+    raices = [36.71, 29.14, 43.65, 32.70]   # 808: D1, B♭0, F1, C1
 
-    def nota(f, m, dec, brillo=0.35):
+    def sierra(f, m, det=0.0):
         tt = np.arange(m) / SR
-        onda = np.sin(2 * np.pi * f * tt) + brillo * np.sin(2 * np.pi * 2 * f * tt) + 0.15 * np.sin(2 * np.pi * 3 * f * tt)
-        return onda * np.minimum(1, tt / 0.004) * np.exp(-tt / dec)
+        x = np.zeros(m)
+        for k in range(1, 9):   # sierra suave (8 armónicos)
+            x += np.sin(2 * np.pi * f * (1 + det) * k * tt) / k
+        return x
 
-    for i in range(int(dur / compas) + 1):
-        t0 = i * compas
-        a, b = acordes[i % 4], bajos[i % 4]
+    for c in range(int(dur / compas) + 1):
+        t0 = c * compas
         i0 = int(t0 * SR)
         if i0 >= n:
             break
-        # acorde de piano en 1 y en el «y» del 3
-        for off in (0, 2.5):
+        a, r = acordes[c % 4], raices[c % 4]
+        m = min(n - i0, int(compas * SR))
+        tt = np.arange(m) / SR
+        # cuerdas épicas (dos capas desafinadas, entran y salen suaves)
+        env = np.minimum(1, tt / 0.25) * np.minimum(1, (compas - tt) / 0.2)
+        cuerdas = sum(sierra(f, m, -0.003) + sierra(f, m, 0.003) + 0.5 * sierra(f * 2, m) for f in a)
+        out[i0:i0 + m] += 0.010 * cuerdas * env
+        # metales: golpe en el 1 de cada compás
+        mb = min(n - i0, int(0.45 * SR))
+        tb = np.arange(mb) / SR
+        out[i0:i0 + mb] += 0.022 * sum(sierra(f * 2, mb) for f in a) * np.minimum(1, tb / 0.01) * np.exp(-tb / 0.16)
+        # 808 con pequeña caída de tono, en el 1 y en el «y» del 2
+        for off in (0, 1.5):
             j0 = int((t0 + off * beat) * SR)
-            m = min(n - j0, int(1.6 * SR))
-            if m > 0:
-                out[j0:j0 + m] += 0.05 * sum(nota(f, m, 0.55) for f in a)
-        # arpegio en corcheas, una octava arriba
-        for k in range(8):
-            j0 = int((t0 + k * beat / 2) * SR)
-            m = min(n - j0, int(0.28 * SR))
-            if m > 0:
-                f = a[[0, 1, 2, 1, 0, 2, 1, 2][k]] * 2
-                out[j0:j0 + m] += 0.035 * nota(f, m, 0.09, 0.2)
-        # bajo con pulso en negras
-        for k in range(4):
-            j0 = int((t0 + k * beat) * SR)
-            m = min(n - j0, int(beat * 0.9 * SR))
-            if m > 0:
-                out[j0:j0 + m] += 0.12 * nota(b, m, 0.25, 0.5)
-    # batería: bombo en todas las negras, palmada en 2 y 4, charles en corcheas
+            m8 = min(n - j0, int(beat * 1.4 * SR))
+            if m8 <= 0:
+                continue
+            t8 = np.arange(m8) / SR
+            f = r * 2 * (1 + 0.5 * np.exp(-t8 * 30))
+            out[j0:j0 + m8] += 0.34 * np.tanh(2.2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.minimum(1, t8 / 0.003) * np.exp(-t8 / 0.55)
+        # «boom» épico cada 4 compases
+        if c % 4 == 0:
+            mm = min(n - i0, int(1.4 * SR))
+            tm = np.arange(mm) / SR
+            out[i0:i0 + mm] += 0.45 * np.sin(2 * np.pi * np.cumsum(32 + 60 * np.exp(-tm * 9)) / SR) * np.exp(-tm / 0.5)
+    # batería trap: bombo en 1 y «y» del 2, palmada+caja en el 3, charles en semicorcheas con redobles
     for k in range(int(dur / beat) + 1):
         t0 = k * beat
         i0 = int(t0 * SR)
         if i0 >= n:
             break
-        m = min(n - i0, int(0.3 * SR))
-        tt = np.arange(m) / SR
-        out[i0:i0 + m] += 0.5 * np.sin(2 * np.pi * np.cumsum(48 + 95 * np.exp(-tt * 32)) / SR) * np.exp(-tt * 11)
-        if k % 2 == 1:
-            m2 = min(n - i0, int(0.18 * SR))
-            out[i0:i0 + m2] += 0.13 * rng.standard_normal(m2) * _env(m2, 0.001, 0.05)
-        for h in (0, 0.5):
-            j0 = int((t0 + h * beat) * SR)
-            m3 = min(n - j0, int(0.04 * SR))
-            if m3 > 0:
-                out[j0:j0 + m3] += (0.035 if h else 0.02) * rng.standard_normal(m3) * _env(m3, 0.0005, 0.012)
-    # «sidechain»: baja un poco con cada bombo para que respire
-    fase = (t_all % beat) / beat
-    out *= 0.72 + 0.28 * np.minimum(1, fase / 0.35)
-    fade = int(0.6 * SR)
+        pos = k % 4
+        if pos == 2:
+            mc = min(n - i0, int(0.25 * SR))
+            tc = np.arange(mc) / SR
+            out[i0:i0 + mc] += 0.22 * rng.standard_normal(mc) * np.exp(-tc / 0.07) + 0.12 * np.sin(2 * np.pi * 190 * tc) * np.exp(-tc / 0.05)
+        sub = 6 if (k % 8 == 7) else 4     # redoble cada 2 compases
+        for h in range(sub):
+            j0 = int((t0 + h * beat / sub) * SR)
+            mh = min(n - j0, int(0.035 * SR))
+            if mh > 0:
+                out[j0:j0 + mh] += (0.03 if h % 2 == 0 else 0.018) * rng.standard_normal(mh) * _env(mh, 0.0004, 0.01)
+    fade = int(0.5 * SR)
     out[:fade] *= np.linspace(0, 1, fade)
     out[-fade:] *= np.linspace(1, 0, fade)
-    return out
+    return np.tanh(out * 1.2)
 
 
 def _ruido(m, semilla=7):
@@ -588,7 +592,7 @@ const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x
 const cam=document.getElementById('cam');
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 window.setT=function(t){
-  if(cam&&CORTES.length){
+  if(false&&cam&&CORTES.length){   // cámara quieta: los gráficos no se mueven
     let k=0;for(let i=0;i<CORTES.length;i++){if(CORTES[i]<=t)k=i;}
     const dt=Math.max(0,t-CORTES[k]);
     let g=0;for(const b of GOLPES){if(b<=t&&t-b<0.5)g=Math.max(g,0.03*Math.exp(-(t-b)*11));}

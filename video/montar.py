@@ -270,26 +270,26 @@ def decorar_escena(v, s, e, es, plant, prm):
     m = re.match(r"^\s*(?:error|paso|regla|consejo|truco|clave)?\s*(uno|dos|tres|cuatro|cinco|primero|segundo|tercero)\b", voz)
     if plant == "pertx":
         if m:
-            v.fijo(s + 0.05, e, insignia_numero(48, 118, ORDINALES[m.group(1)], s + 0.05), a="pop", din=0.3)
+            v.fijo(s + 0.05, e, insignia_numero(180, 112, ORDINALES[m.group(1)], s + 0.05), a="pop", din=0.3)
             v.sfx.append((s + 0.05, "impacto"))
         n_obj = len(prm.get("objetos", []))
-        if n_obj <= 1:
-            v.add(s, e, rejilla_puntos(28, 372, 7, 5, s, e), a="fade", din=0.15)
-    if plant == "contadores":
-        v.add(s + 0.4, e, grafica_que_sube(14, 440, 150, 86, s + 0.8, s + 2.0), a="up", din=0.3)
+        if n_obj == 0 and not m:
+            v.add(s, e, rejilla_puntos(123, 130, 7, 5, s, e), a="fade", din=0.15)   # centrada
+    if plant == "contadores" and len(prm.get("items", [])) <= 2:
+        v.add(s + 0.4, e, grafica_que_sube(105, 284, 150, 80, s + 0.8, s + 2.0), a="pop", din=0.3)   # centrada
 
 
 def poner_objetos(v, s, e, p):
     """params.objetos: [{"tipo","x","y","etiqueta","k","anim": pop|mano|izquierda|derecha|arriba|abajo,"en": 0.3,"gira","flota"}]
     params.lluvia: {"tipo": "moneda", "n": 8} → caen desde arriba."""
     objs = p.get("objetos", [])
-    huecos = {1: [(105, 200)], 2: [(62, 205), (160, 205)], 3: [(55, 150), (150, 150), (102, 250)]}
+    huecos = {1: [(180, 198)], 2: [(122, 200), (238, 200)], 3: [(92, 198), (180, 198), (268, 198)]}
     for idx, o in enumerate(objs):
         x, y = o.get("x", 180), o.get("y", 200)
         if getattr(v, "_espejo", False):
             # Pertx está a la derecha: los objetos se ordenan a la izquierda, en fila y sin pisarse
             x, y = huecos.get(len(objs), huecos[3])[min(idx, 2)]
-            o = dict(o, k=min(o.get("k", 1.0), 0.95 if len(objs) == 1 else 0.8))
+            o = dict(o, k=min(o.get("k", 1.0), 0.95 if len(objs) == 1 else 0.8 if len(objs) == 2 else 0.7), flota=False)
         t0 = s + (e - s) * o.get("en", 0.15)
         anim = o.get("anim", "pop")
         dx, dy = {"izquierda": (-260, 0), "derecha": (260, 0), "arriba": (0, -320), "abajo": (0, 300)}.get(anim, (0, 0))
