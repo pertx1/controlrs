@@ -7,7 +7,7 @@
 3. Tapa TODA la cabeza (pelo + cara) con un mosaico de bloques grandes (6 de ancho).
 
   pip install "opencv-python-headless<5"
-  python3 personaje/higgsfield/pixelar.py                 # img/*.jpg → ok/*.jpg
+  python3 personaje/higgsfield/pixelar.py                 # img/*.jpg → ok/*.jpg (con fondo) y ok/*.webp (fondo transparente, para los vídeos) + ok/cabezas.json
   python3 personaje/higgsfield/pixelar.py --no 18-espaldas.jpg   # no pixelar esa (de espaldas)
   python3 personaje/higgsfield/pixelar.py --caja 03-senala-arriba.jpg 300,170,80,95   # cabeza a mano (x,y,w,h)
 También guarda ok/revision.png con todas las cabezas para comprobarlas de un vistazo.
@@ -83,6 +83,19 @@ def pixelar(img, x, y, w, h):
     return (x0, y0, x1 - x0, y1 - y0)
 
 
+def recortar_fondo(img):
+    """Fondo de estudio → transparente: lo claro y sin color conectado con los bordes. Bordes suavizados."""
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    claro = ((hsv[:, :, 2] > 200) & (hsv[:, :, 1] < 40)).astype(np.uint8)
+    n, etiquetas = cv2.connectedComponents(claro)
+    bordes = set(np.unique(np.concatenate([etiquetas[0], etiquetas[-1], etiquetas[:, 0], etiquetas[:, -1]]))) - {0}
+    fondo = np.isin(etiquetas, list(bordes)).astype(np.uint8)
+    fondo = cv2.morphologyEx(fondo, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    alfa = (1 - fondo).astype(np.float32)
+    alfa = cv2.GaussianBlur(cv2.erode(alfa, np.ones((2, 2), np.uint8)), (5, 5), 0)
+    return np.dstack([img, (alfa * 255).astype(np.uint8)])
+
+
 def main():
     SALIDA.mkdir(exist_ok=True)
     manual, saltar = {}, set()
@@ -93,7 +106,7 @@ def main():
             manual[args.pop(0)] = tuple(int(v) for v in args.pop(0).split(","))
         elif a == "--no":
             saltar.add(args.pop(0))
-    miniaturas = []
+    miniaturas, cabezas = [], {}
     for f in sorted(ENTRADA.glob("*.jpg")):
         img = cv2.imread(str(f))
         if f.name in saltar:
@@ -107,12 +120,16 @@ def main():
                 caja, como = cabeza_por_pelo(img), "por el pelo"
         if caja:
             caja = pixelar(img, *caja)
+            cabezas[f.stem] = [round(v / img.shape[0], 4) if i % 2 else round(v / img.shape[1], 4) for i, v in enumerate(caja)]
             x, y, w, h = caja
             m = 40
             recorte = img[max(0, y - m):y + h + m, max(0, x - m):x + w + m]
             miniaturas.append(cv2.resize(recorte, (120, 150)))
         cv2.imwrite(str(SALIDA / (f.stem + ".jpg")), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        cv2.imwrite(str(SALIDA / (f.stem + ".webp")), recortar_fondo(img), [cv2.IMWRITE_WEBP_QUALITY, 90])
         print(f"{f.name}: cabeza pixelada ({como})" if caja else f"{f.name}: ⚠️ sin pixelar ({como})")
+    import json
+    (SALIDA / "cabezas.json").write_text(json.dumps(cabezas, indent=1), encoding="utf-8")
     if miniaturas:
         filas = [np.hstack(miniaturas[i:i + 10] + [np.full((150, 120, 3), 255, np.uint8)] * (10 - len(miniaturas[i:i + 10])))
                  for i in range(0, len(miniaturas), 10)]

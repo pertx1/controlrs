@@ -327,6 +327,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
         plant = es.get("plantilla", "pertx")
         prm = es.get("params", {})
         v.fondo(s, e, prm.get("fondo"))
+        v._pista = {o.get("tipo") for o in prm.get("objetos", [])} | ({prm["lluvia"].get("tipo")} if prm.get("lluvia") else set())
         v._mano = (191, 324)
         PLANTILLAS[plant](v, s, e, es, prm)
         poner_objetos(v, s, e, prm)
@@ -336,7 +337,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
                 prop = pe.get("objeto") if pe.get("objeto") in ("movil", "portatil") else None
                 v.pertx(s, e, 24, 430, .42, ojos=pe.get("ojos", "normal"), prop=prop, blink_off=s % 2,
                         mov="habla" if es.get("quien", "Pertx") == "Pertx" else "idle")
-            if es.get("auro"):
+            if es.get("auro") and plant != "texto":
                 v.auro(s, e, 318, 64, .3, es["auro"])
         elif plant in ("partida", "movil") and es.get("auro"):
             v.auro(s, e, 318, 64, .3, es["auro"])
@@ -344,7 +345,7 @@ def montar(sem: int, dia, con_voz=False, solo_html=False):
             v.add(s, e, pastilla(" · ".join(es["texto"])), a="down", din=0.2)
         # subtítulos: reparto proporcional a las letras de cada trozo
         trozos = trozos_subtitulo(es["voz"]) if plant != "texto" else []
-        v.sub_y = 262 if plant == "pertx" else 412
+        v.sub_y = 262 if plant == "pertx" else 400
         total = sum(len(a) + len(b) + 4 for a, b in trozos) or 1
         t, util = s + 0.05, (e - s) - 0.15
         for peque, clave in trozos:

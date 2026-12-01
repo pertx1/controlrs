@@ -58,18 +58,35 @@ class Video:
             f'style="opacity:0;transform-box:fill-box;transform-origin:center">{svg}</g>')
 
     def pertx(self, s, e, x, y, k, prop=None, ojos="normal", gris=False, a="fade", blink_off=0.0, mov="idle", din=0.25):
-        """mov: idle (respira), habla (mueve la cabeza), camina (entra andando), salta."""
+        """Pertx en foto (personaje/higgsfield/ok/*.jpg, cabeza pixelada). Elige la pose según la escena:
+        prop (senalar, celebrar, movil, portatil), ojos (pensativo, sorprendido, decidido, feliz), mov y los
+        objetos de la escena (self._pista). Si no hay fotos, usa el Pertx dibujado."""
+        grande = k >= 0.6
+        foto = elegir_foto(prop, ojos, mov, getattr(self, "_pista", set()), sentado=grande, semilla=int(s * 10))
+        centro = x + 150 * k
+        if foto:
+            uri, cab = foto
+            filtro = ' filter="url(#gris)" opacity=".45"' if gris else ""
+            hx, hy, hw, hh = cab or (0.4, 0.25, 0.2, 0.15)
+            if grande:
+                w, h, cabeza_y = 360, 640, 300
+                centro = 120 if centro < 150 else 240 if centro > 210 else 180
+            else:
+                if centro < 120 and not gris:
+                    centro = 180
+                w, h, cabeza_y = 252, 448, 432
+            fx, fy = centro - (hx + hw / 2) * w, cabeza_y - hy * h
+            img = f'<image href="{uri}" x="{fx:.1f}" y="{fy:.1f}" width="{w}" height="{h}"{filtro}/>'
+            self.add(s, e, img, a=a, din=din, extra=f' data-mov="{mov}"')
+            return
         cuerpo = _pertx2.cuerpo("v", prop, ojos)
         filtro = ' filter="url(#gris)" opacity=".5"' if gris else ""
-        # Pertx v2 va sentado en su sillón y sale por abajo de la pantalla (como en las referencias):
-        # convertimos las posiciones antiguas (de pie) a las nuevas.
-        centro = x + 150 * k
-        if k < 0.6:                      # pequeño → abajo, más grande y recortado por el borde
+        if k < 0.6:
             if centro < 120 and not gris:
                 centro = 180
             k = 0.72
             x, y = centro - 150 * k, 452
-        else:                            # grande → ocupa la mitad de abajo
+        else:
             k = 1.0
             x, y = centro - 150 * k + (-25 if centro < 150 else 25 if centro > 210 else 0), 300
         self.add(s, e, f'<g transform="translate({x} {y}) scale({k})"{filtro}>{cuerpo}</g>', a=a, din=din, extra=f' data-mov="{mov}"')
@@ -156,6 +173,48 @@ class Video:
 def _tam(palabra):
     n = len(palabra)
     return 40 if n <= 8 else 34 if n <= 11 else 28 if n <= 14 else 23
+
+
+# ---------- fotos de Pertx (Kreo, cabeza pixelada) ----------
+
+FOTOS = RAIZ / "personaje" / "higgsfield" / "ok"
+_CACHE_FOTOS: dict[str, str] = {}
+
+POSES = {   # (sentado en el sillón, de pie)
+    "senalar": ("03-senala-arriba", "26-pie-senala-arriba"), "celebrar": ("13-celebra", "33-pie-celebra"),
+    "movil": ("07-movil", "29-pie-movil"), "portatil": ("08-portatil", "39-suelo-portatil"),
+    "camiseta": ("09-camiseta", "30-pie-camiseta"), "caja": ("10-caja", "31-pie-caja"), "bolsa": ("10-caja", "31-pie-caja"),
+    "moneda": ("21-monedas", "36-pie-monedas"), "monedas": ("21-monedas", "36-pie-monedas"), "euro": ("21-monedas", "36-pie-monedas"),
+    "libro": ("19-libreta", "19-libreta"), "papel": ("19-libreta", "19-libreta"), "error": ("22-facepalm", "32-pie-hombros"),
+    "camina": ("17-andando", "17-andando"), "salta": ("13-celebra", "33-pie-celebra"),
+    "pensativo": ("14-piensa", "34-pie-piensa"), "sorprendido": ("12-hombros", "32-pie-hombros"),
+    "decidido": ("15-brazos-cruzados", "28-pie-brazos-cruzados"), "feliz": ("23-saluda", "37-pie-saluda"),
+}
+POR_DEFECTO = (["02-explica", "05-inclinado", "04-senala-lado", "01-base"], ["25-pie-explica", "41-pared", "27-pie-senala-lado", "42-mesa"])
+
+
+def _foto_uri(nombre):
+    """(data URI del .webp con fondo transparente, caja de la cabeza en fracciones) o None."""
+    if nombre not in _CACHE_FOTOS:
+        ruta = FOTOS / f"{nombre}.webp"
+        if not ruta.exists():
+            return None
+        import base64
+        cabezas = json.loads((FOTOS / "cabezas.json").read_text(encoding="utf-8")) if (FOTOS / "cabezas.json").exists() else {}
+        _CACHE_FOTOS[nombre] = ("data:image/webp;base64," + base64.b64encode(ruta.read_bytes()).decode(), cabezas.get(nombre))
+    return _CACHE_FOTOS[nombre]
+
+
+def elegir_foto(prop, ojos, mov, pista, sentado=True, semilla=0):
+    """Devuelve la foto (data URI) que mejor encaja, o None si no hay fotos."""
+    if not FOTOS.exists():
+        return None
+    col = 0 if sentado else 1
+    for clave in [prop, *sorted(pista), mov if mov in ("camina", "salta") else None, ojos]:
+        if clave in POSES:
+            return _foto_uri(POSES[clave][col])
+    lista = POR_DEFECTO[col]
+    return _foto_uri(lista[semilla % len(lista)])
 
 
 # ---------- piezas de dibujo reutilizables ----------
