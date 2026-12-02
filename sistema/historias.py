@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Crea una historia (1080x1920) por día para Instagram/TikTok: "NUEVO VÍDEO" + título + Pertx y Auro.
+"""Historia (1080x1920) de cada vídeo principal, con el estilo nuevo de Pertx (fondo claro, violeta, foto con la cara pixelada).
 
-  npm run historias -- 1        # semana 1 → video/salida/semana-01/historia-dia-NN.png
+  python3 sistema/historias.py 1   → video/salida/semana-01/historia-dia-NN.png
 
-La parte de abajo se deja libre para el sticker (enlace al vídeo o encuesta) que se pone desde la app.
-La pregunta de la encuesta de cada día sale en el panel y en `encuesta` del guion (si existe).
+Arriba «nuevo vídeo» + título; abajo queda libre para el sticker (enlace al vídeo o encuesta) que se pone desde la app.
 """
 from __future__ import annotations
 
@@ -12,64 +11,47 @@ import json
 import pathlib
 import subprocess
 import sys
-import textwrap
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "personaje"))
 sys.path.insert(0, str(RAIZ / "video"))
-import auro  # noqa: E402
-import pertx_cuerpo as px  # noqa: E402
-from motor import fondo_escena  # noqa: E402
-
-FONDOS = ["habitacion", "escenario", "calle"]
+from portadas import OK, PORTADAS  # noqa: E402  (mismo título y la misma pose que la portada)
 
 
-def svg_historia(g: dict, n: int) -> str:
-    gdefs, bg = px.fondo("h", 360, 640)
-    lineas = textwrap.wrap(g["titulo"].upper(), 16)[:4]
-    tam = 34 if len(lineas) <= 2 else 28
-    titulo = "".join(
-        f'<text x="180" y="{150 + k * (tam + 8)}" font-family="Inter, Arial Black, sans-serif" font-size="{tam}" font-weight="900" '
-        f'fill="{"#D4AF37" if k == len(lineas) - 1 else "#F3EEE3"}" text-anchor="middle" stroke="#080706" stroke-width="5" paint-order="stroke">{l}</text>'
-        for k, l in enumerate(lineas))
-    y_px = 150 + len(lineas) * (tam + 8) + 10
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
-  <defs>{px.defs("h")}{gdefs}</defs>{bg}
-  {fondo_escena(FONDOS[n % len(FONDOS)])}
-  <rect x="0" y="0" width="360" height="640" fill="#080706" opacity=".35"/>
-  <text x="20" y="40" font-family="Georgia, serif" font-weight="700" font-size="14" fill="#D4AF37" letter-spacing="1.5">PX</text>
-  <rect x="110" y="72" width="140" height="26" rx="13" fill="#D4AF37"/>
-  <text x="180" y="90" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="900" fill="#13100C" text-anchor="middle" letter-spacing="1.5">NUEVO VÍDEO</text>
-  {titulo}
-  <g transform="translate(60 {y_px}) scale(.62)">{px.cuerpo("h", None, "decidido")}</g>
-  <g transform="translate({262 - 300 * .38} {y_px + 70 - 244 * .38}) scale(.38)">{auro.auro("h", "feliz")}</g>
-  <text x="180" y="{y_px + 268}" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800" fill="#F3EEE3" text-anchor="middle">Toca el enlace para verlo ↓</text>
-</svg>"""
-
-
-RENDER = r"""
-const {chromium}=require('playwright');const fs=require('fs');
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:3});
-for(const [svg,png] of JSON.parse(fs.readFileSync(0,'utf8'))){await p.setContent('<body style="margin:0">'+fs.readFileSync(svg,'utf8')+'</body>');
-await p.evaluate(()=>document.fonts.ready);await p.locator('svg').first().screenshot({path:png});}
-await b.close();})();
-"""
+def html(titulo: str, acento: str, foto: str) -> str:
+    return f"""<html><body style="margin:0;width:1080px;height:1920px;background:#F7F6FA;font-family:Inter,Arial,sans-serif;position:relative;overflow:hidden">
+<div style="position:absolute;left:50%;transform:translateX(-50%);top:620px;width:760px;height:760px;border-radius:50%;background:#EBE5FF"></div>
+<img src="file://{OK / (foto + '.webp')}" style="position:absolute;left:50%;transform:translateX(-50%);top:560px;height:900px">
+<div style="position:absolute;left:0;right:0;top:170px;text-align:center;padding:0 90px">
+  <span style="background:#30009C;color:#fff;border-radius:999px;padding:12px 30px;font-weight:800;font-size:34px">nuevo vídeo</span>
+  <h1 style="font-size:104px;line-height:1;letter-spacing:-4px;margin:40px 0 0;color:#111014;font-weight:800">{titulo}
+  <i style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#30009C">{acento.replace(" ", "&nbsp;")}</i></h1>
+</div>
+<div style="position:absolute;left:0;right:0;top:1500px;text-align:center;font-size:36px;font-weight:700;color:#5E5A6B">toca el enlace para verlo ↓</div>
+<div style="position:absolute;left:0;right:0;bottom:90px;text-align:center;font-size:30px;font-weight:800;color:#30009C">@pertx.lab</div>
+</body></html>"""
 
 
 def main(sem: int):
     carpeta = RAIZ / "video" / "salida" / f"semana-{sem:02d}"
     carpeta.mkdir(parents=True, exist_ok=True)
-    trabajos = []
+    js = ["const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});"]
+    hechas = 0
     for ruta in sorted((RAIZ / "guiones" / f"semana-{sem:02d}").glob("dia-*.json")):
         g = json.loads(ruta.read_text(encoding="utf-8"))
-        n = g["dia"]
-        svg = carpeta / f".historia-dia-{n:02d}.svg"
-        svg.write_text(svg_historia(g, n), encoding="utf-8")
-        trabajos.append([str(svg), str(carpeta / f"historia-dia-{n:02d}.png")])
-    subprocess.run(["node", "-e", RENDER], input=json.dumps(trabajos), text=True, check=True, cwd=RAIZ)
-    for s, _ in trabajos:
-        pathlib.Path(s).unlink()
-    print(f"Hecho: {len(trabajos)} historias en {carpeta.relative_to(RAIZ)}")
+        ide = ruta.stem.split("-")[1]
+        if g.get("tipo") == "pildora" or ide not in PORTADAS:
+            continue                      # las píldoras no llevan historia
+        t, a, foto = PORTADAS[ide]
+        f = carpeta / f".historia-{ide}.html"
+        f.write_text(html(t, a, foto), encoding="utf-8")
+        n = int(ide)
+        js.append(f"await p.goto('file://{f}');await p.waitForTimeout(150);await p.screenshot({{path:'{carpeta / f'historia-dia-{n:02d}.png'}'}});")
+        hechas += 1
+    js.append("await b.close()})()")
+    subprocess.run(["node", "-e", "".join(js)], check=True)
+    for f in carpeta.glob(".historia-*.html"):
+        f.unlink()
+    print(f"Hecho: {hechas} historias en {carpeta.relative_to(RAIZ)}")
 
 
 if __name__ == "__main__":

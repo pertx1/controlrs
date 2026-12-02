@@ -68,11 +68,12 @@ def datos_semana(sem: int):
         if historia:
             ficheros[f"historias/historia-dia-{n:02d}.png"] = str(png)
         pregunta, opciones = ("", []) if pildora else (g.get("encuesta") or ENCUESTAS.get(n, ("", [])))
-        fecha = (inicio + dt.timedelta(days=n - 1)).strftime("%d/%m") if inicio else ""
+        dia_real = (inicio + dt.timedelta(days=n - 1)) if inicio else None
+        fecha = dia_real.strftime("%d/%m") if dia_real else ""
         dias.append({
             "n": n, "id": ide, "hora": g.get("hora", cfg.get("hora_pildora", "14:00")) if pildora else hora_a,
             "tipo": "Píldora" if pildora else "Vídeo principal",
-            "dia": g.get("dia_semana", DIAS[(n - 1) % 7]), "fecha": fecha, "serie": g["serie"], "titulo": g["titulo"],
+            "dia": DIAS[dia_real.weekday()] if dia_real else g.get("dia_semana", DIAS[(n - 1) % 7]), "fecha": fecha, "serie": g["serie"], "titulo": g["titulo"],
             "texto": g["descripcion"] + "\n\n" + " ".join(g["hashtags"]),
             "video": f"videos/dia-{ide}.mp4" if listo else None,
             "historia": f"historias/historia-dia-{n:02d}.png" if historia else None,
@@ -87,46 +88,58 @@ PLANTILLA = """<title>Panel de Pertx</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Instrument+Serif:ital@1&display=swap">
 <style>
-/* Layout: one column of day "slots" (like a publishing rundown), each pairing the vertical video with its story and copy. */
+/* Estilo de los vídeos de Pertx: fondo claro, violeta #30009C, tarjetas blancas. Modo oscuro con el mismo violeta. */
 :root{
-  --bg:#0B0907; --panel:#15110D; --panel-2:#1C1712; --line:#2E271D; --ink:#F3EEE3; --ink-2:#B3A994; --ink-3:#8A8070;
-  --oro:#D4AF37; --oro-2:#F5DE9A; --ok:#9FD17A; --aviso:#E8A33D;
-  --display:"Space Grotesk","Inter",system-ui,sans-serif; --texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:dark;
+  --bg:#F7F6FA; --panel:#FFFFFF; --panel-2:#F1EEFB; --line:#E4E1EE; --ink:#111014; --ink-2:#5E5A6B; --ink-3:#8D899A;
+  --vio:#30009C; --vio-2:#4A1FC0; --lila:#EBE5FF; --sobre-vio:#FFFFFF; --ok:#1F9D55; --aviso:#B86A00;
+  --sombra:0 6px 24px rgba(48,0,156,.08),0 1px 3px rgba(17,16,20,.06);
+  --texto:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --serif:"Instrument Serif",Georgia,serif;
+  color-scheme:light;
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F0D17; --panel:#17142A; --panel-2:#1E1A36; --line:#2C2748; --ink:#F3F1FA; --ink-2:#B9B3D0; --ink-3:#8C86A6;
+  --vio:#B9A4FF; --vio-2:#CBBBFF; --lila:#2A2350; --sobre-vio:#140F2E; --ok:#6BD39A; --aviso:#F0B45A; --sombra:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F0D17; --panel:#17142A; --panel-2:#1E1A36; --line:#2C2748; --ink:#F3F1FA; --ink-2:#B9B3D0; --ink-3:#8C86A6;
+  --vio:#B9A4FF; --vio-2:#CBBBFF; --lila:#2A2350; --sobre-vio:#140F2E; --ok:#6BD39A; --aviso:#F0B45A; --sombra:none; color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--texto);line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .marco{max-width:920px;margin:0 auto;padding-block:28px 56px;display:grid;gap:22px}
-header{display:grid;gap:6px}
-.kicker{font:700 12px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
-h1{font:700 clamp(28px,6vw,40px)/1.05 var(--display);margin:0;text-wrap:balance}
+header{display:grid;gap:10px}
+.kicker{justify-self:start;background:var(--vio);color:var(--sobre-vio);border-radius:999px;padding:5px 12px;font-weight:800;font-size:12.5px}
+h1{font-weight:800;font-size:clamp(30px,7vw,46px);line-height:1.02;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1 i,h2 i{font-family:var(--serif);font-weight:400;color:var(--vio)}
 .sub{color:var(--ink-2);margin:0;max-width:62ch}
-.pasos{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none}
+.pasos{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
 .pasos li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink-2)}
-.pasos b{color:var(--oro)}
-.dia{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:200px 1fr;gap:18px}
-.dia.hecho{opacity:.6}
+.pasos b{color:var(--vio)}
+.rutina{background:var(--lila);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--ink)}
+.rutina b{color:var(--vio)} .rutina ul{margin:6px 0 0;padding-left:18px} .rutina a{color:var(--vio)}
+.dia{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:200px 1fr;gap:18px;box-shadow:var(--sombra)}
+.dia.principal{border:2px solid var(--vio)}
+.dia.hecho{opacity:.55}
 .medios{display:grid;grid-template-columns:1fr;gap:10px}
 video,.historia,.vacio{width:100%;aspect-ratio:9/16;border-radius:12px;background:#000;display:block;object-fit:cover}
+.historia{background:var(--panel-2)}
 .vacio{display:grid;place-items:center;text-align:center;padding:14px;color:var(--ink-3);font-size:13px;border:1px dashed var(--line);background:var(--panel-2)}
 .info{display:grid;gap:12px;align-content:start;min-width:0}
 .cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 12px}
-.num{font:700 14px var(--display);color:var(--oro);letter-spacing:.06em;text-transform:uppercase}
-.serie{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
-h2{font:700 21px/1.2 var(--display);margin:0;text-wrap:balance}
+.num{font-weight:800;font-size:13.5px;color:var(--vio);letter-spacing:.02em}
+.serie{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+h2{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .estado{font-size:12.5px;font-weight:800;border-radius:999px;padding:4px 10px;justify-self:start}
-.estado.ok{background:rgba(159,209,122,.12);color:var(--ok)} .estado.falta{background:rgba(232,163,61,.13);color:var(--aviso)}
+.estado.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)} .estado.falta{background:color-mix(in srgb,var(--aviso) 15%,transparent);color:var(--aviso)}
 .texto{white-space:pre-wrap;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13.5px;color:var(--ink);margin:0;overflow-wrap:anywhere}
 .encuesta{font-size:13.5px;color:var(--ink-2)} .encuesta b{color:var(--ink)}
-.encuesta span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:4px 6px 0 0;color:var(--oro-2)}
+.encuesta span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin:4px 6px 0 0;color:var(--vio)}
 .botones{display:flex;flex-wrap:wrap;gap:8px}
-.btn{font:700 14px var(--texto);border-radius:11px;padding:10px 14px;border:1px solid var(--oro);background:var(--oro);color:#13100C;text-decoration:none;cursor:pointer}
-.btn.sec{background:transparent;color:var(--oro)}
-.btn:focus-visible,.publicado input:focus-visible{outline:2px solid var(--oro-2);outline-offset:2px}
-.publicado{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.btn{font:700 14px var(--texto);border-radius:999px;padding:10px 16px;border:1px solid var(--vio);background:var(--vio);color:var(--sobre-vio);text-decoration:none;cursor:pointer}
+.btn.sec{background:transparent;color:var(--vio)}
+.btn:focus-visible,.publicado input:focus-visible{outline:2px solid var(--vio-2);outline-offset:2px}
+.publicado{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--ink-2)} .publicado input{accent-color:var(--vio)}
 .falta{margin:0;padding-left:18px;color:var(--aviso);font-size:13.5px}
 .pie{color:var(--ink-3);font-size:12.5px}
 @media (max-width:620px){.dia{grid-template-columns:1fr}.medios{grid-template-columns:1fr 1fr}}
@@ -134,13 +147,18 @@ h2{font:700 21px/1.2 var(--display);margin:0;text-wrap:balance}
 </style>
 <div class="marco">
   <header>
-    <span class="kicker">Pertx · semana __SEM__</span>
-    <h1>Lo que publicas esta semana</h1>
+    <span class="kicker">@pertx.lab · semana __SEM__</span>
+    <h1>lo que publicas <i>esta semana</i></h1>
     <p class="sub">Cada día hay <b>2 vídeos</b>: la <b>píldora a las 14:00</b> y el <b>vídeo principal a las 19:00</b> (con su historia). Descarga, copia la descripción y publica en TikTok y en Reels de Instagram.</p>
     <ul class="pasos">
       <li><b>1</b> Descarga el vídeo</li><li><b>2</b> Súbelo a TikTok y a Reels</li><li><b>3</b> Pega la descripción</li>
       <li><b>4</b> Pon la portada (TikTok: «Seleccionar portada» → galería · Instagram: «Editar portada» → añadir desde el carrete)</li><li><b>5</b> Sube la historia con la encuesta o el enlace</li>
     </ul>
+    <div class="rutina"><b>Rutina de cada día (20 min):</b>
+      <ul><li><b>Antes de publicar:</b> 5 comentarios de verdad en vídeos de tu nicho.</li>
+      <li><b>Primera hora:</b> contesta todos los comentarios y fija el mejor. A quien comente WEB o PROMPT, mándale <a href="https://pertx-lab.vercel.app/regalo" target="_blank" rel="noopener">pertx-lab.vercel.app/regalo</a> por privado.</li>
+      <li><b>Instagram:</b> comparte el Reel en historias y sube la historia del día.</li>
+      <li><b>Domingo:</b> apunta la retención a los 3 s y el % visto entero de cada vídeo.</li></ul></div>
   </header>
   <main id="dias" class="marco" style="padding:0"></main>
   <p class="pie">Los botones de descarga abren el archivo en otra pestaña: ahí lo guardas (en el móvil, mantén pulsado o usa ⋮ → Descargar). Las casillas de "publicado" solo se guardan en este navegador.</p>
@@ -157,7 +175,7 @@ function tarjeta(d) {
   const listo = !!d.video;
   const hecho = leer(clave(d.id));
   const el = document.createElement("article");
-  el.className = "dia" + (hecho ? " hecho" : "");
+  el.className = "dia" + (d.tipo === "Vídeo principal" ? " principal" : "") + (hecho ? " hecho" : "");
   el.innerHTML = `
     <div class="medios">
       ${listo ? `<video controls preload="metadata" playsinline src="${esc(d.video)}"></video>` : `<div class="vacio">Vídeo pendiente</div>`}
