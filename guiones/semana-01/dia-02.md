@@ -18,9 +18,11 @@ Otros ganchos para probar: «Así le pido una web a una IA.» · «Tu web hecha 
 ## Para publicar
 **Descripción:**
 ```
-Si le dices a una IA «hazme una web», sale una web cualquiera. Lo que hago yo: el negocio en 5 frases, un plan y cambios uno a uno. Comenta WEB y te paso mi prompt.
+Cómo hacer una web con IA (Claude o ChatGPT) en 2 horas.
+Si le pides «hazme una web», sale una cualquiera. Explícale tu negocio en 5 frases, pídele un plan y haz cambios de uno en uno.
+👉 Comenta WEB y te paso mi prompt.
 
-#ia #claudecode #emprenderjoven #pertx
+#paginaweb #inteligenciaartificial #claudeai #pertxlab
 ```
 **CTA:** Comenta WEB y te paso mi prompt
 

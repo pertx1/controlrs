@@ -18,9 +18,11 @@ Otros ganchos para probar:
 ## Para publicar
 **Descripción:**
 ```
-El stock de camisetas de fútbol (diseño propio) se agotó al 2.º día. La clave: primero vender bajo demanda y luego pedir stock.
+Bajo demanda o stock: qué hacer si empiezas una marca de ropa.
+Las camisetas de fútbol se agotaron en 2 días porque antes las vendí bajo demanda y sabía que gustaban.
+👉 ¿Tú qué harías? Comenta STOCK o DEMANDA.
 
-#marcaderopa #emprenderjoven #stock #pertx
+#marcaderopa #marcapropia #emprendimiento #pertxlab
 ```
 **CTA:** ¿Bajo demanda o stock?
 

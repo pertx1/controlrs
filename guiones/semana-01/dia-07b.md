@@ -18,9 +18,11 @@ Otros ganchos para probar:
 ## Para publicar
 **Descripción:**
 ```
-Semana 1 hecha: 7 días publicando. Lo difícil no es empezar, es no parar. Esta tarde, los números reales.
+Una semana publicando 2 vídeos al día: lo que nadie te cuenta.
+Lo difícil no es empezar, es no parar. Esta tarde, mis números reales.
+👉 Sígueme para verlos.
 
-#emprenderjoven #constancia #pertx
+#creadordecontenido #constancia #emprenderjoven #pertxlab
 ```
 **CTA:** Esta tarde, los números
 

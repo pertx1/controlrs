@@ -18,9 +18,11 @@ Otros ganchos para probar:
 ## Para publicar
 **Descripción:**
 ```
-5.000 € facturados en 3 meses con mi marca de ropa. Limpios: 2.700 €. Facturar no es ganar: mira siempre el beneficio.
+Facturar no es ganar: lo que me quedó de 5.000 €.
+5.000 € facturados en 3 meses con mi marca de ropa. Limpios: 2.700 €. Material, envíos y comisiones se comen el resto.
+👉 Sígueme para más números reales.
 
-#marcaderopa #emprenderjoven #beneficio #pertx
+#emprendimiento #finanzas #marcaderopa #pertxlab
 ```
 **CTA:** Sígueme para ver números reales
 

@@ -18,9 +18,11 @@ Otros ganchos para probar:
 ## Para publicar
 **Descripción:**
 ```
-Camiseta de fútbol (diseño propio) a 35 €. Me costaba 16 €: 19 € de margen, un 54 %. Haz siempre esta cuenta.
+Cuánto se gana vendiendo camisetas: mis números reales.
+Vendía a 35 € y me costaba 16 €: 19 € de margen por camiseta (54 %). Haz siempre esta cuenta antes de poner precio.
+👉 Calculadora de márgenes gratis en el enlace del perfil.
 
-#marcaderopa #emprenderjoven #margen #pertx
+#marcaderopa #emprendimiento #margen #pertxlab
 ```
 **CTA:** Haz la cuenta con tu producto
 

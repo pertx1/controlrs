@@ -138,12 +138,12 @@
       "params": {}
     }
   ],
-  "descripcion": "La IA no adivina: hace exactamente lo que le pides. Dile para quién es, qué vende y qué pasa al pulsar cada botón.",
+  "descripcion": "El prompt para hacer una web con IA que funciona (novato vs. yo).\nLa IA no adivina: dile para quién es, qué vende y qué pasa al pulsar cada botón.\n👉 Comenta PROMPT y te lo paso gratis.",
   "hashtags": [
-    "#ia",
-    "#prompt",
-    "#claudecode",
-    "#pertx"
+    "#prompts",
+    "#chatgpt",
+    "#claudeai",
+    "#pertxlab"
   ],
   "cta": "Comenta PROMPT y te paso el mío",
   "necesita_de_ti": [],

@@ -61,6 +61,9 @@ def datos_semana(sem: int):
         listo = mp4.exists() and not pend
         if listo:
             ficheros[f"videos/dia-{ide}.mp4"] = str(mp4)
+        portada = salida / "portadas" / f"dia-{ide}.png"
+        if portada.exists():
+            ficheros[f"portadas/dia-{ide}.png"] = str(portada)
         historia = png.exists() and not pildora
         if historia:
             ficheros[f"historias/historia-dia-{n:02d}.png"] = str(png)
@@ -73,6 +76,7 @@ def datos_semana(sem: int):
             "texto": g["descripcion"] + "\n\n" + " ".join(g["hashtags"]),
             "video": f"videos/dia-{ide}.mp4" if listo else None,
             "historia": f"historias/historia-dia-{n:02d}.png" if historia else None,
+            "portada": f"portadas/dia-{ide}.png" if portada.exists() else None,
             "pregunta": pregunta, "opciones": opciones,
             "falta": (g.get("necesita_de_ti") or ([f"Datos: {', '.join(pend)}"] if pend else [])) if not listo else [],
         })
@@ -135,7 +139,7 @@ h2{font:700 21px/1.2 var(--display);margin:0;text-wrap:balance}
     <p class="sub">Cada día hay <b>2 vídeos</b>: la <b>píldora a las 14:00</b> y el <b>vídeo principal a las 19:00</b> (con su historia). Descarga, copia la descripción y publica en TikTok y en Reels de Instagram.</p>
     <ul class="pasos">
       <li><b>1</b> Descarga el vídeo</li><li><b>2</b> Súbelo a TikTok y a Reels</li><li><b>3</b> Pega la descripción</li>
-      <li><b>4</b> Sube la historia con la encuesta o el enlace</li>
+      <li><b>4</b> Pon la portada (TikTok: «Seleccionar portada» → galería · Instagram: «Editar portada» → añadir desde el carrete)</li><li><b>5</b> Sube la historia con la encuesta o el enlace</li>
     </ul>
   </header>
   <main id="dias" class="marco" style="padding:0"></main>
@@ -168,6 +172,7 @@ function tarjeta(d) {
       ${d.pregunta ? `<div class="encuesta"><b>Encuesta para la historia:</b> ${esc(d.pregunta)}<br>${d.opciones.map((o) => `<span>${esc(o)}</span>`).join("")}</div>` : ""}
       <div class="botones">
         ${listo ? `<a class="btn" href="${abs(d.video)}" target="_blank" rel="noopener">Descargar vídeo</a>` : ""}
+        ${d.portada ? `<a class="btn sec" href="${abs(d.portada)}" target="_blank" rel="noopener">Descargar portada</a>` : ""}
         ${d.historia ? `<a class="btn sec" href="${abs(d.historia)}" target="_blank" rel="noopener">Descargar historia</a>` : ""}
         <button class="btn sec" type="button" data-copiar="${d.id}">Copiar descripción</button>
       </div>

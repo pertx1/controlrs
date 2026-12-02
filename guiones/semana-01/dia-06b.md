@@ -18,9 +18,11 @@ Otros ganchos para probar:
 ## Para publicar
 **Descripción:**
 ```
-30 € a una imprenta para las primeras camisetas. 200 € de beneficio la primera semana. Con eso, mi propia plancha. No hace falta mucho para empezar.
+Cómo empezar una marca de ropa con poco dinero: yo empecé con 30 €.
+30 € a una imprenta, 200 € de beneficio la primera semana y con eso mi propia plancha.
+👉 ¿Con cuánto empezarías tú? Te leo.
 
-#marcaderopa #emprenderjoven #pertx
+#marcaderopa #emprenderjoven #pocodinero #pertxlab
 ```
 **CTA:** ¿Con cuánto empezarías tú?
 

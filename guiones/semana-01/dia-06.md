@@ -18,9 +18,11 @@ Otros ganchos para probar: «Este error me costó 500 euros.» · «No firmes na
 ## Para publicar
 **Descripción:**
 ```
-Perdí 500 € de margen con mi marca de ropa por firmar un contrato de envíos sin comparar. Ahora hago las etiquetas desde Shopify. Compara siempre antes de firmar.
+El error que me costó 500 € con mi marca de ropa (envíos).
+Firmé un contrato de envíos sin comparar y cada pedido me comía margen. Ahora hago las etiquetas desde Shopify.
+👉 Sígueme y no cometas mis errores.
 
-#marcaderopa #emprenderjoven #errores #pertx
+#marcaderopa #erroresdeemprendedor #shopify #pertxlab
 ```
 **CTA:** Sígueme y no cometas mis errores
 

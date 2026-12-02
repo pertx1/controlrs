@@ -18,9 +18,11 @@ Otros ganchos para probar: «La IA no adivina.» · «El prompt del novato vs el
 ## Para publicar
 **Descripción:**
 ```
-La IA no adivina: hace exactamente lo que le pides. Dile para quién es, qué vende y qué pasa al pulsar cada botón.
+El prompt para hacer una web con IA que funciona (novato vs. yo).
+La IA no adivina: dile para quién es, qué vende y qué pasa al pulsar cada botón.
+👉 Comenta PROMPT y te lo paso gratis.
 
-#ia #prompt #claudecode #pertx
+#prompts #chatgpt #claudeai #pertxlab
 ```
 **CTA:** Comenta PROMPT y te paso el mío
 

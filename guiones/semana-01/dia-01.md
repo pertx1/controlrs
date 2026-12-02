@@ -18,9 +18,11 @@ Otros ganchos para probar: «Con ropa, 5.000 €. Con apps, 0 €.» · «Este e
 ## Para publicar
 **Descripción:**
 ```
-Menor de edad, 5.000 € facturados con mi marca de ropa y 0 € con apps. El reto: mi primer euro con apps, enseñando cada paso.
+Cómo ganar dinero con IA siendo menor de edad: mi reto desde 0 €.
+Facturé 5.000 € con mi marca de ropa. Con apps llevo 0 €. Te enseño cada paso hasta mi primer euro, aunque salga mal.
+👉 Sígueme para ver cómo sube el contador.
 
-#emprenderjoven #ia #marcaderopa #pertx
+#emprenderjoven #negociosonline #ia #pertxlab
 ```
 **CTA:** Sígueme y mira cómo sube el contador
 

@@ -18,9 +18,11 @@ Otros ganchos para probar: «Tu tienda no vende por esto.» · «Una tienda sin 
 ## Para publicar
 **Descripción:**
 ```
-Una tienda que no está publicada no vende. 5 productos, fotos con el móvil, precios, y publícala a medias.
+Cómo montar una tienda online desde cero (el error de casi todos).
+Una tienda que no está publicada no vende. 5 productos, fotos con el móvil y precios: publícala a medias y pregunta a 10 personas.
+👉 ¿Eres novato o Pertx? Comenta.
 
-#tiendaonline #emprenderjoven #shopify #pertx
+#tiendaonline #shopify #emprendimiento #pertxlab
 ```
 **CTA:** Comenta NOVATO o PERTX
 

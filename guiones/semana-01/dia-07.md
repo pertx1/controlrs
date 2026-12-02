@@ -18,9 +18,11 @@ Otros ganchos para probar: «Esto he ganado en mi primera semana.» · «Número
 ## Para publicar
 **Descripción:**
 ```
-Semana 1 en números reales: euros con apps y con webs, seguidores y lo que he aprendido.
+Mis números reales de la semana 1 creando contenido y webs con IA.
+Euros con apps, euros con webs, seguidores nuevos y lo que he aprendido. Sin filtros.
+👉 ¿Qué número quieres ver la semana que viene?
 
-#emprenderjoven #numeros #pertx
+#emprendimiento #numerosreales #ia #pertxlab
 ```
 **CTA:** ¿Qué número quieres ver?
 

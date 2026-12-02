@@ -18,9 +18,11 @@ Otros ganchos para probar:
 ## Para publicar
 **Descripción:**
 ```
-Empecé mi marca de ropa con 30 € y sin saber nada. Nadie te da permiso: empieza pequeño, pero hoy.
+Cómo empezar un negocio sin saber nada (nadie te da permiso).
+Empecé mi marca de ropa con 30 € y aprendí haciendo. Empieza pequeño, pero empieza hoy.
+👉 Comenta qué vas a empezar.
 
-#emprenderjoven #mentalidad #pertx
+#emprenderjoven #motivacion #mentalidad #pertxlab
 ```
 **CTA:** ¿Qué empiezas hoy?
 

@@ -18,9 +18,11 @@ Otros ganchos para probar: «Mi plan para ganar mi primer euro con apps.» · «
 ## Para publicar
 **Descripción:**
 ```
-0 € con apps. Plan de 30 días: webs para negocios que no tienen. 20 negocios de Google Maps, 3 webs de muestra gratis.
+Cómo ganar tu primer euro haciendo webs con IA: mi plan de 30 días.
+20 negocios sin web en el mapa, 3 webs de muestra gratis y un mensaje a cada uno. Te enseño cuánto saco.
+👉 Sígueme y comprueba si lo consigo.
 
-#ia #webs #emprenderjoven #pertx
+#ganardineroonline #paginaweb #ia #pertxlab
 ```
 **CTA:** Sígueme y comprueba si lo consigo
 

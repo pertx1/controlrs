@@ -18,9 +18,11 @@ Otros ganchos para probar:
 ## Para publicar
 **Descripción:**
 ```
-Cada venta y cada gasto, apuntado. Así supe que de 5.000 € facturados me quedaron 2.700 €. Empieza hoy.
+Cómo llevar las cuentas de tu negocio (si no lo apuntas, no existe).
+Apunta cada venta y cada gasto el mismo día. Así supe que de 5.000 € facturados me quedaron 2.700 €.
+👉 Sígueme para ver mis números cada semana.
 
-#emprenderjoven #finanzas #marcaderopa #pertx
+#finanzaspersonales #emprenderjoven #negocio #pertxlab
 ```
 **CTA:** Empieza a apuntar hoy
 
