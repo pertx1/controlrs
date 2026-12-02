@@ -17,7 +17,7 @@ export default function Inicio() {
           construyo negocios <span className="acento">{"desde\u00a00"}</span>
         </h1>
         <p className="sub">Ropa, reventa y apps con IA. Menor de edad y con todos los números, sin humo.</p>
-        <img className="foto" src="/pertx-portada.webp" alt="Pertx de pie explicando, con la cara pixelada" width="250" height="444" />
+        <img className="foto" src="/pertx-explica.webp" alt="Pertx sentado en un sillón negro, con la cara pixelada" width="250" height="444" />
       </header>
 
       <section className="datos" aria-label="Mis números">
