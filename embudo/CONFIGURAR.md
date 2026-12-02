@@ -6,9 +6,9 @@ Todo es **gratis** salvo lo que ya pagáis (Vercel). Las claves **nunca** se peg
 ---
 
 ## 1. MailerLite (emails) · 20 min
-1. Crea la cuenta en **mailerlite.com** con el Gmail de la marca (plan gratis, hasta 1.000 suscriptores).
+1. Crea la cuenta en **mailerlite.com** con el correo de Outlook de la marca (plan gratis, hasta 1.000 suscriptores).
 2. **Remitente:** MailerLite te pedirá verificar el email desde el que envías.
-   - ⚠️ **Puede que no deje enviar desde un Gmail** (lo hacen para que los emails no acaben en spam) y pida un **dominio propio**. Si pasa, dímelo: la única solución fiable es comprar un dominio (~10 €/año, por ejemplo `pertx.es`). Es el único gasto que puede aparecer en todo el embudo.
+   - ⚠️ **Puede que no deje enviar desde un correo de Outlook o Gmail** (lo hacen para que los emails no acaben en spam) y pida un **dominio propio**. Si pasa, dímelo: la única solución fiable es comprar un dominio (~10 €/año, por ejemplo `pertx.es`). Es el único gasto que puede aparecer en todo el embudo.
 3. **Subscribers → Groups → Create group**, tres grupos:
    - `regalo` · `guia` · `creadores`
 
@@ -18,29 +18,27 @@ Todo es **gratis** salvo lo que ya pagáis (Vercel). Las claves **nunca** se peg
 6. *(Recomendado)* Activa el **double opt-in** (confirmación por email): evita emails falsos.
 
 ## 2. Resend (avisos del formulario de servicios) · 5 min
-1. Crea la cuenta en **resend.com** con el **Gmail de la marca**.
+1. Crea la cuenta en **resend.com** con el **correo de Outlook de la marca**.
 2. **API Keys → Create API Key** → cópiala (`RESEND_API_KEY`).
-3. `CONTACTO_EMAIL` = **ese mismo Gmail**. *(Sin dominio propio, Resend solo puede enviar al email de la cuenta, que es justo lo que queremos: los avisos te llegan a ti).*
+3. `CONTACTO_EMAIL` = **ese mismo correo de Outlook**. *(Sin dominio propio, Resend solo puede enviar al email de la cuenta, que es justo lo que queremos: los avisos te llegan a ti).*
 
-## 3. Vercel (la web) · 15 min
-1. Entra en la cuenta de Vercel de tus padres → **Add New → Project → Import** el repositorio `pertx1/controlrs`.
-2. **Root Directory:** `web` · **Project Name:** `pertx` (así la dirección será `pertx.vercel.app`, si está libre).
-3. **Environment Variables** (las de `web/.env.example`):
+## 3. Vercel (la web) · 10 min
+La web ya está subida en modo prueba: **https://pertx-prueba.vercel.app** (proyecto `pertx-prueba` en vuestra cuenta de Vercel, 01/12/2026).
+1. Entra en **vercel.com** → proyecto **pertx-prueba** → **Settings → Environment Variables**.
+2. Añade estas (entorno **Production**). **Las claves se pegan solo aquí, nunca en el chat:**
 
 | Variable | Valor |
 |---|---|
 | `MAILERLITE_API_KEY` | El token de MailerLite |
 | `ML_GRUPO_REGALO`, `ML_GRUPO_GUIA`, `ML_GRUPO_CREADORES` | Los IDs de los grupos |
 | `RESEND_API_KEY` | La clave de Resend |
-| `CONTACTO_EMAIL` | El Gmail de la marca |
+| `CONTACTO_EMAIL` | El correo de Outlook de la marca |
 | `NEXT_PUBLIC_TITULAR_NOMBRE` | Nombre y apellidos de tu padre o tu madre |
 | `NEXT_PUBLIC_TITULAR_NIF` | Su NIF (sale en el aviso legal: es obligatorio por ley) |
-| `NEXT_PUBLIC_TITULAR_EMAIL` | El Gmail de la marca |
+| `NEXT_PUBLIC_TITULAR_EMAIL` | El correo de Outlook de la marca |
 | `NEXT_PUBLIC_GUMROAD_URL` | Vacío hasta que la guía esté a la venta |
 
-4. **Deploy.** Si la dirección no es `pertx.vercel.app`, dímela y la cambio en `web/lib/config.js` y en los emails.
-
-> Si queréis, **la despliego yo** desde aquí en vuestra cuenta de Vercel; solo tenéis que poner las claves en Vercel después.
+3. Dime **«ya están las claves»** y la vuelvo a subir yo para que las coja (sin volver a subirla, no se activan).
 
 ## 4. Gumroad (venta de la guía) · cuando la guía esté lista
 1. Cuenta en **gumroad.com** a nombre de tu padre o tu madre (los cobros van a su banco).
@@ -50,6 +48,6 @@ Todo es **gratis** salvo lo que ya pagáis (Vercel). Las claves **nunca** se peg
 
 ## 5. Probar (5 min)
 - [ ] Apúntate tú en `/regalo` → te llega el email 1 con la calculadora.
-- [ ] Rellena el formulario de `/servicios` → te llega el aviso al Gmail.
+- [ ] Rellena el formulario de `/servicios` → te llega el aviso al correo de Outlook de la marca.
 - [ ] `/aviso-legal` y `/privacidad` muestran los datos de verdad (no `[NOMBRE DEL TITULAR]`).
-- [ ] Pon `https://pertx.vercel.app` en la bio de Instagram (y en TikTok cuando lo desbloquees).
+- [ ] Pon `https://pertx-prueba.vercel.app` en la bio de Instagram (y en TikTok cuando lo desbloquees).

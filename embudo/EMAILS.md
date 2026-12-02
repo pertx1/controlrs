@@ -22,8 +22,8 @@ Copia cada email en MailerLite tal cual. `{$name}` es el nombre de la persona (s
 >
 > Aquí tienes lo prometido:
 >
-> 👉 **Calculadora de márgenes:** https://pertx.vercel.app/regalo/calculadora
-> 👉 **Checklist para lanzar tu marca:** https://pertx.vercel.app/regalo/checklist
+> 👉 **Calculadora de márgenes:** https://pertx-prueba.vercel.app/regalo/calculadora
+> 👉 **Checklist para lanzar tu marca:** https://pertx-prueba.vercel.app/regalo/checklist
 >
 > Con esa calculadora fijé los precios de mi marca de ropa para tener un margen del 50–60 %. Mete tus números (prenda, estampado, envío, comisiones) y te dice lo que te queda de verdad por cada prenda.
 >
@@ -63,7 +63,7 @@ Copia cada email en MailerLite tal cual. `{$name}` es el nombre de la persona (s
 >
 > De cada venta hay que restar: la prenda, el estampado, el envío, la bolsa y la etiqueta, y las comisiones de la tienda y del pago. En mi caso me quedaba un **margen del 50–60 %**.
 >
-> Haz esta prueba con la calculadora (https://pertx.vercel.app/regalo/calculadora):
+> Haz esta prueba con la calculadora (https://pertx-prueba.vercel.app/regalo/calculadora):
 > 1. Mete lo que te cuesta **todo**, hasta la pegatina.
 > 2. Mira el margen.
 > 3. Si baja del 40 %, tienes dos opciones: subir el precio o bajar costes (como hice yo con la plancha).
@@ -99,8 +99,8 @@ Copia cada email en MailerLite tal cual. `{$name}` es el nombre de la persona (s
 > {$name}, este es el último email de bienvenida. A partir de ahora solo te escribo cuando tenga algo que merezca la pena.
 >
 > Tres cosas:
-> 1. **La guía** "De 0 a 5.000 €" sale pronto. Si quieres que te avise el primero, apúntate aquí: https://pertx.vercel.app/guia
-> 2. **¿Tienes un negocio sin web** (o conoces uno)? Las hago, y los 3 primeros tienen precio de lanzamiento: https://pertx.vercel.app/servicios
+> 1. **La guía** "De 0 a 5.000 €" sale pronto. Si quieres que te avise el primero, apúntate aquí: https://pertx-prueba.vercel.app/guia
+> 2. **¿Tienes un negocio sin web** (o conoces uno)? Las hago, y los 3 primeros tienen precio de lanzamiento: https://pertx-prueba.vercel.app/servicios
 > 3. **Sígueme** en TikTok e Instagram (@pertx): estoy intentando ganar mi primer euro con apps y lo cuento todo, aunque salga mal.
 >
 > Y la pregunta: **¿qué quieres vender tú?** Contéstame a este email con una línea. Leo todas las respuestas y salen ideas para los vídeos.
