@@ -3,7 +3,7 @@ import { DATOS, SITIO } from "../lib/config";
 
 const ENLACES = [
   { href: "/regalo", icono: "01", titulo: "Gratis: mi prompt para hacer una web", texto: "El que uso con la IA. Cópialo y pégalo.", destacado: true },
-  { href: "/guia", icono: "02", titulo: "Pack: tu web y tu tienda con IA · 9 €", texto: "10 prompts, calculadora de márgenes y hoja de cuentas." },
+  { href: "/guia", icono: "02", titulo: "Pack: tu web y tu tienda con IA\u00a0·\u00a09\u00a0€", texto: "10 prompts, calculadora de márgenes y hoja de cuentas." },
   { href: "/servicios", icono: "03", titulo: "¿Tu negocio o tu marca no tiene web?", texto: "Te la hago yo. Desde 49\u00a0€." },
   { href: "/creadores", icono: "04", titulo: "Mi web para creadores", texto: "Lleva todas tus redes desde un sitio. Lista de espera." },
 ];
@@ -17,7 +17,7 @@ export default function Inicio() {
           construyo negocios <span className="acento">{"desde\u00a00"}</span>
         </h1>
         <p className="sub">Ropa, reventa y apps con IA. Menor de edad y con todos los números, sin humo.</p>
-        <img className="foto" src="/pertx-explica.webp" alt="Pertx sentado en un sillón negro, con la cara pixelada" width="250" height="444" />
+        <img className="foto" src="/pertx-portada.webp" alt="Pertx de pie explicando, con la cara pixelada" width="250" height="444" />
       </header>
 
       <section className="datos" aria-label="Mis números">
