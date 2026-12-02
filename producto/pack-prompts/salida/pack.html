@@ -1,0 +1,128 @@
+<html><head><meta charset='utf-8'><style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: Inter, Arial, sans-serif; color: #111014; font-size: 11pt; line-height: 1.5; }
+h1 { font-size: 34pt; line-height: 1; letter-spacing: -1px; margin: 0 0 6mm; }
+h1 em, h2 em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #30009C; }
+h2 { font-size: 17pt; margin: 9mm 0 3mm; letter-spacing: -0.4px; page-break-after: avoid; }
+h2::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #30009C; margin-right: 8px; vertical-align: middle; }
+pre { background: #F1EEFB; border-left: 4px solid #30009C; border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; font-size: 9.5pt;
+      font-family: 'JetBrains Mono', Consolas, monospace; page-break-inside: avoid; }
+code { font-family: 'JetBrains Mono', Consolas, monospace; }
+hr { border: 0; border-top: 1px solid #E4E1EE; margin: 8mm 0; }
+strong { color: #30009C; }
+.portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; page-break-after: always; }
+.pastilla { display: inline-block; background: #30009C; color: #fff; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: 10pt; }
+.portada h1 { font-size: 54pt; margin-top: 8mm; }
+.portada p { font-size: 14pt; color: #5e5a6b; max-width: 140mm; }
+li { margin: 2px 0; }
+</style></head><body><div class="portada"><span class="pastilla">pack pertx</span>
+      <h1>tu web y tu tienda <em>con IA</em></h1>
+      <p>Los 10 prompts que uso para hacer una web en 2 horas, una calculadora de márgenes y una hoja de cuentas. Para copiar, pegar y cambiar lo que va entre corchetes.</p>
+      <p style="font-size:10pt;margin-top:20mm">@pertx · Uso personal: no se puede revender ni compartir.</p></div><h2>Cómo usar los prompts (léelo antes, son 30 segundos)</h2>
+<ol>
+<li><strong>Un prompt cada vez.</strong> Pega uno, lee lo que te devuelve y corrige antes de pasar al siguiente.</li>
+<li><strong>Cuanta más información, mejor.</strong> «Hazme una web bonita» da una web cualquiera. Para quién es, qué vende y qué pasa al pulsar cada botón da una web que vende.</li>
+<li><strong>Primero el plan, luego el código.</strong> Si la IA empieza a programar sin plan, para y pídele el plan.</li>
+<li><strong>Cambios de uno en uno.</strong> «Cambia el botón de color» funciona. «Cambia todo lo que no me gusta» no.</li>
+</ol>
+<hr />
+<h2>1 · La web de un negocio</h2>
+<pre><code>Quiero una web de una sola página para un negocio. Antes de escribir código, hazme preguntas si te falta algo.
+
+NEGOCIO: [nombre y qué es, p. ej. «Peluquería Nerea, peluquería de barrio»]
+PARA QUIÉN: [quién compra, p. ej. «gente de 25 a 50 años que reserva desde el móvil»]
+QUÉ VENDE: [productos o servicios con precio, p. ej. «corte 15 €, tinte 35 €, barba 8 €»]
+QUÉ TIENE QUE PASAR:
+- Arriba, un botón grande «[Reservar por WhatsApp]» que abra WhatsApp con este mensaje ya escrito: «[Hola, quiero reservar]».
+- Un botón «Llamar» que llame a [teléfono].
+- Abajo: horario [horario], dirección [dirección] y un mapa.
+ESTILO: claro y moderno, color principal [color], letra grande, que se lea bien en el móvil.
+
+Hazlo en un solo archivo HTML con CSS dentro, sin librerías externas, pensado primero para el móvil.
+</code></pre>
+<h2>2 · El plan antes de programar</h2>
+<pre><code>Antes de hacer nada, dame un plan de la web en 5 puntos como máximo:
+1. Qué secciones lleva y en qué orden.
+2. Qué texto va en cada una (frases cortas).
+3. Qué botones hay y qué hace cada uno.
+4. Colores y letra.
+5. Qué dudas tienes.
+No escribas código todavía. Espera a que te diga «adelante».
+</code></pre>
+<h2>3 · Cambios de uno en uno</h2>
+<pre><code>Sobre la web que me has hecho, cambia SOLO esto: [un cambio concreto, p. ej. «el botón de WhatsApp más grande y verde»].
+No toques nada más. Devuélveme el archivo completo con el cambio hecho y dime en una línea qué has cambiado.
+</code></pre>
+<h2>4 · Que se vea bien en el móvil</h2>
+<pre><code>Revisa la web como si la abrieras en un móvil de 375 px de ancho:
+- ¿Algo se sale por los lados o hay que hacer zoom?
+- ¿Los botones se pueden pulsar bien con el dedo (mínimo 44 px de alto)?
+- ¿El texto se lee sin forzar la vista (mínimo 16 px)?
+- ¿Carga rápido (imágenes pesadas, código que sobra)?
+Dime qué falla y arréglalo.
+</code></pre>
+<h2>5 · Tu tienda online</h2>
+<pre><code>Quiero montar una tienda online de [qué vendes] en [Shopify / la plataforma que uses]. Ayúdame paso a paso, sin tecnicismos.
+Mi público: [edad, gustos, dónde está].
+Mis productos: [lista con precio].
+Dame:
+1. Las colecciones (categorías) que debería tener, máximo 4.
+2. El orden de la página principal.
+3. Qué poner en el menú y en el pie de página.
+4. Los textos de envíos y devoluciones, cortos y claros.
+5. Las 5 cosas que más hacen que alguien NO compre en una tienda pequeña y cómo evitarlas.
+</code></pre>
+<h2>6 · Descripciones de producto que venden</h2>
+<pre><code>Escribe la descripción de este producto para mi tienda online:
+PRODUCTO: [p. ej. «camiseta negra oversize con diseño propio»]
+PRECIO: [p. ej. 25 €]
+PARA QUIÉN: [p. ej. «chavales de 16 a 25 años»]
+DETALLES: [material, tallas, cómo queda, envío]
+Formato: un titular corto que enganche, 2 frases sobre por qué mola, una lista de 4 detalles y una frase final que empuje a comprar.
+Tono: cercano, sin exagerar y sin mentir.
+</code></pre>
+<h2>7 · Precio y margen</h2>
+<pre><code>Ayúdame a poner precio a mi producto.
+COSTE de hacerlo: [€] · ESTAMPADO o extras: [€] · ENVÍO que pago yo: [€] · BOLSA, etiqueta…: [€] · COMISIÓN de la tienda y del pago: [%]
+Quiero un margen del [50] %.
+Dime: el coste total por unidad, el precio de venta para ese margen, cuánto me queda por unidad y si ese precio es razonable para [mi público]. Explícalo con números, sin rollo.
+</code></pre>
+<p><em>(Con la hoja «Calculadora de márgenes» del pack lo tienes hecho sin preguntar a nadie).</em></p>
+<h2>8 · Ganchos para TikTok y Reels</h2>
+<pre><code>Dame 10 ganchos para el principio de un vídeo de 15 segundos sobre [tema].
+Reglas: menos de 12 palabras, que en los 2 primeros segundos haya un número, un error o un resultado, sin clickbait falso.
+Ordénalos del que más para el dedo al que menos y dime por qué el primero es el mejor.
+</code></pre>
+<h2>9 · Guion corto: gancho → problema → solución → llamada a la acción</h2>
+<pre><code>Escribe el guion de un vídeo vertical de 15 segundos sobre [tema], hablado en primera persona.
+Estructura:
+- GANCHO (0–3 s): una frase que pare el dedo.
+- PROBLEMA (3–7 s): el error que comete casi todo el mundo.
+- SOLUCIÓN (7–12 s): lo que hago yo, concreto.
+- LLAMADA A LA ACCIÓN (12–15 s): sígueme o comenta una palabra.
+Máximo 40 palabras en total. Al lado de cada frase, qué se ve en pantalla.
+</code></pre>
+<h2>10 · El mensaje para vender una web a un negocio</h2>
+<pre><code>Escribe un mensaje corto para Instagram o WhatsApp para ofrecer una web a un negocio que no tiene.
+NEGOCIO: [nombre y tipo]
+YA LE HE HECHO una muestra: [enlace]
+PRECIO: [p. ej. 49 € + 9 €/mes de mantenimiento]
+Reglas: máximo 5 líneas, que se note que es personal (menciona algo de su negocio), nada de presión, una sola pregunta al final.
+Dame 3 versiones: una más formal, una cercana y una muy corta.
+</code></pre>
+<hr />
+<h2>Plantillas incluidas</h2>
+<ol>
+<li><strong>Calculadora de márgenes</strong> (<code>calculadora-margenes.xlsx</code>): pones costes y precio, te dice lo que te queda y el precio para el margen que quieras.</li>
+<li><strong>Hoja de cuentas</strong> (<code>hoja-cuentas.xlsx</code>): cada venta y cada gasto, y el total del mes solo. «Si no lo apuntas, no existe».</li>
+</ol>
+<h2>Checklist: tu web lista para publicar</h2>
+<ul>
+<li>☐ Se entiende qué vendes en 3 segundos.</li>
+<li>☐ El botón principal (WhatsApp, comprar, reservar) se ve sin bajar.</li>
+<li>☐ Probada en un móvil de verdad, no solo en el ordenador.</li>
+<li>☐ Teléfono, horario y dirección correctos.</li>
+<li>☐ Fotos ligeras (menos de 300 KB cada una).</li>
+<li>☐ Aviso legal y privacidad si recoges datos (pide ayuda a un adulto o a una gestoría).</li>
+<li>☐ Se la has enseñado a 3 personas y has preguntado «¿qué entiendes que vendo?».</li>
+</ul></body></html>

@@ -9,7 +9,7 @@ export default function Servicios() {
     <main className="contenedor">
       <Link className="volver" href="/">← Volver</Link>
       <p className="kicker">Pertx Studio</p>
-      <h1>¿Tu negocio no tiene web? <span className="acento">Te la hago.</span></h1>
+      <h1>¿Tu negocio o tu marca no tiene web? <span className="acento">Te la hago.</span></h1>
       <p className="sub">Webs y tiendas online rápidas, que se ven bien en el móvil y que tus clientes entienden en 5 segundos. Monté la tienda de mi propia marca de ropa: sé lo que hace falta para vender.</p>
       <h2>Precios</h2>
       <p className="aviso">Te enseño tu web hecha antes de pagar nada. El precio sube a medida que entran clientes:</p>

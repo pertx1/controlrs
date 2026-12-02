@@ -1,27 +1,28 @@
 # Los 5 emails de bienvenida (automatización de MailerLite)
 
-**Se activan cuando alguien se apunta al grupo `regalo`** (la calculadora de márgenes).
+**Se activan cuando alguien se apunta al grupo `regalo`** (el prompt para hacer una web + la calculadora de márgenes).
 Remitente: **Pertx**. Tono: el de los vídeos, corto, directo y con números reales.
 Copia cada email en MailerLite tal cual. `{$name}` es el nombre de la persona (si no lo puso, MailerLite lo deja vacío).
 
 | # | Cuándo | Asunto | Objetivo |
 |---|---|---|---|
-| 1 | Al momento | Tu calculadora de márgenes 🎁 | Entregar el regalo |
+| 1 | Al momento | Tu prompt + la calculadora 🎁 | Entregar el regalo |
 | 2 | Día 1 | Empecé con 30 € | Contar la historia (confianza) |
 | 3 | Día 3 | Facturar no es ganar | Enseñar algo útil de verdad |
 | 4 | Día 5 | Bajo demanda primero, stock después | Más valor + preparar la guía |
-| 5 | Día 7 | Lo que viene (y una pregunta) | Guía, servicios y que respondan |
+| 5 | Día 7 | Lo que viene (y una pregunta) | Pack de 9 €, webs y que respondan |
 
 ---
 
 ## Email 1 · Al momento
-**Asunto:** Tu calculadora de márgenes 🎁
-**Vista previa:** La que usé en mi marca de ropa
+**Asunto:** Tu prompt + la calculadora 🎁
+**Vista previa:** El prompt que uso para hacer webs en 2 horas
 
 > Hola {$name}:
 >
 > Aquí tienes lo prometido:
 >
+> 👉 **Mi prompt para hacer una web con IA:** https://pertx-prueba.vercel.app/regalo
 > 👉 **Calculadora de márgenes:** https://pertx-prueba.vercel.app/regalo/calculadora
 > 👉 **Checklist para lanzar tu marca:** https://pertx-prueba.vercel.app/regalo/checklist
 >
@@ -99,8 +100,8 @@ Copia cada email en MailerLite tal cual. `{$name}` es el nombre de la persona (s
 > {$name}, este es el último email de bienvenida. A partir de ahora solo te escribo cuando tenga algo que merezca la pena.
 >
 > Tres cosas:
-> 1. **La guía** "De 0 a 5.000 €" sale pronto. Si quieres que te avise el primero, apúntate aquí: https://pertx-prueba.vercel.app/guia
-> 2. **¿Tienes un negocio sin web** (o conoces uno)? Las hago, y los 3 primeros tienen precio de lanzamiento: https://pertx-prueba.vercel.app/servicios
+> 1. **El pack «Tu web y tu tienda con IA»** (9 €): los 10 prompts que uso, la calculadora y una hoja de cuentas. Aquí: https://pertx-prueba.vercel.app/guia
+> 2. **¿Tienes un negocio o una marca sin web** (o conoces uno)? Te la hago desde 49 €, y te la enseño hecha antes de pagar: https://pertx-prueba.vercel.app/servicios
 > 3. **Sígueme** en TikTok e Instagram (@pertx): estoy intentando ganar mi primer euro con apps y lo cuento todo, aunque salga mal.
 >
 > Y la pregunta: **¿qué quieres vender tú?** Contéstame a este email con una línea. Leo todas las respuestas y salen ideas para los vídeos.

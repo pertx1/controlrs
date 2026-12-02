@@ -23,7 +23,7 @@ export default function RootLayout({ children }) {
       <body>
         {children}
         <footer className="pie">
-          <p>Pertx es un personaje con avatar y voz generados con IA. Los números que comparto son reales; no son consejos financieros.</p>
+          <p>Los números que comparto son reales; no son consejos financieros.</p>
           <p>
             <Link href="/aviso-legal">Aviso legal</Link>·<Link href="/privacidad">Privacidad</Link>
           </p>

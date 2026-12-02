@@ -126,3 +126,5 @@ button:disabled { opacity: .6; cursor: default; }
 }
 
 .fuerte { color: var(--violeta); font-weight: 900; }
+
+.prompt { margin: 0; white-space: pre-wrap; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; background: var(--lila); border-left: 4px solid var(--violeta); border-radius: 12px; padding: 14px 16px; color: var(--texto); }

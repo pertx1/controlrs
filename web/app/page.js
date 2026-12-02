@@ -2,9 +2,9 @@ import Link from "next/link";
 import { DATOS, SITIO } from "../lib/config";
 
 const ENLACES = [
-  { href: "/regalo", icono: "01", titulo: "Regalo: calculadora de márgenes", texto: "La que uso para mi marca de ropa. Gratis.", destacado: true },
-  { href: "/guia", icono: "02", titulo: "Cómo lancé mi marca de ropa", texto: "De 30 € a 5.000 € facturados en 3 meses. Mis números." },
-  { href: "/servicios", icono: "03", titulo: "¿Tienes un negocio sin web?", texto: "Te la hago. Webs para negocios desde 49\u00a0€." },
+  { href: "/regalo", icono: "01", titulo: "Gratis: mi prompt para hacer una web", texto: "El que uso con la IA. Cópialo y pégalo.", destacado: true },
+  { href: "/guia", icono: "02", titulo: "Pack: tu web y tu tienda con IA · 9 €", texto: "10 prompts, calculadora de márgenes y hoja de cuentas." },
+  { href: "/servicios", icono: "03", titulo: "¿Tu negocio o tu marca no tiene web?", texto: "Te la hago yo. Desde 49\u00a0€." },
   { href: "/creadores", icono: "04", titulo: "Mi web para creadores", texto: "Lleva todas tus redes desde un sitio. Lista de espera." },
 ];
 
