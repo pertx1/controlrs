@@ -7,7 +7,7 @@
   "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Dinero",
   "titulo": "Facturar no es ganar",
-  "duracion": 14.6,
+  "duracion": 16.0,
   "ganchos": [
     "Facturé 5.000 euros en tres meses. Pero no me quedé 5.000."
   ],
@@ -124,14 +124,14 @@
     {
       "t": [
         11.7,
-        14.6
+        16.0
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "Sígueme y te enseño mis números de verdad.",
-      "visual": "NÚMEROS REALES",
+      "voz": "Todos mis números, en mi guía. Comenta GUÍA y te la paso.",
+      "visual": "COMENTA GUÍA",
       "texto": [
-        "NÚMEROS REALES"
+        "COMENTA GUÍA"
       ],
       "grabar": null,
       "pertx": {
@@ -144,14 +144,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Facturar no es ganar: lo que me quedó de 5.000 €.\n5.000 € facturados en 3 meses con mi marca de ropa. Limpios: 2.700 €. Material, envíos y comisiones se comen el resto.\n👉 Sígueme para más números reales.",
+  "descripcion": "Facturar no es ganar: lo que me quedó de 5.000 €.\n5.000 € facturados en 3 meses con mi marca de ropa. Limpios: 2.700 €. Material, envíos y comisiones se comen el resto.\n👉 Comenta GUÍA y te lo paso por privado.",
   "hashtags": [
     "#emprendimiento",
     "#finanzas",
     "#marcaderopa",
     "#pertxlab"
   ],
-  "cta": "Sígueme para ver números reales",
+  "cta": "Comenta GUÍA",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

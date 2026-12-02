@@ -7,7 +7,7 @@
   "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Emprender",
   "titulo": "Agotado en 2 días",
-  "duracion": 15.0,
+  "duracion": 17.2,
   "ganchos": [
     "Pedí stock de camisetas de fútbol. Se agotó en dos días."
   ],
@@ -119,14 +119,14 @@
     {
       "t": [
         11.8,
-        15.0
+        17.2
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "Sígueme para más trucos de mi marca de ropa.",
-      "visual": "SÍGUEME",
+      "voz": "Cómo lo hice, paso a paso, en mi guía. Comenta GUÍA y te la paso.",
+      "visual": "COMENTA GUÍA",
       "texto": [
-        "SÍGUEME"
+        "COMENTA GUÍA"
       ],
       "grabar": null,
       "pertx": {
@@ -139,14 +139,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Bajo demanda o stock: qué hacer si empiezas una marca de ropa.\nLas camisetas de fútbol se agotaron en 2 días porque antes las vendí bajo demanda y sabía que gustaban.\n👉 ¿Tú qué harías? Comenta STOCK o DEMANDA.",
+  "descripcion": "Bajo demanda o stock: qué hacer si empiezas una marca de ropa.\nLas camisetas de fútbol se agotaron en 2 días porque antes las vendí bajo demanda y sabía que gustaban.\n👉 Comenta GUÍA y te lo paso por privado.",
   "hashtags": [
     "#marcaderopa",
     "#marcapropia",
     "#emprendimiento",
     "#pertxlab"
   ],
-  "cta": "¿Bajo demanda o stock?",
+  "cta": "Comenta GUÍA",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

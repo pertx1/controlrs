@@ -1,29 +1,29 @@
 {
   "dia": 3,
   "dia_semana": "miércoles",
-  "serie": "NOVATO VS PERTX",
-  "formato": "Hook · Problema · Solución · CTA",
-  "pilar": "Emprender",
-  "titulo": "Montar una tienda online",
-  "duracion": 15.8,
+  "serie": "DIARIO",
+  "formato": "Diario",
+  "pilar": "Diario",
+  "titulo": "Día 3 · He bajado mis webs de 150 a 49 €",
+  "duracion": 16.1,
   "ganchos": [
-    "Si llevas semanas con el logo de tu tienda, para.",
-    "Tu tienda no vende por esto.",
-    "Una tienda sin publicar no vende."
+    "Día 3: he bajado mis webs de 150 a 49 euros.",
+    "He bajado mis precios un 67 %.",
+    "¿Cuánto cobrarías por una web?"
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        3.6
+        3.9
       ],
       "parte": "hook",
       "quien": "Pertx",
-      "voz": "Si llevas semanas con el logo de tu tienda, para.",
-      "visual": "PARA",
+      "voz": "Día 3: he bajado mis webs de 150 a 49 euros.",
+      "visual": "150 → 49 €",
       "texto": [
-        "PARA"
+        "150 → 49 €"
       ],
       "grabar": null,
       "pertx": {
@@ -31,12 +31,47 @@
         "objeto": null
       },
       "auro": null,
-      "sonido": "error",
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "ANTES",
+            "valor": "150 €",
+            "nota": "por web"
+          },
+          {
+            "etiqueta": "AHORA",
+            "valor": "49 €",
+            "nota": "los 3 primeros"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.9,
+        8.9
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Sin clientes ni webs que enseñar, a ciento cincuenta nadie me iba a comprar.",
+      "visual": "SIN PORTFOLIO",
+      "texto": [
+        "SIN PORTFOLIO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
       "plantilla": "pertx",
       "params": {
         "objetos": [
           {
-            "tipo": "tienda",
+            "tipo": "ej-maps-sin-web",
             "anim": "pop",
             "en": 0.1
           },
@@ -50,46 +85,15 @@
     },
     {
       "t": [
-        3.6,
-        7.9
-      ],
-      "parte": "problema",
-      "quien": "Pertx",
-      "voz": "Una tienda que no está publicada no vende. Ni bonita ni fea.",
-      "visual": "NO VENDE",
-      "texto": [
-        "NO VENDE"
-      ],
-      "grabar": null,
-      "pertx": {
-        "ojos": "pensativo",
-        "objeto": null
-      },
-      "auro": null,
-      "sonido": null,
-      "plantilla": "pertx",
-      "params": {
-        "objetos": [
-          {
-            "tipo": "ej-tienda-cerrada",
-            "etiqueta": "SIN PUBLICAR",
-            "anim": "pop",
-            "en": 0.1
-          }
-        ]
-      }
-    },
-    {
-      "t": [
-        7.9,
-        13.6
+        8.9,
+        13.5
       ],
       "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Cinco productos, fotos con el móvil y precios. Publícala a medias y pregunta a diez personas.",
-      "visual": "PUBLÍCALA",
+      "voz": "49 los 3 primeros, luego 99 y luego 149. Más 9 al mes.",
+      "visual": "49 → 99 → 149 €",
       "texto": [
-        "PUBLÍCALA"
+        "49 → 99 → 149 €"
       ],
       "grabar": null,
       "pertx": {
@@ -98,35 +102,38 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "pertx",
+      "plantilla": "contadores",
       "params": {
-        "objetos": [
+        "items": [
           {
-            "tipo": "ej-tienda-movil",
-            "etiqueta": "PUBLICADA",
-            "anim": "pop",
-            "en": 0.1
+            "etiqueta": "CLIENTES 1–3",
+            "valor": "49 €",
+            "nota": "+ 9 €/mes"
           },
           {
-            "tipo": "check",
-            "etiqueta": "5 PRODUCTOS",
-            "anim": "pop",
-            "en": 0.55
+            "etiqueta": "4–10",
+            "valor": "99 €",
+            "nota": "+ 9 €/mes"
+          },
+          {
+            "etiqueta": "DESDE EL 11",
+            "valor": "149 €",
+            "nota": "+ 9 €/mes"
           }
         ]
       }
     },
     {
       "t": [
-        13.6,
-        15.8
+        13.5,
+        16.1
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "¿Eres novato o Pertx? Comenta.",
-      "visual": "¿Y TÚ?",
+      "voz": "¿Lo he hecho bien? Comenta.",
+      "visual": "¿BIEN O MAL?",
       "texto": [
-        "¿Y TÚ?"
+        "¿BIEN O MAL?"
       ],
       "grabar": null,
       "pertx": {
@@ -139,14 +146,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Cómo montar una tienda online desde cero (el error de casi todos).\nUna tienda que no está publicada no vende. 5 productos, fotos con el móvil y precios: publícala a medias y pregunta a 10 personas.\n👉 ¿Eres novato o Pertx? Comenta.",
+  "descripcion": "Día 3 construyendo mis negocios: he bajado el precio de mis webs de 150 € a 49 €.\nSin clientes ni portfolio, a 150 € no me iba a comprar nadie. 49 € los 3 primeros, luego 99 € y 149 €, + 9 €/mes.\n👉 ¿Lo he hecho bien? Comenta.",
   "hashtags": [
-    "#tiendaonline",
-    "#shopify",
-    "#emprendimiento",
+    "#paginaweb",
+    "#precios",
+    "#diariodeemprendedor",
     "#pertxlab"
   ],
-  "cta": "Comenta NOVATO o PERTX",
+  "cta": "¿Lo he hecho bien? Comenta",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

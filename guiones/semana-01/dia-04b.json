@@ -7,7 +7,7 @@
   "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Mentalidad",
   "titulo": "Nadie te da permiso",
-  "duracion": 13.7,
+  "duracion": 15.1,
   "ganchos": [
     "Nadie te va a dar permiso para empezar."
   ],
@@ -118,14 +118,14 @@
     {
       "t": [
         10.8,
-        13.7
+        15.1
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "¿Qué vas a empezar hoy? Dímelo en comentarios.",
-      "visual": "¿Y TÚ?",
+      "voz": "Por dónde empezar, en mi guía. Comenta GUÍA y te la paso.",
+      "visual": "COMENTA GUÍA",
       "texto": [
-        "¿Y TÚ?"
+        "COMENTA GUÍA"
       ],
       "grabar": null,
       "pertx": {
@@ -138,14 +138,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Cómo empezar un negocio sin saber nada (nadie te da permiso).\nEmpecé mi marca de ropa con 30 € y aprendí haciendo. Empieza pequeño, pero empieza hoy.\n👉 Comenta qué vas a empezar.",
+  "descripcion": "Cómo empezar un negocio sin saber nada (nadie te da permiso).\nEmpecé mi marca de ropa con 30 € y aprendí haciendo. Empieza pequeño, pero empieza hoy.\n👉 Comenta GUÍA y te lo paso por privado.",
   "hashtags": [
     "#emprenderjoven",
     "#motivacion",
     "#mentalidad",
     "#pertxlab"
   ],
-  "cta": "¿Qué empiezas hoy?",
+  "cta": "Comenta GUÍA",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

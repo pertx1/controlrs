@@ -7,7 +7,7 @@
   "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Dinero",
   "titulo": "La camiseta de 35 €",
-  "duracion": 13.6,
+  "duracion": 14.7,
   "ganchos": [
     "Vendía esta camiseta a 35 euros."
   ],
@@ -123,14 +123,14 @@
     {
       "t": [
         10.4,
-        13.6
+        14.7
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "Haz esta cuenta antes de vender nada. Y sígueme.",
-      "visual": "HAZ LA CUENTA",
+      "voz": "Mi calculadora de márgenes es gratis. Comenta CALCULADORA y te la paso.",
+      "visual": "COMENTA CALCULADORA",
       "texto": [
-        "HAZ LA CUENTA"
+        "COMENTA CALCULADORA"
       ],
       "grabar": null,
       "pertx": {
@@ -143,14 +143,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Cuánto se gana vendiendo camisetas: mis números reales.\nVendía a 35 € y me costaba 16 €: 19 € de margen por camiseta (54 %). Haz siempre esta cuenta antes de poner precio.\n👉 Calculadora de márgenes gratis en el enlace del perfil.",
+  "descripcion": "Cuánto se gana vendiendo camisetas: mis números reales.\nVendía a 35 € y me costaba 16 €: 19 € de margen por camiseta (54 %). Haz siempre esta cuenta antes de poner precio.\n👉 Comenta CALCULADORA y te lo paso por privado.",
   "hashtags": [
     "#marcaderopa",
     "#emprendimiento",
     "#margen",
     "#pertxlab"
   ],
-  "cta": "Haz la cuenta con tu producto",
+  "cta": "Comenta CALCULADORA",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

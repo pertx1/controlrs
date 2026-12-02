@@ -1,15 +1,15 @@
 {
   "dia": 1,
   "dia_semana": "lunes",
-  "serie": "DE 0 € A MI PRIMER EURO · Ep. 0",
-  "formato": "Hook · Problema · Solución · CTA",
-  "pilar": "Presentación",
-  "titulo": "Quién es Pertx",
-  "duracion": 14.3,
+  "serie": "DIARIO",
+  "formato": "Diario",
+  "pilar": "Diario",
+  "titulo": "Día 1 · Construyo mis negocios desde 0",
+  "duracion": 17.6,
   "ganchos": [
-    "Soy menor de edad y he facturado 5.000 euros con ropa.",
-    "Con ropa, 5.000 €. Con apps, 0 €.",
-    "Este es el reto que me he puesto."
+    "Soy menor de edad y llevo varios negocios a la vez.",
+    "Tengo varios negocios y solo uno da dinero.",
+    "Día 1 construyendo mis negocios desde 0."
   ],
   "gancho_elegido": 0,
   "escenas": [
@@ -20,10 +20,10 @@
       ],
       "parte": "hook",
       "quien": "Pertx",
-      "voz": "Soy menor de edad y he facturado 5.000 euros con ropa.",
-      "visual": "5.000 €",
+      "voz": "Soy menor de edad y llevo varios negocios a la vez.",
+      "visual": "DÍA 1",
       "texto": [
-        "5.000 €"
+        "DÍA 1"
       ],
       "grabar": null,
       "pertx": {
@@ -32,13 +32,26 @@
       },
       "auro": null,
       "sonido": "whoosh",
-      "plantilla": "contadores",
+      "plantilla": "pertx",
       "params": {
-        "items": [
+        "objetos": [
           {
-            "etiqueta": "FACTURADO",
-            "valor": "5.000 €",
-            "nota": "con mi marca de ropa"
+            "tipo": "camiseta",
+            "etiqueta": "ROPA",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "sudadera",
+            "etiqueta": "GRUPOS",
+            "anim": "pop",
+            "en": 0.3
+          },
+          {
+            "tipo": "portatil",
+            "etiqueta": "WEBS",
+            "anim": "pop",
+            "en": 0.55
           }
         ]
       }
@@ -46,14 +59,14 @@
     {
       "t": [
         3.9,
-        6.1
+        9.6
       ],
       "parte": "problema",
       "quien": "Pertx",
-      "voz": "Pero con apps llevo cero euros.",
-      "visual": "0 €",
+      "voz": "Ropa, sudaderas para grupos, un canal de YouTube y webs con IA. Solo uno da dinero.",
+      "visual": "SOLO UNO",
       "texto": [
-        "0 €"
+        "SOLO UNO"
       ],
       "grabar": null,
       "pertx": {
@@ -66,30 +79,29 @@
       "params": {
         "objetos": [
           {
-            "tipo": "portatil",
-            "etiqueta": "APPS: 0 €",
+            "tipo": "hucha",
             "anim": "pop",
             "en": 0.1
           },
           {
             "tipo": "error",
             "anim": "pop",
-            "en": 0.5
+            "en": 0.6
           }
         ]
       }
     },
     {
       "t": [
-        6.1,
-        11.8
+        9.6,
+        15.0
       ],
       "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Voy a por mi primer euro con apps. Y te enseño cada paso, aunque salga mal.",
-      "visual": "CADA PASO",
+      "voz": "Así que te voy a enseñar mi día a día construyéndolos, con todos los números.",
+      "visual": "TODOS LOS NÚMEROS",
       "texto": [
-        "CADA PASO"
+        "TODOS LOS NÚMEROS"
       ],
       "grabar": null,
       "pertx": {
@@ -102,13 +114,13 @@
       "params": {
         "objetos": [
           {
-            "tipo": "cohete",
+            "tipo": "grafica",
             "anim": "pop",
             "en": 0.1
           },
           {
             "tipo": "check",
-            "etiqueta": "CADA PASO",
+            "etiqueta": "CADA DÍA",
             "anim": "pop",
             "en": 0.5
           }
@@ -117,15 +129,15 @@
     },
     {
       "t": [
-        11.8,
-        14.3
+        15.0,
+        17.6
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "Sígueme y mira cómo sube el contador.",
-      "visual": "SÍGUEME",
+      "voz": "Sígueme. Mañana, día dos.",
+      "visual": "DÍA 2",
       "texto": [
-        "SÍGUEME"
+        "DÍA 2"
       ],
       "grabar": null,
       "pertx": {
@@ -135,25 +147,17 @@
       "auro": null,
       "sonido": null,
       "plantilla": "pertx",
-      "params": {
-        "objetos": [
-          {
-            "tipo": "mano-movil",
-            "anim": "pop",
-            "en": 0.1
-          }
-        ]
-      }
+      "params": {}
     }
   ],
-  "descripcion": "Cómo ganar dinero con IA siendo menor de edad: mi reto desde 0 €.\nFacturé 5.000 € con mi marca de ropa. Con apps llevo 0 €. Te enseño cada paso hasta mi primer euro, aunque salga mal.\n👉 Sígueme para ver cómo sube el contador.",
+  "descripcion": "Día 1 construyendo mis negocios desde 0: marca de ropa, sudaderas para grupos, un canal de YouTube y webs con IA.\nSoy menor de edad y te enseño mi día a día con todos los números, aunque salga mal.\n👉 Sígueme: mañana, día 2.",
   "hashtags": [
     "#emprenderjoven",
+    "#diariodeemprendedor",
     "#negociosonline",
-    "#ia",
     "#pertxlab"
   ],
-  "cta": "Sígueme y mira cómo sube el contador",
+  "cta": "Sígueme: mañana, día 2",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

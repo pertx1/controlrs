@@ -258,7 +258,7 @@ APOYO_TIPOS = {   # tipo de objeto del guion → foto de apoyo
     "papel": "a-papel", "contrato": "a-papel", "libreta": "a-libreta",
     # ejemplos en pantalla de móvil (personaje/apoyo/ejemplos.js)
     **{n: n for n in ("ej-web-fea", "ej-web-bonita", "ej-prompt-malo", "ej-prompt-bueno", "ej-tienda-cerrada",
-                      "ej-tienda-movil", "ej-maps-sin-web", "ej-hoja-cuentas", "ej-envios")},
+                      "ej-tienda-movil", "ej-maps-sin-web", "ej-hoja-cuentas", "ej-envios", "ej-mi-web")},
 }
 _CACHE_APOYO: dict[str, str] = {}
 

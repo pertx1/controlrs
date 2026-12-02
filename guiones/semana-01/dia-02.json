@@ -1,29 +1,29 @@
 {
   "dia": 2,
   "dia_semana": "martes",
-  "serie": "CONSTRUYO CONTIGO",
-  "formato": "Hook · Problema · Solución · CTA",
-  "pilar": "IA",
-  "titulo": "Así le pido una web a una IA",
-  "duracion": 15.1,
+  "serie": "DIARIO",
+  "formato": "Diario",
+  "pilar": "Diario",
+  "titulo": "Día 2 · He montado mi web en una tarde",
+  "duracion": 17.1,
   "ganchos": [
-    "Si le pides a una IA «hazme una web», sale una cualquiera.",
-    "Así le pido una web a una IA.",
-    "Tu web hecha con IA parece de plantilla. Por esto."
+    "Día dos: he montado mi web en una tarde, con IA.",
+    "Mi web la ha hecho una IA en una tarde.",
+    "Así es la web que me he hecho con IA."
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        4.3
+        3.9
       ],
       "parte": "hook",
       "quien": "Pertx",
-      "voz": "Si le pides a una IA «hazme una web», sale una cualquiera.",
-      "visual": "UNA CUALQUIERA",
+      "voz": "Día dos: he montado mi web en una tarde, con IA.",
+      "visual": "MI WEB",
       "texto": [
-        "UNA CUALQUIERA"
+        "MI WEB"
       ],
       "grabar": null,
       "pertx": {
@@ -31,36 +31,29 @@
         "objeto": null
       },
       "auro": null,
-      "sonido": "error",
+      "sonido": "whoosh",
       "plantilla": "pertx",
       "params": {
         "objetos": [
           {
-            "tipo": "ej-prompt-malo",
-            "etiqueta": "TU PROMPT",
+            "tipo": "ej-mi-web",
             "anim": "pop",
             "en": 0.1
-          },
-          {
-            "tipo": "ej-web-fea",
-            "etiqueta": "LO QUE SALE",
-            "anim": "pop",
-            "en": 0.45
           }
         ]
       }
     },
     {
       "t": [
-        4.3,
-        7.2
+        3.9,
+        8.9
       ],
       "parte": "problema",
       "quien": "Pertx",
-      "voz": "Porque no sabe qué vendes ni para quién.",
-      "visual": "¿PARA QUIÉN?",
+      "voz": "Sin web, la gente que me ve en los vídeos no tiene dónde ir.",
+      "visual": "¿DÓNDE VAN?",
       "texto": [
-        "¿PARA QUIÉN?"
+        "¿DÓNDE VAN?"
       ],
       "grabar": null,
       "pertx": {
@@ -73,14 +66,12 @@
       "params": {
         "objetos": [
           {
-            "tipo": "cartel",
-            "etiqueta": "¿QUÉ VENDES?",
+            "tipo": "mano-movil",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "manos-cartel",
-            "etiqueta": "¿PARA QUIÉN?",
+            "tipo": "error",
             "anim": "pop",
             "en": 0.5
           }
@@ -89,15 +80,15 @@
     },
     {
       "t": [
-        7.2,
-        12.6
+        8.9,
+        13.9
       ],
       "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Explícale tu negocio en cinco frases, pídele un plan y luego cambios, uno a uno.",
-      "visual": "5 FRASES",
+      "voz": "Regalo mi prompt, vendo un pack de 9 euros y hago webs desde 49.",
+      "visual": "GRATIS · 9 € · 49 €",
       "texto": [
-        "5 FRASES"
+        "GRATIS · 9 € · 49 €"
       ],
       "grabar": null,
       "pertx": {
@@ -110,31 +101,24 @@
       "params": {
         "objetos": [
           {
-            "tipo": "ej-prompt-bueno",
-            "etiqueta": "5 FRASES + PLAN",
+            "tipo": "ej-mi-web",
             "anim": "pop",
             "en": 0.1
-          },
-          {
-            "tipo": "ej-web-bonita",
-            "etiqueta": "LO QUE SALE",
-            "anim": "pop",
-            "en": 0.55
           }
         ]
       }
     },
     {
       "t": [
-        12.6,
-        15.1
+        13.9,
+        17.1
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "Comenta WEB y te paso mi prompt.",
-      "visual": "COMENTA WEB",
+      "voz": "El enlace está en mi perfil. Mañana, día tres.",
+      "visual": "DÍA 3",
       "texto": [
-        "COMENTA WEB"
+        "DÍA 3"
       ],
       "grabar": null,
       "pertx": {
@@ -147,14 +131,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Cómo hacer una web con IA (Claude o ChatGPT) en 2 horas.\nSi le pides «hazme una web», sale una cualquiera. Explícale tu negocio en 5 frases, pídele un plan y haz cambios de uno en uno.\n👉 Comenta WEB y te paso mi prompt.",
+  "descripcion": "Día 2 construyendo mis negocios: he montado mi web en una tarde con IA.\nRegalo mi prompt para hacer webs, vendo un pack de 9 € y hago webs desde 49 €.\n👉 Enlace en el perfil · mañana, día 3.",
   "hashtags": [
     "#paginaweb",
     "#inteligenciaartificial",
-    "#claudeai",
+    "#diariodeemprendedor",
     "#pertxlab"
   ],
-  "cta": "Comenta WEB y te paso mi prompt",
+  "cta": "Enlace en el perfil",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

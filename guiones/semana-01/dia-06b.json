@@ -7,7 +7,7 @@
   "formato": "Hook · Problema · Solución · CTA",
   "pilar": "Emprender",
   "titulo": "Empecé con 30 €",
-  "duracion": 13.7,
+  "duracion": 16.9,
   "ganchos": [
     "Mi marca de ropa empezó con 30 euros."
   ],
@@ -118,14 +118,14 @@
     {
       "t": [
         11.5,
-        13.7
+        16.9
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "¿Con cuánto empezarías tú? Te leo.",
-      "visual": "¿Y TÚ?",
+      "voz": "Cómo lo hice, paso a paso, en mi guía. Comenta GUÍA y te la paso.",
+      "visual": "COMENTA GUÍA",
       "texto": [
-        "¿Y TÚ?"
+        "COMENTA GUÍA"
       ],
       "grabar": null,
       "pertx": {
@@ -138,14 +138,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Cómo empezar una marca de ropa con poco dinero: yo empecé con 30 €.\n30 € a una imprenta, 200 € de beneficio la primera semana y con eso mi propia plancha.\n👉 ¿Con cuánto empezarías tú? Te leo.",
+  "descripcion": "Cómo empezar una marca de ropa con poco dinero: yo empecé con 30 €.\n30 € a una imprenta, 200 € de beneficio la primera semana y con eso mi propia plancha.\n👉 Comenta GUÍA y te lo paso por privado.",
   "hashtags": [
     "#marcaderopa",
     "#emprenderjoven",
     "#pocodinero",
     "#pertxlab"
   ],
-  "cta": "¿Con cuánto empezarías tú?",
+  "cta": "Comenta GUÍA",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

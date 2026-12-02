@@ -14,11 +14,11 @@ OK = RAIZ / "personaje/higgsfield/ok"
 
 # título (la última palabra va en cursiva violeta) y pose de Pertx de cada vídeo
 PORTADAS = {
-    "01": ("de 0 € a mi primer", "euro", "13-celebra"),
+    "01": ("día 1 · construyo mis negocios desde", "0", "13-celebra"),
     "01b": ("la camiseta de", "35 €", "30-pie-camiseta"),
-    "02": ("tu web con IA en", "2 horas", "39-suelo-portatil"),
+    "02": ("día 2 · mi web, hecha en", "una tarde", "39-suelo-portatil"),
     "02b": ("si no lo apuntas, no", "existe", "19-libreta"),
-    "03": ("tu tienda no vende por", "esto", "26-pie-senala-arriba"),
+    "03": ("día 3 · bajo mis webs de 150 a", "49 €", "26-pie-senala-arriba"),
     "03b": ("agotado en", "2 días", "31-pie-caja"),
     "04": ("mi plan de", "30 días", "11-tres-dedos"),
     "04b": ("nadie te da", "permiso", "28-pie-brazos-cruzados"),
