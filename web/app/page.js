@@ -12,7 +12,7 @@ export default function Inicio() {
   return (
     <main className="contenedor">
       <header className="cabecera">
-        <p className="kicker">@pertx</p>
+        <p className="kicker">@pertx.lab</p>
         <h1>
           construyo negocios <span className="acento">{"desde\u00a00"}</span>
         </h1>

@@ -727,11 +727,11 @@ def fondo_escena(tipo):
 
 
 def perfil_movil(x=176, y=86):
-    """Móvil con el perfil de @pertx y el botón Seguir (para el CTA)."""
+    """Móvil con el perfil de @pertx.lab y el botón Seguir (para el CTA)."""
     return movil(x, y, 1.0,
                  f'<circle cx="60" cy="56" r="22" fill="#F1EEF6" stroke="{GOLD}" stroke-width="2"/>'
                  + texto(60, 61, "PX", 12, GOLD, 800, "middle")
-                 + texto(60, 96, "@pertx", 11, CREMA, 800, "middle")
+                 + texto(60, 96, "@pertx.lab", 11, CREMA, 800, "middle")
                  + texto(60, 112, "Construyo negocios", 7.5, "#6E6A78", 500, "middle")
                  + texto(60, 122, "con IA desde 0", 7.5, "#6E6A78", 500, "middle")
                  + f'<rect x="20" y="136" width="80" height="24" rx="12" fill="{GOLD}"/>' + texto(60, 152, "Seguir", 10, "#FFFFFF", 800, "middle")

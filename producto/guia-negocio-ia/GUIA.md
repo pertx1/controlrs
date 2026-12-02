@@ -238,4 +238,4 @@ Dame 3 versiones: formal, cercana y muy corta.
 ---
 
 ### Gracias por leerla
-Si te ha servido, cuéntamelo en TikTok o Instagram: **@pertx**. Lo cuento todo, aunque salga mal.
+Si te ha servido, cuéntamelo en TikTok o Instagram: **@pertx.lab**. Lo cuento todo, aunque salga mal.

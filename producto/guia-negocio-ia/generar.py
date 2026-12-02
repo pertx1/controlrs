@@ -20,10 +20,10 @@ blockquote{margin:3mm 0;padding:8px 12px;background:#EBE5FF;border-radius:10px;c
 h2{page-break-before:always}
 .indice li{margin:3px 0;font-size:12pt}
 """
-PORTADA = """<div class="portada"><span class="pastilla">guía · @pertx</span>
+PORTADA = """<div class="portada"><span class="pastilla">guía · @pertx.lab</span>
 <h1>tu primer negocio online <em>con IA</em></h1>
 <p>Qué vender, tu web en 2 horas, tu tienda, precios que dejan dinero, contenido sin anuncios y tus primeros clientes. Con mi marca de ropa como ejemplo real: de 30 € a 5.000 € facturados en 3 meses.</p>
-<p style="font-size:10pt;margin-top:20mm">@pertx · Uso personal: no se puede revender ni compartir. No es asesoramiento financiero ni legal.</p></div>"""
+<p style="font-size:10pt;margin-top:20mm">@pertx.lab · Uso personal: no se puede revender ni compartir. No es asesoramiento financiero ni legal.</p></div>"""
 
 md = (AQUI / "GUIA.md").read_text(encoding="utf-8")
 cuerpo = md.split("\n", 1)[1]
@@ -33,7 +33,7 @@ indice = ('<h2>Índice</h2><ol class="indice" start="0">'
 html = (f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{PORTADA}{indice}"
         f"{markdown.markdown(cuerpo, extensions=['fenced_code', 'tables'])}</body></html>")
 (SAL / "guia.html").write_text(html, encoding="utf-8")
-pie = '<div style="font-size:8px;color:#8d899a;width:100%;text-align:center">@pertx · <span class=pageNumber></span></div>'
+pie = '<div style="font-size:8px;color:#8d899a;width:100%;text-align:center">@pertx.lab · <span class=pageNumber></span></div>'
 js = (f"const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();"
       f"await p.goto('file://{SAL / 'guia.html'}');await p.waitForTimeout(300);"
       f"await p.pdf({{path:'{SAL / 'guia-tu-primer-negocio-online-con-ia.pdf'}',format:'A4',printBackground:true,"

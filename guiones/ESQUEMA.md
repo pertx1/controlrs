@@ -61,7 +61,7 @@ Cada vídeo es un archivo `.json`. La ficha para leer (`.md`) se genera sola con
 | `terminal` | Terminal con líneas que se escriben solas (✓ en verde, `>` en oro) | `lineas`: `["> claude", "✓ index.html"]`, `titulo` opcional |
 | `chat` | Bocadillos de chat (`yo` en oro a la derecha, `ia` a la izquierda) | `mensajes`: `[{"de":"yo","texto":"..."}]` |
 | `partida` | Pantalla partida NOVATO / PERTX con tarjetas a cada lado | `izquierda`: `[...]`, `derecha`: `[...]` |
-| `movil` | Móvil con el perfil de @pertx (CTA) o con una web de ejemplo | `tipo`: `perfil` o `web` (+ `titulo`, `filas`, `boton`) |
+| `movil` | Móvil con el perfil de @pertx.lab (CTA) o con una web de ejemplo | `tipo`: `perfil` o `web` (+ `titulo`, `filas`, `boton`) |
 | `auro` | Auro grande con un panel-holograma | `lineas`: `["DÍA 1", "0 €"]` |
 | `lista` | Pasos numerados, con el paso activo resaltado | `pasos`: `[...]`, `activo`: número (0 = primero, -1 = ninguno) |
 | `texto` | Frases grandes que entran de golpe | `palabras`: `["SIN HUMO.", "..."]` |

@@ -22,7 +22,7 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
   4. `pertx_ia`
   5. `pertxbuild`
 
-  *(Desde aquí no puedo comprobar si están libres. Dime cuál ha quedado y actualizo los vídeos, que ahora ponen `@pertx`).*
+  **Elegido (02/12/2026): `pertx.lab`** en TikTok e Instagram.
 - [ ] **Descarga la foto de perfil:** `personaje/png/perfil.png` (1080x1080, Pertx en el sillón con la cara pixelada).
 - [ ] **Guardad las contraseñas** en el gestor de contraseñas de su Google o de su móvil.
 

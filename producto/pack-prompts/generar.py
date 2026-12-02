@@ -92,7 +92,7 @@ def pdf():
     portada = """<div class="portada"><span class="pastilla">pack pertx</span>
       <h1>tu web y tu tienda <em>con IA</em></h1>
       <p>Los 10 prompts que uso para hacer una web en 2 horas, una calculadora de márgenes y una hoja de cuentas. Para copiar, pegar y cambiar lo que va entre corchetes.</p>
-      <p style="font-size:10pt;margin-top:20mm">@pertx · Uso personal: no se puede revender ni compartir.</p></div>"""
+      <p style="font-size:10pt;margin-top:20mm">@pertx.lab · Uso personal: no se puede revender ni compartir.</p></div>"""
     html = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{portada}{html_cuerpo}</body></html>"
     (SAL / "pack.html").write_text(html, encoding="utf-8")
     js = f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();

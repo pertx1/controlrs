@@ -21,7 +21,7 @@
 ## 2 · Perfil (5 min)
 1. **Settings → Profile**:
    - Nombre: `Pertx`
-   - Usuario: `pertx` (tu tienda quedará en `pertx.gumroad.com`; si está cogido, `pertxbuild` o el que tengas en TikTok).
+   - Usuario: `pertxlab` (tu tienda quedará en `pertxlab.gumroad.com`; Gumroad no deja puntos).
    - Foto: `perfil.png`.
    - Bio: `Construyo negocios desde 0 con IA. Todos los números, sin humo.`
 2. **Moneda: euros (EUR)**, en los ajustes de la cuenta.
@@ -56,7 +56,7 @@
    > No hace magia: si le das buena información a la IA, te da un buen resultado. Te enseño cómo. — Pertx
 4. **Portada:** `pack-portada.png` · **Miniatura:** `pack-miniatura.png`.
 5. **Content** (lo que reciben al pagar): sube los **3 archivos** del pack.
-6. **Resumen del recibo** (si lo pide): `Gracias por comprarlo. Empieza por la página «Cómo usar los prompts». Cualquier duda, escríbeme por Instagram: @pertx.`
+6. **Resumen del recibo** (si lo pide): `Gracias por comprarlo. Empieza por la página «Cómo usar los prompts». Cualquier duda, escríbeme por Instagram: @pertx.lab.`
 7. **Publish** y copia el enlace del producto.
 
 ## 5 · Producto 2: la guía (5 min)

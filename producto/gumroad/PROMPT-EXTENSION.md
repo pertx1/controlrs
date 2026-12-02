@@ -8,7 +8,7 @@ REGLAS
 
 1 · CUENTA Y PERFIL
 - Si no hay cuenta: «Start selling» y para en el registro (lo hago yo con el correo de Outlook de la marca).
-- Settings → Profile: nombre «Pertx», usuario «pertx» (si está cogido, prueba «pertxbuild»), foto «perfil.png», bio: «Construyo negocios desde 0 con IA. Todos los números, sin humo.»
+- Settings → Profile: nombre «Pertx», usuario «pertxlab» (sin punto: Gumroad no lo deja; si está cogido, «pertx-lab»), foto «perfil.png», bio: «Construyo negocios desde 0 con IA. Todos los números, sin humo.»
 - Moneda de la cuenta: euros (EUR).
 - Settings → Payments / Payouts: abre la página, dime qué datos pide y PARA («te toca»).
 
@@ -35,7 +35,7 @@ Además: calculadora de márgenes y hoja de cuentas (Excel o Google Sheets) y un
 
 No hace magia: si le das buena información a la IA, te da un buen resultado. Te enseño cómo. — Pertx
 - Contenido (lo que reciben al pagar): «pack-pertx-web-y-tienda-con-ia.pdf», «calculadora-margenes.xlsx» y «hoja-cuentas.xlsx».
-- Mensaje del recibo, si lo pide: «Gracias por comprarlo. Empieza por la página “Cómo usar los prompts”. Cualquier duda, escríbeme por Instagram: @pertx.»
+- Mensaje del recibo, si lo pide: «Gracias por comprarlo. Empieza por la página “Cómo usar los prompts”. Cualquier duda, escríbeme por Instagram: @pertx.lab.»
 - Enséñamelo y espera a «publica». Luego copia el enlace del producto y dímelo.
 
 3 · PRODUCTO 2

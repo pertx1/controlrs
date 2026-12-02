@@ -190,4 +190,4 @@ Publicaba en **Instagram y TikTok**. Mi **mejor publicación** fue el **anuncio 
 ---
 
 ### Pertx
-Si esta guía te ha servido, cuéntamelo en TikTok o Instagram: **@pertx**. Estoy intentando ganar mi primer euro con apps y lo cuento todo.
+Si esta guía te ha servido, cuéntamelo en TikTok o Instagram: **@pertx.lab**. Estoy intentando ganar mi primer euro con apps y lo cuento todo.

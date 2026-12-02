@@ -3,12 +3,8 @@
 **Con tu padre o tu madre delante.** Correo de Outlook de la marca y **sus** datos y fecha de nacimiento. Wifi de casa, sin VPN.
 **Desde tu móvil:** «Añadir cuenta → Crear cuenta nueva». Nunca entres con tu cuenta personal.
 
-## Nombre de usuario (el mismo en las dos; el primero que esté libre)
-1. `pertx`
-2. `pertx.ia`
-3. `soypertx`
-4. `pertx_ia`
-5. `pertxbuild`
+## Nombre de usuario
+**`pertx.lab`** en las dos (elegido el 02/12/2026).
 
 ## TikTok
 - **Nombre:** `Pertx`

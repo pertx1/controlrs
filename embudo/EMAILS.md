@@ -102,7 +102,7 @@ Copia cada email en MailerLite tal cual. `{$name}` es el nombre de la persona (s
 > Tres cosas:
 > 1. **El pack «Tu web y tu tienda con IA»** (9 €): los 10 prompts que uso, la calculadora y una hoja de cuentas. Aquí: https://pertx-prueba.vercel.app/guia
 > 2. **¿Tienes un negocio o una marca sin web** (o conoces uno)? Te la hago desde 49 €, y te la enseño hecha antes de pagar: https://pertx-prueba.vercel.app/servicios
-> 3. **Sígueme** en TikTok e Instagram (@pertx): estoy intentando ganar mi primer euro con apps y lo cuento todo, aunque salga mal.
+> 3. **Sígueme** en TikTok e Instagram (@pertx.lab): estoy intentando ganar mi primer euro con apps y lo cuento todo, aunque salga mal.
 >
 > Y la pregunta: **¿qué quieres vender tú?** Contéstame a este email con una línea. Leo todas las respuestas y salen ideas para los vídeos.
 >
