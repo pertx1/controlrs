@@ -151,5 +151,13 @@
   "cta": "¿Cuál crees que da dinero antes? Comenta",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
-  "estado": "borrador"
+  "estado": "borrador",
+  "encuesta": [
+    "¿Cuál da dinero antes?",
+    [
+      "Webs",
+      "App",
+      "YouTube"
+    ]
+  ]
 }

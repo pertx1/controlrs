@@ -141,5 +141,12 @@
   "cta": "¿Tú lo regalarías o lo cobrarías? Comenta",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
-  "estado": "borrador"
+  "estado": "borrador",
+  "encuesta": [
+    "¿Regalar o cobrar?",
+    [
+      "Regalar",
+      "Cobrar"
+    ]
+  ]
 }

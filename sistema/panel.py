@@ -81,7 +81,29 @@ def datos_semana(sem: int):
             "pregunta": pregunta, "opciones": opciones,
             "falta": (g.get("necesita_de_ti") or ([f"Datos: {', '.join(pend)}"] if pend else [])) if not listo else [],
         })
-    return dias, ficheros
+    plan = (cfg.get("plan") or {}).get(str(sem))
+    if not plan:
+        return dias, ficheros
+    # Orden de publicación fijado en sistema/config.json → "plan": [fecha, hora, id del guion o null, etiqueta]
+    por_id = {d["id"]: d for d in dias}
+    usados, salida_plan = set(), []
+    for i, (fecha, hora, ide, etiqueta) in enumerate(plan):
+        f = dt.date.fromisoformat(fecha)
+        diario = hora == hora_a
+        base = dict(por_id[ide]) if ide in por_id else {
+            "n": 0, "id": f"hueco-{i}", "serie": "DIARIO", "titulo": etiqueta, "texto": "", "video": None,
+            "historia": None, "portada": None, "pregunta": "", "opciones": [],
+            "falta": ["Mándame tus 3 líneas la noche antes (qué has hecho, qué ha salido mal o te ha sorprendido, un número). Lo monto yo."]}
+        if ide:
+            usados.add(ide)
+        base.update(dia=DIAS[f.weekday()], fecha=f.strftime("%d/%m"), hora=hora,
+                    tipo="Diario" if diario else "Vender",
+                    etiqueta=etiqueta or ("Diario" if diario else "Vender"))
+        if ide and etiqueta:
+            base["titulo"] = f"{etiqueta} · {base['titulo']}"
+        salida_plan.append(base)
+    ficheros = {k: v for k, v in ficheros.items() if any(u in k for u in (f"dia-{x}." for x in usados)) or "historia-dia-" in k and any(f"historia-dia-{int(re.sub(chr(92)+'D','',x)):02d}" in k for x in usados if not x.endswith("b"))}
+    return salida_plan, ficheros
 
 
 PLANTILLA = """<title>Panel de Pertx</title>
@@ -148,8 +170,8 @@ h2{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:
 <div class="marco">
   <header>
     <span class="kicker">@pertx.lab · semana __SEM__</span>
-    <h1>lo que publicas <i>esta semana</i></h1>
-    <p class="sub">Cada día hay <b>2 vídeos</b>: la <b>píldora a las 14:00</b> y el <b>vídeo principal a las 19:00</b> (con su historia). Descarga, copia la descripción y publica en TikTok y en Reels de Instagram.</p>
+    <h1>qué subir <i>y cuándo</i></h1>
+    <p class="sub"><b>Diario a las 19:00</b> todos los días (TikTok, Reels y YouTube Shorts) y, casi todos los días, uno de <b>vender a las 14:00</b> (en Instagram, como <b>reel de prueba</b>). Si un día no puedes, sube solo el diario. El domingo, el diario es el resumen de la semana.</p>
     <ul class="pasos">
       <li><b>1</b> Descarga el vídeo</li><li><b>2</b> Súbelo a TikTok y a Reels</li><li><b>3</b> Pega la descripción</li>
       <li><b>4</b> Pon la portada (TikTok: «Seleccionar portada» → galería · Instagram: «Editar portada» → añadir desde el carrete)</li><li><b>5</b> Sube la historia con la encuesta o el enlace</li>
@@ -175,28 +197,28 @@ function tarjeta(d) {
   const listo = !!d.video;
   const hecho = leer(clave(d.id));
   const el = document.createElement("article");
-  el.className = "dia" + (d.tipo === "Vídeo principal" ? " principal" : "") + (hecho ? " hecho" : "");
+  el.className = "dia" + (d.tipo === "Diario" || d.tipo === "Vídeo principal" ? " principal" : "") + (hecho ? " hecho" : "");
   el.innerHTML = `
     <div class="medios">
       ${listo ? `<video controls preload="metadata" playsinline src="${esc(d.video)}"></video>` : `<div class="vacio">Vídeo pendiente</div>`}
       ${d.historia ? `<img class="historia" alt="Historia del día ${d.n}: ${esc(d.titulo)}" src="${esc(d.historia)}">` : ""}
     </div>
     <div class="info">
-      <div class="cab"><span class="num">Día ${d.n} · ${esc(d.dia)}${d.fecha ? " · " + d.fecha : ""} · <b>${esc(d.hora)}</b> · ${esc(d.tipo)}</span><span class="serie">${esc(d.serie)}</span></div>
+      <div class="cab"><span class="num">${esc(d.dia)}${d.fecha ? " · " + d.fecha : ""} · <b>${esc(d.hora)}</b></span><span class="serie">${esc(d.tipo)}</span></div>
       <h2>${esc(d.titulo)}</h2>
       <span class="estado ${listo ? "ok" : "falta"}">${listo ? "Listo para publicar" : "Falta algo"}</span>
       ${d.falta.length ? `<ul class="falta">${d.falta.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
-      <pre class="texto" id="texto-${d.id}">${esc(d.texto)}</pre>
+      ${d.texto ? `<pre class="texto" id="texto-${d.id}">${esc(d.texto)}</pre>` : ""}
       ${d.pregunta ? `<div class="encuesta"><b>Encuesta para la historia:</b> ${esc(d.pregunta)}<br>${d.opciones.map((o) => `<span>${esc(o)}</span>`).join("")}</div>` : ""}
       <div class="botones">
         ${listo ? `<a class="btn" href="${abs(d.video)}" target="_blank" rel="noopener">Descargar vídeo</a>` : ""}
         ${d.portada ? `<a class="btn sec" href="${abs(d.portada)}" target="_blank" rel="noopener">Descargar portada</a>` : ""}
         ${d.historia ? `<a class="btn sec" href="${abs(d.historia)}" target="_blank" rel="noopener">Descargar historia</a>` : ""}
-        <button class="btn sec" type="button" data-copiar="${d.id}">Copiar descripción</button>
+        ${d.texto ? `<button class="btn sec" type="button" data-copiar="${d.id}">Copiar descripción</button>` : ""}
       </div>
       <label class="publicado"><input type="checkbox" id="pub-${d.id}" ${hecho ? "checked" : ""}> Publicado</label>
     </div>`;
-  el.querySelector("[data-copiar]").addEventListener("click", async (ev) => {
+  el.querySelector("[data-copiar]")?.addEventListener("click", async (ev) => {
     const b = ev.currentTarget, pre = el.querySelector(".texto");
     try { await navigator.clipboard.writeText(d.texto); b.textContent = "Copiado"; }
     catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = "Seleccionado: cópialo"; }

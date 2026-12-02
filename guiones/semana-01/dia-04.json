@@ -169,5 +169,12 @@
   "cta": "¿Llego antes del verano? Comenta",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
-  "estado": "borrador"
+  "estado": "borrador",
+  "encuesta": [
+    "¿5.000 €/mes antes del verano?",
+    [
+      "Sí",
+      "Ni de broma"
+    ]
+  ]
 }
