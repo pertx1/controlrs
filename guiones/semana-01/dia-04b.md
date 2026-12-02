@@ -22,7 +22,7 @@ Empecé mi marca de ropa con 30 € y sin saber nada. Nadie te da permiso: empie
 
 #emprenderjoven #mentalidad #pertx
 ```
-**CTA:** ¿Qué empiezas hoy? · **Etiqueta de IA:** sí, actívala
+**CTA:** ¿Qué empiezas hoy?
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

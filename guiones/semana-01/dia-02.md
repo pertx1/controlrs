@@ -22,7 +22,7 @@ Si le dices a una IA «hazme una web», sale una web cualquiera. Lo que hago yo:
 
 #ia #claudecode #emprenderjoven #pertx
 ```
-**CTA:** Comenta WEB y te paso mi prompt · **Etiqueta de IA:** sí, actívala
+**CTA:** Comenta WEB y te paso mi prompt
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

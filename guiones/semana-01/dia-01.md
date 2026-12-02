@@ -22,7 +22,7 @@ Menor de edad, 5.000 € facturados con mi marca de ropa y 0 € con apps. El re
 
 #emprenderjoven #ia #marcaderopa #pertx
 ```
-**CTA:** Sígueme y mira cómo sube el contador · **Etiqueta de IA:** sí, actívala
+**CTA:** Sígueme y mira cómo sube el contador
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

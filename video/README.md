@@ -23,4 +23,4 @@ Primera vez en tu portátil: sigue **`INSTALAR-WINDOWS.md`**.
 | `voz/semana-XX/` | Las voces generadas, una por escena |
 | `videos/`, `salida/v0*` | Los 2 vídeos de muestra del principio (sin voz, no se publican) |
 
-Los vídeos con avatar o voz IA se publican **siempre con la etiqueta de IA**.
+Etiqueta de IA: desde el 02/12/2026 no se activa al publicar (decisión de Pertx).

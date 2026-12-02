@@ -22,7 +22,7 @@ Semana 1 hecha: 7 días publicando. Lo difícil no es empezar, es no parar. Esta
 
 #emprenderjoven #constancia #pertx
 ```
-**CTA:** Esta tarde, los números · **Etiqueta de IA:** sí, actívala
+**CTA:** Esta tarde, los números
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

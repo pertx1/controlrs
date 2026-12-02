@@ -22,7 +22,7 @@ Camiseta de fútbol (diseño propio) a 35 €. Me costaba 16 €: 19 € de marg
 
 #marcaderopa #emprenderjoven #margen #pertx
 ```
-**CTA:** Haz la cuenta con tu producto · **Etiqueta de IA:** sí, actívala
+**CTA:** Haz la cuenta con tu producto
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

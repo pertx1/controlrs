@@ -74,6 +74,6 @@ Vamos **fase por fase**. Al empezar cada fase te hago las preguntas que falten. 
 
 ## Reglas que no cambian
 - Nada de ingresos ni datos falsos. Si es un ejemplo, se dice.
-- Todo vídeo con avatar o voz IA lleva la etiqueta de IA.
+- Etiqueta de IA: no se activa (decisión del 02/12/2026).
 - 0 € extra: solo herramientas gratis y tus suscripciones (Higgsfield, Vercel, ElevenLabs).
 - Antes de gastar créditos de Higgsfield o ElevenLabs en algo nuevo, te aviso de cuánto cuesta.

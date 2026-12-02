@@ -22,7 +22,7 @@ Otros ganchos para probar: «Mi plan para ganar mi primer euro con apps.» · «
 
 #ia #webs #emprenderjoven #pertx
 ```
-**CTA:** Sígueme y comprueba si lo consigo · **Etiqueta de IA:** sí, actívala
+**CTA:** Sígueme y comprueba si lo consigo
 
 ## Lo que necesito de ti
 - [ ] Hablar con tu padre o tu madre de quién enseñará las webs de muestra a los negocios

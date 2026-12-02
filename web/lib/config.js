@@ -21,10 +21,13 @@ export const TITULAR = {
   email: process.env.NEXT_PUBLIC_TITULAR_EMAIL || "[EMAIL DE CONTACTO]",
 };
 
-// Servicios de Pertx Studio (precios de lanzamiento para los 3 primeros clientes)
+// Webs para negocios (02/12/2026): precio por tramos. Se venden por mensaje, no desde el contenido de Pertx.
+export const TRAMOS = [
+  { quien: "Clientes 1 a 3", precio: 49, nota: "a cambio de enseñarla y una opinión" },
+  { quien: "Clientes 4 a 10", precio: 99 },
+  { quien: "Desde el 11", precio: 149 },
+];
 export const SERVICIOS = [
-  { nombre: "Web Básica", precio: 150, antes: 300, plazo: "1 semana", texto: "Una página para tu negocio: se ve bien en el móvil, botón de WhatsApp o llamada, mapa, horario y fotos." },
-  { nombre: "Web Completa", precio: 300, antes: 550, plazo: "2 semanas", texto: "Hasta 5 páginas, formulario de contacto, Google Maps y lo básico para salir en Google." },
-  { nombre: "Tienda Online", precio: 350, antes: 650, plazo: "2 semanas", texto: "Tu tienda en Shopify lista para vender: hasta 20 productos, pagos y envíos. (La cuota de Shopify la pagas tú)." },
-  { nombre: "Mantenimiento", precio: 25, antes: 40, plazo: "al mes", texto: "Cambios pequeños cada mes y que todo siga funcionando." },
+  { nombre: "Web para tu negocio", precio: 49, antes: 149, plazo: "2–3 días", texto: "Una página que se ve bien en el móvil: botón de WhatsApp o llamada, mapa, horario y fotos. Te la enseño hecha antes de pagar nada." },
+  { nombre: "Mantenimiento", precio: 9, antes: 25, plazo: "al mes", texto: "Dominio, que todo siga funcionando y cambios pequeños cada mes." },
 ];

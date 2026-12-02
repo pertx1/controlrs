@@ -22,7 +22,7 @@ Cada venta y cada gasto, apuntado. Así supe que de 5.000 € facturados me qued
 
 #emprenderjoven #finanzas #marcaderopa #pertx
 ```
-**CTA:** Empieza a apuntar hoy · **Etiqueta de IA:** sí, actívala
+**CTA:** Empieza a apuntar hoy
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

@@ -152,6 +152,6 @@
   ],
   "cta": "Haz la cuenta con tu producto",
   "necesita_de_ti": [],
-  "etiqueta_ia": true,
+  "etiqueta_ia": false,
   "estado": "borrador"
 }

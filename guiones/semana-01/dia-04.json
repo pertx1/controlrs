@@ -149,6 +149,6 @@
   "necesita_de_ti": [
     "Hablar con tu padre o tu madre de quién enseñará las webs de muestra a los negocios"
   ],
-  "etiqueta_ia": true,
+  "etiqueta_ia": false,
   "estado": "borrador"
 }

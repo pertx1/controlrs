@@ -135,7 +135,7 @@ h2{font:700 21px/1.2 var(--display);margin:0;text-wrap:balance}
     <p class="sub">Cada día hay <b>2 vídeos</b>: la <b>píldora a las 14:00</b> y el <b>vídeo principal a las 19:00</b> (con su historia). Descarga, copia la descripción y publica en TikTok y en Reels de Instagram.</p>
     <ul class="pasos">
       <li><b>1</b> Descarga el vídeo</li><li><b>2</b> Súbelo a TikTok y a Reels</li><li><b>3</b> Pega la descripción</li>
-      <li><b>4</b> Activa la etiqueta de IA</li><li><b>5</b> Sube la historia con la encuesta o el enlace</li>
+      <li><b>4</b> Sube la historia con la encuesta o el enlace</li>
     </ul>
   </header>
   <main id="dias" class="marco" style="padding:0"></main>

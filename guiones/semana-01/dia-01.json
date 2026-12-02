@@ -155,6 +155,6 @@
   ],
   "cta": "Sígueme y mira cómo sube el contador",
   "necesita_de_ti": [],
-  "etiqueta_ia": true,
+  "etiqueta_ia": false,
   "estado": "borrador"
 }

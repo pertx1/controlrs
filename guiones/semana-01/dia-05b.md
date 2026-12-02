@@ -22,7 +22,7 @@ Otros ganchos para probar:
 
 #marcaderopa #emprenderjoven #beneficio #pertx
 ```
-**CTA:** Sígueme para ver números reales · **Etiqueta de IA:** sí, actívala
+**CTA:** Sígueme para ver números reales
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

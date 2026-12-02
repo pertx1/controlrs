@@ -142,6 +142,6 @@
     "Tus números de la semana: euros con webs, seguidores nuevos, vídeo con más visitas, negocios contactados y respuestas",
     "Lo que has aprendido esta semana (una frase)"
   ],
-  "etiqueta_ia": true,
+  "etiqueta_ia": false,
   "estado": "borrador"
 }

@@ -22,7 +22,7 @@ Una tienda que no está publicada no vende. 5 productos, fotos con el móvil, pr
 
 #tiendaonline #emprenderjoven #shopify #pertx
 ```
-**CTA:** Comenta NOVATO o PERTX · **Etiqueta de IA:** sí, actívala
+**CTA:** Comenta NOVATO o PERTX
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

@@ -157,7 +157,7 @@ def main():
         linea("  " + gb["descripcion"])
         linea("  " + " ".join(gb["hashtags"]))
     if hechos:
-        linea("  ⚠️ Activa la etiqueta de IA al publicar. La historia va con el vídeo de las 19:00.")
+        linea("  La historia va con el vídeo de las 19:00.")
     elif f:
         linea(f"  «{f['titulo']}» · sin guion → en Claude Code: /guiones-semana {sem}")
     else:

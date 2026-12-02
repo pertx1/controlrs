@@ -97,7 +97,7 @@ Esto es lo que hace única la cuenta: **es verdad**.
 ## 10. Lo que NO cambia
 
 - Personaje **P1-oro + M3 (Auro)**, negro y oro, sin cara.
-- Voz IA de ElevenLabs (Tom) y **etiqueta de IA** en todos los vídeos.
+- Voz IA de ElevenLabs (Dani). Sin etiqueta de IA al publicar (decisión del 02/12/2026).
 - Fórmula Pertx y los 5 formatos de `referencias/ANALISIS.md`, con la serie "De 0 € a mi primer euro con apps" como estrella.
 
 ---

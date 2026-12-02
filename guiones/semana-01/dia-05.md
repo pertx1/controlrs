@@ -22,7 +22,7 @@ La IA no adivina: hace exactamente lo que le pides. Dile para quién es, qué ve
 
 #ia #prompt #claudecode #pertx
 ```
-**CTA:** Comenta PROMPT y te paso el mío · **Etiqueta de IA:** sí, actívala
+**CTA:** Comenta PROMPT y te paso el mío
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

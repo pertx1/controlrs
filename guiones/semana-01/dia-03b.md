@@ -22,7 +22,7 @@ El stock de camisetas de fútbol (diseño propio) se agotó al 2.º día. La cla
 
 #marcaderopa #emprenderjoven #stock #pertx
 ```
-**CTA:** ¿Bajo demanda o stock? · **Etiqueta de IA:** sí, actívala
+**CTA:** ¿Bajo demanda o stock?
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

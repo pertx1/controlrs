@@ -32,7 +32,7 @@ Cada vídeo es un archivo `.json`. La ficha para leer (`.md`) se genera sola con
   "hashtags": ["#claudecode", "#emprender", "#pertx"],
   "cta": "Sígueme para ver el contador subir",
   "necesita_de_ti": ["Qué tiene que grabar o contar el usuario"],
-  "etiqueta_ia": true,
+  "etiqueta_ia": false,
   "estado": "borrador"
 }
 ```
@@ -82,7 +82,7 @@ El dinero se pinta como **monedas y €**, nunca como fajos de billetes (con pas
 
 En todas las plantillas salen solos los **subtítulos** (sacados de `voz`), la **palabra clave** de `texto` arriba, y Pertx o Auro en pequeño si la escena los tiene.
 
-**Reglas que comprueba `revisar`:** 3 ganchos; el gancho acaba antes de 4,5 s; escenas de 7 s como máximo; máximo 3 palabras por segundo; duración de 20 a 60 s; 3–6 hashtags; descripción; etiqueta de IA; y **las líneas rojas** de `DIRECCION.md` (marca de ropa por su nombre, ciudad o región, edad exacta, política, religión, cripto, "dinero rápido"…).
+**Reglas que comprueba `revisar`:** 3 ganchos; el gancho acaba antes de 4,5 s; escenas de 7 s como máximo; máximo 3 palabras por segundo; duración de 20 a 60 s; 3–6 hashtags; descripción; y **las líneas rojas** de `DIRECCION.md` (marca de ropa por su nombre, ciudad o región, edad exacta, política, religión, cripto, "dinero rápido"…).
 
 ## Vídeo B: la píldora (`dia-NNb.json`)
 

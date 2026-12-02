@@ -73,7 +73,7 @@ def cmd_semana(n: int):
             "escenas": [],
             "descripcion": "", "hashtags": [], "cta": f["cta"],
             "necesita_de_ti": [] if f["necesita_de_ti"].strip().lower() == "nada" else [f["necesita_de_ti"]],
-            "etiqueta_ia": True, "estado": "esqueleto",
+            "etiqueta_ia": False, "estado": "esqueleto",
         }
         ruta.write_text(json.dumps(esqueleto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         creados += 1
@@ -127,8 +127,7 @@ def revisar_guion(g: dict) -> tuple[list[str], list[str], list[str]]:
         errores.append("tiene que llevar entre 3 y 6 hashtags")
     if not g.get("descripcion"):
         errores.append("falta la descripción")
-    if not g.get("etiqueta_ia"):
-        errores.append("etiqueta_ia tiene que ser true (Pertx y su voz son IA)")
+    # 02/12/2026: Pertx decide no activar la etiqueta de IA (avisado de que TikTok puede pedirla)
     todo = json.dumps(g, ensure_ascii=False).lower()
     for p in PROHIBIDAS:
         if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", todo):
@@ -201,7 +200,7 @@ Otros ganchos para probar: {' · '.join(f'«{x}»' for x in otros)}
 
 {' '.join(g['hashtags'])}
 ```
-**CTA:** {g['cta']} · **Etiqueta de IA:** {'sí, actívala' if g.get('etiqueta_ia') else 'NO'}
+**CTA:** {g['cta']}
 
 ## Lo que necesito de ti
 {necesita}{pend_txt}

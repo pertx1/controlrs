@@ -22,7 +22,7 @@ Semana 1 en números reales: euros con apps y con webs, seguidores y lo que he a
 
 #emprenderjoven #numeros #pertx
 ```
-**CTA:** ¿Qué número quieres ver? · **Etiqueta de IA:** sí, actívala
+**CTA:** ¿Qué número quieres ver?
 
 ## Lo que necesito de ti
 - [ ] Tus números de la semana: euros con webs, seguidores nuevos, vídeo con más visitas, negocios contactados y respuestas

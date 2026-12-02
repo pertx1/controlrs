@@ -22,7 +22,7 @@ Perdí 500 € de margen con mi marca de ropa por firmar un contrato de envíos 
 
 #marcaderopa #emprenderjoven #errores #pertx
 ```
-**CTA:** Sígueme y no cometas mis errores · **Etiqueta de IA:** sí, actívala
+**CTA:** Sígueme y no cometas mis errores
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

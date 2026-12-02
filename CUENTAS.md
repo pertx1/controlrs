@@ -13,7 +13,7 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
 - [ ] **Explicadle el proyecto** con `DIRECCION.md`. Tiene que saber que:
   - será **titular** de las cuentas de Pertx (con sus datos y su fecha de nacimiento) y de los cobros futuros;
   - tendrá las **contraseñas** y la **verificación en dos pasos** en su móvil;
-  - tú harás el contenido, siempre con la etiqueta de IA y sin datos personales.
+  - tú harás el contenido, sin datos personales.
 - [ ] **Cread un correo de Outlook de la marca a su nombre**, por ejemplo `pertx.contacto@outlook.com` (o el que esté libre), con su móvil como teléfono de seguridad y la **verificación en dos pasos** activada.
 - [ ] **Elegid el nombre de usuario.** Tiene que ser **el mismo en todas las redes**. Probadlos en este orden y quedaos con el primero libre en TikTok e Instagram (y, si podéis, también en YouTube):
   1. `pertx`
@@ -62,10 +62,8 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
 - [ ] *Opcional, 5 minutos:* **reservar el nombre** para que no te lo quiten. En el portátil, YouTube necesita una cuenta de Google: créala con el correo de Outlook de la marca ("usar mi dirección de correo actual") → foto → **Crear un canal** → nombre `Pertx` y el mismo identificador. **No subas nada** ni hace falta calentarlo.
 - *(Cuando decidas abrirlo: verificar con su teléfono y poner la cuenta de cobro a su nombre).*
 
-### Etiqueta de IA (en cada vídeo)
-- **TikTok:** al publicar → Más opciones → **"Contenido generado por IA"**.
-- **Instagram:** al publicar → Configuración avanzada → **"Etiqueta de IA"**.
-- **YouTube** (cuando lo abras): al subir → "¿Contenido alterado o sintético?" → **Sí**.
+### Etiqueta de IA
+Decisión del 02/12/2026: **no se activa**. Ojo: TikTok pide marcar el contenido realista hecho con IA y a veces la pone sola; si un vídeo recibe un aviso, se activa a partir de ahí.
 
 ---
 

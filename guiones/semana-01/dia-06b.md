@@ -22,7 +22,7 @@ Otros ganchos para probar:
 
 #marcaderopa #emprenderjoven #pertx
 ```
-**CTA:** ¿Con cuánto empezarías tú? · **Etiqueta de IA:** sí, actívala
+**CTA:** ¿Con cuánto empezarías tú?
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.
