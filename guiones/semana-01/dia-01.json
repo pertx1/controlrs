@@ -4,12 +4,12 @@
   "serie": "DIARIO",
   "formato": "Diario",
   "pilar": "Diario",
-  "titulo": "Día 1 · Construyo mis negocios desde 0",
-  "duracion": 17.6,
+  "titulo": "Día 1 · Llevo varios negocios y solo uno da dinero",
+  "duracion": 16.4,
   "ganchos": [
-    "Soy menor de edad y llevo varios negocios a la vez.",
-    "Tengo varios negocios y solo uno da dinero.",
-    "Día 1 construyendo mis negocios desde 0."
+    "Día uno: llevo varios negocios y solo uno da dinero.",
+    "Solo uno de mis negocios da dinero.",
+    "Soy menor de edad y llevo varios negocios."
   ],
   "gancho_elegido": 0,
   "escenas": [
@@ -20,10 +20,10 @@
       ],
       "parte": "hook",
       "quien": "Pertx",
-      "voz": "Soy menor de edad y llevo varios negocios a la vez.",
-      "visual": "DÍA 1",
+      "voz": "Día uno: llevo varios negocios y solo uno da dinero.",
+      "visual": "SOLO 1 DA DINERO",
       "texto": [
-        "DÍA 1"
+        "SOLO 1 DA DINERO"
       ],
       "grabar": null,
       "pertx": {
@@ -32,26 +32,18 @@
       },
       "auro": null,
       "sonido": "whoosh",
-      "plantilla": "pertx",
+      "plantilla": "contadores",
       "params": {
-        "objetos": [
+        "items": [
           {
-            "tipo": "camiseta",
-            "etiqueta": "ROPA",
-            "anim": "pop",
-            "en": 0.1
+            "etiqueta": "DAN DINERO",
+            "valor": "1",
+            "nota": "la ropa"
           },
           {
-            "tipo": "sudadera",
-            "etiqueta": "GRUPOS",
-            "anim": "pop",
-            "en": 0.3
-          },
-          {
-            "tipo": "portatil",
-            "etiqueta": "WEBS",
-            "anim": "pop",
-            "en": 0.55
+            "etiqueta": "EL RESTO",
+            "valor": "0 €",
+            "nota": "de momento"
           }
         ]
       }
@@ -59,14 +51,14 @@
     {
       "t": [
         3.9,
-        9.6
+        8.9
       ],
       "parte": "problema",
       "quien": "Pertx",
-      "voz": "Ropa, sudaderas para grupos, un canal de YouTube y webs con IA. Solo uno da dinero.",
-      "visual": "SOLO UNO",
+      "voz": "La ropa, cinco mil euros en tres meses. Webs, YouTube y app: cero.",
+      "visual": "5.000 € vs 0 €",
       "texto": [
-        "SOLO UNO"
+        "5.000 € vs 0 €"
       ],
       "grabar": null,
       "pertx": {
@@ -75,38 +67,38 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "pertx",
+      "plantilla": "contadores",
       "params": {
-        "objetos": [
+        "items": [
           {
-            "tipo": "hucha",
-            "anim": "pop",
-            "en": 0.1
+            "etiqueta": "ROPA",
+            "valor": "5.000 €",
+            "nota": "en 3 meses"
           },
           {
-            "tipo": "error",
-            "anim": "pop",
-            "en": 0.6
+            "etiqueta": "WEBS · YT · APP",
+            "valor": "0 €",
+            "nota": "de momento"
           }
         ]
       }
     },
     {
       "t": [
-        9.6,
-        15.0
+        8.9,
+        13.0
       ],
       "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Así que te voy a enseñar mi día a día construyéndolos, con todos los números.",
-      "visual": "TODOS LOS NÚMEROS",
+      "voz": "He decidido contarlo todo aquí. También lo que no funciona.",
+      "visual": "TODO, SIN HUMO",
       "texto": [
-        "TODOS LOS NÚMEROS"
+        "TODO, SIN HUMO"
       ],
       "grabar": null,
       "pertx": {
         "ojos": "decidido",
-        "objeto": "senalar"
+        "objeto": null
       },
       "auro": null,
       "sonido": null,
@@ -114,30 +106,29 @@
       "params": {
         "objetos": [
           {
-            "tipo": "grafica",
+            "tipo": "libreta",
             "anim": "pop",
-            "en": 0.1
+            "en": 0.2
           },
           {
-            "tipo": "check",
-            "etiqueta": "CADA DÍA",
+            "tipo": "grafica",
             "anim": "pop",
-            "en": 0.5
+            "en": 0.55
           }
         ]
       }
     },
     {
       "t": [
-        15.0,
-        17.6
+        13.0,
+        16.4
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "Sígueme. Mañana, día dos.",
-      "visual": "DÍA 2",
+      "voz": "¿Cuál crees que da dinero antes? Comenta.",
+      "visual": "¿CUÁL ANTES?",
       "texto": [
-        "DÍA 2"
+        "¿CUÁL ANTES?"
       ],
       "grabar": null,
       "pertx": {
@@ -150,14 +141,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Día 1 construyendo mis negocios desde 0: marca de ropa, sudaderas para grupos, un canal de YouTube y webs con IA.\nSoy menor de edad y te enseño mi día a día con todos los números, aunque salga mal.\n👉 Sígueme: mañana, día 2.",
+  "descripcion": "Día 1 construyendo mis negocios: llevo varios y solo uno da dinero.\nLa ropa: 5.000 € facturados en 3 meses. Webs, YouTube y la app nueva: 0 €, de momento. Aquí lo cuento todo, también lo que no funciona.\n👉 ¿Cuál crees que da dinero antes? Comenta.",
   "hashtags": [
     "#emprenderjoven",
-    "#diariodeemprendedor",
     "#negociosonline",
+    "#diariodeemprendedor",
     "#pertxlab"
   ],
-  "cta": "Sígueme: mañana, día 2",
+  "cta": "¿Cuál crees que da dinero antes? Comenta",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

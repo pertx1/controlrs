@@ -4,26 +4,26 @@
   "serie": "DIARIO",
   "formato": "Diario",
   "pilar": "Diario",
-  "titulo": "Día 2 · He montado mi web en una tarde",
-  "duracion": 17.1,
+  "titulo": "Día 2 · Mi web no ha vendido nada",
+  "duracion": 16.6,
   "ganchos": [
-    "Día dos: he montado mi web en una tarde, con IA.",
-    "Mi web la ha hecho una IA en una tarde.",
-    "Así es la web que me he hecho con IA."
+    "Día dos: hice mi web en una tarde. Vendido: cero.",
+    "Mi web no ha vendido ni un euro.",
+    "¿Regalar o cobrar?"
   ],
   "gancho_elegido": 0,
   "escenas": [
     {
       "t": [
         0,
-        3.9
+        4.4
       ],
       "parte": "hook",
       "quien": "Pertx",
-      "voz": "Día dos: he montado mi web en una tarde, con IA.",
-      "visual": "MI WEB",
+      "voz": "Día dos: hice mi web en una tarde. Vendido: cero.",
+      "visual": "0 € VENDIDO",
       "texto": [
-        "MI WEB"
+        "0 € VENDIDO"
       ],
       "grabar": null,
       "pertx": {
@@ -45,15 +45,15 @@
     },
     {
       "t": [
-        3.9,
-        8.9
+        4.4,
+        7.9
       ],
       "parte": "problema",
       "quien": "Pertx",
-      "voz": "Sin web, la gente que me ve en los vídeos no tiene dónde ir.",
-      "visual": "¿DÓNDE VAN?",
+      "voz": "Normal: nadie le paga a alguien que no conoce.",
+      "visual": "NADIE TE CONOCE",
       "texto": [
-        "¿DÓNDE VAN?"
+        "NADIE TE CONOCE"
       ],
       "grabar": null,
       "pertx": {
@@ -66,59 +66,59 @@
       "params": {
         "objetos": [
           {
-            "tipo": "mano-movil",
-            "anim": "pop",
-            "en": 0.1
-          },
-          {
             "tipo": "error",
             "anim": "pop",
-            "en": 0.5
+            "en": 0.3
           }
         ]
       }
     },
     {
       "t": [
-        8.9,
-        13.9
+        7.9,
+        12.6
       ],
       "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Regalo mi prompt, vendo un pack de 9 euros y hago webs desde 49.",
-      "visual": "GRATIS · 9 € · 49 €",
+      "voz": "Así que he decidido regalar mi prompt. Lo de pago, después.",
+      "visual": "REGALO → PAGO",
       "texto": [
-        "GRATIS · 9 € · 49 €"
+        "REGALO → PAGO"
       ],
       "grabar": null,
       "pertx": {
         "ojos": "decidido",
-        "objeto": "senalar"
+        "objeto": null
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "pertx",
+      "plantilla": "contadores",
       "params": {
-        "objetos": [
+        "items": [
           {
-            "tipo": "ej-mi-web",
-            "anim": "pop",
-            "en": 0.1
+            "etiqueta": "PRIMERO",
+            "valor": "0 €",
+            "nota": "mi prompt, gratis"
+          },
+          {
+            "etiqueta": "DESPUÉS",
+            "valor": "9 €",
+            "nota": "el pack"
           }
         ]
       }
     },
     {
       "t": [
-        13.9,
-        17.1
+        12.6,
+        16.6
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "El enlace está en mi perfil. Mañana, día tres.",
-      "visual": "DÍA 3",
+      "voz": "¿Tú lo regalarías o lo cobrarías? Comenta.",
+      "visual": "¿REGALAR O COBRAR?",
       "texto": [
-        "DÍA 3"
+        "¿REGALAR O COBRAR?"
       ],
       "grabar": null,
       "pertx": {
@@ -131,14 +131,14 @@
       "params": {}
     }
   ],
-  "descripcion": "Día 2 construyendo mis negocios: he montado mi web en una tarde con IA.\nRegalo mi prompt para hacer webs, vendo un pack de 9 € y hago webs desde 49 €.\n👉 Enlace en el perfil · mañana, día 3.",
+  "descripcion": "Día 2 construyendo mis negocios: he hecho mi web en una tarde con IA y no ha vendido nada.\nNormal: nadie le paga a alguien que no conoce. Así que regalo mi prompt y lo de pago, después.\n👉 ¿Tú lo regalarías o lo cobrarías? Comenta.",
   "hashtags": [
     "#paginaweb",
     "#inteligenciaartificial",
     "#diariodeemprendedor",
     "#pertxlab"
   ],
-  "cta": "Enlace en el perfil",
+  "cta": "¿Tú lo regalarías o lo cobrarías? Comenta",
   "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"

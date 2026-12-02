@@ -1,0 +1,154 @@
+{
+  "dia": 4,
+  "dia_semana": "jueves",
+  "serie": "DE 0 € A MI PRIMER EURO · Ep. 1",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Diario",
+  "titulo": "El plan para mi primer euro con apps",
+  "duracion": 14.7,
+  "ganchos": [
+    "Llevo cero euros con apps. Mi plan para treinta días.",
+    "Mi plan para ganar mi primer euro con apps.",
+    "Día 1: cero euros."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.6
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Llevo cero euros con apps. Mi plan para treinta días.",
+      "visual": "0 €",
+      "texto": [
+        "0 €"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "CON APPS",
+            "valor": "0 €",
+            "nota": "día 1 de 30"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.6,
+        6.1
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Vender una app desde cero es lento.",
+      "visual": "LENTO",
+      "texto": [
+        "LENTO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "portatil",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        6.1,
+        12.5
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Hago webs a negocios sin web. Busco veinte en Google Maps y a tres les hago una gratis.",
+      "visual": "3 MUESTRAS",
+      "texto": [
+        "3 MUESTRAS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": "senalar"
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "ej-maps-sin-web",
+            "etiqueta": "SIN WEB",
+            "anim": "pop",
+            "en": 0.1
+          },
+          {
+            "tipo": "ej-web-bonita",
+            "etiqueta": "MUESTRA GRATIS",
+            "anim": "pop",
+            "en": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.5,
+        14.7
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "Sígueme y comprueba si lo consigo.",
+      "visual": "¿LO CONSIGO?",
+      "texto": [
+        "¿LO CONSIGO?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Cómo ganar tu primer euro haciendo webs con IA: mi plan de 30 días.\n20 negocios sin web en el mapa, 3 webs de muestra gratis y un mensaje a cada uno. Te enseño cuánto saco.\n👉 Sígueme y comprueba si lo consigo.",
+  "hashtags": [
+    "#ganardineroonline",
+    "#paginaweb",
+    "#ia",
+    "#pertxlab"
+  ],
+  "cta": "Sígueme y comprueba si lo consigo",
+  "necesita_de_ti": [
+    "Hablar con tu padre o tu madre de quién enseñará las webs de muestra a los negocios"
+  ],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

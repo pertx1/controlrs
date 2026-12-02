@@ -1,15 +1,15 @@
 {
   "dia": 4,
   "dia_semana": "jueves",
-  "serie": "DE 0 € A MI PRIMER EURO · Ep. 1",
-  "formato": "Hook · Problema · Solución · CTA",
+  "serie": "DIARIO",
+  "formato": "Diario",
   "pilar": "Diario",
-  "titulo": "El plan para mi primer euro con apps",
-  "duracion": 14.7,
+  "titulo": "Día 4 · 5 pedidos mientras entrenaba",
+  "duracion": 16.6,
   "ganchos": [
-    "Llevo cero euros con apps. Mi plan para treinta días.",
-    "Mi plan para ganar mi primer euro con apps.",
-    "Día 1: cero euros."
+    "Día cuatro: cinco pedidos mientras entrenaba.",
+    "187 € mientras estaba en el gimnasio.",
+    "Mi día con 4 negocios a la vez."
   ],
   "gancho_elegido": 0,
   "escenas": [
@@ -20,10 +20,10 @@
       ],
       "parte": "hook",
       "quien": "Pertx",
-      "voz": "Llevo cero euros con apps. Mi plan para treinta días.",
-      "visual": "0 €",
+      "voz": "Día cuatro: cinco pedidos mientras entrenaba.",
+      "visual": "5 PEDIDOS · 187 €",
       "texto": [
-        "0 €"
+        "5 PEDIDOS · 187 €"
       ],
       "grabar": null,
       "pertx": {
@@ -36,9 +36,14 @@
       "params": {
         "items": [
           {
-            "etiqueta": "CON APPS",
-            "valor": "0 €",
-            "nota": "día 1 de 30"
+            "etiqueta": "PEDIDOS",
+            "valor": "5",
+            "nota": "mientras entrenaba"
+          },
+          {
+            "etiqueta": "VENTAS",
+            "valor": "187 €",
+            "nota": "hoy"
           }
         ]
       }
@@ -46,18 +51,18 @@
     {
       "t": [
         3.6,
-        6.1
+        8.4
       ],
       "parte": "problema",
       "quien": "Pertx",
-      "voz": "Vender una app desde cero es lento.",
-      "visual": "LENTO",
+      "voz": "Clase, plan de Navidad para la ropa y tres clientes para mi nueva app.",
+      "visual": "3 CLIENTES APP",
       "texto": [
-        "LENTO"
+        "3 CLIENTES APP"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "pensativo",
+        "ojos": "decidido",
         "objeto": null
       },
       "auro": null,
@@ -66,34 +71,39 @@
       "params": {
         "objetos": [
           {
-            "tipo": "portatil",
+            "tipo": "sudadera",
             "anim": "pop",
             "en": 0.1
           },
           {
-            "tipo": "error",
+            "tipo": "movil",
             "anim": "pop",
-            "en": 0.5
+            "en": 0.45
+          },
+          {
+            "tipo": "contrato",
+            "anim": "pop",
+            "en": 0.75
           }
         ]
       }
     },
     {
       "t": [
-        6.1,
-        12.5
+        8.4,
+        12.6
       ],
       "parte": "solucion",
       "quien": "Pertx",
-      "voz": "Hago webs a negocios sin web. Busco veinte en Google Maps y a tres les hago una gratis.",
-      "visual": "3 MUESTRAS",
+      "voz": "Lo que me ha sorprendido: los reels de prueba de Instagram funcionan.",
+      "visual": "REELS DE PRUEBA",
       "texto": [
-        "3 MUESTRAS"
+        "REELS DE PRUEBA"
       ],
       "grabar": null,
       "pertx": {
-        "ojos": "decidido",
-        "objeto": "senalar"
+        "ojos": "sorprendido",
+        "objeto": null
       },
       "auro": null,
       "sonido": null,
@@ -101,14 +111,12 @@
       "params": {
         "objetos": [
           {
-            "tipo": "ej-maps-sin-web",
-            "etiqueta": "SIN WEB",
+            "tipo": "grafica",
             "anim": "pop",
-            "en": 0.1
+            "en": 0.2
           },
           {
-            "tipo": "ej-web-bonita",
-            "etiqueta": "MUESTRA GRATIS",
+            "tipo": "megafono",
             "anim": "pop",
             "en": 0.55
           }
@@ -117,15 +125,15 @@
     },
     {
       "t": [
-        12.5,
-        14.7
+        12.6,
+        16.6
       ],
       "parte": "cta",
       "quien": "Pertx",
-      "voz": "Sígueme y comprueba si lo consigo.",
-      "visual": "¿LO CONSIGO?",
+      "voz": "Objetivo: cinco mil al mes. ¿Llego antes del verano? Comenta.",
+      "visual": "¿5.000 €/MES ANTES DEL VERANO?",
       "texto": [
-        "¿LO CONSIGO?"
+        "¿5.000 €/MES ANTES DEL VERANO?"
       ],
       "grabar": null,
       "pertx": {
@@ -134,21 +142,32 @@
       },
       "auro": null,
       "sonido": null,
-      "plantilla": "pertx",
-      "params": {}
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "HOY",
+            "valor": "187 €",
+            "nota": "5 pedidos"
+          },
+          {
+            "etiqueta": "OBJETIVO",
+            "valor": "5.000 €",
+            "nota": "al mes"
+          }
+        ]
+      }
     }
   ],
-  "descripcion": "Cómo ganar tu primer euro haciendo webs con IA: mi plan de 30 días.\n20 negocios sin web en el mapa, 3 webs de muestra gratis y un mensaje a cada uno. Te enseño cuánto saco.\n👉 Sígueme y comprueba si lo consigo.",
+  "descripcion": "Día 4 construyendo mis negocios: 5 pedidos (187 €) mientras entrenaba.\nClase, plan de Navidad para mi marca de ropa, 3 clientes cerrados para mi nueva app y los pedidos enviados al volver. Lo que más me ha sorprendido: los reels de prueba de Instagram.\nObjetivo: 5.000 € facturados al mes.\n👉 ¿Llego antes del verano? Comenta.",
   "hashtags": [
-    "#ganardineroonline",
-    "#paginaweb",
-    "#ia",
+    "#emprenderjoven",
+    "#tiendaonline",
+    "#diariodeemprendedor",
     "#pertxlab"
   ],
-  "cta": "Sígueme y comprueba si lo consigo",
-  "necesita_de_ti": [
-    "Hablar con tu padre o tu madre de quién enseñará las webs de muestra a los negocios"
-  ],
+  "cta": "¿Llego antes del verano? Comenta",
+  "necesita_de_ti": [],
   "etiqueta_ia": false,
   "estado": "borrador"
 }

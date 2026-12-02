@@ -1,30 +1,30 @@
-# Día 1 · lunes · Quién es Pertx
+# Día 1 · lunes · Día 1 · Construyo mis negocios desde 0
 
-**Serie:** DE 0 € A MI PRIMER EURO · Ep. 0 · **Formato:** Hook · Problema · Solución · CTA · **Pilar:** Presentación · **Duración:** 14.3 s · **Estado:** ✅ Listo para producir
+**Serie:** DIARIO · **Formato:** Diario · **Pilar:** Diario · **Duración:** 17.6 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
-> Soy menor de edad y he facturado 5.000 euros con ropa.
+> Soy menor de edad y llevo varios negocios a la vez.
 
-Otros ganchos para probar: «Con ropa, 5.000 €. Con apps, 0 €.» · «Este es el reto que me he puesto.»
+Otros ganchos para probar: «Tengo varios negocios y solo uno da dinero.» · «Día 1 construyendo mis negocios desde 0.»
 
 ## Guion
 | Tiempo | Voz | Qué se ve | Texto en pantalla | Qué grabas tú |
 |---|---|---|---|---|
-| 0–3.9 s | **Pertx:** Soy menor de edad y he facturado 5.000 euros con ropa. | 5.000 € · Pertx: ojos sorprendido | **5.000 €** | — |
-| 3.9–6.1 s | **Pertx:** Pero con apps llevo cero euros. | 0 € · Pertx: ojos pensativo | **0 €** | — |
-| 6.1–11.8 s | **Pertx:** Voy a por mi primer euro con apps. Y te enseño cada paso, aunque salga mal. | CADA PASO · Pertx: ojos decidido, senalar | **CADA PASO** | — |
-| 11.8–14.3 s | **Pertx:** Sígueme y mira cómo sube el contador. | SÍGUEME · Pertx: ojos feliz | **SÍGUEME** | — |
+| 0–3.9 s | **Pertx:** Soy menor de edad y llevo varios negocios a la vez. | DÍA 1 · Pertx: ojos sorprendido | **DÍA 1** | — |
+| 3.9–9.6 s | **Pertx:** Ropa, sudaderas para grupos, un canal de YouTube y webs con IA. Solo uno da dinero. | SOLO UNO · Pertx: ojos pensativo | **SOLO UNO** | — |
+| 9.6–15 s | **Pertx:** Así que te voy a enseñar mi día a día construyéndolos, con todos los números. | TODOS LOS NÚMEROS · Pertx: ojos decidido, senalar | **TODOS LOS NÚMEROS** | — |
+| 15–17.6 s | **Pertx:** Sígueme. Mañana, día dos. | DÍA 2 · Pertx: ojos feliz | **DÍA 2** | — |
 
 ## Para publicar
 **Descripción:**
 ```
-Cómo ganar dinero con IA siendo menor de edad: mi reto desde 0 €.
-Facturé 5.000 € con mi marca de ropa. Con apps llevo 0 €. Te enseño cada paso hasta mi primer euro, aunque salga mal.
-👉 Sígueme para ver cómo sube el contador.
+Día 1 construyendo mis negocios desde 0: marca de ropa, sudaderas para grupos, un canal de YouTube y webs con IA.
+Soy menor de edad y te enseño mi día a día con todos los números, aunque salga mal.
+👉 Sígueme: mañana, día 2.
 
-#emprenderjoven #negociosonline #ia #pertxlab
+#emprenderjoven #diariodeemprendedor #negociosonline #pertxlab
 ```
-**CTA:** Sígueme y mira cómo sube el contador
+**CTA:** Sígueme: mañana, día 2
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

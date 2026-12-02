@@ -1,30 +1,30 @@
-# Día 2 · martes · Así le pido una web a una IA
+# Día 2 · martes · Día 2 · He montado mi web en una tarde
 
-**Serie:** CONSTRUYO CONTIGO · **Formato:** Hook · Problema · Solución · CTA · **Pilar:** IA · **Duración:** 15.1 s · **Estado:** ✅ Listo para producir
+**Serie:** DIARIO · **Formato:** Diario · **Pilar:** Diario · **Duración:** 17.1 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
-> Si le pides a una IA «hazme una web», sale una cualquiera.
+> Día dos: he montado mi web en una tarde, con IA.
 
-Otros ganchos para probar: «Así le pido una web a una IA.» · «Tu web hecha con IA parece de plantilla. Por esto.»
+Otros ganchos para probar: «Mi web la ha hecho una IA en una tarde.» · «Así es la web que me he hecho con IA.»
 
 ## Guion
 | Tiempo | Voz | Qué se ve | Texto en pantalla | Qué grabas tú |
 |---|---|---|---|---|
-| 0–4.3 s | **Pertx:** Si le pides a una IA «hazme una web», sale una cualquiera. | UNA CUALQUIERA · Pertx: ojos sorprendido | **UNA CUALQUIERA** | — |
-| 4.3–7.2 s | **Pertx:** Porque no sabe qué vendes ni para quién. | ¿PARA QUIÉN? · Pertx: ojos pensativo | **¿PARA QUIÉN?** | — |
-| 7.2–12.6 s | **Pertx:** Explícale tu negocio en cinco frases, pídele un plan y luego cambios, uno a uno. | 5 FRASES · Pertx: ojos decidido, senalar | **5 FRASES** | — |
-| 12.6–15.1 s | **Pertx:** Comenta WEB y te paso mi prompt. | COMENTA WEB · Pertx: ojos feliz | **COMENTA WEB** | — |
+| 0–3.9 s | **Pertx:** Día dos: he montado mi web en una tarde, con IA. | MI WEB · Pertx: ojos sorprendido | **MI WEB** | — |
+| 3.9–8.9 s | **Pertx:** Sin web, la gente que me ve en los vídeos no tiene dónde ir. | ¿DÓNDE VAN? · Pertx: ojos pensativo | **¿DÓNDE VAN?** | — |
+| 8.9–13.9 s | **Pertx:** Regalo mi prompt, vendo un pack de 9 euros y hago webs desde 49. | GRATIS · 9 € · 49 € · Pertx: ojos decidido, senalar | **GRATIS · 9 € · 49 €** | — |
+| 13.9–17.1 s | **Pertx:** El enlace está en mi perfil. Mañana, día tres. | DÍA 3 · Pertx: ojos feliz | **DÍA 3** | — |
 
 ## Para publicar
 **Descripción:**
 ```
-Cómo hacer una web con IA (Claude o ChatGPT) en 2 horas.
-Si le pides «hazme una web», sale una cualquiera. Explícale tu negocio en 5 frases, pídele un plan y haz cambios de uno en uno.
-👉 Comenta WEB y te paso mi prompt.
+Día 2 construyendo mis negocios: he montado mi web en una tarde con IA.
+Regalo mi prompt para hacer webs, vendo un pack de 9 € y hago webs desde 49 €.
+👉 Enlace en el perfil · mañana, día 3.
 
-#paginaweb #inteligenciaartificial #claudeai #pertxlab
+#paginaweb #inteligenciaartificial #diariodeemprendedor #pertxlab
 ```
-**CTA:** Comenta WEB y te paso mi prompt
+**CTA:** Enlace en el perfil
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.
