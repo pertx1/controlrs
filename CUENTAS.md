@@ -31,7 +31,7 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
 | Campo | Texto |
 |---|---|
 | Nombre | `Pertx` |
-| Bio (TikTok/IG) | `construyo negocios desde 0` · `ropa, reventa y apps con IA` · `todos los números, sin humo` |
+| Bio | Ver `personaje/png/TEXTOS-CUENTAS.md` (TikTok máx. 80 caracteres, Instagram 150) |
 | Enlace (IG) | `https://pertx-prueba.vercel.app` (web en modo prueba) |
 | Descripción (YouTube) | `Pertx construye apps, webs y negocios con inteligencia artificial y lo cuenta todo: lo que funciona, lo que no y los números reales. Contenido con avatar y voz generados con IA.` |
 
