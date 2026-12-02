@@ -13,7 +13,8 @@ export const DATOS = [
   { cifra: "50–60 %", texto: "de margen por prenda" },
 ];
 
-export const GUMROAD_URL = process.env.NEXT_PUBLIC_GUMROAD_URL || "";
+export const GUMROAD_URL = process.env.NEXT_PUBLIC_GUMROAD_URL || "";          // pack de 9 €
+export const GUMROAD_GUIA_URL = process.env.NEXT_PUBLIC_GUMROAD_GUIA_URL || ""; // guía de 19 €
 
 export const TITULAR = {
   nombre: process.env.NEXT_PUBLIC_TITULAR_NOMBRE || "[NOMBRE DEL TITULAR]",

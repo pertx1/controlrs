@@ -1,0 +1,220 @@
+<html><head><meta charset='utf-8'><style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: Inter, Arial, sans-serif; color: #111014; font-size: 11pt; line-height: 1.5; }
+h1 { font-size: 34pt; line-height: 1; letter-spacing: -1px; margin: 0 0 6mm; }
+h1 em, h2 em { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #30009C; }
+h2 { font-size: 17pt; margin: 9mm 0 3mm; letter-spacing: -0.4px; page-break-after: avoid; }
+h2::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #30009C; margin-right: 8px; vertical-align: middle; }
+pre { background: #F1EEFB; border-left: 4px solid #30009C; border-radius: 10px; padding: 10px 12px; white-space: pre-wrap; font-size: 9.5pt;
+      font-family: 'JetBrains Mono', Consolas, monospace; page-break-inside: avoid; }
+code { font-family: 'JetBrains Mono', Consolas, monospace; }
+hr { border: 0; border-top: 1px solid #E4E1EE; margin: 8mm 0; }
+strong { color: #30009C; }
+.portada { height: 250mm; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; page-break-after: always; }
+.pastilla { display: inline-block; background: #30009C; color: #fff; border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: 10pt; }
+.portada h1 { font-size: 54pt; margin-top: 8mm; }
+.portada p { font-size: 14pt; color: #5e5a6b; max-width: 140mm; }
+li { margin: 2px 0; }
+
+table{width:100%;border-collapse:collapse;font-size:10pt;margin:3mm 0} td,th{padding:6px 8px;border-bottom:1px solid #E4E1EE;text-align:left;vertical-align:top} th{background:#30009C;color:#fff}
+blockquote{margin:3mm 0;padding:8px 12px;background:#EBE5FF;border-radius:10px;color:#30009C}
+h2{page-break-before:always}
+.indice li{margin:3px 0;font-size:12pt}
+</style></head><body><div class="portada"><span class="pastilla">guía · @pertx</span>
+<h1>tu primer negocio online <em>con IA</em></h1>
+<p>Qué vender, tu web en 2 horas, tu tienda, precios que dejan dinero, contenido sin anuncios y tus primeros clientes. Con mi marca de ropa como ejemplo real: de 30 € a 5.000 € facturados en 3 meses.</p>
+<p style="font-size:10pt;margin-top:20mm">@pertx · Uso personal: no se puede revender ni compartir. No es asesoramiento financiero ni legal.</p></div><h2>Índice</h2><ol class="indice" start="0"><li>Antes de empezar</li><li>Elige qué vender (y a quién) en una tarde</li><li>Tu web en 2 horas con IA</li><li>Tu tienda online sin saber programar</li><li>Precio y margen: facturar no es ganar</li><li>Bajo demanda primero, stock después</li><li>Contenido que vende sin anuncios</li><li>Tus primeros clientes por mensaje</li><li>Mis errores y lo que costaron</li><li>Lo legal siendo joven</li><li>Tu plan de 30 días</li></ol><h2>0 · Antes de empezar</h2>
+<p>Soy Pertx. Estudiante, menor de edad y bastante desordenado. Aun así, con una marca de ropa:</p>
+<ul>
+<li>Empecé con <strong>30 €</strong>.</li>
+<li>La primera semana saqué <strong>200 € de beneficio</strong>.</li>
+<li>En <strong>3 meses</strong> facturé <strong>5.000 €</strong>, sin pagar anuncios.</li>
+<li>Me quedaron <strong>2.700 € limpios</strong>, con un margen del <strong>50–60 %</strong>.</li>
+<li>Lo hice todo yo: diseños, tienda, redes, producción y envíos. Y ahora hago webs con IA en 2 horas.</li>
+</ul>
+<p><strong>Lo que NO es esta guía:</strong> no es un método mágico ni te promete dinero. Es lo que hice yo, con lo que funcionó y lo que no. Tus resultados dependen de tu producto, tu público y las horas que le metas.</p>
+<p><strong>Cómo leerla:</strong> un capítulo al día. Cada capítulo acaba con <strong>«Hazlo hoy»</strong>: una tarea de menos de una hora. Al final tienes un plan de 30 días.</p>
+<p><strong>Qué necesitas:</strong> un móvil, un ordenador (vale uno normal), una IA gratis (Claude, ChatGPT o Gemini) y, si eres menor de edad, a tus padres de tu lado. De verdad: sin ellos no puedes cobrar ni facturar.</p>
+<hr />
+<h2>1 · Elige qué vender (y a quién) en una tarde</h2>
+<p>El error más común es empezar por el logo. Se empieza por <strong>a quién le vendes</strong>.</p>
+<p><strong>Mi caso:</strong> le vendía ropa a un público muy concreto, y yo era parte de ese público. Sabía qué le gustaba, cómo hablaba y dónde estaba sin tener que adivinarlo.</p>
+<p><strong>Las 3 preguntas:</strong></p>
+<ol>
+<li><strong>¿A quién?</strong> Edad, gustos, dónde pasa el tiempo. Cuanto más concreto, mejor. «Todo el mundo» no es un público.</li>
+<li><strong>¿Qué problema o deseo tiene?</strong> Algo que ya busca, no algo que tengas que convencerle de que necesita.</li>
+<li><strong>¿Puedo hacerlo con poco dinero?</strong> Si para empezar necesitas más de 100 €, busca una versión más pequeña.</li>
+</ol>
+<p><strong>Ideas que se pueden empezar con menos de 50 €:</strong> ropa con diseño propio bajo demanda, webs para negocios, plantillas y productos digitales, reventa de algo que conoces bien, servicios (edición de vídeo, diseño, redes).</p>
+<p><strong>Prompt para usar con la IA:</strong></p>
+<pre><code>Tengo [edad] años, sé hacer [lo que sabes hacer] y me gusta [lo que te gusta].
+Dame 10 ideas de negocio online que pueda empezar con menos de 50 € y sin hablar en persona con clientes.
+Para cada una: a quién le vendo, qué vendo, cuánto podría cobrar y el primer paso de mañana.
+Ordénalas de la más fácil a la más difícil de empezar.
+</code></pre>
+<p><strong>Hazlo hoy:</strong> elige UNA idea y escribe en una frase: «Le vendo [qué] a [quién] por [precio]».</p>
+<hr />
+<h2>2 · Tu web en 2 horas con IA</h2>
+<p>No necesitas saber programar. Necesitas <strong>saber pedir</strong>. «Hazme una web bonita» da una web cualquiera; «para quién es, qué vende y qué pasa al pulsar cada botón» da una web que vende.</p>
+<p><strong>El método (el mismo que uso para las webs que vendo):</strong></p>
+<ol>
+<li><strong>Explícale el negocio en 5 frases:</strong> qué es, para quién, qué vende con precios, qué botón es el principal y el estilo.</li>
+<li><strong>Pídele un plan antes de programar.</strong> Léelo y corrígelo.</li>
+<li><strong>Que haga el archivo</strong> (un solo HTML, pensado para el móvil).</li>
+<li><strong>Ábrelo en el móvil</strong> y pide <strong>cambios de uno en uno</strong>.</li>
+<li><strong>Publícala gratis</strong> (Vercel o Netlify: arrastras el archivo y te dan un enlace).</li>
+</ol>
+<p><strong>Prompt principal:</strong></p>
+<pre><code>Quiero una web de una sola página para [negocio]. Antes de escribir código, hazme preguntas si te falta algo.
+PARA QUIÉN: [público]
+QUÉ VENDE: [productos o servicios con precio]
+BOTÓN PRINCIPAL: [p. ej. «Comprar por WhatsApp», que abra WhatsApp con un mensaje ya escrito]
+ABAJO: [horario, dirección, redes]
+ESTILO: claro y moderno, color principal [color], letra grande.
+Primero dame un plan de 5 puntos. No escribas código hasta que te diga «adelante».
+Después, hazlo en un solo archivo HTML con CSS dentro, sin librerías externas, pensado primero para el móvil.
+</code></pre>
+<p><strong>Checklist antes de publicar:</strong> se entiende qué vendes en 3 segundos · el botón principal se ve sin bajar · probada en un móvil de verdad · fotos de menos de 300 KB · se la has enseñado a 3 personas y les has preguntado «¿qué entiendes que vendo?».</p>
+<p><strong>Hazlo hoy:</strong> haz la web de tu idea del capítulo 1, aunque sea fea. Mañana se mejora.</p>
+<hr />
+<h2>3 · Tu tienda online sin saber programar</h2>
+<p>Si vendes productos físicos, necesitas una tienda: carrito, pagos y envíos. Yo vendí todo por mi tienda en <strong>Shopify</strong>.</p>
+<p><strong>Lo básico que tiene que tener una tienda que vende:</strong></p>
+<ul>
+<li><strong>Fotos buenas.</strong> Con luz natural vale. Una foto del producto puesto o en uso vende más que diez de catálogo.</li>
+<li><strong>Precio y tallas claros</strong>, con guía de tallas si es ropa.</li>
+<li><strong>Envíos y devoluciones en una línea</strong> («Envío en 48 h · devoluciones en 14 días»).</li>
+<li><strong>Que se vea perfecta en el móvil.</strong> Casi todo el mundo compra desde ahí.</li>
+<li><strong>Pocas cosas al principio.</strong> 5 productos bien hechos venden más que 40 regulares.</li>
+</ul>
+<p><strong>Prompt para las descripciones:</strong></p>
+<pre><code>Escribe la descripción de este producto para mi tienda:
+PRODUCTO: [qué es] · PRECIO: [€] · PARA QUIÉN: [público] · DETALLES: [material, tallas, envío]
+Formato: titular corto, 2 frases sobre por qué mola, 4 detalles en lista y una frase final que empuje a comprar.
+Tono cercano, sin exagerar y sin mentir.
+</code></pre>
+<p><strong>Mi consejo:</strong> publica la tienda <strong>a medias</strong>. Una tienda que no está publicada no vende, ni bonita ni fea. Pregunta a 10 personas qué cambiarían y cambia solo lo que repitan.</p>
+<p><strong>Hazlo hoy:</strong> escribe el texto de tus 5 primeros productos con el prompt de arriba.</p>
+<hr />
+<h2>4 · Precio y margen: facturar no es ganar</h2>
+<p>Esta es la lección que más dinero me ha ahorrado. <strong>Facturé 5.000 €, pero no me quedé 5.000 €: me quedaron 2.700 €.</strong> El material, los envíos y las comisiones se comen una parte.</p>
+<p><strong>La cuenta que tienes que hacer con cada producto:</strong></p>
+<pre><code>Lo que te queda = Precio de venta − (producto + estampado + envío + bolsa/etiqueta) − comisiones
+Margen (%)      = Lo que te queda ÷ Precio de venta × 100
+</code></pre>
+<p><strong>Mi caso real:</strong> camiseta de fútbol con diseño propio, <strong>35 €</strong> de precio y <strong>16 €</strong> de coste → <strong>19 € por camiseta, un 54 % de margen</strong>.</p>
+<p><strong>Ejemplo para practicar</strong> (números inventados): producto 6 € + estampado 3 € + envío 4,50 € + bolsa 0,80 € = 14,30 €. Si la vendes a 25 € con un 3 % de comisión, te quedan 9,95 € → <strong>40 % de margen</strong>. Para llegar al 55 % tendrías que venderla a unos 35 €, o bajar costes.</p>
+<p><strong>Reglas:</strong></p>
+<ul>
+<li>Mete <strong>todos</strong> los costes, hasta la pegatina. Mi primer error fue olvidarme de algunos.</li>
+<li>Si el margen baja del 40 %, sube el precio o baja costes. Vender barato y sin margen es trabajar gratis.</li>
+<li>No copies los precios de otros. Copia el método: tus costes no son los suyos.</li>
+</ul>
+<p><strong>Hazlo hoy:</strong> pasa tus productos por la calculadora de márgenes (va con el pack y con el regalo).</p>
+<hr />
+<h2>5 · Bajo demanda primero, stock después</h2>
+<p><strong>No compres stock hasta que los números te digan qué se vende.</strong></p>
+<p><strong>Lo que hice:</strong></p>
+<ol>
+<li>No tenía dinero para stock. Pagué <strong>30 €</strong> a una imprenta de mi barrio para las primeras camisetas.</li>
+<li>Vendí <strong>bajo demanda</strong>: primero se vendía y luego se hacía la prenda. Así no me quedaba nada sin vender.</li>
+<li>Con los <strong>200 € de beneficio</strong> de la primera semana me compré una <strong>plancha de calor (180 €)</strong> y empecé a estampar yo con DTF (transfers que se imprimen y se planchan). El coste por prenda bajó y el margen subió.</li>
+<li>Cuando vi que las camisetas de fútbol se vendían, <strong>pedí stock</strong>. Se <strong>agotó en dos días</strong>.</li>
+</ol>
+<p><strong>Cuándo dar el salto a stock:</strong> cuando un producto se vende solo, todas las semanas, y el proveedor te da mejor precio por cantidad. Antes, no.</p>
+<p><strong>Hazlo hoy:</strong> busca cómo hacer tu producto bajo demanda (imprenta, proveedor de DTF, impresión bajo demanda o, si es digital, nada que fabricar).</p>
+<hr />
+<h2>6 · Contenido que vende sin anuncios</h2>
+<p>En esos 3 meses no pagué ni un euro en anuncios. Todo fue publicar en <strong>TikTok e Instagram</strong>. Mi mejor publicación fue el <strong>anuncio de la camiseta de fútbol</strong>: después de ella, el stock se agotó en dos días.</p>
+<p><strong>La estructura que uso ahora en cada vídeo (15 segundos):</strong></p>
+<ul>
+<li><strong>Gancho (0–3 s):</strong> un número, un error o un resultado. «Perdí 500 € por una tontería».</li>
+<li><strong>Problema (3–7 s):</strong> el error que comete casi todo el mundo.</li>
+<li><strong>Solución (7–12 s):</strong> lo que hago yo, concreto.</li>
+<li><strong>Llamada a la acción (12–15 s):</strong> sígueme o comenta una palabra.</li>
+</ul>
+<p><strong>Prompt para los guiones:</strong></p>
+<pre><code>Escribe el guion de un vídeo vertical de 15 segundos sobre [tema], en primera persona.
+GANCHO (0–3 s) · PROBLEMA (3–7 s) · SOLUCIÓN (7–12 s) · LLAMADA A LA ACCIÓN (12–15 s).
+Máximo 40 palabras. Al lado de cada frase, qué se ve en pantalla.
+</code></pre>
+<p><strong>Reglas:</strong></p>
+<ul>
+<li><strong>Publica todos los días.</strong> Cuando paré, la gente se enfrió y perdí el hype. Volver a calentarla cuesta mucho más (mi error 3).</li>
+<li><strong>Enseña el proceso:</strong> cómo se hace, el detrás de cámaras, los números. La gente compra a quien conoce.</li>
+<li><strong>No decidas que algo no funciona antes de 4 semanas o 20 publicaciones.</strong></li>
+</ul>
+<p><strong>Hazlo hoy:</strong> escribe 5 ganchos para tu negocio y graba el primer vídeo.</p>
+<hr />
+<h2>7 · Tus primeros clientes por mensaje</h2>
+<p>Si vendes un servicio (webs, diseño, edición…), no esperes a tener seguidores: <strong>ve tú a por los clientes</strong>. Sin llamar y sin hablar en persona: por mensaje.</p>
+<p><strong>El método que uso para vender webs:</strong></p>
+<ol>
+<li>Busca negocios sin web en el mapa (talleres, peluquerías, bares, academias).</li>
+<li><strong>Hazles la muestra antes de escribirles.</strong> Con IA, en 2 horas.</li>
+<li>Un solo mensaje por Instagram o WhatsApp: qué les has hecho, el enlace, una captura y el precio.</li>
+<li>Si no contestan, <strong>un solo recordatorio</strong> a los 3 días. Y se deja.</li>
+</ol>
+<p><strong>Precio para empezar:</strong> barato para los primeros (a cambio de enseñar el trabajo y una opinión) y subiendo con cada cliente. Yo hago 49 € los 3 primeros, luego 99 € y luego 149 €, siempre + 9 €/mes de mantenimiento. Lo mensual es lo que de verdad suma.</p>
+<p><strong>Prompt para el mensaje:</strong></p>
+<pre><code>Escribe un mensaje corto para Instagram o WhatsApp ofreciendo una web a [negocio].
+Ya le he hecho una muestra: [enlace]. Precio: [€].
+Máximo 5 líneas, que se note que es personal (menciona algo de su negocio), sin presión y con una sola pregunta al final.
+Dame 3 versiones: formal, cercana y muy corta.
+</code></pre>
+<p><strong>Ojo:</strong> mensajes personalizados, uno por negocio, sin listas masivas y sin insistir. Si dicen que no, no se vuelve a escribir.</p>
+<p><strong>Hazlo hoy:</strong> apunta 20 negocios de tu zona sin web.</p>
+<hr />
+<h2>8 · Mis errores y lo que costaron</h2>
+<p><strong>Error 1 · No calculé bien el margen de las primeras camisetas.</strong> Vendía, pero ganaba menos de lo que creía porque me faltaban costes en la cuenta.
+→ Mete <strong>todos</strong> los costes en la calculadora, hasta la bolsa y la pegatina.</p>
+<p><strong>Error 2 · Un contrato de envíos que me comía el margen: unos 500 €.</strong> Firmé sin comparar y cada pedido me salía más caro de lo que debía.
+→ <strong>Compara siempre antes de firmar.</strong> A mí me salió mejor hacer las etiquetas desde la tienda (Shopify).</p>
+<p><strong>Error 3 · Dejar de publicar.</strong> Se perdió el hype y volver a calentar a la gente costó mucho más.
+→ Publica <strong>todos los días</strong>, aunque sea algo pequeño.</p>
+<p><strong>La lección que lo resume:</strong> cuanto más volumen (de publicaciones, de productos, de pruebas), más fácil es que algo funcione.</p>
+<hr />
+<h2>9 · Lo legal siendo joven</h2>
+<blockquote>
+<p>No soy abogado ni gestor. Esto es lo básico para que no te pille por sorpresa: <strong>pregunta siempre a una gestoría</strong>.</p>
+</blockquote>
+<ul>
+<li><strong>Si eres menor de edad:</strong> la tienda, los cobros y las facturas van a nombre de tus padres. Así lo hago yo.</li>
+<li><strong>Vender de forma habitual es una actividad económica:</strong> hay que darse de alta y declarar. La gestoría os dice cómo en vuestro caso.</li>
+<li><strong>Diseños propios siempre.</strong> Nada de escudos, logos ni personajes de otros sin licencia: es vender falsificaciones.</li>
+<li><strong>Devoluciones:</strong> en la UE el cliente tiene 14 días para devolver una compra online (salvo productos personalizados). Explícalo en la tienda.</li>
+<li><strong>Datos de clientes:</strong> si recoges emails o pedidos, necesitas aviso legal y política de privacidad.</li>
+<li><strong>Mensajes a negocios:</strong> en España no se pueden mandar emails publicitarios masivos a quien no los ha pedido. Mensajes personales, uno a uno, y sin insistir.</li>
+</ul>
+<hr />
+<h2>10 · Tu plan de 30 días</h2>
+<table>
+<thead>
+<tr>
+<th>Semana</th>
+<th>Qué haces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Elige a quién le vendes y qué (cap. 1). Calcula precios y márgenes (cap. 4). Habla con tus padres.</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Haz tu web o tu tienda con IA (cap. 2 y 3). Publícala aunque esté a medias. Abre las redes.</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Publica un vídeo al día (cap. 6). Si vendes servicios, haz 3 muestras y manda los mensajes (cap. 7).</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Lanza bajo demanda (cap. 5). Apunta cada venta y cada gasto. Reinvierte el primer beneficio en lo que más te frene.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cada domingo:</strong> apunta cuánto has facturado, cuánto te ha quedado limpio y qué ha funcionado. Facturar no es ganar.</p>
+<hr />
+<h3>Gracias por leerla</h3>
+<p>Si te ha servido, cuéntamelo en TikTok o Instagram: <strong>@pertx</strong>. Lo cuento todo, aunque salga mal.</p></body></html>

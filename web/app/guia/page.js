@@ -1,6 +1,6 @@
 import Link from "next/link";
 import FormEmail from "../../components/FormEmail";
-import { GUMROAD_URL } from "../../lib/config";
+import { GUMROAD_URL, GUMROAD_GUIA_URL } from "../../lib/config";
 
 export const metadata = { title: "Pack: tu web y tu tienda con IA", description: "Los 10 prompts que uso para hacer webs y tiendas con IA, una calculadora de márgenes y una hoja de cuentas. 9 €." };
 
@@ -44,7 +44,20 @@ export default function Pack() {
           </>
         )}
       </div>
-      <p className="aviso">Próximamente: la guía «Tu primer negocio online con IA», con mi marca de ropa como ejemplo real.</p>
+      <h2>¿Quieres el camino completo?</h2>
+      <div className="panel">
+        <p className="kicker" style={{ marginBottom: 8 }}>Guía · 19 €</p>
+        <h2 style={{ marginTop: 0 }}>Tu primer negocio online <span className="acento">con IA</span></h2>
+        <p className="sub" style={{ margin: 0 }}>Qué vender, tu web en 2 horas, tu tienda, precios que dejan dinero, contenido sin anuncios y tus primeros clientes por mensaje. Con mi marca de ropa como ejemplo real: de 30 € a 5.000 € facturados en 3 meses (2.700 € limpios).</p>
+        {GUMROAD_GUIA_URL ? (
+          <a className="boton destacado" style={{ marginTop: 14 }} href={GUMROAD_GUIA_URL} rel="noopener">
+            <span className="icono" aria-hidden="true">19€</span>
+            <span><b>Comprar la guía · 19 €</b><small>PDF de 13 páginas con prompts y plan de 30 días.</small></span>
+          </a>
+        ) : (
+          <p className="aviso">Sale a la venta muy pronto. Apúntate arriba y te aviso.</p>
+        )}
+      </div>
     </main>
   );
 }
