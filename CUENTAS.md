@@ -32,7 +32,7 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
 |---|---|
 | Nombre | `Pertx` |
 | Bio | Ver `personaje/png/TEXTOS-CUENTAS.md` (TikTok máx. 80 caracteres, Instagram 150) |
-| Enlace (IG) | `https://pertx-prueba.vercel.app` (web en modo prueba) |
+| Enlace (IG) | `https://pertx-lab.vercel.app`  |
 | Descripción (YouTube) | `Pertx construye apps, webs y negocios con inteligencia artificial y lo cuenta todo: lo que funciona, lo que no y los números reales. Contenido con avatar y voz generados con IA.` |
 
 ---

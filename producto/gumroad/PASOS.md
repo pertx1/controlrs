@@ -76,7 +76,7 @@
 3. **Borra el código `PRUEBA`.**
 
 ## 7 · Conectarlo a la web (2 min)
-1. **vercel.com** → proyecto **pertx-prueba** → **Settings → Environment Variables**:
+1. **vercel.com** → proyecto **pertx-lab** → **Settings → Environment Variables**:
    - `NEXT_PUBLIC_GUMROAD_URL` = enlace del pack
    - `NEXT_PUBLIC_GUMROAD_GUIA_URL` = enlace de la guía
 2. Dile a Claude **«ya están los enlaces de Gumroad»** y la vuelve a subir. Aparecen los botones «Comprar».

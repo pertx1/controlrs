@@ -2,7 +2,7 @@
 export const SITIO = {
   nombre: "Pertx",
   frase: "Construyo negocios desde 0: ropa, reventa y apps con IA. Todos los números, sin humo.",
-  url: "https://pertx-prueba.vercel.app",
+  url: "https://pertx-lab.vercel.app",
   tiktok: "https://www.tiktok.com/@pertx.lab",
   instagram: "https://www.instagram.com/pertx.lab",
 };

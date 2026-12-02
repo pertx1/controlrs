@@ -23,8 +23,8 @@ Todo es **gratis** salvo lo que ya pagáis (Vercel). Las claves **nunca** se peg
 3. `CONTACTO_EMAIL` = **ese mismo correo de Outlook**. *(Sin dominio propio, Resend solo puede enviar al email de la cuenta, que es justo lo que queremos: los avisos te llegan a ti).*
 
 ## 3. Vercel (la web) · 10 min
-La web ya está subida en modo prueba: **https://pertx-prueba.vercel.app** (proyecto `pertx-prueba` en vuestra cuenta de Vercel, 01/12/2026).
-1. Entra en **vercel.com** → proyecto **pertx-prueba** → **Settings → Environment Variables**.
+La web está en **https://pertx-lab.vercel.app** (proyecto `pertx-lab` en vuestra cuenta de Vercel).
+1. Entra en **vercel.com** → proyecto **pertx-lab** → **Settings → Environment Variables**.
 2. Añade estas (entorno **Production**). **Las claves se pegan solo aquí, nunca en el chat:**
 
 | Variable | Valor |
@@ -50,4 +50,4 @@ La web ya está subida en modo prueba: **https://pertx-prueba.vercel.app** (proy
 - [ ] Apúntate tú en `/regalo` → te llega el email 1 con la calculadora.
 - [ ] Rellena el formulario de `/servicios` → te llega el aviso al correo de Outlook de la marca.
 - [ ] `/aviso-legal` y `/privacidad` muestran los datos de verdad (no `[NOMBRE DEL TITULAR]`).
-- [ ] Pon `https://pertx-prueba.vercel.app` en la bio de Instagram (y en TikTok cuando lo desbloquees).
+- [ ] Pon `https://pertx-lab.vercel.app` en la bio de Instagram (y en TikTok cuando lo desbloquees).

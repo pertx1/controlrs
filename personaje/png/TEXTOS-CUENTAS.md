@@ -26,7 +26,7 @@ construyo negocios desde 0 con IA
 ropa, webs y apps · todos los números, sin humo
 👇 mi prompt gratis para hacer una web
 ```
-- **Enlace:** `https://pertx-prueba.vercel.app`
+- **Enlace:** `https://pertx-lab.vercel.app`
 - **Foto:** `perfil.png`
 - **Tipo de cuenta:** Configuración → Tipo de cuenta → **Profesional → Creador** → categoría «Creador digital». Que **no** se vea la categoría en el perfil si te lo pregunta.
 - **Centro de cuentas:** si pregunta si quieres unirla a tu cuenta personal → **No**. No la conectes a Facebook ni a WhatsApp.
