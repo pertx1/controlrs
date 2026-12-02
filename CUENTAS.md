@@ -39,7 +39,7 @@ Sigue los pasos en orden y tacha cada casilla. Te lleva **unos 45 minutos el pri
 
 ## Paso 1 · Crear las cuentas (30 min)
 
-**TikTok e Instagram desde tu móvil** (decisión del 01/12/2026; antes era el iPad). **YouTube, de momento no.** Wifi de casa, **sin VPN**. En todos los registros se usan **el correo de Outlook de la marca y los datos de tu padre o tu madre**.
+**TikTok e Instagram desde tu móvil** (decisión del 01/12/2026; antes era el iPad). ✅ Creadas el 02/12/2026 como `@pertx.lab`. **YouTube (Shorts): sí, desde el 02/12/2026**, con los mismos vídeos → `personaje/png/youtube/YOUTUBE.md`. Wifi de casa, **sin VPN**. En todos los registros se usan **el correo de Outlook de la marca y los datos de tu padre o tu madre**.
 
 **Para que nadie la relacione con tu cuenta personal (importante en el móvil):**
 - Crea la cuenta con **«Añadir cuenta» → «Crear cuenta nueva»**, nunca «iniciar sesión con» tu cuenta personal.
