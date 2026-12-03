@@ -10,8 +10,8 @@
 - **Nombre:** `Pertx`
 - **Bio (máx. 80 caracteres):**
 ```
-construyo negocios desde 0 con IA 🛠️
-todos los números, sin humo
+diario construyendo mis negocios 📈
+objetivo: 5.000 €/mes · todo con números
 ```
 - **Foto:** `perfil.png`
 - **Tipo de cuenta:** déjala **personal** (no empresa: perderías los sonidos de tendencia).
@@ -19,11 +19,12 @@ todos los números, sin humo
 - **Enlace:** TikTok lo da a partir de 1.000 seguidores. Hasta entonces, «el enlace está en Instagram».
 
 ## Instagram
-- **Nombre** (sale en las búsquedas): `Pertx | negocios con IA`
+- **Nombre** (sale en las búsquedas): `Pertx | diario de negocios`
 - **Bio (máx. 150 caracteres):**
 ```
-construyo negocios desde 0 con IA
-ropa, webs y apps · todos los números, sin humo
+menor de edad construyendo mis negocios
+diario con todos los números, sin humo
+objetivo: 5.000 €/mes
 👇 mi prompt gratis para hacer una web
 ```
 - **Enlace:** `https://pertx-lab.vercel.app`

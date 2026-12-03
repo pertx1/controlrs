@@ -9,9 +9,9 @@
 - **Banner:** `banner.png` (2560 × 1440; lo importante está en el centro, que es lo que se ve en el móvil)
 - **Descripción:**
 ```
-Construyo negocios desde 0 con IA y lo cuento todo: lo que funciona, lo que no y los números reales.
-Marca de ropa: 5.000 € facturados en 3 meses (2.700 € limpios). Ahora: webs y apps con IA.
-Vídeos cortos cada día.
+Menor de edad construyendo mis negocios. Un vídeo al día con todo: lo que funciona, lo que no y los números reales.
+Objetivo: 5.000 € facturados al mes.
+Marca de ropa: 5.000 € facturados en 3 meses (2.700 € limpios). Ahora también webs y una app.
 👉 Mi prompt gratis para hacer una web: pertx-lab.vercel.app/regalo
 ```
 - **Enlace del canal:** `https://pertx-lab.vercel.app`
