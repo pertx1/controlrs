@@ -1,30 +1,30 @@
-# Día 1 · lunes · Día 1 · Construyo mis negocios desde 0
+# Día 1 · lunes · Día 1 · Llevo varios negocios y solo uno da dinero
 
-**Serie:** DIARIO · **Formato:** Diario · **Pilar:** Diario · **Duración:** 17.6 s · **Estado:** ✅ Listo para producir
+**Serie:** DIARIO · **Formato:** Diario · **Pilar:** Diario · **Duración:** 16.4 s · **Estado:** ✅ Listo para producir
 
 ## Gancho elegido
-> Soy menor de edad y llevo varios negocios a la vez.
+> Día uno: llevo varios negocios y solo uno da dinero.
 
-Otros ganchos para probar: «Tengo varios negocios y solo uno da dinero.» · «Día 1 construyendo mis negocios desde 0.»
+Otros ganchos para probar: «Solo uno de mis negocios da dinero.» · «Soy menor de edad y llevo varios negocios.»
 
 ## Guion
 | Tiempo | Voz | Qué se ve | Texto en pantalla | Qué grabas tú |
 |---|---|---|---|---|
-| 0–3.9 s | **Pertx:** Soy menor de edad y llevo varios negocios a la vez. | DÍA 1 · Pertx: ojos sorprendido | **DÍA 1** | — |
-| 3.9–9.6 s | **Pertx:** Ropa, sudaderas para grupos, un canal de YouTube y webs con IA. Solo uno da dinero. | SOLO UNO · Pertx: ojos pensativo | **SOLO UNO** | — |
-| 9.6–15 s | **Pertx:** Así que te voy a enseñar mi día a día construyéndolos, con todos los números. | TODOS LOS NÚMEROS · Pertx: ojos decidido, senalar | **TODOS LOS NÚMEROS** | — |
-| 15–17.6 s | **Pertx:** Sígueme. Mañana, día dos. | DÍA 2 · Pertx: ojos feliz | **DÍA 2** | — |
+| 0–3.9 s | **Pertx:** Día uno: llevo varios negocios y solo uno da dinero. | SOLO 1 DA DINERO · Pertx: ojos sorprendido | **SOLO 1 DA DINERO** | — |
+| 3.9–8.9 s | **Pertx:** La ropa, cinco mil euros en tres meses. Webs, YouTube y app: cero. | 5.000 € vs 0 € · Pertx: ojos pensativo | **5.000 € vs 0 €** | — |
+| 8.9–13 s | **Pertx:** He decidido contarlo todo aquí. También lo que no funciona. | TODO, SIN HUMO · Pertx: ojos decidido | **TODO, SIN HUMO** | — |
+| 13–16.4 s | **Pertx:** ¿Cuál crees que da dinero antes? Comenta. | ¿CUÁL ANTES? · Pertx: ojos feliz | **¿CUÁL ANTES?** | — |
 
 ## Para publicar
 **Descripción:**
 ```
-Día 1 construyendo mis negocios desde 0: marca de ropa, sudaderas para grupos, un canal de YouTube y webs con IA.
-Soy menor de edad y te enseño mi día a día con todos los números, aunque salga mal.
-👉 Sígueme: mañana, día 2.
+Día 1 construyendo mis negocios: llevo varios y solo uno da dinero.
+La ropa: 5.000 € facturados en 3 meses. Webs, YouTube y la app nueva: 0 €, de momento. Aquí lo cuento todo, también lo que no funciona.
+👉 ¿Cuál crees que da dinero antes? Comenta.
 
-#emprenderjoven #diariodeemprendedor #negociosonline #pertxlab
+#emprenderjoven #negociosonline #diariodeemprendedor #pertxlab
 ```
-**CTA:** Sígueme: mañana, día 2
+**CTA:** ¿Cuál crees que da dinero antes? Comenta
 
 ## Lo que necesito de ti
 - Nada: lo hago yo todo.

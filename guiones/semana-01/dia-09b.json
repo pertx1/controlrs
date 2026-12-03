@@ -1,0 +1,145 @@
+{
+  "dia": "9b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Webs × Opinión",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Webs",
+  "titulo": "1.000 € por una web es tirar el dinero",
+  "duracion": 15.6,
+  "ganchos": [
+    "Pagar mil euros por una web pequeña es tirar el dinero."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        4.0
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Pagar mil euros por una web pequeña es tirar el dinero.",
+      "visual": "1.000 € → TIRADOS",
+      "texto": [
+        "1.000 € → TIRADOS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "monedas",
+            "anim": "pop",
+            "en": 0.2
+          },
+          {
+            "tipo": "error",
+            "anim": "pop",
+            "en": 0.55
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        4.0,
+        8.0
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Con IA, una web bonita se hace en una tarde.",
+      "visual": "UNA TARDE",
+      "texto": [
+        "UNA TARDE"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "ej-web-bonita",
+            "anim": "pop",
+            "en": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.0,
+        12.4
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Lo que importa es que te encuentren en Google y te puedan llamar.",
+      "visual": "QUE TE ENCUENTREN",
+      "texto": [
+        "QUE TE ENCUENTREN"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "ej-maps-sin-web",
+            "anim": "pop",
+            "en": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.4,
+        15.6
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Tú cuánto pagarías por una web? Comenta.",
+      "visual": "¿CUÁNTO PAGARÍAS?",
+      "texto": [
+        "¿CUÁNTO PAGARÍAS?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "¿Cuánto cuesta una web para un negocio pequeño? Para mí, pagar 1.000 € es tirar el dinero.\nCon IA, una web bonita se hace en una tarde. Lo que importa es que te encuentren en Google y te puedan llamar.\n👉 ¿Tú cuánto pagarías por una web? Comenta.",
+  "hashtags": [
+    "#paginaweb",
+    "#negociolocal",
+    "#inteligenciaartificial",
+    "#pertxlab"
+  ],
+  "cta": "¿Cuánto pagarías? Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

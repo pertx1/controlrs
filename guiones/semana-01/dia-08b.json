@@ -1,0 +1,150 @@
+{
+  "dia": "8b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Webs × Números",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Webs",
+  "titulo": "Cobro 49 € por una web",
+  "duracion": 16.0,
+  "ganchos": [
+    "Cobro 49 euros por una web. Tardo dos horas."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        4.0
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Cobro cuarenta y nueve euros por una web. Tardo dos horas.",
+      "visual": "49 € · 2 H",
+      "texto": [
+        "49 € · 2 H"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "PRECIO",
+            "valor": "49 €",
+            "nota": "por web"
+          },
+          {
+            "etiqueta": "TIEMPO",
+            "valor": "2 h",
+            "nota": "como mucho"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        4.0,
+        8.4
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Son veinticuatro euros la hora. Poco, pero sin clientes nadie paga más.",
+      "visual": "24,50 €/HORA",
+      "texto": [
+        "24,50 €/HORA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "POR HORA",
+            "valor": "24,50 €",
+            "nota": "49 € ÷ 2 h"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.4,
+        12.6
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Cada cliente me deja una web que enseñar. Y nueve al mes.",
+      "visual": "+ 9 €/MES",
+      "texto": [
+        "+ 9 €/MES"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "PORTFOLIO",
+            "valor": "+1",
+            "nota": "web que enseñar"
+          },
+          {
+            "etiqueta": "MANTENIMIENTO",
+            "valor": "9 €",
+            "nota": "al mes"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.6,
+        16.0
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Quieres la tuya? Comenta WEB y te escribo.",
+      "visual": "COMENTA WEB",
+      "texto": [
+        "COMENTA WEB"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Cuánto cobro por hacer una web con IA: 49 € y 2 horas.\nSon 24,50 € la hora. Poco, pero cada cliente me deja una web que enseñar y 9 €/mes de mantenimiento.\n👉 ¿Quieres la tuya? Comenta WEB y te escribo.",
+  "hashtags": [
+    "#paginaweb",
+    "#inteligenciaartificial",
+    "#emprenderjoven",
+    "#pertxlab"
+  ],
+  "cta": "Comenta WEB",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}
