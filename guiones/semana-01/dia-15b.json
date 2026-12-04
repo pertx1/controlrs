@@ -1,0 +1,145 @@
+{
+  "dia": "15b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · App × Diario",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "App",
+  "titulo": "Vendí mi app antes de terminarla",
+  "duracion": 14.6,
+  "ganchos": [
+    "Cerré tres clientes para mi app antes de terminarla."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.5
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Cerré tres clientes para mi app antes de terminarla.",
+      "visual": "3 CERRADOS",
+      "texto": [
+        "3 CERRADOS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "CERRADOS",
+            "valor": "3",
+            "nota": "clientes"
+          },
+          {
+            "etiqueta": "APP",
+            "valor": "sin terminar",
+            "nota": ""
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.5,
+        6.3
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Ahora hay quince esperando a que abra.",
+      "visual": "15 ESPERANDO",
+      "texto": [
+        "15 ESPERANDO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "ESPERANDO",
+            "valor": "15",
+            "nota": "clientes"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        6.3,
+        11.5
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Primero vendo y después construyo. Así no pierdo meses en algo que nadie quiere.",
+      "visual": "PRIMERO VENDO",
+      "texto": [
+        "PRIMERO VENDO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "cohete",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        11.5,
+        14.6
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Tú venderías algo que aún no existe? Comenta.",
+      "visual": "¿LO VENDERÍAS?",
+      "texto": [
+        "¿LO VENDERÍAS?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Cerré 3 clientes para mi app (un marketplace) antes de terminarla. Ahora hay 15 esperando.\nPrimero vendo y después construyo: así no pierdo meses en algo que nadie quiere.\n👉 ¿Tú venderías algo que aún no existe? Comenta.",
+  "hashtags": [
+    "#marketplace",
+    "#startup",
+    "#emprenderjoven",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

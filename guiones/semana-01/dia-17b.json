@@ -1,0 +1,140 @@
+{
+  "dia": "17b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Ropa × Lo enseño",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Ropa",
+  "titulo": "Los reels de prueba de Instagram",
+  "duracion": 15.2,
+  "ganchos": [
+    "Lo que más me ha sorprendido este mes: los reels de prueba."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        4.5
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Lo que más me ha sorprendido este mes: los reels de prueba.",
+      "visual": "REELS DE PRUEBA",
+      "texto": [
+        "REELS DE PRUEBA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "movil",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        4.5,
+        8.3
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Instagram los enseña primero a gente que no te sigue.",
+      "visual": "A QUIEN NO TE SIGUE",
+      "texto": [
+        "A QUIEN NO TE SIGUE"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "mano-movil",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.3,
+        12.8
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Así pruebo un vídeo de mi marca sin quemar a mis seguidores.",
+      "visual": "PROBAR SIN QUEMAR",
+      "texto": [
+        "PROBAR SIN QUEMAR"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "grafica",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.8,
+        15.2
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Los has probado ya? Comenta.",
+      "visual": "¿LOS HAS PROBADO?",
+      "texto": [
+        "¿LOS HAS PROBADO?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Lo que más me ha sorprendido este mes: los reels de prueba de Instagram.\nSe enseñan primero a gente que no te sigue, así pruebo vídeos de mi marca de ropa sin quemar a mis seguidores.\n👉 ¿Los has probado ya? Comenta.",
+  "hashtags": [
+    "#instagram",
+    "#reels",
+    "#marcaderopa",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

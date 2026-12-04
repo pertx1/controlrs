@@ -1,0 +1,140 @@
+{
+  "dia": "20b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Menor × Diario",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Menor con negocios",
+  "titulo": "Mi día: clase, entreno y negocios",
+  "duracion": 14.9,
+  "ganchos": [
+    "Mi día: clase, entreno y dos horas de negocios."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.5
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Mi día: clase, entreno y dos horas de negocios.",
+      "visual": "CLASE · ENTRENO · 2 H",
+      "texto": [
+        "CLASE · ENTRENO · 2 H"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "calendario",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.5,
+        8.0
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "El otro día entraron cinco pedidos mientras entrenaba. Los mandé al volver.",
+      "visual": "5 PEDIDOS ENTRENANDO",
+      "texto": [
+        "5 PEDIDOS ENTRENANDO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "caja",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.0,
+        12.5
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "No hace falta dejarlo todo. Hace falta no saltarte ni un día.",
+      "visual": "NI UN DÍA SIN",
+      "texto": [
+        "NI UN DÍA SIN"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "libreta",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.5,
+        14.9
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Tú cómo sacas tiempo? Comenta.",
+      "visual": "¿CÓMO SACAS TIEMPO?",
+      "texto": [
+        "¿CÓMO SACAS TIEMPO?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Mi día: clase, entreno y mínimo 2 horas de negocios.\nEl otro día entraron 5 pedidos mientras entrenaba y los mandé al volver. No hace falta dejarlo todo, hace falta no saltarte ni un día.\n👉 ¿Tú cómo sacas tiempo? Comenta.",
+  "hashtags": [
+    "#emprenderjoven",
+    "#rutina",
+    "#productividad",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

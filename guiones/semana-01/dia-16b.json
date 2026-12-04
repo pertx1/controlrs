@@ -1,0 +1,140 @@
+{
+  "dia": "16b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Menor × Lo enseño",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Menor con negocios",
+  "titulo": "Soy menor y tengo una marca de ropa",
+  "duracion": 16.4,
+  "ganchos": [
+    "Soy menor de edad y tengo una marca de ropa."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.8
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Soy menor de edad y tengo una marca de ropa.",
+      "visual": "MENOR + MARCA",
+      "texto": [
+        "MENOR + MARCA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "camiseta",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.8,
+        8.0
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Las cuentas y los cobros van a nombre de mis padres.",
+      "visual": "A NOMBRE DE MIS PADRES",
+      "texto": [
+        "A NOMBRE DE MIS PADRES"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "contrato",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.0,
+        13.6
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Yo hago el trabajo y ellos firman. Así lo hago bien desde el primer día.",
+      "visual": "YO TRABAJO, ELLOS FIRMAN",
+      "texto": [
+        "YO TRABAJO, ELLOS FIRMAN"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "mano-pulgar",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        13.6,
+        16.4
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Sabías que se podía hacer así? Comenta.",
+      "visual": "¿LO SABÍAS?",
+      "texto": [
+        "¿LO SABÍAS?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Soy menor de edad y tengo una marca de ropa.\nLas cuentas y los cobros van a nombre de mis padres: yo hago el trabajo y ellos firman.\n👉 ¿Sabías que se podía hacer así? Comenta.",
+  "hashtags": [
+    "#emprenderjoven",
+    "#marcaderopa",
+    "#negocio",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

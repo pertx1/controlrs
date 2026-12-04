@@ -1,0 +1,140 @@
+{
+  "dia": "22b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Dinero × Opinión",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Dinero",
+  "titulo": "Si empezara hoy con 30 €",
+  "duracion": 13.9,
+  "ganchos": [
+    "Si empezara hoy con treinta euros, haría esto."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.1
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Si empezara hoy con treinta euros, haría esto.",
+      "visual": "30 €",
+      "texto": [
+        "30 €"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "monedas",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.1,
+        6.6
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Vendería bajo demanda: primero el pedido, después la camiseta.",
+      "visual": "BAJO DEMANDA",
+      "texto": [
+        "BAJO DEMANDA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "camiseta",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        6.6,
+        11.1
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Y con el primer beneficio me compraría la plancha, como hice yo.",
+      "visual": "PLANCHA",
+      "texto": [
+        "PLANCHA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "plancha",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        11.1,
+        13.9
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Qué venderías tú con treinta euros? Comenta.",
+      "visual": "¿Y TÚ?",
+      "texto": [
+        "¿Y TÚ?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Si empezara hoy con 30 €, haría lo mismo que hice con mi marca de ropa:\nvender bajo demanda (primero el pedido, después la camiseta) y con el primer beneficio comprar la plancha.\n👉 ¿Qué venderías tú con 30 €? Comenta.",
+  "hashtags": [
+    "#emprenderjoven",
+    "#marcaderopa",
+    "#pocodinero",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

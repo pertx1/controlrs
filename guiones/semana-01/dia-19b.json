@@ -1,0 +1,145 @@
+{
+  "dia": "19b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Dinero × Números",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Dinero",
+  "titulo": "Cuánto me falta para 5.000 € al mes",
+  "duracion": 14.2,
+  "ganchos": [
+    "Quiero facturar cinco mil euros al mes."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        2.8
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Quiero facturar cinco mil euros al mes.",
+      "visual": "5.000 €/MES",
+      "texto": [
+        "5.000 €/MES"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "OBJETIVO",
+            "valor": "5.000 €",
+            "nota": "al mes"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        2.8,
+        6.6
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Eso son unos ciento sesenta y siete euros cada día.",
+      "visual": "167 €/DÍA",
+      "texto": [
+        "167 €/DÍA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "AL DÍA",
+            "valor": "167 €",
+            "nota": "5.000 ÷ 30"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        6.6,
+        11.8
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "El otro día hice ciento ochenta y siete. Ahora toca hacerlo todos los días.",
+      "visual": "187 € UN DÍA",
+      "texto": [
+        "187 € UN DÍA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "ESE DÍA",
+            "valor": "187 €",
+            "nota": ""
+          },
+          {
+            "etiqueta": "NECESITO",
+            "valor": "167 €",
+            "nota": "cada día"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        11.8,
+        14.2
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Lo consigo antes del verano? Comenta.",
+      "visual": "¿ANTES DEL VERANO?",
+      "texto": [
+        "¿ANTES DEL VERANO?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Objetivo: facturar 5.000 € al mes. Son unos 167 € cada día.\nEl otro día hice 187 € con mi marca de ropa. Ahora toca hacerlo todos los días.\n👉 ¿Lo consigo antes del verano? Comenta.",
+  "hashtags": [
+    "#emprenderjoven",
+    "#objetivos",
+    "#marcaderopa",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

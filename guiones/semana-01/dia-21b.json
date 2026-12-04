@@ -1,0 +1,145 @@
+{
+  "dia": "21b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Ropa × Opinión",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Ropa",
+  "titulo": "3 cosas que aprendí vendiendo ropa",
+  "duracion": 12.9,
+  "ganchos": [
+    "Tres cosas que aprendí vendiendo ropa."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        2.4
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Tres cosas que aprendí vendiendo ropa.",
+      "visual": "3 LECCIONES",
+      "texto": [
+        "3 LECCIONES"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "camiseta",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        2.4,
+        6.9
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Uno: vende antes de fabricar. Así se me agotó en dos días.",
+      "visual": "1 · VENDE ANTES",
+      "texto": [
+        "1 · VENDE ANTES"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "AGOTADO",
+            "valor": "2 días",
+            "nota": ""
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        6.9,
+        11.1
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Dos: compara envíos, a mí me costó quinientos. Tres: apúntalo todo.",
+      "visual": "2 · ENVÍOS  3 · APUNTA",
+      "texto": [
+        "2 · ENVÍOS  3 · APUNTA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "ERROR ENVÍOS",
+            "valor": "500 €",
+            "nota": ""
+          },
+          {
+            "etiqueta": "APUNTAR",
+            "valor": "todo",
+            "nota": ""
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        11.1,
+        12.9
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "Comenta.",
+      "visual": "¿CUÁL TE HA PASADO?",
+      "texto": [
+        "¿CUÁL TE HA PASADO?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "3 cosas que aprendí vendiendo ropa:\n1. Vende antes de fabricar (así se me agotó en 2 días).\n2. Compara envíos (a mí no hacerlo me costó 500 €).\n3. Apúntalo todo.\n👉 ¿Cuál te ha pasado a ti? Comenta.",
+  "hashtags": [
+    "#marcaderopa",
+    "#emprendimiento",
+    "#consejos",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

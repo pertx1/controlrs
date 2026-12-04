@@ -1,0 +1,150 @@
+{
+  "dia": "14b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Ropa × Números",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Ropa",
+  "titulo": "187 € en un día sin anuncios",
+  "duracion": 14.6,
+  "ganchos": [
+    "Ciento ochenta y siete euros en un día. Sin pagar anuncios."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        4.2
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Ciento ochenta y siete euros en un día. Sin pagar anuncios.",
+      "visual": "187 € · 0 ANUNCIOS",
+      "texto": [
+        "187 € · 0 ANUNCIOS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "HOY",
+            "valor": "187 €",
+            "nota": "5 pedidos"
+          },
+          {
+            "etiqueta": "ANUNCIOS",
+            "valor": "0 €",
+            "nota": ""
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        4.2,
+        8.0
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Cinco pedidos de mi marca de ropa mientras estaba entrenando.",
+      "visual": "5 PEDIDOS",
+      "texto": [
+        "5 PEDIDOS"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "PEDIDOS",
+            "valor": "5",
+            "nota": ""
+          },
+          {
+            "etiqueta": "MEDIA",
+            "valor": "37,40 €",
+            "nota": "por pedido"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.0,
+        11.8
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "No pago anuncios hasta que lo gratis deje de funcionar.",
+      "visual": "GRATIS PRIMERO",
+      "texto": [
+        "GRATIS PRIMERO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "megafono",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        11.8,
+        14.6
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Tú pagarías anuncios desde el principio? Comenta.",
+      "visual": "¿ANUNCIOS?",
+      "texto": [
+        "¿ANUNCIOS?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "187 € en un día con mi marca de ropa, sin pagar anuncios.\n5 pedidos mientras entrenaba (37,40 € de media). No pago anuncios hasta que lo gratis deje de funcionar.\n👉 ¿Tú pagarías anuncios desde el principio? Comenta.",
+  "hashtags": [
+    "#marcaderopa",
+    "#emprenderjoven",
+    "#tiendaonline",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

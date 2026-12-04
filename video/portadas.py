@@ -26,6 +26,15 @@ PORTADAS = {
     "10b": ("tu primer beneficio", "no es para ti", "11-tres-dedos"),
     "11b": ("mi app sin abrir y", "15 esperando", "07-movil"),
     "12b": ("las mejores apps no inventan", "nada", "08-portatil"),
+    "14b": ('187 € en un día sin', 'anuncios', '36-pie-monedas'),
+    "15b": ('vendí mi app antes de', 'terminarla', '08-portatil'),
+    "16b": ('soy menor y tengo una', 'marca de ropa', '30-pie-camiseta'),
+    "17b": ('los reels de prueba', 'funcionan', '07-movil'),
+    "18b": ('lo difícil de un marketplace no es', 'la app', '39-suelo-portatil'),
+    "19b": ('cuánto me falta para', '5.000 €/mes', '11-tres-dedos'),
+    "20b": ('clase, entreno y 2 h de', 'negocios', '19-libreta'),
+    "21b": ('3 cosas que aprendí vendiendo', 'ropa', '31-pie-caja'),
+    "22b": ('si empezara hoy con', '30 €', '26-pie-senala-arriba'),
     "13b": ("2 horas al día a mis", "negocios", "28-pie-brazos-cruzados"),
     "04b": ("nadie te da", "permiso", "28-pie-brazos-cruzados"),
     "05": ("el prompt que", "funciona", "08-portatil"),
@@ -58,7 +67,10 @@ def main(semana):
     tmp = carpeta / "_tmp.html"
     js = ["const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});"]
     for dia, (t, a, foto) in PORTADAS.items():
-        g = json.loads((RAIZ / f"guiones/semana-{semana:02d}/dia-{dia}.json").read_text(encoding="utf-8"))
+        fj = RAIZ / f"guiones/semana-{semana:02d}/dia-{dia}.json"
+        if not fj.exists():
+            continue
+        g = json.loads(fj.read_text(encoding="utf-8"))
         f = carpeta / f"_{dia}.html"
         f.write_text(html(t, a, foto, g.get("tipo") == "pildora", dia.rstrip("b")), encoding="utf-8")
         js.append(f"await p.goto('file://{f}');await p.waitForTimeout(150);await p.screenshot({{path:'{carpeta / f'dia-{dia}.png'}'}});")

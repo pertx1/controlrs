@@ -1,0 +1,140 @@
+{
+  "dia": "18b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · App × Opinión",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "App",
+  "titulo": "Lo difícil de un marketplace",
+  "duracion": 14.5,
+  "ganchos": [
+    "Lo más difícil de un marketplace no es la app."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.8
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Lo más difícil de un marketplace no es la app.",
+      "visual": "NO ES LA APP",
+      "texto": [
+        "NO ES LA APP"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "movil",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.8,
+        8.3
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Es tener a la vez gente que vende y gente que compra.",
+      "visual": "VENDE + COMPRA",
+      "texto": [
+        "VENDE + COMPRA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "tienda",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.3,
+        12.1
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Yo empiezo por los que venden: ya hay quince esperando.",
+      "visual": "15 ESPERANDO",
+      "texto": [
+        "15 ESPERANDO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "ESPERANDO",
+            "valor": "15",
+            "nota": "para vender"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.1,
+        14.5
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Tú por dónde empezarías? Comenta.",
+      "visual": "¿POR DÓNDE?",
+      "texto": [
+        "¿POR DÓNDE?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Lo más difícil de un marketplace no es la app: es tener a la vez gente que vende y gente que compra.\nYo empiezo por los que venden: ya hay 15 esperando.\n👉 ¿Tú por dónde empezarías? Comenta.",
+  "hashtags": [
+    "#marketplace",
+    "#startup",
+    "#ideasdenegocio",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}
