@@ -1,0 +1,150 @@
+{
+  "dia": "13b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · Menor con negocios × Números",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "Menor con negocios",
+  "titulo": "2 horas al día a mis negocios",
+  "duracion": 15.6,
+  "ganchos": [
+    "Le dedico mínimo dos horas al día a mis negocios."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        3.8
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Le dedico mínimo dos horas al día a mis negocios.",
+      "visual": "2 H AL DÍA",
+      "texto": [
+        "2 H AL DÍA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "AL DÍA",
+            "valor": "2 h",
+            "nota": "como mínimo"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        3.8,
+        7.6
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Son catorce a la semana. Más de sesenta al mes.",
+      "visual": "60 H AL MES",
+      "texto": [
+        "60 H AL MES"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "SEMANA",
+            "valor": "14 h",
+            "nota": ""
+          },
+          {
+            "etiqueta": "MES",
+            "valor": "+60 h",
+            "nota": ""
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        7.6,
+        12.4
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Con eso llevo mi marca de ropa y una app con quince clientes esperando.",
+      "visual": "ROPA + APP",
+      "texto": [
+        "ROPA + APP"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "ROPA",
+            "valor": "5.000 €",
+            "nota": "en 3 meses"
+          },
+          {
+            "etiqueta": "APP",
+            "valor": "15",
+            "nota": "clientes esperando"
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        12.4,
+        15.6
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Cuántas horas le dedicas tú a lo tuyo? Comenta.",
+      "visual": "¿CUÁNTAS HORAS?",
+      "texto": [
+        "¿CUÁNTAS HORAS?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Le dedico mínimo 2 horas al día a mis negocios, además de ir a clase.\nSon 14 horas a la semana, más de 60 al mes. Con eso llevo mi marca de ropa y una app con 15 clientes esperando.\n👉 ¿Cuántas horas le dedicas tú a lo tuyo? Comenta.",
+  "hashtags": [
+    "#emprenderjoven",
+    "#productividad",
+    "#marcaderopa",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

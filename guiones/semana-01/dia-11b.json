@@ -1,0 +1,145 @@
+{
+  "dia": "11b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · App × Números",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "App",
+  "titulo": "Mi app sin abrir y 15 clientes esperando",
+  "duracion": 16.4,
+  "ganchos": [
+    "Mi app aún no ha abierto y ya hay quince clientes esperando."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        4.2
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Mi app aún no ha abierto y ya hay quince clientes esperando.",
+      "visual": "15 ESPERANDO",
+      "texto": [
+        "15 ESPERANDO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "sorprendido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "contadores",
+      "params": {
+        "items": [
+          {
+            "etiqueta": "ESPERANDO",
+            "valor": "15",
+            "nota": "clientes"
+          },
+          {
+            "etiqueta": "ABIERTA",
+            "valor": "aún no",
+            "nota": ""
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        4.2,
+        8.6
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Es un marketplace: yo no vendo nada, cobro comisión por cada venta.",
+      "visual": "COMISIÓN POR VENTA",
+      "texto": [
+        "COMISIÓN POR VENTA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "tienda",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        8.6,
+        13.4
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Si ellos no venden, yo no cobro. Así que mi trabajo es que vendan.",
+      "visual": "SI NO VENDEN, NO COBRO",
+      "texto": [
+        "SI NO VENDEN, NO COBRO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "mano-monedas",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        13.4,
+        16.4
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Tú pagarías comisión o una cuota fija? Comenta.",
+      "visual": "¿COMISIÓN O CUOTA?",
+      "texto": [
+        "¿COMISIÓN O CUOTA?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Mi app (un marketplace) aún no ha abierto y ya hay 15 clientes esperando.\nNo vendo nada yo: cobro una comisión por cada venta. Si ellos no venden, yo no cobro, así que mi trabajo es que vendan.\n👉 ¿Tú pagarías comisión o una cuota fija? Comenta.",
+  "hashtags": [
+    "#marketplace",
+    "#emprenderjoven",
+    "#startup",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}

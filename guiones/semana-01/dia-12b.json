@@ -1,0 +1,140 @@
+{
+  "dia": "12b",
+  "tipo": "pildora",
+  "hora": "14:00",
+  "dia_semana": "",
+  "serie": "5x4 · App × Opinión",
+  "formato": "Hook · Problema · Solución · CTA",
+  "pilar": "App",
+  "titulo": "Las mejores apps no inventan nada",
+  "duracion": 14.0,
+  "ganchos": [
+    "Mi app no es una idea genial."
+  ],
+  "gancho_elegido": 0,
+  "escenas": [
+    {
+      "t": [
+        0,
+        2.8
+      ],
+      "parte": "hook",
+      "quien": "Pertx",
+      "voz": "Mi app no es una idea genial.",
+      "visual": "NO ES GENIAL",
+      "texto": [
+        "NO ES GENIAL"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": "whoosh",
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "bombilla",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        2.8,
+        6.6
+      ],
+      "parte": "problema",
+      "quien": "Pertx",
+      "voz": "Solo junta a gente que vende con gente que compra.",
+      "visual": "VENDE ↔ COMPRA",
+      "texto": [
+        "VENDE ↔ COMPRA"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "pensativo",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "tienda",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        6.6,
+        11.2
+      ],
+      "parte": "solucion",
+      "quien": "Pertx",
+      "voz": "Las mejores apps no inventan nada. Quitan un paso y cobran por él.",
+      "visual": "QUITAR UN PASO",
+      "texto": [
+        "QUITAR UN PASO"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "decidido",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {
+        "objetos": [
+          {
+            "tipo": "movil",
+            "anim": "pop",
+            "en": 0.2
+          }
+        ]
+      }
+    },
+    {
+      "t": [
+        11.2,
+        14.0
+      ],
+      "parte": "cta",
+      "quien": "Pertx",
+      "voz": "¿Qué app te falta a ti? Comenta.",
+      "visual": "¿QUÉ APP TE FALTA?",
+      "texto": [
+        "¿QUÉ APP TE FALTA?"
+      ],
+      "grabar": null,
+      "pertx": {
+        "ojos": "feliz",
+        "objeto": null
+      },
+      "auro": null,
+      "sonido": null,
+      "plantilla": "pertx",
+      "params": {}
+    }
+  ],
+  "descripcion": "Mi app no es una idea genial: es un marketplace que junta a gente que vende con gente que compra.\nLas mejores apps no inventan nada. Quitan un paso y cobran por él.\n👉 ¿Qué app te falta a ti? Comenta.",
+  "hashtags": [
+    "#marketplace",
+    "#ideasdenegocio",
+    "#emprenderjoven",
+    "#pertxlab"
+  ],
+  "cta": "Comenta",
+  "necesita_de_ti": [],
+  "etiqueta_ia": false,
+  "estado": "borrador"
+}
