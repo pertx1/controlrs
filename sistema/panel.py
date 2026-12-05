@@ -171,7 +171,7 @@ h2{font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:
   <header>
     <span class="kicker">@pertx.lab · semana __SEM__</span>
     <h1>qué subir <i>y cuándo</i></h1>
-    <p class="sub"><b>Diario a las 19:00</b> todos los días (TikTok, Reels y YouTube Shorts) y, casi todos los días, uno de <b>vender a las 14:00</b> (en Instagram, como <b>reel de prueba</b>). Si un día no puedes, sube solo el diario. El domingo, el diario es el resumen de la semana.</p>
+    <p class="sub"><b>Diario a las 19:00</b> todos los días (TikTok, Reels y YouTube Shorts) y, casi todos los días, uno de <b>vender a las 14:00</b> (en Instagram, como <b>reel normal</b>). Si un día no puedes, sube solo el diario. El domingo, el diario es el resumen de la semana.</p>
     <ul class="pasos">
       <li><b>1</b> Descarga el vídeo</li><li><b>2</b> Súbelo a TikTok y a Reels</li><li><b>3</b> Pega la descripción</li>
       <li><b>4</b> Pon la portada (TikTok: «Seleccionar portada» → galería · Instagram: «Editar portada» → añadir desde el carrete)</li><li><b>5</b> Sube la historia con la encuesta o el enlace</li>
