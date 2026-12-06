@@ -9,27 +9,32 @@
   {
    "n": "1",
    "t": "«Siempre dice la verdad»",
-   "p": "Falso. A veces se inventa datos con total seguridad. Comprueba lo importante."
+   "p": "Falso. A veces se inventa datos con total seguridad. Comprueba lo importante.",
+   "img": "megafono"
   },
   {
    "n": "2",
    "t": "«Hay que pagar para que sirva»",
-   "p": "Falso. Los planes gratis de ChatGPT, Claude o Gemini bastan para empezar."
+   "p": "Falso. Los planes gratis de ChatGPT, Claude o Gemini bastan para empezar.",
+   "img": "hucha"
   },
   {
    "n": "3",
    "t": "«Hace el trabajo sola»",
-   "p": "Falso. Te da un borrador. Lo que lo hace bueno es tu criterio."
+   "p": "Falso. Te da un borrador. Lo que lo hace bueno es tu criterio.",
+   "img": "mano-abierta"
   },
   {
    "n": "4",
    "t": "«Le puedo pegar lo que sea»",
-   "p": "Cuidado. Nunca le pegues contraseñas, datos bancarios ni datos de tus clientes."
+   "p": "Cuidado. Nunca le pegues contraseñas, datos bancarios ni datos de tus clientes.",
+   "img": "mano-tarjeta"
   },
   {
    "n": "5",
    "t": "«Cuanto más largo el prompt, mejor»",
-   "p": "Falso. Mejor claro que largo: para quién es, qué quieres y en qué formato."
+   "p": "Falso. Mejor claro que largo: para quién es, qué quieres y en qué formato.",
+   "img": "papel"
   }
  ],
  "cta": "¿Cuál te creías?",

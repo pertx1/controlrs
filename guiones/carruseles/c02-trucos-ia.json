@@ -10,31 +10,36 @@
    "n": "1",
    "t": "Que te pregunte antes",
    "p": "La IA rellena lo que no sabe. Haz que te pregunte primero.",
-   "codigo": "Antes de responder, hazme las preguntas que necesites."
+   "codigo": "Antes de responder, hazme las preguntas que necesites.",
+   "img": "bombilla"
   },
   {
    "n": "2",
    "t": "Dale un ejemplo",
    "p": "Un ejemplo de lo que te gusta vale más que diez explicaciones.",
-   "codigo": "Escríbelo con este estilo: [pega un ejemplo]."
+   "codigo": "Escríbelo con este estilo: [pega un ejemplo].",
+   "img": "papel"
   },
   {
    "n": "3",
    "t": "Pide 3 versiones",
    "p": "La primera casi nunca es la mejor. Pide varias y elige.",
-   "codigo": "Dame 3 versiones distintas y dime cuál elegirías tú."
+   "codigo": "Dame 3 versiones distintas y dime cuál elegirías tú.",
+   "img": "libreta"
   },
   {
    "n": "4",
    "t": "Que se critique",
    "p": "Después de la respuesta, pídele que busque sus fallos.",
-   "codigo": "¿Qué está mal o flojo en lo que me has dado? Arréglalo."
+   "codigo": "¿Qué está mal o flojo en lo que me has dado? Arréglalo.",
+   "img": "mano-pulgar"
   },
   {
    "n": "5",
    "t": "Dile el formato",
    "p": "Si no lo dices, te suelta un texto largo.",
-   "codigo": "En una tabla. Máximo 5 frases. Sin introducción."
+   "codigo": "En una tabla. Máximo 5 frases. Sin introducción.",
+   "img": "portatil"
   }
  ],
  "cta": "¿Conocías alguno?",

@@ -9,27 +9,32 @@
   {
    "n": "1",
    "t": "Describir un producto",
-   "codigo": "Escribe la descripción de [producto] para [tipo de cliente]. Máximo 50 palabras. Di qué problema le quita y por qué es distinto."
+   "codigo": "Escribe la descripción de [producto] para [tipo de cliente]. Máximo 50 palabras. Di qué problema le quita y por qué es distinto.",
+   "img": "papel"
   },
   {
    "n": "2",
    "t": "Responder a un cliente enfadado",
-   "codigo": "Un cliente me dice: «[mensaje]». Respóndele con calma, pide perdón si toca y dale una solución concreta. Máximo 4 frases."
+   "codigo": "Un cliente me dice: «[mensaje]». Respóndele con calma, pide perdón si toca y dale una solución concreta. Máximo 4 frases.",
+   "img": "movil"
   },
   {
    "n": "3",
    "t": "Poner precio",
-   "codigo": "Me cuesta [coste] € hacerlo. Calcula mi margen si lo vendo a 25, 30 y 35 €. Dime qué precio elegirías y por qué."
+   "codigo": "Me cuesta [coste] € hacerlo. Calcula mi margen si lo vendo a 25, 30 y 35 €. Dime qué precio elegirías y por qué.",
+   "img": "calculadora"
   },
   {
    "n": "4",
    "t": "Ideas de vídeos",
-   "codigo": "Dame 10 ideas de vídeo para [mi negocio]. Cada una con un gancho de menos de 8 palabras."
+   "codigo": "Dame 10 ideas de vídeo para [mi negocio]. Cada una con un gancho de menos de 8 palabras.",
+   "img": "bombilla"
   },
   {
    "n": "5",
    "t": "Hacer una web",
-   "codigo": "Hazme una web para [negocio]. Es para [cliente], vende [producto] y al pulsar cada botón pasa [esto]."
+   "codigo": "Hazme una web para [negocio]. Es para [cliente], vende [producto] y al pulsar cada botón pasa [esto].",
+   "img": "portatil"
   }
  ],
  "cta": "¿Cuál vas a probar primero?",

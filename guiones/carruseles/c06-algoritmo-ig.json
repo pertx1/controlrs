@@ -10,29 +10,34 @@
    "n": "1",
    "t": "Que lo envíen por privado",
    "p": "Para llegar a gente que no te sigue, cuenta mucho cuánta gente manda tu post a un amigo.",
-   "fuente": "Adam Mosseri, jefe de Instagram"
+   "fuente": "Adam Mosseri, jefe de Instagram",
+   "img": "instagram"
   },
   {
    "n": "2",
    "t": "Que lo vean entero",
    "p": "El tiempo de visualización es una de las señales más importantes.",
-   "fuente": "Adam Mosseri, jefe de Instagram"
+   "fuente": "Adam Mosseri, jefe de Instagram",
+   "img": "movil"
   },
   {
    "n": "3",
    "t": "Los «me gusta», para tus seguidores",
    "p": "Pesan más para llegar a quien ya te sigue que para llegar a gente nueva.",
-   "fuente": "Adam Mosseri, jefe de Instagram"
+   "fuente": "Adam Mosseri, jefe de Instagram",
+   "img": "mano-pulgar"
   },
   {
    "n": "4",
    "t": "Los 3 primeros segundos",
-   "p": "Si el principio no engancha, nadie llega al final. Empieza por lo más fuerte."
+   "p": "Si el principio no engancha, nadie llega al final. Empieza por lo más fuerte.",
+   "img": "mano-movil"
   },
   {
    "n": "5",
    "t": "Haz cosas que la gente quiera mandar",
-   "p": "Algo útil, algo que sorprenda o algo con lo que se sientan identificados."
+   "p": "Algo útil, algo que sorprenda o algo con lo que se sientan identificados.",
+   "img": "megafono"
   }
  ],
  "cta": "Mándaselo a alguien que publique",

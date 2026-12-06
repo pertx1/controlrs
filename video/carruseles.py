@@ -11,6 +11,10 @@ import subprocess
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 OK = RAIZ / "personaje/higgsfield/ok"
+LOGOS = RAIZ / "personaje/logos"
+APOYO = RAIZ / "personaje/apoyo/ok"
+COLOR_LOGO = {"openai": "#000000", "claude": "#D97757", "googlegemini": "#8E75B2", "canva": "#00C4CC",
+              "instagram": "#E4405F", "tiktok": "#000000"}
 GUIONES = RAIZ / "guiones/carruseles"
 SALIDA = RAIZ / "video/salida/carruseles"
 
@@ -40,13 +44,30 @@ def portada(c, total):
 </div></body></html>"""
 
 
+def imagen(nombre):
+    """Logo de una herramienta (personaje/logos) o foto de apoyo (personaje/apoyo/ok/a-<nombre>.webp)."""
+    if not nombre:
+        return ""
+    caja = "width:230px;height:230px;border-radius:44px;background:#fff;box-shadow:0 10px 40px rgba(48,0,156,.14);display:flex;align-items:center;justify-content:center"
+    svg = LOGOS / f"{nombre}.svg"
+    png = LOGOS / f"{nombre}.png"
+    if svg.exists():
+        dentro = svg.read_text().replace("<svg ", f"<svg width='130' height='130' fill='{COLOR_LOGO.get(nombre, NEGRO)}' ", 1)
+    elif png.exists():
+        dentro = f"<img src='file://{png}' style='width:140px;height:140px;border-radius:30px'>"
+    else:
+        return f"<img src='file://{APOYO / f'a-{nombre}.webp'}' style='height:250px'>"
+    return f"<div style='{caja}'>{dentro}</div>"
+
+
 def slide(s, k, total):
     codigo = ""
     if s.get("codigo"):
         codigo = (f"<div style='margin-top:44px;background:#fff;border:4px solid {VIOLETA};border-radius:28px;padding:40px 44px;"
                   f"font-size:48px;line-height:1.35;color:{NEGRO};font-weight:500'>{e(s['codigo'])}</div>")
     n = (f"<div style='width:130px;height:130px;border-radius:50%;background:{VIOLETA};color:#fff;font-weight:800;font-size:66px;"
-         f"display:flex;align-items:center;justify-content:center;margin-bottom:40px'>{e(s['n'])}</div>") if s.get("n") else ""
+         f"display:flex;align-items:center;justify-content:center'>{e(s['n'])}</div>") if s.get("n") else "<div></div>"
+    n = f"<div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;min-height:130px'>{n}{imagen(s.get('img'))}</div>"
     fu = f"<div style='margin-top:30px;font-size:28px;color:#7a7786;font-weight:600'>Fuente: {e(s['fuente'])}</div>" if s.get("fuente") else ""
     p = f"<p style='font-size:54px;line-height:1.3;color:#3b3946;margin:34px 0 0;font-weight:500'>{e(s['p'])}</p>" if s.get("p") else ""
     return f"""<html><head>{FUENTES}</head><body style="{BASE};background:{CLARO}">
