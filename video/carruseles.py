@@ -47,13 +47,14 @@ def slide(s, k, total):
                   f"font-size:48px;line-height:1.35;color:{NEGRO};font-weight:500'>{e(s['codigo'])}</div>")
     n = (f"<div style='width:130px;height:130px;border-radius:50%;background:{VIOLETA};color:#fff;font-weight:800;font-size:66px;"
          f"display:flex;align-items:center;justify-content:center;margin-bottom:40px'>{e(s['n'])}</div>") if s.get("n") else ""
+    fu = f"<div style='margin-top:30px;font-size:28px;color:#7a7786;font-weight:600'>Fuente: {e(s['fuente'])}</div>" if s.get("fuente") else ""
     p = f"<p style='font-size:54px;line-height:1.3;color:#3b3946;margin:34px 0 0;font-weight:500'>{e(s['p'])}</p>" if s.get("p") else ""
     return f"""<html><head>{FUENTES}</head><body style="{BASE};background:{CLARO}">
 {marca(VIOLETA, k, total)}
 <div style="position:absolute;left:72px;right:72px;top:50%;transform:translateY(-46%)">
   {n}
   <h2 style="font-size:92px;line-height:1.02;letter-spacing:-2.5px;margin:0;color:{NEGRO};font-weight:800">{e(s['t'])}</h2>
-  {p}{codigo}
+  {p}{codigo}{fu}
 </div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:16px;background:{VIOLETA}"></div>
 <div style="position:absolute;bottom:56px;right:72px;font-weight:800;font-size:30px;color:{VIOLETA}">{'desliza →' if k < total - 1 else ''}</div></body></html>"""

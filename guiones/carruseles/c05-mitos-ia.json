@@ -1,0 +1,44 @@
+{
+ "id": "c05-mitos-ia",
+ "fecha": "2026-12-16",
+ "titulo": "5 mentiras que te crees sobre la",
+ "acento": "IA",
+ "pose": "22-facepalm",
+ "pose_final": "28-pie-brazos-cruzados",
+ "slides": [
+  {
+   "n": "1",
+   "t": "«Siempre dice la verdad»",
+   "p": "Falso. A veces se inventa datos con total seguridad. Comprueba lo importante."
+  },
+  {
+   "n": "2",
+   "t": "«Hay que pagar para que sirva»",
+   "p": "Falso. Los planes gratis de ChatGPT, Claude o Gemini bastan para empezar."
+  },
+  {
+   "n": "3",
+   "t": "«Hace el trabajo sola»",
+   "p": "Falso. Te da un borrador. Lo que lo hace bueno es tu criterio."
+  },
+  {
+   "n": "4",
+   "t": "«Le puedo pegar lo que sea»",
+   "p": "Cuidado. Nunca le pegues contraseñas, datos bancarios ni datos de tus clientes."
+  },
+  {
+   "n": "5",
+   "t": "«Cuanto más largo el prompt, mejor»",
+   "p": "Falso. Mejor claro que largo: para quién es, qué quieres y en qué formato."
+  }
+ ],
+ "cta": "¿Cuál te creías?",
+ "descripcion": "5 mentiras sobre la inteligencia artificial que casi todo el mundo se cree. La número 4 es la más peligrosa.\n👉 ¿Cuál te creías? Comenta y mándaselo a quien lo necesite.",
+ "hashtags": [
+  "#inteligenciaartificial",
+  "#mitos",
+  "#chatgpt",
+  "#ia",
+  "#pertxlab"
+ ]
+}

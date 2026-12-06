@@ -1,0 +1,49 @@
+{
+ "id": "c03-herramientas",
+ "fecha": "2026-12-12",
+ "titulo": "6 herramientas de IA gratis para empezar un",
+ "acento": "negocio",
+ "pose": "07-movil",
+ "pose_final": "23-saluda",
+ "slides": [
+  {
+   "n": "1",
+   "t": "ChatGPT",
+   "p": "Ideas, textos, respuestas a clientes y planes. Tiene plan gratis."
+  },
+  {
+   "n": "2",
+   "t": "Claude",
+   "p": "Muy bueno para escribir largo y para hacer webs y código. Tiene plan gratis."
+  },
+  {
+   "n": "3",
+   "t": "Gemini",
+   "p": "La IA de Google: busca, resume y crea imágenes. Tiene plan gratis."
+  },
+  {
+   "n": "4",
+   "t": "Canva",
+   "p": "Logos, carruseles y portadas sin saber diseñar. Tiene plan gratis."
+  },
+  {
+   "n": "5",
+   "t": "CapCut",
+   "p": "Edita vídeos para TikTok y Reels desde el móvil, con subtítulos automáticos."
+  },
+  {
+   "n": "6",
+   "t": "Metricool",
+   "p": "Programa tus publicaciones en todas las redes a la vez. Plan gratis para una marca."
+  }
+ ],
+ "cta": "¿Cuál te falta por probar?",
+ "descripcion": "6 herramientas de IA con plan gratis para empezar un negocio sin gastar. Con estas puedes hacer textos, diseño, vídeo y publicar.\n👉 ¿Cuál te falta por probar? Comenta y guárdalo.",
+ "hashtags": [
+  "#inteligenciaartificial",
+  "#herramientasia",
+  "#emprender",
+  "#ia",
+  "#pertxlab"
+ ]
+}

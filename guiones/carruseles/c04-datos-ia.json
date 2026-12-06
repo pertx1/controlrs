@@ -1,0 +1,48 @@
+{
+ "id": "c04-datos-ia",
+ "fecha": "2026-12-14",
+ "titulo": "5 datos de IA que te van a",
+ "acento": "sorprender",
+ "pose": "24-secreto",
+ "pose_final": "26-pie-senala-arriba",
+ "slides": [
+  {
+   "n": "1",
+   "t": "900 millones cada semana",
+   "p": "Es la gente que usa ChatGPT cada semana. Era febrero de 2026 y seguía subiendo.",
+   "fuente": "OpenAI vía TechCrunch, feb. 2026"
+  },
+  {
+   "n": "2",
+   "t": "1 de cada 5 empresas",
+   "p": "El 20 % de las empresas de la UE ya usa IA. Un año antes era el 13,5 %.",
+   "fuente": "Eurostat, 2025"
+  },
+  {
+   "n": "3",
+   "t": "España, en la media",
+   "p": "El 20,3 % de las empresas españolas usa IA.",
+   "fuente": "Forbes España con datos de Eurostat, 2025"
+  },
+  {
+   "n": "4",
+   "t": "Las pequeñas van tarde",
+   "p": "Usa IA el 55 % de las empresas grandes, pero solo el 17 % de las pequeñas.",
+   "fuente": "Eurostat, 2025"
+  },
+  {
+   "n": "!",
+   "t": "Ahí está la oportunidad",
+   "p": "La mayoría de negocios pequeños aún no la usa. Quien aprenda ahora va por delante."
+  }
+ ],
+ "cta": "¿Tú ya la usas en lo tuyo?",
+ "descripcion": "5 datos reales sobre IA (con fuentes) que dicen mucho de dónde está la oportunidad: la mayoría de negocios pequeños aún no la usa.\n👉 ¿Tú ya la usas en lo tuyo? Comenta.",
+ "hashtags": [
+  "#inteligenciaartificial",
+  "#datos",
+  "#chatgpt",
+  "#negocios",
+  "#pertxlab"
+ ]
+}
