@@ -1,0 +1,44 @@
+{
+ "id": "c05-marketplace",
+ "fecha": "2026-12-16",
+ "titulo": "cómo gana dinero un",
+ "acento": "marketplace",
+ "pose": "07-movil",
+ "pose_final": "25-pie-explica",
+ "slides": [
+  {
+   "n": "1",
+   "t": "Junta a dos grupos",
+   "p": "Gente que vende y gente que compra. La app es el sitio donde se encuentran."
+  },
+  {
+   "n": "2",
+   "t": "Cobra por cada venta",
+   "p": "No vende nada propio: se queda una comisión de cada venta que pasa por ahí."
+  },
+  {
+   "n": "3",
+   "t": "El problema",
+   "p": "Sin vendedores no vienen compradores. Sin compradores no vienen vendedores."
+  },
+  {
+   "n": "4",
+   "t": "Por dónde empiezo yo",
+   "p": "Por los que venden. Ya tengo 15 personas en la lista de espera."
+  },
+  {
+   "n": "5",
+   "t": "Si ellos no venden, yo no cobro",
+   "p": "Así que mi trabajo es que vendan. Por eso voy a probar anuncios de pago."
+  }
+ ],
+ "cta": "¿Qué marketplace usas tú?",
+ "descripcion": "Cómo funciona un marketplace por dentro y cómo gana dinero. Es lo que estoy construyendo con mi app.\n👉 ¿Qué marketplace usas tú? Comenta.",
+ "hashtags": [
+  "#marketplace",
+  "#startup",
+  "#ideasdenegocio",
+  "#emprenderjoven",
+  "#pertxlab"
+ ]
+}

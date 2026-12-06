@@ -1,0 +1,44 @@
+{
+ "id": "c04-validar",
+ "fecha": "2026-12-14",
+ "titulo": "valida tu idea antes de gastar",
+ "acento": "1 €",
+ "pose": "14-piensa",
+ "pose_final": "28-pie-brazos-cruzados",
+ "slides": [
+  {
+   "n": "1",
+   "t": "Enséñala antes de hacerla",
+   "p": "Una foto, un dibujo o una web sencilla. Lo justo para que se entienda."
+  },
+  {
+   "n": "2",
+   "t": "Pide un sí de verdad",
+   "p": "Un «me gusta» no vale. Vale un pago, una reserva o apuntarse a una lista."
+  },
+  {
+   "n": "3",
+   "t": "Monta una lista de espera",
+   "p": "Mi app aún no ha abierto y ya hay 15 personas esperando."
+  },
+  {
+   "n": "4",
+   "t": "Vende antes de fabricar",
+   "p": "Vendí las camisetas bajo demanda primero. Cuando hice stock, se agotó en 2 días."
+  },
+  {
+   "n": "5",
+   "t": "Solo entonces, construye",
+   "p": "Cerré 3 clientes para la app antes de terminarla. Así sé que no programo para nadie."
+  }
+ ],
+ "cta": "¿Qué idea tienes tú?",
+ "descripcion": "Cómo saber si tu idea funciona antes de gastar dinero. Lo hice con mi marca de ropa y lo estoy haciendo con mi app.\n👉 ¿Qué idea tienes tú? Comenta y te digo cómo la validaría.",
+ "hashtags": [
+  "#emprenderjoven",
+  "#ideasdenegocio",
+  "#startup",
+  "#emprendimiento",
+  "#pertxlab"
+ ]
+}

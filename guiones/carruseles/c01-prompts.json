@@ -1,0 +1,44 @@
+{
+ "id": "c01-prompts",
+ "fecha": "2026-12-08",
+ "titulo": "5 prompts de IA que uso para mis",
+ "acento": "negocios",
+ "pose": "08-portatil",
+ "pose_final": "23-saluda",
+ "slides": [
+  {
+   "n": "1",
+   "t": "Describir un producto",
+   "codigo": "Escribe la descripción de [producto] para [tipo de cliente]. Máximo 50 palabras. Di qué problema le quita y por qué es distinto."
+  },
+  {
+   "n": "2",
+   "t": "Responder a un cliente enfadado",
+   "codigo": "Un cliente me dice: «[mensaje]». Respóndele con calma, pide perdón si toca y dale una solución concreta. Máximo 4 frases."
+  },
+  {
+   "n": "3",
+   "t": "Poner precio",
+   "codigo": "Me cuesta [coste] € hacerlo. Calcula mi margen si lo vendo a 25, 30 y 35 €. Dime qué precio elegirías y por qué."
+  },
+  {
+   "n": "4",
+   "t": "Ideas de vídeos",
+   "codigo": "Dame 10 ideas de vídeo para [mi negocio]. Cada una con un gancho de menos de 8 palabras."
+  },
+  {
+   "n": "5",
+   "t": "Hacer una web",
+   "codigo": "Hazme una web para [negocio]. Es para [cliente], vende [producto] y al pulsar cada botón pasa [esto]."
+  }
+ ],
+ "cta": "¿Cuál vas a probar primero?",
+ "descripcion": "5 prompts de IA que uso cada semana en mi marca de ropa y en mi app. Cópialos y cambia lo que va entre corchetes.\n👉 ¿Cuál vas a probar primero? Comenta y guárdalo para luego.",
+ "hashtags": [
+  "#inteligenciaartificial",
+  "#prompts",
+  "#chatgpt",
+  "#emprenderjoven",
+  "#pertxlab"
+ ]
+}

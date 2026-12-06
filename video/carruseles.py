@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Carruseles de valor (1080x1350, 4:5) para Instagram y TikTok (modo foto), con el estilo de Pertx.
+  python3 video/carruseles.py          → video/salida/carruseles/<id>/01.png …
+Los textos están en guiones/carruseles/<id>.json:
+  {"id","fecha","titulo","acento","pose","slides":[{"n","t","p","codigo"}],"cta","pose_final","descripcion","hashtags"}
+"""
+import html as H
+import json
+import pathlib
+import subprocess
+
+RAIZ = pathlib.Path(__file__).resolve().parents[1]
+OK = RAIZ / "personaje/higgsfield/ok"
+GUIONES = RAIZ / "guiones/carruseles"
+SALIDA = RAIZ / "video/salida/carruseles"
+
+VIOLETA, CLARO, NEGRO, LILA = "#30009C", "#F7F6FA", "#111014", "#EBE5FF"
+FUENTES = "<link href='https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Instrument+Serif:ital@1&display=swap' rel='stylesheet'>"
+BASE = "margin:0;width:1080px;height:1350px;font-family:Inter,Arial,sans-serif;position:relative;overflow:hidden"
+
+
+def e(s):
+    return H.escape(s).replace("\n", "<br>")
+
+
+def marca(color, n, total):
+    return (f"<div style='position:absolute;top:56px;left:72px;font-weight:800;font-size:30px;color:{color}'>@pertx.lab</div>"
+            f"<div style='position:absolute;top:56px;right:72px;font-weight:700;font-size:30px;color:{color};opacity:.6'>{n}/{total}</div>")
+
+
+def portada(c, total):
+    return f"""<html><head>{FUENTES}</head><body style="{BASE};background:{VIOLETA}">
+{marca('#fff', 1, total)}
+<div style="position:absolute;left:50%;transform:translateX(-50%);bottom:-120px;width:820px;height:820px;border-radius:50%;background:#4A1FC0"></div>
+<img src="file://{OK / (c['pose'] + '.webp')}" style="position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:720px">
+<div style="position:absolute;left:0;right:0;top:170px;text-align:center;padding:0 70px">
+  <h1 style="font-size:104px;line-height:1;letter-spacing:-4px;margin:0;color:#fff;font-weight:800">{e(c['titulo'])}
+  <i style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:#C9B8FF">{e(c['acento'])}</i></h1>
+  <div style="margin-top:34px;display:inline-block;background:#fff;color:{VIOLETA};border-radius:999px;padding:14px 34px;font-weight:800;font-size:32px">desliza →</div>
+</div></body></html>"""
+
+
+def slide(s, k, total):
+    codigo = ""
+    if s.get("codigo"):
+        codigo = (f"<div style='margin-top:44px;background:#fff;border:4px solid {VIOLETA};border-radius:28px;padding:40px 44px;"
+                  f"font-size:48px;line-height:1.35;color:{NEGRO};font-weight:500'>{e(s['codigo'])}</div>")
+    n = (f"<div style='width:130px;height:130px;border-radius:50%;background:{VIOLETA};color:#fff;font-weight:800;font-size:66px;"
+         f"display:flex;align-items:center;justify-content:center;margin-bottom:40px'>{e(s['n'])}</div>") if s.get("n") else ""
+    p = f"<p style='font-size:54px;line-height:1.3;color:#3b3946;margin:34px 0 0;font-weight:500'>{e(s['p'])}</p>" if s.get("p") else ""
+    return f"""<html><head>{FUENTES}</head><body style="{BASE};background:{CLARO}">
+{marca(VIOLETA, k, total)}
+<div style="position:absolute;left:72px;right:72px;top:50%;transform:translateY(-46%)">
+  {n}
+  <h2 style="font-size:92px;line-height:1.02;letter-spacing:-2.5px;margin:0;color:{NEGRO};font-weight:800">{e(s['t'])}</h2>
+  {p}{codigo}
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:16px;background:{VIOLETA}"></div>
+<div style="position:absolute;bottom:56px;right:72px;font-weight:800;font-size:30px;color:{VIOLETA}">{'desliza →' if k < total - 1 else ''}</div></body></html>"""
+
+
+def final(c, total):
+    return f"""<html><head>{FUENTES}</head><body style="{BASE};background:{VIOLETA}">
+{marca('#fff', total, total)}
+<div style="position:absolute;left:50%;transform:translateX(-50%);bottom:-160px;width:760px;height:760px;border-radius:50%;background:#4A1FC0"></div>
+<img src="file://{OK / (c['pose_final'] + '.webp')}" style="position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:640px">
+<div style="position:absolute;left:0;right:0;top:190px;text-align:center;padding:0 80px">
+  <h2 style="font-size:88px;line-height:1.02;letter-spacing:-3px;margin:0;color:#fff;font-weight:800">{e(c['cta'])}</h2>
+  <div style="margin-top:40px;font-size:40px;color:#C9B8FF;font-weight:700">Guárdalo y sígueme: cada día cuento lo que me funciona.</div>
+</div></body></html>"""
+
+
+def main():
+    js = ["const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});"]
+    tmp = []
+    for f in sorted(GUIONES.glob("*.json")):
+        c = json.loads(f.read_text(encoding="utf-8"))
+        out = SALIDA / c["id"]
+        out.mkdir(parents=True, exist_ok=True)
+        total = len(c["slides"]) + 2
+        paginas = [portada(c, total)] + [slide(s, k, total) for k, s in enumerate(c["slides"], 2)] + [final(c, total)]
+        for k, h in enumerate(paginas, 1):
+            hp = out / f"_{k:02d}.html"
+            hp.write_text(h, encoding="utf-8")
+            tmp.append(hp)
+            js.append(f"await p.goto('file://{hp}');await p.waitForTimeout(400);await p.screenshot({{path:'{out / f'{k:02d}.png'}'}});")
+    js.append("await b.close()})()")
+    subprocess.run(["node", "-e", "".join(js)], check=True)
+    for hp in tmp:
+        hp.unlink()
+    print("✓ carruseles en", SALIDA.relative_to(RAIZ))
+
+
+if __name__ == "__main__":
+    main()

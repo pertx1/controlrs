@@ -1,0 +1,46 @@
+{
+ "id": "c03-margen",
+ "fecha": "2026-12-12",
+ "titulo": "cómo saber si ganas dinero con lo que",
+ "acento": "vendes",
+ "pose": "21-monedas",
+ "pose_final": "11-tres-dedos",
+ "slides": [
+  {
+   "n": "1",
+   "t": "Apunta el precio de venta",
+   "p": "Mi camiseta: 35 €."
+  },
+  {
+   "n": "2",
+   "t": "Apunta lo que te cuesta",
+   "p": "A mí me costaba 16 € cada una."
+  },
+  {
+   "n": "3",
+   "t": "Réstalo",
+   "p": "Eso es lo que te queda por cada venta.",
+   "codigo": "35 € − 16 € = 19 € por camiseta"
+  },
+  {
+   "n": "4",
+   "t": "Pásalo a porcentaje",
+   "p": "Así comparas productos entre sí.",
+   "codigo": "19 ÷ 35 = 0,54 → 54 % de margen"
+  },
+  {
+   "n": "!",
+   "t": "Facturar no es ganar",
+   "p": "Facturé 5.000 € en 3 meses. Limpios me quedaron 2.700 €. Envíos, material y comisiones se comen el resto."
+  }
+ ],
+ "cta": "¿Sabes tu margen?",
+ "descripcion": "La cuenta que tienes que hacer antes de poner precio a cualquier cosa. Con mis números reales de la marca de ropa.\n👉 ¿Sabes tu margen? Comenta CALCULADORA y te paso la mía gratis.",
+ "hashtags": [
+  "#emprendimiento",
+  "#finanzas",
+  "#marcaderopa",
+  "#negocio",
+  "#pertxlab"
+ ]
+}
