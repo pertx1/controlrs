@@ -1,0 +1,160 @@
+{
+ "dia": "06d",
+ "dia_semana": "domingo",
+ "tipo": "diario",
+ "hora": "19:00",
+ "serie": "DIARIO",
+ "formato": "Diario",
+ "pilar": "Diario",
+ "titulo": "Día 6 · 154 € en un día flojo",
+ "duracion": 17.0,
+ "ganchos": [
+  "Día seis: ciento cincuenta y cuatro euros trabajando poco.",
+  "Hoy casi no he trabajado y he vendido 154 €.",
+  "Un día flojo también cuenta."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    3.5
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "Día seis: ciento cincuenta y cuatro euros trabajando poco.",
+   "visual": "154 € · DÍA FLOJO",
+   "texto": [
+    "154 € · DÍA FLOJO"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Hoy",
+      "valor": "154 €",
+      "nota": "en pedidos"
+     },
+     {
+      "etiqueta": "Trabajo",
+      "valor": "Poco",
+      "nota": "día flojo"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    3.5,
+    9.0
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Solo he preparado los envíos de la semana y he ajustado los anuncios de Meta.",
+   "visual": "ENVÍOS · ANUNCIOS",
+   "texto": [
+    "ENVÍOS · ANUNCIOS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "caja",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "movil",
+      "anim": "pop",
+      "en": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    9.0,
+    13.0
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Un día flojo también cuenta. Lo importante es no saltárselo.",
+   "visual": "NO SALTÁRSELO",
+   "texto": [
+    "NO SALTÁRSELO"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "calendario",
+      "anim": "pop",
+      "en": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    13.0,
+    17.0
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Tú haces algo cada día, aunque sea poco? Comenta.",
+   "visual": "¿AUNQUE SEA POCO?",
+   "texto": [
+    "¿AUNQUE SEA POCO?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.2
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "Día 6 construyendo mis negocios: hoy he trabajado poco y han entrado 154 € en pedidos.\nSolo he preparado los envíos de la semana y he ajustado los anuncios de Meta. Un día flojo también cuenta: lo importante es no saltárselo.\n👉 ¿Tú haces algo cada día, aunque sea poco? Comenta.",
+ "hashtags": [
+  "#diariodeemprendedor",
+  "#emprenderjoven",
+  "#tiendaonline",
+  "#pertxlab"
+ ],
+ "cta": "¿Tú haces algo cada día, aunque sea poco? Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}

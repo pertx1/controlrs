@@ -21,6 +21,7 @@ PORTADAS = {
     "03": ("día 3 · bajo mis webs de 150 a", "49 €", "26-pie-senala-arriba"),
     "03b": ("agotado en", "2 días", "31-pie-caja"),
     "04": ("día 4 · 5 pedidos mientras", "entrenaba", "07-movil"),
+    "06d": ("día 6 · 154 € en un día", "flojo", "31-pie-caja"),
     "05d": ("día 5 · voy a pagar", "anuncios", "26-pie-senala-arriba"),
     "08b": ("cobro 49 € por una web y tardo", "2 horas", "07-movil"),
     "09b": ("1.000 € por una web es", "tirar el dinero", "26-pie-senala-arriba"),
