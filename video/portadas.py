@@ -21,6 +21,7 @@ PORTADAS = {
     "03": ("día 3 · bajo mis webs de 150 a", "49 €", "26-pie-senala-arriba"),
     "03b": ("agotado en", "2 días", "31-pie-caja"),
     "04": ("día 4 · 5 pedidos mientras", "entrenaba", "07-movil"),
+    "05d": ("día 5 · voy a pagar", "anuncios", "26-pie-senala-arriba"),
     "08b": ("cobro 49 € por una web y tardo", "2 horas", "07-movil"),
     "09b": ("1.000 € por una web es", "tirar el dinero", "26-pie-senala-arriba"),
     "10b": ("tu primer beneficio", "no es para ti", "11-tres-dedos"),
@@ -72,7 +73,7 @@ def main(semana):
             continue
         g = json.loads(fj.read_text(encoding="utf-8"))
         f = carpeta / f"_{dia}.html"
-        f.write_text(html(t, a, foto, g.get("tipo") == "pildora", dia.rstrip("b")), encoding="utf-8")
+        f.write_text(html(t, a, foto, g.get("tipo") == "pildora", dia.rstrip("bd")), encoding="utf-8")
         js.append(f"await p.goto('file://{f}');await p.waitForTimeout(150);await p.screenshot({{path:'{carpeta / f'dia-{dia}.png'}'}});")
     js.append("await b.close()})()")
     subprocess.run(["node", "-e", "".join(js)], check=True)

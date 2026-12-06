@@ -1,0 +1,170 @@
+{
+ "dia": "05d",
+ "dia_semana": "sábado",
+ "tipo": "diario",
+ "hora": "19:00",
+ "serie": "DIARIO",
+ "formato": "Diario",
+ "pilar": "Diario",
+ "titulo": "Día 5 · Voy a pagar anuncios",
+ "duracion": 18.0,
+ "ganchos": [
+  "Día cinco: 140 € y voy a pagar anuncios.",
+  "Nunca había pagado anuncios. Hasta hoy.",
+  "140 € hoy y 15 personas esperando."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    3.5
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "Día cinco: 140 € y voy a pagar anuncios.",
+   "visual": "140 € · ANUNCIOS",
+   "texto": [
+    "140 € · ANUNCIOS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Hoy",
+      "valor": "140 €",
+      "nota": "marca de ropa"
+     },
+     {
+      "etiqueta": "Lista de espera",
+      "valor": "15",
+      "nota": "marketplace"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    3.5,
+    8.5
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Feria de emprendedores, gym, tres horas de trabajo a fondo y salir con mis amigos.",
+   "visual": "FERIA · GYM · 3 H",
+   "texto": [
+    "FERIA · GYM · 3 H"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "mano-tarjeta",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "calendario",
+      "anim": "pop",
+      "en": 0.45
+     },
+     {
+      "tipo": "portatil",
+      "anim": "pop",
+      "en": 0.75
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    8.5,
+    13.5
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Decisión: anuncios de pago para el marketplace. Con la ropa nunca los he pagado.",
+   "visual": "DECISIÓN: ANUNCIOS",
+   "texto": [
+    "DECISIÓN: ANUNCIOS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Ropa",
+      "valor": "0 €",
+      "nota": "en anuncios"
+     },
+     {
+      "etiqueta": "Marketplace",
+      "valor": "Sí",
+      "nota": "desde ahora"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    13.5,
+    18.0
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "No sé si va a funcionar. ¿Lo harías tú? Comenta.",
+   "visual": "¿LO HARÍAS TÚ?",
+   "texto": [
+    "¿LO HARÍAS TÚ?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.2
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "Día 5 construyendo mis negocios: 140 € de mi marca de ropa y 15 personas en la lista de espera del marketplace.\nFeria de emprendedores, gym, 3 horas de trabajo a fondo y salir con mis amigos.\nDecisión: voy a empezar a pagar anuncios para el marketplace. Con la ropa nunca lo he hecho. No sé si va a funcionar.\n👉 ¿Lo harías tú? Comenta.",
+ "hashtags": [
+  "#diariodeemprendedor",
+  "#marketplace",
+  "#emprenderjoven",
+  "#pertxlab"
+ ],
+ "cta": "¿Lo harías tú? Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}
