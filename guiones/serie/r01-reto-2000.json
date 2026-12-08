@@ -1,0 +1,87 @@
+{
+ "id": "r01-reto-2000",
+ "serie": "Reto 2.000 €",
+ "titulo": "Día 1: reto de 2.000 € al mes",
+ "voz": "video/voz/serie/r01.wav",
+ "palabras": "video/voz/serie/r01.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   11.3,
+   12.2
+  ],
+  [
+   14.1,
+   16.0
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "foto": "01-base",
+   "grandes": [
+    [
+     0.0,
+     "*2.000 €*|al mes"
+    ]
+   ],
+   "tam": 76,
+   "top": 40
+  },
+  {
+   "t": 3.1,
+   "tipo": "grande",
+   "grandes": [
+    [
+     3.1,
+     "siendo *menor*"
+    ]
+   ]
+  },
+  {
+   "t": 4.5,
+   "tipo": "reto",
+   "objetivo": 2000,
+   "llevo": [
+    5.22,
+    147
+   ],
+   "faltan": [
+    6.92,
+    "1.853 €"
+   ],
+   "dias": 8.48
+  },
+  {
+   "t": 11.3,
+   "tipo": "grande",
+   "grandes": [
+    [
+     11.4,
+     "si lo *consigo*"
+    ],
+    [
+     12.18,
+     "te enseño *cómo*"
+    ],
+    [
+     13.0,
+     "y si no, *también*"
+    ]
+   ]
+  },
+  {
+   "t": 14.1,
+   "tipo": "persona",
+   "foto": "03-senala-arriba",
+   "grandes": [
+    [
+     14.18,
+     "¿llego? *sí* o *no*"
+    ]
+   ]
+  }
+ ],
+ "fin": 16.0
+}

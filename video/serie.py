@@ -285,6 +285,14 @@ interruptor(e,t,l,d){ // anuncios apagados mientras lo gratis funcione; línea d
   h+=`<div class="abs" style="left:${X}px;top:${B-HT*g}px;width:${W}px;height:${HT*g}px;background:${V};border:2px solid #2b2b2b;border-bottom:none"></div><div class="abs" style="left:${X-20}px;top:${B+8}px;width:${W+40}px;text-align:center;font-weight:800;font-size:14px;color:${V}">lo gratis</div>`;
   if(e.limite&&t>=e.limite){const k=ease((t-e.limite)/.4);const yl=B-90;h+=`<div class="abs" style="left:30px;top:${yl}px;width:${300*k}px;height:0;border-top:3px dashed #E5484D"></div><div class="abs" style="left:180px;top:${yl-46}px;width:160px;font-weight:800;font-size:13px;line-height:1.25;color:#E5484D;transform:scale(${pop(t,e.limite+.2,.25)})">si baja de aquí,<br>pago anuncios</div>`;}
   return h+blob(X+W/2,B-HT*g-2,1.2);},
+reto(e,t,l,d){ // barra hacia el objetivo: se llena hasta lo que llevo, luego "faltan", luego casillas de días
+  const V=D.violeta,[tl,llevo]=e.llevo,obj=e.objetivo,X=30,W=300,Y=250,H=44;
+  let h=`<div class="abs" style="left:0;top:88px;width:360px;text-align:center;font-weight:800;font-size:15px;color:#6b6878;opacity:${pop(t,e.t,.25)}">objetivo</div><div class="abs" style="left:0;top:108px;width:360px;text-align:center;font-weight:900;font-size:54px;letter-spacing:-.05em;transform:scale(${pop(t,e.t,.3)})">${String(obj).replace(/\B(?=(\d{3})+(?!\d))/g,'.')} €<span style="font-size:20px;letter-spacing:0;color:#6b6878"> /mes</span></div>`;
+  h+=`<div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:2px solid #2b2b2b;border-radius:${H/2}px;background:#fff;overflow:hidden;transform-origin:left;transform:scaleX(${ease((t-e.t-.1)/.4)})"><div style="width:${Math.max(0,W*llevo/obj*ease((t-tl)/.6))}px;height:100%;background:${V};min-width:${t>=tl?H:0}px;border-radius:${H/2}px"></div></div>`;
+  if(t>=tl){const v=Math.round(llevo*ease((t-tl)/.6));h+=`<div class="abs" style="left:${X}px;top:${Y+H+10}px;width:160px;font-weight:900;font-size:30px;letter-spacing:-.04em;color:${V}">${v} €</div><div class="abs" style="left:${X}px;top:${Y+H+46}px;width:160px;font-weight:700;font-size:13px;color:#6b6878">llevo este mes</div>`;}
+  if(e.faltan&&t>=e.faltan[0])h+=`<div class="abs" style="right:${360-X-W}px;top:${Y+H+10}px;width:170px;text-align:right;font-weight:900;font-size:30px;letter-spacing:-.04em;color:#E5484D;transform-origin:right;transform:scale(${pop(t,e.faltan[0],.25)})">${e.faltan[1]}</div><div class="abs" style="right:${360-X-W}px;top:${Y+H+46}px;width:170px;text-align:right;font-weight:700;font-size:13px;color:#6b6878">me faltan</div>`;
+  if(e.dias&&t>=e.dias){const N=30;h+=`<div class="abs" style="left:${X}px;top:${Y+118}px;font-weight:800;font-size:13px;color:${V}">día 1 de 30</div>`;for(let k=0;k<N;k++){const c=k%10,r=Math.floor(k/10);const on=k==0;h+=`<div class="abs" style="left:${X+c*30.5}px;top:${Y+144+r*34}px;width:26px;height:26px;border-radius:6px;border:2px solid ${on?V:'#d9d7e0'};background:${on?V:'#fff'};color:${on?'#fff':'#9a97a6'};text-align:center;line-height:22px;font-weight:800;font-size:10px;transform:scale(${pop(t,e.dias+k*.02,.2)})">${k+1}</div>`;}}
+  const xb=X+Math.max(H/2,W*llevo/obj*ease((t-tl)/.6));return h+blob(xb,Y-2,1.05);},
 };
 const NOMBRES=['la idea','1ª venta','10 ventas','margen'];
 function escalera(e,t,l,d,paso){
@@ -316,7 +324,7 @@ window.setT=function(t){
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     s=`<div class="sub" style="top:${y}px;color:${D.violeta};--s:${D.violeta};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -463,6 +471,12 @@ def efectos(g):
                 ev.append((e["envio"], "whoosh"))
         if tp == "interruptor":
             ev += [(e["t"], "clic")] + ([(e["limite"], "pop")] if e.get("limite") else [])
+        if tp == "reto":
+            ev += [(e["t"], "pop"), (e["llevo"][0], "whoosh"), (e["llevo"][0] + 0.6, "ding")]
+            if e.get("faltan"):
+                ev.append((e["faltan"][0], "pop"))
+            if e.get("dias"):
+                ev.append((e["dias"], "clic"))
         if tp in ("pregunta",):
             ev.append((e["t"], "ding"))
     return ev
