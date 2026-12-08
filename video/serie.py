@@ -269,7 +269,7 @@ pedidos(e,t,l,d){ // los pedidos caen y el contador sube; a la derecha, "entrena
   let h=`<div class="abs" style="left:0;top:90px;width:360px;text-align:center;font-weight:900;font-size:64px;letter-spacing:-.05em;color:${fin?V:'#1c1c1e'};transform:scale(${fin?pop(t,ps[ps.length-1]+.35,.3):1})">${txt} €</div>`;
   h+=`<div class="abs" style="left:0;top:176px;width:360px;text-align:center;font-weight:700;font-size:14px;color:#6b6878">${n} de ${ps.length} pedidos</div>`;
   // tarjeta entrenando
-  const s=Math.floor(Math.max(0,t-e.t)*37)%60,m=12+Math.floor(Math.max(0,t-e.t)*37/60);
+  const [m0,m1]=e.reloj||[960,1050];const pr=Math.max(0,Math.min(1,(t-e.t-.2)/(ps[ps.length-1]+.4-e.t-.2)));const mm=Math.round(m0+(m1-m0)*pr);const m=Math.floor(mm/60),s=mm%60;
   h+=`<div class="card" style="left:228px;top:215px;width:112px;padding:8px 10px;text-align:center;transform:scale(${pop(t,e.t+.2,.25)})"><div style="font-weight:800;font-size:12px;color:#6b6878">entrenando</div><div style="font-weight:900;font-size:22px;letter-spacing:-.03em">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div></div>`;
   // cajas
   ps.forEach((x,k)=>{if(t<x)return;const q=Math.min(1,(t-x)/.35);const env=e.envio&&t>=e.envio;const qe=env?ease((t-e.envio-k*.06)/.5):0;
