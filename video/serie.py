@@ -230,6 +230,38 @@ calendario(e,t,l,d){ // línea de días hasta Nochebuena, fecha límite y dos pe
     h+=`<img class="abs" src="${D.img['a-caja']}" style="left:${x-26}px;top:${y-62-8*Math.abs(Math.sin(p*9))}px;width:52px">`;
     if(p>=1)h+=`<div class="abs" style="left:${x-15}px;top:${y-100}px;width:30px;height:30px;border-radius:50%;background:${ok?'#1E9E5A':'#E5484D'};color:#fff;text-align:center;line-height:30px;font-weight:900;transform:scale(${pop(t,t0+.8,.25)})">${ok?'✓':'✕'}</div>`;});
   return h;},
+audiencia(e,t,l,d){ // un reel y dos grupos: seguidores / gente que no te sigue
+  const V=D.violeta,G=[[90,385],[270,385]];const PT=[[-34,-18],[0,-26],[34,-16],[-22,14],[16,10],[-44,22],[44,26]];
+  const fase=t>=e.nadie?4:t>=e.funciona?3:t>=e.prueba?2:t>=e.normal?1:0;
+  const tf=[e.t,e.normal,e.prueba,e.funciona,e.nadie][fase];
+  const vivo=[fase==1||fase==3,fase==2||fase==3];
+  let h=`<svg class="abs" style="left:0;top:0" width="360" height="640">`;
+  [0,1].forEach(g=>{if(!vivo[g])return;const k=ease((t-tf)/.45);const [gx,gy]=G[g];const x0=180,y0=262,x1=x0+(gx-x0)*k,y1=y0+(gy-50-y0)*k;
+    h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${V}" stroke-width="3" stroke-dasharray="7 6" stroke-dashoffset="${-t*30}"/>`;
+    if(k>=1)h+=`<path d="M${gx-8} ${gy-62} L${gx} ${gy-48} L${gx+8} ${gy-62}" stroke="${V}" stroke-width="3" fill="none" transform="rotate(${g?-35:35} ${gx} ${gy-50})"/>`;});
+  h+='</svg>';
+  // grupos de bolitas
+  [0,1].forEach(g=>{const [gx,gy]=G[g];const on=vivo[g]&&ease((t-tf-.35)/.3);
+    PT.forEach(([dx,dy],k)=>{const a=pop(t,e.t+.15+k*.05+g*.2,.25);const c=on>.5?V:(g==0?'#cfc6ef':'#d9d7e0');
+      h+=`<div class="abs" style="left:${gx+dx-11}px;top:${gy+dy-11}px;width:22px;height:22px;border-radius:50%;background:${c};border:2px solid #2b2b2b;transform:scale(${a*(on>.5?1+.15*Math.sin(t*8+k):1)})"></div>`;});
+    h+=`<div class="abs" style="left:${gx-80}px;top:${gy+48}px;width:160px;text-align:center;font-weight:800;font-size:15px;color:${vivo[g]?V:'#6b6878'};opacity:${pop(t,e.t+.3+g*.2,.25)}">${g?'no te siguen':'seguidores'}</div>`;});
+  // el reel
+  const pr=t>=e.prueba;h+=`<div class="card" style="left:138px;top:92px;width:84px;height:150px;border:2.5px solid #2b2b2b;border-radius:14px;transform:scale(${pop(t,e.t,.3)})"><svg width="80" height="146"><path d="M33 58 L53 72 L33 86 Z" fill="${V}"/></svg></div>`;
+  h+=`<div class="abs" style="left:110px;top:252px;width:140px;text-align:center"><span style="display:inline-block;padding:4px 12px;border-radius:8px;font-weight:900;font-size:14px;background:${pr?V:'#fff'};color:${pr?'#fff':'#1c1c1e'};border:2px solid ${pr?V:'#2b2b2b'};transform:scale(${t>=e.normal?pop(t,pr?e.prueba:e.normal,.25):0})">${pr?'de prueba':'normal'}</span></div>`;
+  if(fase>=3){const ok=fase==3,t0=ok?e.funciona:e.nadie;h+=`<div class="abs" style="left:205px;top:76px;width:38px;height:38px;border-radius:50%;background:${ok?'#1E9E5A':'#E5484D'};color:#fff;text-align:center;line-height:38px;font-weight:900;font-size:20px;transform:scale(${pop(t,t0,.25)})">${ok?'✓':'✕'}</div>`;}
+  return h+blob(60,190,1.1);},
+semana(e,t,l,d){ // L a D alternando prueba / normal, y máximo 1 al día
+  const V=D.violeta,N=['L','M','X','J','V','S','D'],W=44,X0=10,Y=210,H=120;let h='';
+  N.forEach((n,k)=>{const x=X0+k*(W+6);const esP=k%2==0;const t0=(esP?e.prueba:e.normal)+Math.floor(k/2)*.12;const on=t>=t0;
+    h+=`<div class="abs" style="left:${x}px;top:${Y-34}px;width:${W}px;text-align:center;font-weight:900;font-size:18px;opacity:${pop(t,e.t+k*.05,.2)}">${n}</div>`;
+    h+=`<div class="abs" style="left:${x}px;top:${Y}px;width:${W}px;height:${H}px;border-radius:10px;border:2px solid ${on&&esP?V:'#2b2b2b'};background:${on&&esP?V:'#fff'};opacity:${pop(t,e.t+k*.05,.2)}"></div>`;
+    if(on)h+=`<div class="abs" style="left:${x}px;top:${Y+H/2-8}px;width:${W}px;text-align:center;font-weight:800;font-size:10.5px;color:${esP?'#fff':'#1c1c1e'};transform:scale(${pop(t,t0,.25)})">${esP?'prueba':'normal'}</div>`;
+    if(t>=e.max)h+=`<div class="abs" style="left:${x+W/2-13}px;top:${Y+H+12}px;width:26px;height:26px;border-radius:50%;background:#1c1c1e;color:#fff;text-align:center;line-height:26px;font-weight:900;font-size:14px;transform:scale(${pop(t,e.max+k*.06,.25)})">1</div>`;});
+  if(t>=e.max)h+=`<div class="abs" style="left:0;top:${Y+H+56}px;width:360px;text-align:center;font-weight:900;font-size:30px;letter-spacing:-.04em;color:${V};transform:scale(${pop(t,e.max+.45,.25)})">máx. 1 al día</div>`;
+  // la bolita salta de día en día
+  const s=Math.max(0,(t-e.prueba)/.42);const k=Math.min(6,Math.floor(s));const f=k>=6?0:s-k;const x=X0+W/2+(k+ease(f))*(W+6);
+  if(t>=e.prueba)h+=blob(x,Y-40-26*Math.sin(Math.PI*f),.9);
+  return h;},
 };
 const NOMBRES=['la idea','1ª venta','10 ventas','margen'];
 function escalera(e,t,l,d,paso){
@@ -261,7 +293,7 @@ window.setT=function(t){
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     s=`<div class="sub" style="top:${y}px;color:${D.violeta};--s:${D.violeta};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -398,6 +430,10 @@ def efectos(g):
             ev += [(e["come"], "whoosh"), (e["crece"], "pop"), (e["crece"] + 0.4, "ding")]
         if tp == "calendario":
             ev += [(e["limite"][0], "clic")] + [(pd[0], "whoosh") for pd in e["pedidos"]] + [(pd[0] + 0.8, "ding" if pd[3] else "pop") for pd in e["pedidos"]]
+        if tp == "audiencia":
+            ev += [(e["normal"], "whoosh"), (e["prueba"], "whoosh"), (e["funciona"], "ding"), (e["nadie"], "pop")]
+        if tp == "semana":
+            ev += [(e["prueba"], "pop"), (e["normal"], "pop"), (e["max"], "ding")]
         if tp in ("pregunta",):
             ev.append((e["t"], "ding"))
     return ev

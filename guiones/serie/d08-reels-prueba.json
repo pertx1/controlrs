@@ -1,0 +1,18 @@
+{
+ "id": "d08-reels-prueba",
+ "serie": "Diario",
+ "titulo": "Día 8: los reels de prueba de Instagram",
+ "voz": "video/voz/serie/d08.wav",
+ "palabras": "video/voz/serie/d08.words.json",
+ "corregir": {"DIA": "Día", "CONSTRUYENDO": "construyendo", "MIS": "mis", "NEGOCIOS": "negocios", "rils": "reels", "ril": "reel", "ves": "ve", "Los": "los", "Alternar": "Alternar."},
+ "cortes_musica": [[12.9, 14.4], [19.0, 20.6]],
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "foto": "07-movil", "grandes": [[0.0, "Día *8*"]]},
+  {"t": 2.0, "tipo": "grande", "grandes": [[2.06, "me ha *sorprendido*"], [3.52, "reels de *prueba*"]]},
+  {"t": 5.0, "tipo": "audiencia", "normal": 5.24, "prueba": 7.3, "funciona": 9.84, "nadie": 11.62},
+  {"t": 12.9, "tipo": "violeta", "peque": "mi decisión", "grande": "alternar", "desde": 14.56},
+  {"t": 15.1, "tipo": "semana", "prueba": 15.5, "normal": 16.4, "max": 17.44},
+  {"t": 19.0, "tipo": "persona", "foto": "02-explica", "grandes": [[19.06, "¿los has *probado*?"]]}
+ ],
+ "fin": 20.6
+}
