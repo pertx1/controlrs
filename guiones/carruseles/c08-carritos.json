@@ -1,0 +1,54 @@
+{
+  "id": "c08-carritos",
+  "fecha": "2026-12-15",
+  "titulo": "7 de cada 10 carritos se",
+  "acento": "abandonan",
+  "pose": "07-movil",
+  "pose_final": "26-pie-senala-arriba",
+  "slides": [
+    {
+      "n": "1",
+      "t": "70 % no termina la compra",
+      "p": "Es la media de 50 estudios sobre tiendas online.",
+      "fuente": "Baymard Institute",
+      "img": "movil"
+    },
+    {
+      "n": "2",
+      "t": "Costes sorpresa",
+      "p": "El 40 % se va porque el envío o los extras salen al final. Enseña el precio total desde el principio.",
+      "fuente": "Baymard (compradores de EE. UU.)",
+      "img": "calculadora"
+    },
+    {
+      "n": "3",
+      "t": "Entrega lenta",
+      "p": "El 20 % se va por esto. Pon la fecha de entrega en la ficha del producto.",
+      "fuente": "Baymard (compradores de EE. UU.)",
+      "img": "calendario"
+    },
+    {
+      "n": "4",
+      "t": "Desconfianza",
+      "p": "El 19 % no se fía y el 18 % no quiere crear cuenta. Deja comprar sin registro y enseña reseñas reales.",
+      "fuente": "Baymard (compradores de EE. UU.)",
+      "img": "mano-tarjeta"
+    },
+    {
+      "n": "5",
+      "t": "Devoluciones claras",
+      "p": "El 13 % se va por no tenerlas claras. Explica tu política en una línea.",
+      "fuente": "Baymard (compradores de EE. UU.)",
+      "img": "caja"
+    }
+  ],
+  "cta": "¿Qué te ha hecho abandonar a ti un carrito?",
+  "descripcion": "7 de cada 10 carritos se abandonan. Estos son los motivos más comunes y cómo evitarlos antes de Navidad.\n👉 ¿Qué te ha hecho abandonar a ti un carrito? Comenta y guárdalo.",
+  "hashtags": [
+    "#tiendaonline",
+    "#ecommerce",
+    "#ventasonline",
+    "#navidad",
+    "#pertxlab"
+  ]
+}

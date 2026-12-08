@@ -1,0 +1,150 @@
+{
+ "dia": "25b",
+ "dia_semana": "2026-12-16",
+ "tipo": "pildora",
+ "hora": "14:00",
+ "serie": "Valor",
+ "formato": "Hook · Problema · Solución · CTA",
+ "pilar": "Redes",
+ "titulo": "Tu vídeo se juega en los 2 primeros segundos",
+ "duracion": 20,
+ "ganchos": [
+  "Tu vídeo se juega en los dos primeros segundos.",
+  "Si empiezas así, nadie ve tu vídeo.",
+  "El error que mata tus vídeos."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    4
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "Tu vídeo se juega en los dos primeros segundos.",
+   "visual": "2 SEGUNDOS",
+   "texto": [
+    "2 SEGUNDOS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Se decide en",
+      "valor": "2 s",
+      "nota": ""
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    4,
+    11
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Un estudio de TikTok sobre anuncios: los seis primeros segundos se llevan el noventa por ciento del recuerdo.",
+   "visual": "90 % DEL RECUERDO",
+   "texto": [
+    "90 % DEL RECUERDO"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Primeros 6 s",
+      "valor": "90 %",
+      "nota": "del recuerdo"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    11,
+    17
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Así que empieza por el dato o el resultado. Nunca por: hola, hoy os voy a contar.",
+   "visual": "EMPIEZA POR EL DATO",
+   "texto": [
+    "EMPIEZA POR EL DATO"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    17,
+    20
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Qué dices tú en el primer segundo? Comenta.",
+   "visual": "¿Y TU PRIMER SEGUNDO?",
+   "texto": [
+    "¿Y TU PRIMER SEGUNDO?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "movil",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "Tu vídeo se juega al principio: según un estudio de TikTok sobre anuncios, los 6 primeros segundos se llevan el 90 % del recuerdo. Empieza por el dato o el resultado, nunca por \"hola, hoy os voy a contar\".\nFuente: TikTok Marketing Science.\n👉 ¿Qué dices tú en el primer segundo? Comenta.",
+ "hashtags": [
+  "#tiktok",
+  "#reels",
+  "#creadordecontenido",
+  "#pertxlab"
+ ],
+ "cta": "Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}

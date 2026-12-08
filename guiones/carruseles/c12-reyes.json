@@ -1,0 +1,53 @@
+{
+  "id": "c12-reyes",
+  "fecha": "2026-12-19",
+  "titulo": "Aún llegas a",
+  "acento": "Reyes",
+  "pose": "13-celebra",
+  "pose_final": "33-pie-celebra",
+  "slides": [
+    {
+      "n": "1",
+      "t": "Fechas para Reyes",
+      "p": "Correos Express Paq24, CTT Express y FedEx (península): hasta el 30/12. Confírmalo con tu transportista.",
+      "fuente": "Fechas recopiladas por Sendcloud",
+      "img": "calendario"
+    },
+    {
+      "n": "2",
+      "t": "Tarjeta regalo",
+      "p": "No necesita envío. Es la salvación del que compra tarde.",
+      "img": "mano-tarjeta"
+    },
+    {
+      "n": "3",
+      "t": "Envío visible",
+      "p": "Los costes sorpresa son el motivo nº 1 para abandonar el carrito (40 %).",
+      "fuente": "Baymard Institute",
+      "img": "calculadora"
+    },
+    {
+      "n": "4",
+      "t": "Puntos de recogida",
+      "p": "Ayudan a entregar a la primera en temporada alta.",
+      "fuente": "Sendcloud",
+      "img": "tienda"
+    },
+    {
+      "n": "5",
+      "t": "Personalizados",
+      "p": "Avisa de que tardan más y de que no se pueden devolver.",
+      "fuente": "Centro Europeo del Consumidor",
+      "img": "camiseta"
+    }
+  ],
+  "cta": "¿Vendes más en Navidad o en Reyes?",
+  "descripcion": "Si se te pasa Navidad, en España todavía quedan los Reyes. 5 ideas para vender esta semana.\n👉 ¿Tu marca vende más en Navidad o en Reyes? Comenta y guárdalo.",
+  "hashtags": [
+    "#tiendaonline",
+    "#reyesmagos",
+    "#ecommerce",
+    "#marcaderopa",
+    "#pertxlab"
+  ]
+}

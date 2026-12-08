@@ -1,0 +1,60 @@
+{
+  "id": "c10-devoluciones",
+  "fecha": "2026-12-17",
+  "titulo": "Devoluciones de Navidad:",
+  "acento": "lo que debes saber",
+  "pose": "02-explica",
+  "pose_final": "31-pie-caja",
+  "slides": [
+    {
+      "n": "1",
+      "t": "14 días",
+      "p": "El cliente tiene 14 días desde que lo recibe para devolverlo sin dar explicaciones.",
+      "fuente": "Centro Europeo del Consumidor",
+      "img": "calendario"
+    },
+    {
+      "n": "2",
+      "t": "Devuelves el dinero",
+      "p": "Tienes 14 días como máximo, incluido el envío de ida.",
+      "fuente": "Centro Europeo del Consumidor",
+      "img": "mano-monedas"
+    },
+    {
+      "n": "3",
+      "t": "¿Quién paga la vuelta?",
+      "p": "El cliente, solo si se lo avisaste antes de comprar.",
+      "fuente": "Centro Europeo del Consumidor",
+      "img": "caja"
+    },
+    {
+      "n": "4",
+      "t": "Si no lo avisas",
+      "p": "El plazo para devolver se alarga hasta 12 meses.",
+      "fuente": "OCU",
+      "img": "papel"
+    },
+    {
+      "n": "5",
+      "t": "Personalizados",
+      "p": "Lo hecho a medida o personalizado no se puede devolver. Déjalo claro antes de la compra.",
+      "fuente": "Centro Europeo del Consumidor",
+      "img": "camiseta"
+    },
+    {
+      "n": "!",
+      "t": "Idea para regalos",
+      "p": "Amplía los cambios hasta después de Reyes. Es voluntario, pero da confianza.",
+      "img": "bombilla"
+    }
+  ],
+  "cta": "¿Ampliarías los cambios hasta Reyes?",
+  "descripcion": "Lo que tu tienda online debe saber sobre devoluciones antes de Navidad.\n👉 ¿Ampliarías el plazo de cambios hasta Reyes? Comenta y guárdalo.",
+  "hashtags": [
+    "#tiendaonline",
+    "#ecommerce",
+    "#navidad",
+    "#emprender",
+    "#pertxlab"
+  ]
+}

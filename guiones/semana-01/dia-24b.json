@@ -1,0 +1,155 @@
+{
+ "dia": "24b",
+ "dia_semana": "2026-12-15",
+ "tipo": "pildora",
+ "hora": "14:00",
+ "serie": "Valor",
+ "formato": "Hook · Problema · Solución · CTA",
+ "pilar": "IA",
+ "titulo": "Vídeos con IA gratis con tu cuenta de Google",
+ "duracion": 19,
+ "ganchos": [
+  "Puedes hacer vídeos con IA gratis con tu cuenta de Google.",
+  "Vídeos con IA sin pagar nada.",
+  "La herramienta de vídeo IA que casi nadie usa."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    4
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "Puedes hacer vídeos con IA gratis con tu cuenta de Google.",
+   "visual": "VÍDEOS IA GRATIS",
+   "texto": [
+    "VÍDEOS IA GRATIS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "movil",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    4,
+    10
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Se llama Google Vids: sesenta segundos de clips al mes y seis avatares.",
+   "visual": "GOOGLE VIDS",
+   "texto": [
+    "GOOGLE VIDS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Clips IA",
+      "valor": "60 s",
+      "nota": "al mes"
+     },
+     {
+      "etiqueta": "Avatares",
+      "valor": "6",
+      "nota": "gratis"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    10,
+    15
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Necesitas cuenta de Google, y en España eso es desde los catorce años.",
+   "visual": "DESDE 14 AÑOS",
+   "texto": [
+    "DESDE 14 AÑOS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "calendario",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    15,
+    19
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Qué harías tú con un minuto de vídeo IA gratis? Comenta.",
+   "visual": "¿QUÉ HARÍAS TÚ?",
+   "texto": [
+    "¿QUÉ HARÍAS TÚ?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "Google Vids te deja crear vídeo con IA gratis con una cuenta personal de Google: 60 segundos de clips al mes y 6 avatares. En España, tu propia cuenta de Google es desde los 14 años.\nFuente: Ayuda de Google.\n👉 ¿Qué harías tú con un minuto de vídeo IA gratis? Comenta.",
+ "hashtags": [
+  "#inteligenciaartificial",
+  "#herramientasia",
+  "#google",
+  "#pertxlab"
+ ],
+ "cta": "Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}

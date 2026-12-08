@@ -1,0 +1,50 @@
+{
+  "id": "c13-numeros-2027",
+  "fecha": "2026-12-20",
+  "titulo": "Antes de 2027, revisa",
+  "acento": "estos 5 números",
+  "pose": "19-libreta",
+  "pose_final": "35-pie-tres-dedos",
+  "slides": [
+    {
+      "n": "1",
+      "t": "Ventas por mes",
+      "p": "¿Qué mes fue el mejor? ¿Y por qué?",
+      "img": "grafica"
+    },
+    {
+      "n": "2",
+      "t": "Margen por prenda",
+      "p": "Lo que te queda limpio, no el precio de venta.",
+      "img": "calculadora"
+    },
+    {
+      "n": "3",
+      "t": "Producto estrella",
+      "p": "El que más vendes y el que nadie compra.",
+      "img": "camiseta"
+    },
+    {
+      "n": "4",
+      "t": "De dónde vienen",
+      "p": "TikTok, Instagram, boca a boca. Tu tienda te lo dice.",
+      "img": "movil"
+    },
+    {
+      "n": "5",
+      "t": "Carritos abandonados",
+      "p": "Compáralo con la media del 70 %. Luego pásale tus números a una IA y pídele 3 conclusiones.",
+      "fuente": "Baymard Institute",
+      "img": "libreta"
+    }
+  ],
+  "cta": "¿Qué número te da más miedo mirar?",
+  "descripcion": "Cierra el año con números, no con sensaciones: 5 números de tu marca que tienes que mirar antes de 2027.\n👉 ¿Qué número te da más miedo mirar? Comenta y guárdalo.",
+  "hashtags": [
+    "#emprenderjoven",
+    "#marcaderopa",
+    "#finanzas",
+    "#negocio",
+    "#pertxlab"
+  ]
+}

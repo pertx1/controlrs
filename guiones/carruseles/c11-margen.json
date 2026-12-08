@@ -1,0 +1,52 @@
+{
+  "id": "c11-margen",
+  "fecha": "2026-12-18",
+  "titulo": "Sudadera a 35 €:",
+  "acento": "lo que ganas de verdad",
+  "pose": "21-monedas",
+  "pose_final": "36-pie-monedas",
+  "slides": [
+    {
+      "n": "1",
+      "t": "IVA: −6,07 €",
+      "p": "La ropa va al 21 %. Si tu negocio cobra IVA, de 35 € te quedan 28,93 €.",
+      "fuente": "Agencia Tributaria",
+      "img": "calculadora"
+    },
+    {
+      "n": "2",
+      "t": "Pago con tarjeta: −0,78 €",
+      "p": "Stripe cobra 1,5 % + 0,25 € por tarjeta europea.",
+      "fuente": "Stripe, tarifas",
+      "img": "mano-tarjeta"
+    },
+    {
+      "n": "3",
+      "t": "Prenda y estampado: −12 €",
+      "p": "Es un ejemplo. Pon aquí tus costes reales.",
+      "img": "sudadera"
+    },
+    {
+      "n": "4",
+      "t": "Envío y embalaje: −4 €",
+      "p": "También es un ejemplo. Cámbialo por el tuyo.",
+      "img": "caja"
+    },
+    {
+      "n": "=",
+      "t": "Te quedan 12,15 €",
+      "codigo": "35 − 6,07 − 0,78 − 12 − 4 = 12,15 €",
+      "p": "Haz esta cuenta antes de poner precio. Una IA te monta la tabla con tus números.",
+      "img": "hucha"
+    }
+  ],
+  "cta": "¿Sabías cuánto te queda limpio?",
+  "descripcion": "Vender una sudadera a 35 € no es ganar 35 €. Así se calcula lo que te queda de verdad (los costes de prenda y envío son un ejemplo: cámbialos por los tuyos).\n👉 ¿Sabías cuánto te queda limpio por prenda? Comenta y guárdalo.",
+  "hashtags": [
+    "#marcaderopa",
+    "#emprenderjoven",
+    "#finanzas",
+    "#tiendaonline",
+    "#pertxlab"
+  ]
+}

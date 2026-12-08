@@ -1,0 +1,160 @@
+{
+ "dia": "23b",
+ "dia_semana": "2026-12-14",
+ "tipo": "pildora",
+ "hora": "14:00",
+ "serie": "Valor",
+ "formato": "Hook · Problema · Solución · CTA",
+ "pilar": "IA",
+ "titulo": "El 83 % de los jóvenes ya usa IA",
+ "duracion": 19,
+ "ganchos": [
+  "El ochenta y tres por ciento de los jóvenes ya usa IA.",
+  "¿Usas IA? No eres el único.",
+  "Casi todos los jóvenes usan IA. Pero mal."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    4
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "El ochenta y tres por ciento de los jóvenes ya usa IA.",
+   "visual": "83 % USA IA",
+   "texto": [
+    "83 % USA IA"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Jóvenes 16-24",
+      "valor": "83 %",
+      "nota": "usa IA"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    4,
+    9
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Lo dice el INE. Y la mayoría la usa para estudiar.",
+   "visual": "FUENTE: INE",
+   "texto": [
+    "FUENTE: INE"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "libreta",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "grafica",
+      "anim": "pop",
+      "en": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    9,
+    15
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Pero usarla para estudiar no es lo mismo que usarla para montar algo tuyo.",
+   "visual": "MONTA ALGO TUYO",
+   "texto": [
+    "MONTA ALGO TUYO"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "portatil",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "cohete",
+      "anim": "pop",
+      "en": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    15,
+    19
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Tú para qué la usas: estudiar, ocio o negocio? Comenta.",
+   "visual": "¿ESTUDIAR, OCIO O NEGOCIO?",
+   "texto": [
+    "¿ESTUDIAR, OCIO O NEGOCIO?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "El 83 % de los jóvenes de 16 a 24 años en España ha usado IA en los últimos tres meses, y la mayoría para estudiar. Usarla para montar algo tuyo es otra liga.\nFuente: INE, Encuesta TIC en hogares 2026.\n👉 ¿Tú para qué la usas: estudiar, ocio o negocio? Comenta.",
+ "hashtags": [
+  "#inteligenciaartificial",
+  "#ia",
+  "#emprenderjoven",
+  "#pertxlab"
+ ],
+ "cta": "Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}

@@ -1,0 +1,155 @@
+{
+ "dia": "28b",
+ "dia_semana": "2026-12-19",
+ "tipo": "pildora",
+ "hora": "14:00",
+ "serie": "Valor",
+ "formato": "Hook · Problema · Solución · CTA",
+ "pilar": "Dinero",
+ "titulo": "Los jóvenes en España, por debajo en finanzas",
+ "duracion": 20,
+ "ganchos": [
+  "Los jóvenes en España, por debajo en finanzas.",
+  "Sabemos gastar, pero no gestionar.",
+  "El examen de dinero que España suspende."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    3.5
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "Los jóvenes en España, por debajo en finanzas.",
+   "visual": "FINANZAS",
+   "texto": [
+    "FINANZAS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "monedas",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    3.5,
+    10.5
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "En la prueba PISA de dinero sacaron cuatrocientos ochenta y seis puntos. La OCDE, cuatrocientos noventa y ocho.",
+   "visual": "PISA",
+   "texto": [
+    "PISA"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "España",
+      "valor": "486",
+      "nota": "puntos"
+     },
+     {
+      "etiqueta": "Media OCDE",
+      "valor": "498",
+      "nota": "puntos"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    10.5,
+    16.5
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Y el ochenta y cinco por ciento ya compraba online. Sabemos gastar, pero no tanto gestionar.",
+   "visual": "SABEMOS GASTAR",
+   "texto": [
+    "SABEMOS GASTAR"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Compra online",
+      "valor": "85 %",
+      "nota": "último año"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    16.5,
+    20
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Quién te enseñó a ti a gestionar el dinero? Comenta.",
+   "visual": "¿QUIÉN TE ENSEÑÓ?",
+   "texto": [
+    "¿QUIÉN TE ENSEÑÓ?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "libreta",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "En la prueba PISA de competencia financiera, los alumnos españoles sacaron 486 puntos (media OCDE: 498). Y el 85 % había comprado online en el último año: sabemos gastar, pero no tanto gestionar.\nFuente: La Moncloa, informe PISA (publicado en 2024).\n👉 ¿Quién te enseñó a ti a gestionar el dinero? Comenta.",
+ "hashtags": [
+  "#finanzaspersonales",
+  "#dinero",
+  "#emprenderjoven",
+  "#pertxlab"
+ ],
+ "cta": "Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}

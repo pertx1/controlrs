@@ -1,0 +1,54 @@
+{
+  "id": "c07-envios-navidad",
+  "fecha": "2026-12-14",
+  "titulo": "¿Tu pedido llega para",
+  "acento": "Navidad?",
+  "pose": "10-caja",
+  "pose_final": "31-pie-caja",
+  "slides": [
+    {
+      "n": "1",
+      "t": "El 25 cae en viernes",
+      "p": "Cuenta hacia atrás desde el viernes 25 de diciembre.",
+      "fuente": "DHL, festivos 2026",
+      "img": "calendario"
+    },
+    {
+      "n": "2",
+      "t": "Correos",
+      "p": "Paq Estándar (península): hasta el 18/12.\nPaq Premium: hasta el 21/12.\nCanarias: 11/12 (Premium, 14/12).",
+      "fuente": "Fechas recopiladas por Sendcloud",
+      "img": "caja"
+    },
+    {
+      "n": "3",
+      "t": "Otros transportistas",
+      "p": "Correos Express Paq24: 21/12.\nSEUR: recogida el 18/12.\nGLS: envío el 21, llega el 24.",
+      "fuente": "Fechas recopiladas por Sendcloud",
+      "img": "tienda"
+    },
+    {
+      "n": "4",
+      "t": "Avísalo en tu tienda",
+      "codigo": "Pedidos hasta el 18/12 llegan antes de Navidad 🎄",
+      "p": "Y en temporada alta promete 48-72 h, no 24 h.",
+      "fuente": "Sendcloud",
+      "img": "cartel"
+    },
+    {
+      "n": "!",
+      "t": "Confírmalo antes",
+      "p": "Las fechas pueden cambiar. Míralas en la web de tu transportista antes de anunciarlas.",
+      "img": "bombilla"
+    }
+  ],
+  "cta": "¿Con qué transportista envías tú?",
+  "descripcion": "Fechas límite de envío para que tus pedidos lleguen antes de Navidad (Correos, Correos Express, SEUR y GLS). Confírmalas siempre con tu transportista.\n👉 ¿Con qué transportista envías tú? Comenta y guárdalo.",
+  "hashtags": [
+    "#tiendaonline",
+    "#navidad",
+    "#ecommerce",
+    "#envios",
+    "#pertxlab"
+  ]
+}

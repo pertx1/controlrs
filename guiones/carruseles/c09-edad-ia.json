@@ -1,0 +1,53 @@
+{
+  "id": "c09-edad-ia",
+  "fecha": "2026-12-16",
+  "titulo": "¿Eres menor? Mira la edad de cada",
+  "acento": "IA",
+  "pose": "14-piensa",
+  "pose_final": "38-pie-secreto",
+  "slides": [
+    {
+      "n": "1",
+      "t": "ChatGPT",
+      "p": "Desde 13 años. De 13 a 18, con permiso de tus padres.",
+      "fuente": "Ayuda de OpenAI",
+      "img": "openai"
+    },
+    {
+      "n": "2",
+      "t": "Gemini",
+      "p": "Pide la edad mínima de tu país. En España, tu propia cuenta de Google es desde los 14.",
+      "fuente": "Ayuda de Google",
+      "img": "googlegemini"
+    },
+    {
+      "n": "3",
+      "t": "Claude",
+      "p": "Pide tener 18 años como mínimo.",
+      "fuente": "Condiciones de Anthropic",
+      "img": "claude"
+    },
+    {
+      "n": "4",
+      "t": "La ley en España",
+      "p": "Desde los 14 puedes dar permiso para usar tus datos. Por debajo, deciden tus padres.",
+      "fuente": "LOPDGDD, art. 7",
+      "img": "papel"
+    },
+    {
+      "n": "!",
+      "t": "Para tu negocio, igual",
+      "p": "Que sea para un negocio no cambia la edad. Habla con tus padres y lee las condiciones.",
+      "img": "bombilla"
+    }
+  ],
+  "cta": "¿Sabías que algunas IA piden 18 años?",
+  "descripcion": "Antes de usar una IA para tu negocio, mira la edad mínima que pide cada una.\n👉 ¿Sabías que algunas IA piden 18 años? Comenta y mándaselo a quien lo necesite.",
+  "hashtags": [
+    "#inteligenciaartificial",
+    "#chatgpt",
+    "#emprenderjoven",
+    "#ia",
+    "#pertxlab"
+  ]
+}

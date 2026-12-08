@@ -1,0 +1,155 @@
+{
+ "dia": "29b",
+ "dia_semana": "2026-12-20",
+ "tipo": "pildora",
+ "hora": "14:00",
+ "serie": "Valor",
+ "formato": "Hook · Problema · Solución · CTA",
+ "pilar": "Redes",
+ "titulo": "Edita tus vídeos gratis y sin marca de agua",
+ "duracion": 20,
+ "ganchos": [
+  "Edita tus vídeos gratis y sin marca de agua.",
+  "La alternativa a CapCut que casi nadie conoce.",
+  "La app de vídeo de Instagram."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    4
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "Edita tus vídeos gratis y sin marca de agua.",
+   "visual": "GRATIS",
+   "texto": [
+    "GRATIS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "movil",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    4,
+    10
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Se llama Edits, es la app de vídeo de Instagram, y está en iPhone y Android.",
+   "visual": "EDITS",
+   "texto": [
+    "EDITS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "movil",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "etiqueta",
+      "anim": "pop",
+      "en": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    10,
+    16
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Exportas sin marca de agua y tiene efectos con IA, como recortar o animar.",
+   "visual": "SIN MARCA DE AGUA",
+   "texto": [
+    "SIN MARCA DE AGUA"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "bombilla",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    16,
+    20
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Tú editas con CapCut o con Edits? Comenta.",
+   "visual": "¿CAPCUT O EDITS?",
+   "texto": [
+    "¿CAPCUT O EDITS?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "Edits es la app de edición de vídeo de Instagram: gratis, para iPhone y Android, exporta sin marca de agua y tiene efectos con IA.\nFuente: Instagram (anuncio oficial).\n👉 ¿Tú editas con CapCut o con Edits? Comenta.",
+ "hashtags": [
+  "#instagram",
+  "#edicionvideo",
+  "#reels",
+  "#pertxlab"
+ ],
+ "cta": "Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}

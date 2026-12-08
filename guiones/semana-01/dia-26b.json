@@ -1,0 +1,155 @@
+{
+ "dia": "26b",
+ "dia_semana": "2026-12-17",
+ "tipo": "pildora",
+ "hora": "14:00",
+ "serie": "Valor",
+ "formato": "Hook · Problema · Solución · CTA",
+ "pilar": "IA",
+ "titulo": "ChatGPT ha cambiado: 3 cosas útiles para vender",
+ "duracion": 20,
+ "ganchos": [
+  "ChatGPT ha cambiado en noviembre: tres cosas útiles para vender.",
+  "Tres novedades de ChatGPT que sí sirven.",
+  "Lo nuevo de ChatGPT para tu negocio."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    4.5
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "ChatGPT ha cambiado en noviembre: tres cosas útiles para vender.",
+   "visual": "3 NOVEDADES",
+   "texto": [
+    "3 NOVEDADES"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "portatil",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    4.5,
+    10.5
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Uno: las imágenes salen más rápido y respeta mejor los detalles al editar. Sirve para probar diseños.",
+   "visual": "1 · IMÁGENES",
+   "texto": [
+    "1 · IMÁGENES"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "camiseta",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    10.5,
+    17.5
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Dos: guardas una foto de referencia, como tu logo, y la reutilizas. Tres: le dictas la descripción de tu producto.",
+   "visual": "2 · LOGO · 3 · DICTADO",
+   "texto": [
+    "2 · LOGO · 3 · DICTADO"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "movil",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "etiqueta",
+      "anim": "pop",
+      "en": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    17.5,
+    20
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Cuál pruebas primero? Comenta.",
+   "visual": "¿CUÁL PRUEBAS?",
+   "texto": [
+    "¿CUÁL PRUEBAS?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "3 novedades de ChatGPT de noviembre útiles para vender: imágenes más rápidas que respetan mejor los detalles, guardar una foto de referencia (como tu logo) para reutilizarla y dictado para describir tus productos. El plan gratis tiene límites de uso.\nFuente: OpenAI.\n👉 ¿Cuál pruebas primero? Comenta.",
+ "hashtags": [
+  "#chatgpt",
+  "#inteligenciaartificial",
+  "#tiendaonline",
+  "#pertxlab"
+ ],
+ "cta": "Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}

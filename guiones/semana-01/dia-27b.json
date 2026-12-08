@@ -1,0 +1,155 @@
+{
+ "dia": "27b",
+ "dia_semana": "2026-12-18",
+ "tipo": "pildora",
+ "hora": "14:00",
+ "serie": "Valor",
+ "formato": "Hook · Problema · Solución · CTA",
+ "pilar": "Redes",
+ "titulo": "Lo que hacen las cuentas que más crecen",
+ "duracion": 17,
+ "ganchos": [
+  "He mirado las cuentas de negocios que más crecen. Todas hacen tres cosas.",
+  "Tres cosas que repiten las cuentas que crecen.",
+  "Copia esto de las cuentas grandes."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    4.5
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "He mirado las cuentas de negocios que más crecen. Todas hacen tres cosas.",
+   "visual": "3 COSAS",
+   "texto": [
+    "3 COSAS"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "movil",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    4.5,
+    9
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Uno: empiezan con un dato o una frase fuerte en el primer segundo.",
+   "visual": "1 · DATO AL INICIO",
+   "texto": [
+    "1 · DATO AL INICIO"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    9,
+    14
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Dos: subtítulos grandes todo el vídeo. Tres: una sola idea por vídeo.",
+   "visual": "2 · SUBTÍTULOS · 3 · UNA IDEA",
+   "texto": [
+    "2 · SUBTÍTULOS · 3 · UNA IDEA"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "libreta",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "bombilla",
+      "anim": "pop",
+      "en": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    14,
+    17
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Cuál te falta a ti? Comenta.",
+   "visual": "¿CUÁL TE FALTA?",
+   "texto": [
+    "¿CUÁL TE FALTA?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "cohete",
+      "anim": "pop",
+      "en": 0.1
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "He mirado cuentas de negocios y marketing que crecen (en español y en inglés) y todas repiten 3 cosas: un dato o frase fuerte en el primer segundo, subtítulos grandes todo el vídeo y una sola idea por vídeo.\n👉 ¿Cuál te falta a ti? Comenta.",
+ "hashtags": [
+  "#creadordecontenido",
+  "#instagram",
+  "#tiktok",
+  "#pertxlab"
+ ],
+ "cta": "Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}
