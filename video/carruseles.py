@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Carruseles de valor (1080x1350, 4:5) para Instagram y TikTok (modo foto), con el estilo de Pertx.
-  python3 video/carruseles.py          → video/salida/carruseles/<id>/01.png …
+  python3 video/carruseles.py          → video/salida/carruseles/<id>/01.jpg … (JPG: TikTok no acepta PNG)
 Los textos están en guiones/carruseles/<id>.json:
   {"id","fecha","titulo","acento","pose","slides":[{"n","t","p","codigo"}],"cta","pose_final","descripcion","hashtags"}
 """
@@ -105,7 +105,7 @@ def main():
             hp = out / f"_{k:02d}.html"
             hp.write_text(h, encoding="utf-8")
             tmp.append(hp)
-            js.append(f"await p.goto('file://{hp}');await p.waitForTimeout(400);await p.screenshot({{path:'{out / f'{k:02d}.png'}'}});")
+            js.append(f"await p.goto('file://{hp}');await p.waitForTimeout(400);await p.screenshot({{path:'{out / f'{k:02d}.jpg'}',type:'jpeg',quality:92}});")
     js.append("await b.close()})()")
     subprocess.run(["node", "-e", "".join(js)], check=True)
     for hp in tmp:
