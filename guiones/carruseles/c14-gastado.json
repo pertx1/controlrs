@@ -1,0 +1,17 @@
+{
+  "id": "c14-gastado",
+  "estilo": "contraste",
+  "fecha": "2026-12-21",
+  "titulo": "Hablar de tu marca vs venderla de verdad",
+  "acento": "",
+  "slides": [
+    {"izq": {"txt": "hablar de\n**tu marca**", "img": "camiseta-nueva.png"}, "der": {"txt": "**venderla**\nde verdad", "img": "camiseta-usada.png"}},
+    {"izq": {"txt": "pensar el\n**logo perfecto**", "img": "libreta-nueva.png"}, "der": {"txt": "**llenar** la libreta\nde bocetos", "img": "libreta-usada.png"}},
+    {"izq": {"txt": "**esperar**\nel momento", "img": "movil-nuevo.png"}, "der": {"txt": "**publicar**\nigual", "img": "movil-usado.png"}},
+    {"izq": {"txt": "ver\n**tutoriales**", "img": "portatil-nuevo.png"}, "der": {"txt": "**montar**\nla tienda", "img": "portatil-usado.png"}}
+  ],
+  "cierre": "Lo nuevo no ha hecho nada.\nLo **gastado**, sí.",
+  "cta": "¿Qué es lo más **gastado** de tu negocio? Comenta.",
+  "descripcion": "Lo que está nuevo no ha trabajado. Lo gastado, sí. Mi marca de ropa empezó así: vendiendo antes de tenerlo todo perfecto.\n👉 ¿Qué es lo más gastado de tu negocio? Comenta y guárdalo.",
+  "hashtags": ["#emprenderjoven", "#marcaderopa", "#mentalidad", "#emprendimiento", "#pertxlab"]
+}

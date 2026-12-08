@@ -92,6 +92,47 @@ def final(c, total):
 </div></body></html>"""
 
 
+# ---- Estilo "contraste": pares de objetos nuevo / gastado, fondo blanco, texto gris con una palabra en negrita ----
+CONTRASTE = RAIZ / "personaje/apoyo/contraste"
+GRIS = "#2b2b2b"
+
+
+def neg(s):
+    """'hablar de **tu marca**' → la parte entre ** en negrita."""
+    partes = H.escape(s).split("**")
+    return "".join(f"<b style='font-weight:800'>{t}</b>" if i % 2 else t for i, t in enumerate(partes)).replace("\n", "<br>")
+
+
+def firma():
+    return (f"<div style='position:absolute;left:0;right:0;bottom:120px;text-align:center;color:{GRIS};line-height:.9'>"
+            f"<div style='font-weight:800;font-size:22px;letter-spacing:1px'>@PERTX</div>"
+            f"<div style='font-weight:800;font-style:italic;font-size:50px;letter-spacing:-1.5px'>lab.</div></div>")
+
+
+def par(s):
+    col = lambda l: (f"<div style='width:470px;text-align:center'>"
+                     f"<div style='font-size:60px;line-height:1.08;letter-spacing:-2px;color:{GRIS};font-weight:400;height:140px;"
+                     f"display:flex;align-items:flex-end;justify-content:center'><div>{neg(l['txt'])}</div></div>"
+                     f"<img src='file://{CONTRASTE / l['img']}' style='margin-top:30px;width:470px;height:470px;object-fit:contain'></div>")
+    return f"""<html><head>{FUENTES}</head><body style="{BASE};background:#f6f6f4;font-family:Inter,Helvetica,Arial,sans-serif">
+<div style="position:absolute;left:50px;right:50px;top:300px;display:flex;justify-content:space-between">{col(s['izq'])}{col(s['der'])}</div>
+{firma()}</body></html>"""
+
+
+def cierre(c):
+    return f"""<html><head>{FUENTES}</head><body style="{BASE};background:#f6f6f4;font-family:Inter,Helvetica,Arial,sans-serif">
+<div style="position:absolute;left:90px;right:90px;top:50%;transform:translateY(-60%);text-align:center;font-size:62px;line-height:1.15;letter-spacing:-2px;color:{GRIS}">{neg(c['cierre'])}
+<div style="margin-top:60px;font-size:40px;letter-spacing:-1px;color:#6b6b6b">{neg(c['cta'])}</div></div>
+{firma()}</body></html>"""
+
+
+def paginas_de(c):
+    if c.get("estilo") == "contraste":
+        return [par(s) for s in c["slides"]] + [cierre(c)]
+    total = len(c["slides"]) + 2
+    return [portada(c, total)] + [slide(s, k, total) for k, s in enumerate(c["slides"], 2)] + [final(c, total)]
+
+
 def main():
     js = ["const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});"]
     tmp = []
@@ -99,8 +140,7 @@ def main():
         c = json.loads(f.read_text(encoding="utf-8"))
         out = SALIDA / c["id"]
         out.mkdir(parents=True, exist_ok=True)
-        total = len(c["slides"]) + 2
-        paginas = [portada(c, total)] + [slide(s, k, total) for k, s in enumerate(c["slides"], 2)] + [final(c, total)]
+        paginas = paginas_de(c)
         for k, h in enumerate(paginas, 1):
             hp = out / f"_{k:02d}.html"
             hp.write_text(h, encoding="utf-8")
