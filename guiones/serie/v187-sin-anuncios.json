@@ -1,0 +1,18 @@
+{
+ "id": "v187-sin-anuncios",
+ "serie": "Emprender siendo menor",
+ "titulo": "187 € en un día sin anuncios",
+ "voz": "video/voz/serie/v187.wav",
+ "palabras": "video/voz/serie/v187.words.json",
+ "corregir": {},
+ "cortes_musica": [[9.6, 10.6], [13.0, 15.8]],
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "foto": "13-celebra", "grandes": [[0.0, "*187 €* en un día"]]},
+  {"t": 1.8, "tipo": "grande", "grandes": [[1.86, "sin *anuncios*"], [3.08, "siendo *menor*"]]},
+  {"t": 4.3, "tipo": "pedidos", "pedidos": [4.72, 5.1, 5.48, 5.86, 6.24], "valor": 37.4, "total": "187", "envio": 8.8},
+  {"t": 9.6, "tipo": "violeta", "peque": "mi decisión", "grande": "0 € en anuncios", "desde": 10.58},
+  {"t": 11.3, "tipo": "interruptor", "limite": 12.08},
+  {"t": 13.0, "tipo": "persona", "foto": "04-senala-lado", "grandes": [[13.02, "¿anuncios desde el *día 1*?"]]}
+ ],
+ "fin": 15.8
+}
