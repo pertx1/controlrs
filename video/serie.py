@@ -155,7 +155,7 @@ margen(e,t,l,d){ // barra del precio que se parte en coste y margen; luego se ca
   const X=40,W=280,Y=330,H=58,[tp,pr]=e.precio,[tc,co]=e.coste,[tq,qu]=e.queda;const wc=W*co/pr;
   let h=`<img class="abs" src="${D.img[e.foto]}" style="left:115px;top:95px;width:130px;transform:scale(${pop(t,e.t-.05,.3)})">`;
   const a=pop(t,tp,.3);h+=`<div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:2px solid #2b2b2b;border-radius:6px;background:#fff;transform-origin:left;transform:scaleX(${Math.min(1,a)})"></div>`;
-  h+=`<div class="abs" style="left:${X}px;top:${Y-34}px;width:120px;text-align:left;font-weight:900;font-size:24px;letter-spacing:-.04em;opacity:${t>=tp?1:0}">${pr} €</div>`;
+  h+=`<div class="abs" style="left:140px;top:${Y-34}px;width:80px;text-align:center;font-weight:900;font-size:24px;letter-spacing:-.04em;opacity:${t>=tp?1:0}">${pr} €</div>`;
   if(t>=tc){const k=ease((t-tc)/.4);h+=`<div class="abs" style="left:${X+2}px;top:${Y+2}px;width:${(wc-2)*k}px;height:${H-4}px;background:#d9d7e0;border-radius:4px 0 0 4px"></div><div class="abs" style="left:${X}px;top:${Y+H+8}px;width:${wc}px;text-align:center;font-weight:700;font-size:13px;color:#6b6878;opacity:${k}">coste ${co} €</div>`;}
   let resto=W-wc,caido=0;(e.fugas||[]).forEach(f=>{if(t>=f[0])caido+=f[2];});
   if(t>=tq){const k=ease((t-tq)/.4);const wv=(resto-2)*k;
@@ -227,7 +227,7 @@ window.setT=function(t){
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
   if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
-    s=`<div class="sub" style="top:${y}px;transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
+    s=`<div class="sub" style="top:${y}px;color:${D.violeta};--s:${D.violeta};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
     s+=`<div class="abs" style="inset:0;background:${D.violeta};clip-path:circle(${r}px at 180px 340px)">

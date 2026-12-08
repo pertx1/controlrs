@@ -47,7 +47,8 @@ con transcripción por palabra, separación voz/música (demucs) y espectrograma
 
 ## 6. Decisiones del 08/12 (tras mirar TikTok)
 - **No inventar**: solo los recursos de la referencia. Probados y descartados por Pertx: fondo de puntos, halos, rayos, barridos, subtítulos en píldora.
-- **Inicio SIEMPRE con la foto de la silla** (escena `persona`), sin pantalla violeta al principio (Pertx, 08/12). El campo `portada` ya no se usa. Las escenas `grande` van a pantalla completa violeta.
+- **Subtítulos SIEMPRE en violeta** (Pertx, 08/12).
+- **Inicio SIEMPRE con una foto de la silla** (cualquiera) (escena `persona`), sin pantalla violeta al principio (Pertx, 08/12). El campo `portada` ya no se usa. Las escenas `grande` van a pantalla completa violeta.
 - **Los motion graphics explican la idea** (como s01): `margen`, `ojo`, `cascada`, `comenta`, `escalera`… Poca persona + texto.
 - **Zoom de cámara a un detalle** (como la referencia): automático en `lineas`, `hoja`, `barra` y `chat`; manual con `"foco": [t, x, y, escala, t_vuelta]`.
 - Portada en Metricool: `videoCoverMilliseconds` 100.
