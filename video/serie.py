@@ -265,17 +265,17 @@ semana(e,t,l,d){ // L a D alternando prueba / normal, y máximo 1 al día
 pedidos(e,t,l,d){ // los pedidos caen y el contador sube; a la derecha, "entrenando" con cronómetro
   const V=D.violeta,ps=e.pedidos,val=e.valor;let n=ps.filter(x=>t>=x).length;
   let suma=0;ps.forEach(x=>{if(t>=x)suma+=val*Math.min(1,ease((t-x)/.35));});
-  const fin=t>=ps[ps.length-1]+.35;const txt=fin?e.total:(suma.toFixed(2).replace('.',','));
+  const fin=t>=ps[ps.length-1]+.35;const txt=fin?e.total:(e.sinvalor?'…':suma.toFixed(2).replace('.',','));
   let h=`<div class="abs" style="left:0;top:90px;width:360px;text-align:center;font-weight:900;font-size:64px;letter-spacing:-.05em;color:${fin?V:'#1c1c1e'};transform:scale(${fin?pop(t,ps[ps.length-1]+.35,.3):1})">${txt} €</div>`;
   h+=`<div class="abs" style="left:0;top:176px;width:360px;text-align:center;font-weight:700;font-size:14px;color:#6b6878">${n} de ${ps.length} pedidos</div>`;
   // tarjeta entrenando
   const [m0,m1]=e.reloj||[960,1050];const pr=Math.max(0,Math.min(1,(t-e.t-.2)/(ps[ps.length-1]+.4-e.t-.2)));const mm=Math.round(m0+(m1-m0)*pr);const m=Math.floor(mm/60),s=mm%60;
-  h+=`<div class="card" style="left:228px;top:215px;width:112px;padding:8px 10px;text-align:center;transform:scale(${pop(t,e.t+.2,.25)})"><div style="font-weight:800;font-size:12px;color:#6b6878">entrenando</div><div style="font-weight:900;font-size:22px;letter-spacing:-.03em">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div></div>`;
+  if(e.reloj!==false)h+=`<div class="card" style="left:228px;top:215px;width:112px;padding:8px 10px;text-align:center;transform:scale(${pop(t,e.t+.2,.25)})"><div style="font-weight:800;font-size:12px;color:#6b6878">entrenando</div><div style="font-weight:900;font-size:22px;letter-spacing:-.03em">${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div></div>`;
   // cajas
   ps.forEach((x,k)=>{if(t<x)return;const q=Math.min(1,(t-x)/.35);const env=e.envio&&t>=e.envio;const qe=env?ease((t-e.envio-k*.06)/.5):0;
     const xx=14+k*67,yy=210+90*(1-Math.pow(1-q,2));
     h+=`<img class="abs" src="${D.img['a-caja']}" style="left:${xx+qe*400}px;top:${yy+40}px;width:64px;opacity:${1-qe}">`;
-    h+=`<div class="abs" style="left:${xx-4+qe*400}px;top:${yy+108}px;width:72px;text-align:center;font-weight:800;font-size:12px;color:${V};opacity:${(1-qe)*Math.min(1,q*2)}">+${val.toFixed(2).replace('.',',')} €</div>`;});
+    if(!e.sinvalor)h+=`<div class="abs" style="left:${xx-4+qe*400}px;top:${yy+108}px;width:72px;text-align:center;font-weight:800;font-size:12px;color:${V};opacity:${(1-qe)*Math.min(1,q*2)}">+${val.toFixed(2).replace('.',',')} €</div>`;});
   if(e.envio&&t>=e.envio)h+=`<div class="abs" style="left:0;top:370px;width:360px;text-align:center;font-weight:900;font-size:28px;color:#1E9E5A;transform:scale(${pop(t,e.envio+.3,.25)})">enviados ✓</div>`;
   return h+blob(60,250,1.1);},
 interruptor(e,t,l,d){ // anuncios apagados mientras lo gratis funcione; línea de límite
@@ -283,7 +283,7 @@ interruptor(e,t,l,d){ // anuncios apagados mientras lo gratis funcione; línea d
   const X=70,B=520,W=90,HT=230;const g=ease((t-e.t-.2)/.6);const baja=e.limite&&t>=e.limite?.0:0;
   h+=`<svg class="abs" style="left:0;top:0" width="360" height="640"><line x1="20" y1="${B}" x2="340" y2="${B}" stroke="#2b2b2b" stroke-width="2"/></svg>`;
   h+=`<div class="abs" style="left:${X}px;top:${B-HT*g}px;width:${W}px;height:${HT*g}px;background:${V};border:2px solid #2b2b2b;border-bottom:none"></div><div class="abs" style="left:${X-20}px;top:${B+8}px;width:${W+40}px;text-align:center;font-weight:800;font-size:14px;color:${V}">lo gratis</div>`;
-  if(e.limite&&t>=e.limite){const k=ease((t-e.limite)/.4);const yl=B-90;h+=`<div class="abs" style="left:30px;top:${yl}px;width:${300*k}px;height:0;border-top:3px dashed #E5484D"></div><div class="abs" style="left:180px;top:${yl-46}px;width:160px;font-weight:800;font-size:13px;line-height:1.25;color:#E5484D;transform:scale(${pop(t,e.limite+.2,.25)})">si baja de aquí,<br>pago anuncios</div>`;}
+  if(e.limite&&t>=e.limite){const k=ease((t-e.limite)/.4);const yl=B-90;h+=`<div class="abs" style="left:30px;top:${yl}px;width:${300*k}px;height:0;border-top:3px dashed #E5484D"></div><div class="abs" style="left:180px;top:${yl-46}px;width:160px;font-weight:800;font-size:13px;line-height:1.25;color:#E5484D;transform:scale(${pop(t,e.limite+.2,.25)})">${e.etiqueta||'si baja de aquí,<br>pago anuncios'}</div>`;}
   return h+blob(X+W/2,B-HT*g-2,1.2);},
 reto(e,t,l,d){ // barra hacia el objetivo: se llena hasta lo que llevo, luego "faltan", luego casillas de días
   const V=D.violeta,[tl,llevo]=e.llevo,obj=e.objetivo,X=30,W=300,Y=250,H=44;

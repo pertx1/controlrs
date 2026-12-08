@@ -1,0 +1,17 @@
+{
+ "id": "d09-sin-anuncios",
+ "serie": "Diario",
+ "titulo": "Día 9: 2 pedidos, 57 € y cero anuncios",
+ "voz": "video/voz/serie/d09.wav",
+ "palabras": "video/voz/serie/d09.words.json",
+ "corregir": {"períodos": "pedidos", "9.": "9."},
+ "cortes_musica": [[2.85, 3.74], [8.5, 10.9]],
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "foto": "01-base", "grandes": [[0.0, "*57 €*|2 pedidos"]], "tam": 76, "top": 40},
+  {"t": 0.72, "tipo": "pedidos", "pedidos": [1.0, 1.32], "valor": 28.5, "total": "57", "sinvalor": true, "reloj": false},
+  {"t": 2.85, "tipo": "violeta", "peque": "mi decisión", "grande": "0 € en anuncios", "desde": 3.74},
+  {"t": 5.4, "tipo": "interruptor", "limite": 7.36, "etiqueta": "si baja de aquí,<br>me lo pienso"},
+  {"t": 8.5, "tipo": "persona", "foto": "04-senala-lado", "grandes": [[8.54, "¿anuncios *ya*?|sí o no"]]}
+ ],
+ "fin": 10.9
+}
