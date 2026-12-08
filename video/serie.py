@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Vídeos largos estilo "Content 101" (ver estrategia/ESTILO-REFERENCIA.md).
+
+Uso:  python3 video/serie.py guiones/serie/s01-escalera.json [--html]
+Sale en video/salida/serie/<id>.mp4
+
+El guion trae la voz ya generada (wav) y sus palabras con tiempos (faster-whisper).
+Cada escena empieza en su "t" y dura hasta la siguiente. Tipos: persona, grande, violeta, mano,
+escalera, objeto, notas, chat, contador, barra, pregunta.
+"""
+from __future__ import annotations
+
+import base64
+import json
+import pathlib
+import re
+import subprocess
+import sys
+import wave
+
+import numpy as np
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "video"))
+from motor import _toc, _paso_banda, _ruido  # noqa: E402
+
+SR = 44100
+FPS = 30
+VIOLETA = "#2E0A9E"
+FOTOS = [RAIZ / "personaje/higgsfield/ok", RAIZ / "personaje/apoyo/ok"]
+
+
+def uri(nombre):
+    for d in FOTOS:
+        p = d / f"{nombre}.webp"
+        if p.exists():
+            return "data:image/webp;base64," + base64.b64encode(p.read_bytes()).decode()
+    raise SystemExit(f"No encuentro la foto {nombre}")
+
+
+# ------------------------------------------------------------------ subtítulos
+def subtitulos(palabras):
+    """Junta las palabras en trozos de 1-3 (corta en puntuación o pausas)."""
+    ws = []
+    for w in palabras:
+        t = w["w"]
+        if ws and (re.fullmatch(r"\.\d+|%", t)):
+            ws[-1]["w"] += t if t != "%" else " %"
+            ws[-1]["e"] = w["e"]
+            continue
+        ws.append(dict(w))
+    trozos, cur = [], []
+    for k, w in enumerate(ws):
+        cur.append(w)
+        sig = ws[k + 1] if k + 1 < len(ws) else None
+        corta = (re.search(r"[.,?!…:]$", w["w"]) or len(cur) >= 3 or sig is None or sig["s"] - w["e"] > 0.3)
+        if corta:
+            txt = " ".join(x["w"] for x in cur)
+            txt = re.sub(r"[.,:]+$", "", txt)
+            trozos.append({"s": cur[0]["s"], "txt": txt})
+            cur = []
+    for k, tr in enumerate(trozos):
+        tr["e"] = trozos[k + 1]["s"] if k + 1 < len(trozos) else tr["s"] + 1.2
+    return trozos
+
+
+# ------------------------------------------------------------------ HTML
+PLAYFAIR = base64.b64encode((RAIZ / "video/fuentes/playfair-900i.woff2").read_bytes()).decode()
+
+PAGINA = r"""<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PF;src:url(data:font/woff2;base64,%PF%) format('woff2');font-style:italic;font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:360px;height:640px;overflow:hidden;background:#f7f6f9;font-family:Inter,sans-serif;color:#1c1c1e}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+.abs{position:absolute}
+.sub{position:absolute;left:20px;right:20px;text-align:center;font-weight:700;font-size:15.5px;letter-spacing:-.2px}
+.big{position:absolute;left:10px;right:10px;text-align:center;font-weight:900;letter-spacing:-.06em;line-height:.9}
+i.s{font-family:PF;font-style:italic;font-weight:900;letter-spacing:-.02em;color:var(--s,#111)}
+.card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(40,20,90,.10),0 1px 3px rgba(0,0,0,.06)}
+</style></head><body><div id="cam"></div><div id="ov"></div><script>
+const D=%DATA%;
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pop=(t,t0,d=.28)=>t<t0?0:back((t-t0)/d);
+const fmt=s=>s.replace(/\*([^*]+)\*/g,'<i class="s">$1</i>');
+const blob=(x,y,k=1,gorra=true,col='#2f2f33')=>`<svg class="abs" style="left:${x-20*k}px;top:${y-40*k}px" width="${40*k}" height="${44*k}" viewBox="0 0 40 44"><ellipse cx="20" cy="41" rx="13" ry="2.5" fill="rgba(0,0,0,.08)"/><ellipse cx="20" cy="24" rx="15" ry="16" fill="${col}"/>${gorra?'<path d="M7 18 Q8 5 21 5 Q33 5 34 17 Z" fill="#1d1d20"/><rect x="26" y="15" width="13" height="3.4" rx="1.7" fill="#1d1d20"/>':''}</svg>`;
+const gris=(x,y,k=1,c='#b8b5c4')=>`<div class="abs" style="left:${x-11*k}px;top:${y-23*k}px;width:${22*k}px;height:${23*k}px;border-radius:50%;background:${c}"></div>`;
+function grandes(e,t,top,tam){ // muestra la última palabra grande
+  if(!e.grandes)return '';let g=null;for(const x of e.grandes) if(t>=x[0]) g=x; if(!g) return '';
+  const k=.82+.18*pop(t,g[0],.25);const n=g[1].replace(/\*/g,'').length;const sz=tam||Math.min(64,Math.max(40,560/Math.max(n,6)));
+  return `<div class="big" style="top:${top}px;font-size:${sz}px;transform:scale(${k})">${fmt(g[1])}</div>`;
+}
+function hayGrande(e,t){return e.grandes&&e.grandes.some(x=>t>=x[0]);}
+const R={
+persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;
+  return `<img class="abs" src="${D.img[e.foto]}" style="left:0;top:${640-560}px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})">`+grandes(e,t,120);},
+grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();const n=g[1].replace(/\*/g,'').length;
+  return `<div class="big" style="top:250px;font-size:${n<7?92:Math.min(70,600/n)}px;transform:scale(${.85+.15*pop(t,g[0],.22)})">${fmt(g[1])}</div>`;},
+violeta(e,t,l,d){return `<div class="abs" style="inset:0;background:${D.violeta};--s:#fff"></div>
+  ${e.peque?`<div class="sub" style="top:255px;color:#fff;font-size:17px">${e.peque}</div>`:''}
+  <div class="big" style="top:285px;color:#fff;font-size:${/\*/.test(e.grande)?110:54}px;transform:scale(${t<e.desde?0:.8+.2*pop(t,e.desde,.22)})">${fmt(e.grande)}</div>`;},
+mano(e,t,l,d){const y=110*(1-ease(l/.35));
+  return `<img class="abs" src="${D.img[e.foto]}" style="left:40px;top:${300+y}px;width:280px">`+`<div style="--s:${D.violeta}">`+grandes(e,t,150,60)+`</div>`;},
+escalera(e,t,l,d){return escalera(e,t,l,d,e.paso);},
+pregunta(e,t,l,d){return escalera(e,t,l+5,d,5)+`<div class="big" style="top:90px;font-size:44px;--s:${D.violeta};transform:scale(${.85+.15*pop(t,e.t,.25)})">${fmt(e.grande)}</div>`;},
+objeto(e,t,l,d){const k=pop(t,e.desde);
+  return blob(110,410,1.6)+`<img class="abs" src="${D.img[e.foto]}" style="left:170px;top:270px;width:160px;transform:scale(${k}) rotate(${-8*(1-k)}deg)">`;},
+notas(e,t,l,d){let h=`<div class="card" style="left:45px;top:120px;width:270px;height:270px;padding:16px 18px">
+  <div style="color:#d6a100;font-size:11px;font-weight:600">‹ Notas</div><div style="font-weight:800;font-size:21px;margin:10px 0 12px">${e.titulo}</div>`;
+  e.items.forEach((it,k)=>{const ok=t>=it[0];const ult=k==e.items.length-1;const resalta=ult&&t>=e.t+3.1;
+   h+=`<div style="display:flex;align-items:center;gap:10px;margin:11px 0;opacity:${ok||resalta?1:.35};filter:blur(${ok||resalta?0:1.5}px)">
+   <div style="width:18px;height:18px;border-radius:50%;flex:none;${ok?`background:#e3a900;transform:scale(${pop(t,it[0],.2)})`:`border:1.6px solid ${resalta?D.violeta:'#c7c7cc'}`};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900">${ok?'✓':''}</div>
+   <div style="font-size:15px;font-weight:${resalta?800:600};color:${resalta?D.violeta:'#1c1c1e'}">${it[1]}</div></div>`;});
+  return h+'</div>';},
+chat(e,t,l,d){let h=`<div class="card" style="left:30px;top:90px;width:300px;height:330px;padding:14px">
+  <div style="text-align:center"><div style="width:30px;height:30px;border-radius:50%;background:#cfcbe0;margin:0 auto"></div><div style="font-size:10px;font-weight:600;margin-top:4px">cliente</div></div><div style="margin-top:14px">`;
+  for(const m of e.mensajes){if(t<m[0])continue;const yo=m[1]=='yo';const k=pop(t,m[0],.22);
+   h+=`<div style="display:flex;justify-content:${yo?'flex-end':'flex-start'};margin:7px 0"><div style="max-width:200px;padding:8px 12px;border-radius:16px;font-size:13px;font-weight:500;background:${yo?D.violeta:'#e9e9eb'};color:${yo?'#fff':'#111'};transform:scale(${k});transform-origin:${yo?'right':'left'} bottom">${m[2]}</div></div>`;}
+  return h+'</div></div>';},
+contador(e,t,l,d){const p=Math.max(0,Math.min(1,(t-e.desde)/(e.fin-e.desde)));const n=Math.max(1,Math.round(1+p*(e.hasta-1)));
+  let h=`<div class="big" style="top:95px;font-size:120px;color:${D.violeta}">${n}</div><div class="big" style="top:215px;font-size:34px"><i class="s">ventas</i></div>`;
+  for(let k=0;k<e.hasta;k++){const tk=e.desde+k*(e.fin-e.desde)/(e.hasta-1);const s=pop(t,tk,.22);const x=38+(k%5)*60,y=290+Math.floor(k/5)*62;
+   h+=`<img class="abs" src="${D.img['a-camiseta']}" style="left:${x}px;top:${y}px;width:48px;transform:scale(${s})">`;}
+  return h;},
+barra(e,t,l,d){const p=ease((t-e.desde)/1.0);const v=Math.round(p*e.a);
+  return `<div class="card" style="left:30px;top:130px;width:300px;height:210px;padding:18px">
+  <div style="font-size:12px;font-weight:600;color:#8e8e93">${e.titulo}</div>
+  <div style="font-size:54px;font-weight:900;letter-spacing:-.05em;margin:6px 0 14px">${p<1?v:e.de+'–'+e.a} %</div>
+  <div style="position:relative;height:26px;border-radius:13px;background:#eeedf3;overflow:hidden">
+   <div class="abs" style="left:0;top:0;bottom:0;width:${p*e.de}%;background:${D.violeta}"></div>
+   <div class="abs" style="left:${e.de}%;top:0;bottom:0;width:${Math.max(0,p*e.a-e.de)}%;background:repeating-linear-gradient(45deg,${D.violeta} 0 5px,#7d5fe0 5px 10px)"></div></div>
+  <div style="display:flex;justify-content:space-between;font-size:10px;color:#8e8e93;margin-top:8px;font-weight:600"><span>lo que ganas</span><span>lo que cuesta</span></div></div>`;},
+};
+const NOMBRES=['la idea','1ª venta','10 ventas','margen'];
+function escalera(e,t,l,d,paso){
+  let h='<svg class="abs" style="left:0;top:0" width="360" height="640">';const x0=30,w=75,base=520;
+  for(let k=1;k<=4;k++){const y=base-k*62;const apar=paso==0?pop(t,e.t+.15+k*.35,.25):1;const act=k<=paso&&paso<5;const lleno=k<paso||paso==5?1:(k==paso?ease((l-.35)/.4):0);
+   h+=`<g style="transform-origin:${x0+(k-1)*w+w/2}px ${base}px;transform:scaleY(${apar})"><rect x="${x0+(k-1)*w}" y="${y}" width="${w}" height="${base-y}" fill="#fff" stroke="#2b2b2b" stroke-width="2"/>
+   <rect x="${x0+(k-1)*w+1}" y="${y+1}" width="${w-2}" height="${(base-y-2)}" fill="${D.violeta}" opacity="${act||paso==5?lleno:0}"/>
+   <text x="${x0+(k-1)*w+w/2}" y="${y+22}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="9" fill="${(act&&lleno>.5)||paso==5?'#fff':'#9a97a6'}">PELDAÑO ${k}</text>
+   <text x="${x0+(k-1)*w+w/2}" y="${y+38}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="${(act&&lleno>.5)||paso==5?'#fff':'#2b2b2b'}">${NOMBRES[k-1].toUpperCase()}</text></g>`;}
+  h+=`<line x1="0" y1="${base}" x2="360" y2="${base}" stroke="#2b2b2b" stroke-width="2"/></svg>`;
+  // multitud en el peldaño 1
+  const mult=paso>=2||paso==5||(paso==1&&e.multitud&&t>=e.multitud);
+  if(mult)[[42,0],[58,.08],[74,.16],[50,.24],[66,.32]].forEach(([x,dd],k)=>{const s=paso==1?pop(t,e.multitud+dd,.25):1;h+=`<div style="transform:scale(${s})">${gris(x,base-62-(k>2?5:0),.9)}</div>`;});
+  // la bolita salta al peldaño
+  if(paso>=1&&paso<5){const p=ease((l-.1)/.45);const from=paso-1,to=paso;const xa=x0+(from-.5)*w+(from==0?-5:0),xb=x0+(to-.5)*w+(to==1?22:10);
+   const ya=base-from*62,yb=base-to*62;const x=xa+(xb-xa)*p,y=ya+(yb-ya)*p-45*Math.sin(Math.PI*p);h+=blob(x,y-1,1.1);}
+  else if(paso==5){h+=blob(x0+w-14,base-62,1.1)+`<div class="abs" style="left:${x0+w-27}px;top:${base-140}px;width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);text-align:center;font-weight:900;color:${D.violeta};line-height:26px">?</div>`;}
+  return h;
+}
+window.setT=function(t){
+  let i=0;for(let k=0;k<D.escenas.length;k++) if(t>=D.escenas[k].t) i=k;
+  const e=D.escenas[i],t1=i+1<D.escenas.length?D.escenas[i+1].t:D.fin,l=t-e.t,d=t1-e.t;
+  const cam=document.getElementById('cam');
+  const zin=ease(l/.3);const sc=1.07-.07*zin+.035*(l/d);
+  cam.style.transform=`scale(${sc})`;cam.innerHTML=R[e.tipo](e,t,l,d);
+  // subtítulo
+  let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(e.tipo=='objeto'?470:440)));
+    s=`<div class="sub" style="top:${y}px;transform:scale(${.9+.1*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
+  document.getElementById('ov').innerHTML=s;
+};
+setT(0);
+</script></body></html>"""
+
+
+def html(g, subs):
+    fotos = {e["foto"] for e in g["escenas"] if "foto" in e} | {"a-camiseta"}
+    data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA,
+            "img": {f: uri(f) for f in fotos}}
+    return PAGINA.replace("%PF%", PLAYFAIR).replace("%DATA%", json.dumps(data, ensure_ascii=False))
+
+
+# ------------------------------------------------------------------ audio
+def musica_serie(dur, bpm=96):
+    """Base grave tipo referencia: sub-bajo en cada tiempo (La m – Fa – Do – Sol), bombo suave
+    y una melodía punteada alrededor de 1-1,3 kHz."""
+    n = int(dur * SR)
+    out = np.zeros(n)
+    beat = 60 / bpm
+    raices = [55.0, 43.65, 65.41, 49.0]
+    arpegios = [[880.0, 1046.5, 1318.5, 1046.5], [698.5, 880.0, 1046.5, 1318.5],
+                [784.0, 1046.5, 1318.5, 1568.0], [784.0, 987.8, 1174.7, 987.8]]
+    nb = int(dur / beat) + 1
+    for b in range(nb):
+        t0 = b * beat
+        i0 = int(t0 * SR)
+        if i0 >= n:
+            break
+        compas = (b // 4) % 4
+        m = min(n - i0, int(beat * SR))
+        tt = np.arange(m) / SR
+        f = raices[compas]
+        bajo = np.tanh(1.8 * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(4 * np.pi * f * tt)))
+        out[i0:i0 + m] += 0.55 * bajo * np.minimum(1, tt / 0.01) * np.exp(-tt / 0.32)
+        if b % 2 == 0:   # bombo
+            mk = min(n - i0, int(0.3 * SR))
+            tk = np.arange(mk) / SR
+            out[i0:i0 + mk] += 0.5 * np.sin(2 * np.pi * np.cumsum(48 + 80 * np.exp(-tk * 35)) / SR) * np.exp(-tk / 0.12)
+        for h in range(2):   # melodía en corcheas
+            j0 = int((t0 + h * beat / 2) * SR)
+            mm = min(n - j0, int(0.35 * SR))
+            if mm <= 0:
+                continue
+            tm = np.arange(mm) / SR
+            fm = arpegios[compas][(b * 2 + h) % 4]
+            nota = np.sin(2 * np.pi * fm * tm) + 0.25 * np.sin(4 * np.pi * fm * tm)
+            out[j0:j0 + mm] += 0.07 * nota * np.minimum(1, tm / 0.003) * np.exp(-tm / 0.09)
+        for h in range(4):   # charles muy flojo
+            j0 = int((t0 + h * beat / 4) * SR)
+            mh = min(n - j0, int(0.03 * SR))
+            if mh > 0:
+                out[j0:j0 + mh] += (0.02 if h % 2 else 0.035) * _ruido(mh, b * 4 + h) * np.exp(-np.arange(mh) / SR / 0.008)
+    return out
+
+
+def whoosh():
+    m = int(0.32 * SR)
+    tt = np.arange(m) / SR
+    x = _ruido(m, 11)
+    f = np.fft.rfft(x)
+    fr = np.fft.rfftfreq(m, 1 / SR)
+    f *= np.exp(-((fr - 1800) / 1500) ** 2)
+    x = np.fft.irfft(f, m)
+    env = np.sin(np.pi * np.minimum(1, tt / 0.32)) ** 2
+    return 0.5 * x / (np.max(np.abs(x)) or 1) * env
+
+
+def ding():
+    m = int(0.6 * SR)
+    tt = np.arange(m) / SR
+    return 0.22 * (np.sin(2 * np.pi * 1568 * tt) + 0.6 * np.sin(2 * np.pi * 2093 * tt)) * np.exp(-tt / 0.18) * np.minimum(1, tt / 0.002)
+
+
+def efectos(g):
+    ev = []
+    esc = g["escenas"]
+    for k, e in enumerate(esc):
+        if k:
+            ev.append((e["t"] - 0.12, "whoosh"))
+        for gr in e.get("grandes", []):
+            ev.append((gr[0], "pop"))
+        tp = e["tipo"]
+        if tp == "violeta":
+            ev.append((e["desde"], "pop"))
+        if tp == "escalera":
+            if e["paso"] == 0:
+                ev += [(e["t"] + 0.15 + k2 * 0.35, "pop") for k2 in range(1, 5)]
+            else:
+                ev += [(e["t"] + 0.1, "clic"), (e["t"] + 0.6, "ding")]
+            if e.get("multitud"):
+                ev += [(e["multitud"] + d, "tic") for d in (0, .08, .16, .24, .32, .4)]
+        if tp == "objeto":
+            ev.append((e["desde"], "pop"))
+        if tp == "notas":
+            ev += [(it[0], "pop") for it in e["items"] if it[0] < 90]
+        if tp == "chat":
+            ev += [(m[0], "pop") for m in e["mensajes"]]
+            ev.append((e["mensajes"][-1][0], "ding"))
+        if tp == "contador":
+            ev += [(e["desde"] + i * (e["fin"] - e["desde"]) / (e["hasta"] - 1), "tic") for i in range(e["hasta"])]
+            ev.append((e["fin"], "ding"))
+        if tp == "barra":
+            ev.append((e["desde"] + 1.0, "ding"))
+        if tp in ("pregunta",):
+            ev.append((e["t"], "ding"))
+    return ev
+
+
+def leer_wav(ruta):
+    raw = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(ruta), "-f", "s16le", "-ac", "1",
+                          "-ar", str(SR), "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype="<i2").astype(np.float64) / 32768
+
+
+def mezcla(g, dur):
+    n = int(dur * SR)
+    voz = np.zeros(n)
+    v = leer_wav(RAIZ / g["voz"])
+    voz[:min(n, len(v))] = v[:n]
+    rms = lambda x: np.sqrt(np.mean(x[np.abs(x) > 1e-4] ** 2)) if np.any(np.abs(x) > 1e-4) else 1
+    voz *= 0.25 / rms(voz)
+    mus = musica_serie(dur)
+    mus *= 0.25 / rms(mus) * 10 ** (-6 / 20)       # música ~6 dB por debajo de la voz (la referencia: 1-4 dB)
+    gan = np.ones(n)
+    for a, b in g.get("cortes_musica", []):
+        i, j = int(a * SR), min(n, int(b * SR))
+        gan[i:j] = 0
+    k = int(0.03 * SR)
+    gan = np.convolve(gan, np.ones(k) / k, mode="same")
+    fx = np.zeros(n)
+    for t, tipo in efectos(g):
+        s = {"whoosh": whoosh(), "ding": ding(), "pop": _toc(780, vol=0.45), "clic": _toc(950, 0.05, 0.35, 0.03),
+             "tic": _toc(1650, 0.03, 0.18, 0.015)}[tipo]
+        i0 = int(max(0, t) * SR)
+        m = min(len(s), n - i0)
+        if m > 0:
+            fx[i0:i0 + m] += s[:m]
+    fin = np.ones(n)
+    fo = int(0.4 * SR)
+    fin[-fo:] = np.linspace(1, 0, fo)
+    return np.tanh((voz + mus * gan * fin + fx * 0.6) * 1.2) * 0.9
+
+
+def escribir_wav(ruta, mono):
+    est = (np.stack([mono, mono], axis=1) * 32767).astype("<i2")
+    with wave.open(str(ruta), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(est.tobytes())
+
+
+def main():
+    ruta = pathlib.Path(sys.argv[1])
+    g = json.loads(ruta.read_text(encoding="utf-8"))
+    subs = subtitulos(json.loads((RAIZ / g["palabras"]).read_text(encoding="utf-8")))
+    sal = RAIZ / "video/salida/serie"
+    sal.mkdir(parents=True, exist_ok=True)
+    pag = sal / f"{g['id']}.html"
+    pag.write_text(html(g, subs), encoding="utf-8")
+    if "--html" in sys.argv:
+        print(pag)
+        return
+    dur = g["fin"]
+    mudo = sal / f".{g['id']}-mudo.mp4"
+    subprocess.run(["node", str(RAIZ / "video/render.js"), str(pag), str(dur), str(FPS), str(mudo)], check=True)
+    audio = sal / f".{g['id']}.wav"
+    escribir_wav(audio, mezcla(g, dur))
+    final = sal / f"{g['id']}.mp4"
+    subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mudo), "-i", str(audio),
+                    "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
+                    "-shortest", "-movflags", "+faststart", str(final)], check=True)
+    mudo.unlink()
+    audio.unlink()
+    print(final)
+
+
+if __name__ == "__main__":
+    main()

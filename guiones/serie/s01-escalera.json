@@ -1,0 +1,255 @@
+{
+ "id": "s01-escalera",
+ "serie": "Emprender siendo menor",
+ "parte": 1,
+ "titulo": "La escalera de 4 peldaños",
+ "voz": "video/voz/serie/s01.wav",
+ "palabras": "video/voz/serie/s01.words.json",
+ "cortes_musica": [
+  [
+   2.4,
+   3.3
+  ],
+  [
+   30.46,
+   31.26
+  ],
+  [
+   39.56,
+   40.11
+  ],
+  [
+   47.26,
+   49.36
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "foto": "01-base",
+   "grandes": [
+    [
+     0.45,
+     "5.000 €"
+    ],
+    [
+     1.6,
+     "marca de *ropa*"
+    ]
+   ]
+  },
+  {
+   "t": 2.4,
+   "tipo": "grande",
+   "grandes": [
+    [
+     2.4,
+     "sin anuncios."
+    ]
+   ]
+  },
+  {
+   "t": 3.3,
+   "tipo": "violeta",
+   "peque": "y nadie me dijo",
+   "grande": "*cómo*",
+   "desde": 4.1
+  },
+  {
+   "t": 4.9,
+   "tipo": "mano",
+   "foto": "a-mano-arriba",
+   "grandes": [
+    [
+     5.6,
+     "parte *uno*"
+    ],
+    [
+     6.2,
+     "emprender *siendo menor*"
+    ]
+   ]
+  },
+  {
+   "t": 7.6,
+   "tipo": "persona",
+   "foto": "02-explica",
+   "zoom": true
+  },
+  {
+   "t": 9.86,
+   "tipo": "escalera",
+   "paso": 0
+  },
+  {
+   "t": 12.36,
+   "tipo": "escalera",
+   "paso": 1,
+   "multitud": 13.86
+  },
+  {
+   "t": 15.36,
+   "tipo": "objeto",
+   "foto": "a-camiseta",
+   "desde": 16.26
+  },
+  {
+   "t": 17.06,
+   "tipo": "notas",
+   "titulo": "Mi marca",
+   "items": [
+    [
+     17.41,
+     "Logo",
+     ""
+    ],
+    [
+     18.01,
+     "Nombre",
+     ""
+    ],
+    [
+     18.66,
+     "Colores",
+     ""
+    ],
+    [
+     99.36,
+     "Primera venta",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 21.26,
+   "tipo": "escalera",
+   "paso": 2
+  },
+  {
+   "t": 23.16,
+   "tipo": "chat",
+   "mensajes": [
+    [
+     23.26,
+     "ellos",
+     "hola! te queda en talla M?"
+    ],
+    [
+     23.81,
+     "yo",
+     "sí, me queda una"
+    ],
+    [
+     24.11,
+     "ellos",
+     "me la quedo 🙌"
+    ],
+    [
+     25.26,
+     "ellos",
+     "pago hecho ✅"
+    ]
+   ]
+  },
+  {
+   "t": 26.46,
+   "tipo": "escalera",
+   "paso": 3
+  },
+  {
+   "t": 28.26,
+   "tipo": "contador",
+   "hasta": 10,
+   "desde": 28.31,
+   "fin": 29.96
+  },
+  {
+   "t": 30.46,
+   "tipo": "violeta",
+   "peque": "",
+   "grande": "pero ahora…",
+   "desde": 30.51
+  },
+  {
+   "t": 31.36,
+   "tipo": "persona",
+   "foto": "04-senala-lado"
+  },
+  {
+   "t": 32.96,
+   "tipo": "escalera",
+   "paso": 4
+  },
+  {
+   "t": 34.76,
+   "tipo": "barra",
+   "titulo": "Margen por prenda",
+   "desde": 35.36,
+   "de": 50,
+   "a": 60
+  },
+  {
+   "t": 37.76,
+   "tipo": "grande",
+   "grandes": [
+    [
+     37.76,
+     "vendes *mucho*"
+    ],
+    [
+     39.21,
+     "y ganas"
+    ],
+    [
+     39.61,
+     "nada."
+    ]
+   ]
+  },
+  {
+   "t": 40.11,
+   "tipo": "persona",
+   "foto": "05-inclinado",
+   "grandes": [
+    [
+     42.06,
+     "primera *venta*"
+    ],
+    [
+     42.76,
+     "esta *semana.*"
+    ]
+   ]
+  },
+  {
+   "t": 43.56,
+   "tipo": "persona",
+   "foto": "03-senala-arriba",
+   "grandes": [
+    [
+     43.81,
+     "parte *dos.*"
+    ],
+    [
+     45.31,
+     "4.000"
+    ],
+    [
+     45.81,
+     "seguidores"
+    ],
+    [
+     46.46,
+     "0 €"
+    ]
+   ]
+  },
+  {
+   "t": 47.26,
+   "tipo": "pregunta",
+   "grande": "¿en qué peldaño *estás tú?*"
+  }
+ ],
+ "fin": 49.56
+}

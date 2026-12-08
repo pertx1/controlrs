@@ -36,7 +36,7 @@ con transcripción por palabra, separación voz/música (demucs) y espectrograma
 - **Efectos**: ~5 por cada 10 s, uno por animación: whoosh/swish (la mayoría), pop/click cortos y "ding" en los aciertos/revelaciones.
 
 ## 5. Cómo lo aplicamos a PERTX
-- Serie propia: **"Emprender 101"** — parte 1, 2, 3… (mismo marco y cliffhanger).
+- Serie propia: **"Emprender siendo menor"** — parte 1, 2, 3… (mismo marco y cliffhanger).
 - Ejemplo que acompaña: **la marca de ropa** (lo real) y la app marketplace.
 - Mascota = bolita con gorra = "tú" (el que empieza). Persona en sillón = PERTX (siempre pixelado).
 - Datos solo reales; si no hay número real, se usa el marco sin cifras.
