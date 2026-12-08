@@ -1,0 +1,8 @@
+PERTX · colores
+Violeta   #2E0A9E  todo lo que importa, subtítulos, golpes
+Lila      #D9CCFF  palabra en cursiva sobre violeta
+Fondo     #F7F6F9  blanco roto
+Tinta     #1C1C1E  texto
+Líneas    #2B2B2B  diagramas de 2 px
+Rojo      #E5484D  lo que falta / se pierde
+Verde     #1E9E5A  lo que funciona

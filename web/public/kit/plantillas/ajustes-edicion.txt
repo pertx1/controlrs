@@ -1,0 +1,13 @@
+PERTX · ajustes para editar a mano (CapCut / Premiere)
+Lienzo: 1080 × 1920 · 30 fps · fondo #F7F6F9
+Inicio: SIEMPRE foto del sillón (fotos/01-15) + gancho GIGANTE arriba (2 líneas, Inter Black, cifra en serif cursiva violeta)
+Subtítulos: Inter Bold, violeta #2E0A9E, 1–4 palabras, centrados al 60 % de alto, sin fondo ni píldora
+Palabra gorda: Inter Black + Playfair Display Black Italic (fuentes/), 1 cada 5–8 s
+Golpe violeta: pantalla entera #2E0A9E con texto blanco + palabra lila #D9CCFF, 1 cada 10–15 s, antes de cada giro
+Motion graphics: líneas 2 px #2B2B2B, lo importante en violeta, todo entra con escala suave
+Música: sonidos/musica-96bpm-30s.wav, solo 1–4 dB por debajo de la voz, cortes en seco tras el gancho y en cada golpe
+Efectos: whoosh en cada entrada, pop/clic cortos, ding en las revelaciones (~5 cada 10 s)
+Voz: ElevenLabs Dani, eleven_v4, "[energetic, fast-paced, confident]", acelerada ×1,12
+Final: persona en el sillón + pregunta con bandos
+Volumen final ≈ −16 LUFS
+NUNCA: marca, ciudad/región, edad exacta, cara sin pixelar, cifras inventadas, YouTube, anuncios sin OK
