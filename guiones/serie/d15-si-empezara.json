@@ -1,0 +1,21 @@
+{
+ "id": "d15-si-empezara",
+ "serie": "Para quien empieza",
+ "titulo": "Si empezara de cero: 3 cosas",
+ "voz": "video/voz/serie/d15.wav",
+ "palabras": "video/voz/serie/d15.words.json",
+ "corregir": {},
+ "cortes_musica": [[13.6, 15.0]],
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "foto": "02-explica",
+   "grandes": [[0.0, "*Si empezara*|de cero"]], "tam": 76, "top": 40},
+  {"t": 1.2, "tipo": "grande", "grandes": [[1.2, "haría *3* cosas"]]},
+  {"t": 2.05, "tipo": "tres",
+   "items": [[2.1, "vender antes de fabricar"], [6.46, "comparar envíos"], [10.56, "apuntarlo todo"]],
+   "vendida": 5.82, "coste": 9.5,
+   "filas": [[12.2, "+ venta", "+35 €", "#1E9E5A"], [12.86, "− gasto", "−16 €", "#E5484D"]]},
+  {"t": 13.6, "tipo": "persona", "foto": "03-senala-arriba",
+   "grandes": [[13.66, "¿cuál te *falta*?"]]}
+ ],
+ "fin": 15.0
+}

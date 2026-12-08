@@ -293,6 +293,29 @@ reto(e,t,l,d){ // barra hacia el objetivo: se llena hasta lo que llevo, luego "f
   if(e.faltan&&t>=e.faltan[0])h+=`<div class="abs" style="right:${360-X-W}px;top:${Y+H+10}px;width:170px;text-align:right;font-weight:900;font-size:30px;letter-spacing:-.04em;color:#E5484D;transform-origin:right;transform:scale(${pop(t,e.faltan[0],.25)})">${e.faltan[1]}</div><div class="abs" style="right:${360-X-W}px;top:${Y+H+46}px;width:170px;text-align:right;font-weight:700;font-size:13px;color:#6b6878">me faltan</div>`;
   if(e.dias&&t>=e.dias){const N=30;h+=`<div class="abs" style="left:${X}px;top:${Y+118}px;font-weight:800;font-size:13px;color:${V}">día 1 de 30</div>`;for(let k=0;k<N;k++){const c=k%10,r=Math.floor(k/10);const on=k==0;h+=`<div class="abs" style="left:${X+c*30.5}px;top:${Y+144+r*34}px;width:26px;height:26px;border-radius:6px;border:2px solid ${on?V:'#d9d7e0'};background:${on?V:'#fff'};color:${on?'#fff':'#9a97a6'};text-align:center;line-height:22px;font-weight:800;font-size:10px;transform:scale(${pop(t,e.dias+k*.02,.2)})">${k+1}</div>`;}}
   const xb=X+Math.max(H/2,W*llevo/obj*ease((t-tl)/.6));return h+blob(xb,Y-2,1.05);},
+tres(e,t,l,d){ // 3 cosas: lista de 3 tarjetas; la activa grande con su mini-gráfico
+  const V=D.violeta,IT=e.items;let n=0;IT.forEach((x,k)=>{if(t>=x[0])n=k+1;});
+  let h=`<div class="abs" style="left:0;top:78px;width:360px;text-align:center;font-weight:900;font-size:24px;letter-spacing:-.04em;opacity:${pop(t,e.t,.25)}">si empezara <i class="s" style="--s:${V}">de cero</i></div>`;
+  IT.forEach((x,k)=>{const on=k+1==n,hecho=k+1<n;const y=124+k*52;const a=pop(t,e.t+.1+k*.08,.25);
+    h+=`<div class="abs" style="left:24px;top:${y}px;width:312px;height:42px;border-radius:12px;border:2px solid ${on||hecho?V:'#d9d7e0'};background:${on?V:'#fff'};transform:scale(${a});display:flex;align-items:center;gap:10px;padding:0 12px">
+    <span style="width:24px;height:24px;border-radius:50%;background:${on?'#fff':(hecho?V:'#efedf4')};color:${on?V:(hecho?'#fff':'#9a97a6')};text-align:center;line-height:24px;font-weight:900;font-size:13px">${hecho?'✓':k+1}</span>
+    <span style="font-weight:800;font-size:15px;color:${on?'#fff':(hecho?'#1c1c1e':'#b8b5c4')}">${t>=x[0]?x[1]:'· · ·'}</span></div>`;});
+  // mini-gráfico de la activa (zona 290-540)
+  const Y=325;if(n==1){const t0=IT[0][0];const v=e.vendida||t0+1.2;const ok=t>=v;
+    h+=`<div class="card" style="left:40px;top:${Y+10}px;width:120px;height:150px;transform:scale(${pop(t,t0+.2,.3)});text-align:center;padding-top:16px"><div style="font-weight:800;font-size:12px;color:#6b6878">pedido</div><div style="font-weight:900;font-size:26px;margin-top:8px;color:${ok?'#1E9E5A':'#b8b5c4'}">${ok?'vendida':'…'}</div><div style="font-size:30px;margin-top:6px">${ok?'✓':''}</div></div>`;
+    h+=`<div class="abs" style="left:166px;top:${Y+70}px;font-weight:900;font-size:30px;color:${V};opacity:${ok?ease((t-v)/.3):0}">→</div>`;
+    h+=`<img class="abs" src="${D.img['a-camiseta']}" style="left:205px;top:${Y+10}px;width:120px;opacity:${ok?1:.15};filter:${ok?'none':'grayscale(1)'};transform:scale(${ok?pop(t,v+.25,.3):1})"><div class="abs" style="left:205px;top:${Y+140}px;width:120px;text-align:center;font-weight:800;font-size:13px;color:${V};opacity:${ok?1:0}">la hago</div>`;
+    return h;}
+  if(n==2){const t0=IT[1][0];const c=e.coste||t0+1.4;
+    [['envíos A',.2],['envíos B',.35]].forEach(([nm,dd],k)=>{h+=`<div class="card" style="left:${40+k*150}px;top:${Y+10}px;width:130px;padding:12px;text-align:center;transform:scale(${pop(t,t0+dd,.3)})"><div style="font-weight:800;font-size:13px;color:#6b6878">${nm}</div><div style="font-weight:900;font-size:22px;margin-top:4px">${k?'?':'firmado'}</div></div>`;});
+    h+=`<div class="abs" style="left:174px;top:${Y+30}px;font-weight:900;font-size:16px;color:#6b6878;opacity:${pop(t,t0+.4,.25)}">vs</div>`;
+    if(t>=c)h+=`<div class="abs" style="left:0;top:${Y+110}px;width:360px;text-align:center;font-weight:900;font-size:64px;letter-spacing:-.05em;color:#E5484D;transform:scale(${pop(t,c,.3)})">−500 €</div><div class="abs" style="left:0;top:${Y+182}px;width:360px;text-align:center;font-weight:700;font-size:14px;color:#6b6878;opacity:${pop(t,c+.2,.25)}">por no comparar</div>`;
+    return h;}
+  if(n==3){const t0=IT[2][0];const fs=e.filas||[[t0+.5,'+ venta','+38,95 €','#1E9E5A'],[t0+.8,'− gasto','−16 €','#E5484D'],[t0+1.1,'+ venta','+18,95 €','#1E9E5A']];
+    h+=`<div class="card" style="left:40px;top:${Y+10}px;width:280px;padding:12px 16px;transform:scale(${pop(t,t0+.15,.3)})"><div style="font-size:11px;font-weight:700;color:#1E9E5A;margin-bottom:6px">▦ Cuentas</div>`;
+    fs.forEach(f=>{if(t>=f[0])h+=`<div style="display:flex;justify-content:space-between;border-top:1px solid #eee;padding:7px 0;font-weight:800;font-size:18px;transform:scale(${pop(t,f[0],.2)})"><span>${f[1]}</span><span style="color:${f[3]}">${f[2]}</span></div>`;});
+    return h+`</div>`+blob(300,Y+12,1);}
+  return h+blob(180,Y+120,1.1);},
 };
 const NOMBRES=['la idea','1ª venta','10 ventas','margen'];
 function escalera(e,t,l,d,paso){
@@ -324,7 +347,7 @@ window.setT=function(t){
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     s=`<div class="sub" style="top:${y}px;color:${D.violeta};--s:${D.violeta};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -477,6 +500,13 @@ def efectos(g):
                 ev.append((e["faltan"][0], "pop"))
             if e.get("dias"):
                 ev.append((e["dias"], "clic"))
+        if tp == "tres":
+            ev += [(it[0], "pop") for it in e["items"]]
+            if e.get("vendida"):
+                ev.append((e["vendida"], "ding"))
+            if e.get("coste"):
+                ev.append((e["coste"], "whoosh"))
+            ev += [(f[0], "tic") for f in e.get("filas", [])]
         if tp in ("pregunta",):
             ev.append((e["t"], "ding"))
     return ev
