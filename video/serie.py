@@ -49,7 +49,7 @@ def subtitulos(palabras, corregir=None):
         if base in corregir:
             w["w"] = w["w"].replace(base, corregir[base])
         t = w["w"]
-        if ws and (re.fullmatch(r"\.\d+|%", t)):
+        if ws and (re.fullmatch(r"\.\d+[.,]?|%", t)):
             ws[-1]["w"] += t if t != "%" else " %"
             ws[-1]["e"] = w["e"]
             continue
@@ -97,7 +97,7 @@ function grandes(e,t,top,tam){ // muestra la última palabra grande
 }
 function foco(e){ // por defecto: acerca la cámara al dato final de cada pantallazo
   if(e.tipo=='lineas'){const x=e.lineas[e.lineas.length-1];return [x[0],250,250,1.3];}
-  if(e.tipo=='hoja'&&e.filas.length){const x=e.filas[e.filas.length-1];return [x[0],180,200,1.3];}
+  if(e.tipo=='hoja'&&e.filas.length){const x=e.filas[e.filas.length-1];return [x[0],180,200,1.1];}
   if(e.tipo=='barra')return [e.desde+1.0,180,190,1.3];
   if(e.tipo=='chat'){const x=e.mensajes[e.mensajes.length-1];return [x[0],180,260,1.25];}
   return null;}
@@ -105,7 +105,7 @@ function hayGrande(e,t){return e.grandes&&e.grandes.some(x=>t>=x[0]);}
 const R={
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;
   return `<img class="abs" src="${D.img[e.foto]}" style="left:0;top:${640-560}px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})">`+grandes(e,t,120);},
-grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();if(!g)return '';const n=g[1].replace(/\*/g,'').length;
+grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();if(!g)return `<div class="abs" style="inset:0;background:${D.violeta}"></div>`;const n=g[1].replace(/\*/g,'').length;
   return `<div class="abs" style="inset:0;background:${D.violeta}"></div><div class="big" style="top:250px;color:#fff;--s:#D9CCFF;font-size:${n<7?92:Math.min(70,600/n)}px;transform:scale(${.85+.15*pop(t,g[0],.22)}) rotate(${-3*(1-pop(t,g[0],.3))}deg)">${fmt(g[1])}</div>`;},
 violeta(e,t,l,d){return `<div class="abs" style="inset:0;background:${D.violeta};--s:#fff"></div>
   ${e.peque?`<div class="sub" style="top:255px;color:#fff;font-size:17px">${e.peque}</div>`:''}
@@ -151,6 +151,50 @@ barra(e,t,l,d){const p=ease((t-e.desde)/1.0);const v=Math.round(p*e.a);
    <div class="abs" style="left:0;top:0;bottom:0;width:${p*e.de}%;background:${D.violeta}"></div>
    <div class="abs" style="left:${e.de}%;top:0;bottom:0;width:${Math.max(0,p*e.a-e.de)}%;background:repeating-linear-gradient(45deg,${D.violeta} 0 5px,#7d5fe0 5px 10px)"></div></div>
   <div style="display:flex;justify-content:space-between;font-size:10px;color:#8e8e93;margin-top:8px;font-weight:600"><span>lo que ganas</span><span>lo que cuesta</span></div></div>`;},
+margen(e,t,l,d){ // barra del precio que se parte en coste y margen; luego se caen trozos (envíos, comisiones)
+  const X=40,W=280,Y=330,H=58,[tp,pr]=e.precio,[tc,co]=e.coste,[tq,qu]=e.queda;const wc=W*co/pr;
+  let h=`<img class="abs" src="${D.img[e.foto]}" style="left:115px;top:95px;width:130px;transform:scale(${pop(t,e.t-.05,.3)})">`;
+  const a=pop(t,tp,.3);h+=`<div class="abs" style="left:${X}px;top:${Y}px;width:${W}px;height:${H}px;border:2px solid #2b2b2b;border-radius:6px;background:#fff;transform-origin:left;transform:scaleX(${Math.min(1,a)})"></div>`;
+  h+=`<div class="abs" style="left:${X}px;top:${Y-34}px;width:120px;text-align:left;font-weight:900;font-size:24px;letter-spacing:-.04em;opacity:${t>=tp?1:0}">${pr} €</div>`;
+  if(t>=tc){const k=ease((t-tc)/.4);h+=`<div class="abs" style="left:${X+2}px;top:${Y+2}px;width:${(wc-2)*k}px;height:${H-4}px;background:#d9d7e0;border-radius:4px 0 0 4px"></div><div class="abs" style="left:${X}px;top:${Y+H+8}px;width:${wc}px;text-align:center;font-weight:700;font-size:13px;color:#6b6878;opacity:${k}">coste ${co} €</div>`;}
+  let resto=W-wc,caido=0;(e.fugas||[]).forEach(f=>{if(t>=f[0])caido+=f[2];});
+  if(t>=tq){const k=ease((t-tq)/.4);const wv=(resto-2)*k;
+    h+=`<div class="abs" style="left:${X+wc}px;top:${Y+2}px;width:${Math.max(0,wv-caido)}px;height:${H-4}px;background:${D.violeta};border-radius:0 4px 4px 0"></div>`;
+    const lab=caido>0?'¿?':qu+' €';h+=`<div class="abs" style="left:${X+wc}px;top:${Y+12}px;width:${Math.max(40,resto-caido)}px;text-align:center;font-weight:900;font-size:26px;color:#fff;letter-spacing:-.04em;transform:scale(${pop(t,caido>0?e.fugas[0][0]:tq,.25)})">${lab}</div>`;
+    if(e.pct&&t>=e.pct[0]&&!caido)h+=`<div class="abs" style="left:${X+wc}px;top:${Y+H+8}px;width:${resto}px;text-align:center;font-weight:900;font-size:34px;color:${D.violeta};letter-spacing:-.04em;transform:scale(${pop(t,e.pct[0],.25)})">${e.pct[1]}</div>`;}
+  // trozos que se caen
+  let off=0;(e.fugas||[]).forEach(f=>{const xr=X+W-2-off-f[2];off+=f[2];if(t<f[0])return;const q=Math.min(1,(t-f[0])/.7);
+    h+=`<div class="abs" style="left:${xr}px;top:${Y+2+230*q*q}px;width:${f[2]}px;height:${H-4}px;background:${D.violeta};transform:rotate(${25*q}deg);opacity:${1-q*.4}"></div>
+    <div class="abs" style="left:${xr-40}px;top:${Y+H+34+(f[3]||0)}px;width:${f[2]+80}px;text-align:center;font-weight:800;font-size:15px;color:#E5484D;transform:scale(${pop(t,f[0],.25)})">− ${f[1]}</div>`;});
+  // la bolita encima del margen
+  if(t>=tq){const p=ease((t-tq)/.45);const xb=X+wc+(resto-caido)/2;const xa=X+wc/2;const x=xa+(xb-xa)*p,y=Y-45*Math.sin(Math.PI*p);h+=blob(x,y-2,1.15);}
+  else if(t>=tc)h+=blob(X+wc/2,Y-2,1.15);
+  return h;},
+ojo(e,t,l,d){const ps=e.precios;const k=Math.floor(Math.max(0,l)/.22)%ps.length;
+  return blob(115,420,2)+`<div class="card" style="left:185px;top:250px;width:140px;height:84px;border:2px solid #2b2b2b;transform-origin:20px 42px;transform:rotate(${6*Math.sin(t*5)}deg) scale(${pop(t,e.t,.25)})"><div style="position:absolute;left:12px;top:34px;width:12px;height:12px;border-radius:50%;border:2px solid #2b2b2b"></div><div style="text-align:center;line-height:80px;font-weight:900;font-size:36px;letter-spacing:-.04em;padding-left:18px;color:${ps[k]=='¿?'?D.violeta:'#1c1c1e'}">${ps[k]}</div></div>
+  <svg class="abs" style="left:0;top:0" width="360" height="640"><path d="M150 360 Q170 330 190 300" stroke="#2b2b2b" stroke-width="2" fill="none" stroke-dasharray="5 5"/></svg>`;},
+cascada(e,t,l,d){ // columna de lo facturado; se cae la parte de gastos y queda lo limpio
+  const X=110,W=140,B=520,HT=330,[tf,vf]=e.facturado,[tl,vl,nl]=e.limpio;const hl=HT*nl;
+  let h=`<svg class="abs" style="left:0;top:0" width="360" height="640"><line x1="0" y1="${B}" x2="360" y2="${B}" stroke="#2b2b2b" stroke-width="2"/></svg>`;
+  const g=ease((t-tf)/.6);const hh=HT*g;
+  if(t>=tf){h+=`<div class="abs" style="left:${X}px;top:${B-hh}px;width:${W}px;height:${hh}px;border:2px solid #2b2b2b;border-bottom:none;background:#fff"></div>`;
+    h+=`<div class="abs" style="left:${X-40}px;top:${B-hh-92}px;width:${W+80}px;text-align:center;font-weight:900;font-size:34px;letter-spacing:-.04em;opacity:${t>=tl?0:1}">${vf}</div>`;
+    h+=`<div class="abs" style="left:${X}px;top:${B+8}px;width:${W}px;text-align:center;font-weight:700;font-size:13px;color:#6b6878">${t>=tl?'limpio':'facturado'}</div>`;}
+  let yb=B-hh;
+  if(t>=tl){const q=Math.min(1,(t-tl)/.7);const k=ease((t-tl)/.4);
+    h+=`<div class="abs" style="left:${X+2}px;top:${B-hl*k}px;width:${W-4}px;height:${hl*k}px;background:${D.violeta}"></div>`;
+    h+=`<div class="abs" style="left:${X+6+60*q}px;top:${B-HT+260*q*q}px;width:${W-4}px;height:${HT-hl}px;background:#d9d7e0;border:2px solid #2b2b2b;transform:rotate(${20*q}deg);opacity:${1-q}"><div style="text-align:center;margin-top:30px;font-weight:800;color:#E5484D">− ${e.gastos}</div></div>`;
+    h+=`<div class="abs" style="left:${X-40}px;top:${B-hl-100}px;width:${W+80}px;text-align:center;font-weight:900;font-size:40px;color:${D.violeta};letter-spacing:-.04em;transform:scale(${pop(t,tl+.3,.25)})">${vl}</div>`;
+    yb=B-HT+(HT-hl)*ease((t-tl-.1)/.45);}
+  if(t>=tf)h+=blob(X+W/2,yb-2,1.2);
+  return h;},
+comenta(e,t,l,d){let h=`<div class="card" style="left:40px;top:95px;width:280px;padding:16px 18px;transform:scale(${pop(t,e.t,.3)})"><div style="font-size:12px;font-weight:700;color:#8e8e93">${e.titulo}</div>`;
+  e.filas.forEach((f,k)=>{const ok=t>=f[0];const fin=k==e.filas.length-1;h+=`<div style="display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:8px 10px;border-radius:10px;border:2px solid ${fin&&ok?D.violeta:'#e3e1ea'};opacity:${ok?1:.25}"><span style="font-weight:700;font-size:14px">${f[1]}</span><span style="font-weight:900;font-size:${fin?22:18}px;color:${fin?D.violeta:'#1c1c1e'};transform:scale(${ok?pop(t,f[0],.2):1})">${f[2]}</span></div>`;});
+  h+='</div>';
+  if(e.sello&&t>=e.sello[0])h+=`<div class="abs" style="left:225px;top:78px;padding:6px 12px;border-radius:10px;background:${D.violeta};color:#fff;font-weight:900;font-size:18px;transform:rotate(8deg) scale(${pop(t,e.sello[0],.25)})">${e.sello[1]}</div>`;
+  if(t>=e.comenta[0])h+=blob(70,470,1.3)+`<div class="abs" style="left:100px;top:420px;padding:9px 14px;border-radius:16px 16px 16px 4px;background:#e9e9eb;font-weight:800;font-size:16px;transform-origin:left bottom;transform:scale(${pop(t,e.comenta[0],.25)})">${e.comenta[1]}</div>`;
+  if(e.dm&&t>=e.dm)h+=`<div class="abs" style="right:24px;top:480px;padding:9px 14px;border-radius:16px 16px 4px 16px;background:${D.violeta};color:#fff;font-weight:700;font-size:14px;transform-origin:right bottom;transform:scale(${pop(t,e.dm,.25)})">te lo paso por privado</div>`;
+  return h;},
 };
 const NOMBRES=['la idea','1ª venta','10 ventas','margen'];
 function escalera(e,t,l,d,paso){
@@ -182,7 +226,7 @@ window.setT=function(t){
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(e.tipo=='objeto'?470:440)));
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     s=`<div class="sub" style="top:${y}px;transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -298,6 +342,21 @@ def efectos(g):
             ev.append((e["lineas"][-1][0], "ding"))
         if tp == "hoja":
             ev += [(x[0], "clic") for x in e["columnas"]] + [(x[0], "pop") for x in e["filas"]]
+        if tp == "margen":
+            ev += [(e["precio"][0], "pop"), (e["coste"][0], "clic"), (e["queda"][0], "ding")]
+            if e.get("pct"):
+                ev.append((e["pct"][0], "pop"))
+            ev += [(f[0], "whoosh") for f in e.get("fugas", [])]
+        if tp == "ojo":
+            ev += [(e["t"] + k2 * 0.22, "tic") for k2 in range(int(8))]
+        if tp == "cascada":
+            ev += [(e["facturado"][0], "pop"), (e["limpio"][0], "whoosh"), (e["limpio"][0] + 0.3, "ding")]
+        if tp == "comenta":
+            ev += [(f[0], "pop") for f in e["filas"]] + [(e["comenta"][0], "pop")]
+            if e.get("sello"):
+                ev.append((e["sello"][0], "ding"))
+            if e.get("dm"):
+                ev.append((e["dm"], "ding"))
         if tp in ("pregunta",):
             ev.append((e["t"], "ding"))
     return ev

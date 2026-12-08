@@ -47,9 +47,15 @@
   },
   {
    "t": 3.3,
-   "tipo": "persona",
-   "foto": "14-piensa",
-   "zoom": true
+   "tipo": "ojo",
+   "precios": [
+    "20 €",
+    "45 €",
+    "30 €",
+    "25 €",
+    "50 €",
+    "¿?"
+   ]
   },
   {
    "t": 5.05,
@@ -60,33 +66,24 @@
   },
   {
    "t": 5.8,
-   "tipo": "lineas",
-   "titulo": "La cuenta",
-   "lineas": [
-    [
-     6.64,
-     "Precio",
-     "35 €"
-    ],
-    [
-     8.3,
-     "Coste",
-     "− 16 €"
-    ],
-    [
-     9.76,
-     "Te queda",
-     "19 €"
-    ]
+   "tipo": "margen",
+   "foto": "a-camiseta",
+   "precio": [
+    6.64,
+    35
+   ],
+   "coste": [
+    8.3,
+    16
+   ],
+   "queda": [
+    9.76,
+    19
+   ],
+   "pct": [
+    11.42,
+    "54 %"
    ]
-  },
-  {
-   "t": 11.4,
-   "tipo": "barra",
-   "titulo": "Margen por camiseta",
-   "desde": 11.5,
-   "de": 54,
-   "a": 54
   },
   {
    "t": 12.6,
@@ -97,9 +94,38 @@
   },
   {
    "t": 13.7,
-   "tipo": "objeto",
-   "foto": "a-caja",
-   "desde": 15.3
+   "tipo": "margen",
+   "foto": "a-camiseta",
+   "precio": [
+    0,
+    35
+   ],
+   "coste": [
+    0,
+    16
+   ],
+   "queda": [
+    0,
+    19
+   ],
+   "pct": [
+    0,
+    "54 %"
+   ],
+   "fugas": [
+    [
+     15.26,
+     "envíos",
+     60,
+     0
+    ],
+    [
+     16.04,
+     "comisiones",
+     45,
+     24
+    ]
+   ]
   },
   {
    "t": 16.7,
@@ -117,18 +143,34 @@
   },
   {
    "t": 19.55,
-   "tipo": "persona",
-   "foto": "07-movil",
-   "grandes": [
+   "tipo": "comenta",
+   "titulo": "Calculadora de márgenes",
+   "filas": [
     [
-     20.7,
-     "*gratis*"
+     19.68,
+     "Precio",
+     "35 €"
     ],
     [
-     21.7,
-     "CALCULADORA"
+     20.0,
+     "Coste",
+     "16 €"
+    ],
+    [
+     20.3,
+     "Margen",
+     "19 € · 54 %"
     ]
-   ]
+   ],
+   "sello": [
+    20.74,
+    "GRATIS"
+   ],
+   "comenta": [
+    21.3,
+    "CALCULADORA"
+   ],
+   "dm": 22.56
   },
   {
    "t": 23.2,

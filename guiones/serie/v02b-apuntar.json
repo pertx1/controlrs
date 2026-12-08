@@ -13,10 +13,6 @@
  },
  "cortes_musica": [
   [
-   5.8,
-   7.1
-  ],
-  [
    14.8,
    15.5
   ],
@@ -42,25 +38,17 @@
   },
   {
    "t": 1.8,
-   "tipo": "persona",
-   "foto": "01-base",
-   "grandes": [
-    [
-     2.2,
-     "5.000 €"
-    ],
-    [
-     3.2,
-     "marca de *ropa*"
-    ]
-   ]
-  },
-  {
-   "t": 4.1,
-   "tipo": "violeta",
-   "peque": "¿cuánto me quedó?",
-   "grande": "2.700 €",
-   "desde": 5.86
+   "tipo": "cascada",
+   "facturado": [
+    2.2,
+    "5.000 €"
+   ],
+   "limpio": [
+    5.86,
+    "2.700 €",
+    0.54
+   ],
+   "gastos": "2.300 €"
   },
   {
    "t": 7.1,
@@ -139,18 +127,25 @@
   },
   {
    "t": 18.0,
-   "tipo": "persona",
-   "foto": "07-movil",
-   "grandes": [
+   "tipo": "comenta",
+   "titulo": "Mi pack",
+   "filas": [
     [
-     19.04,
-     "PACK"
+     18.14,
+     "Hoja de cuentas",
+     "✓"
     ],
     [
      19.32,
+     "Precio",
      "9 €"
     ]
-   ]
+   ],
+   "comenta": [
+    20.12,
+    "PACK"
+   ],
+   "dm": 20.8
   },
   {
    "t": 21.4,
