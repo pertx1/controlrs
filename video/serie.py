@@ -39,10 +39,15 @@ def uri(nombre):
 
 
 # ------------------------------------------------------------------ subtítulos
-def subtitulos(palabras):
+def subtitulos(palabras, corregir=None):
     """Junta las palabras en trozos de 1-3 (corta en puntuación o pausas)."""
     ws = []
+    corregir = corregir or {}
     for w in palabras:
+        w = dict(w)
+        base = re.sub(r"[¿?¡!.,:;…]", "", w["w"])
+        if base in corregir:
+            w["w"] = w["w"].replace(base, corregir[base])
         t = w["w"]
         if ws and (re.fullmatch(r"\.\d+|%", t)):
             ws[-1]["w"] += t if t != "%" else " %"
@@ -87,14 +92,14 @@ const blob=(x,y,k=1,gorra=true,col='#2f2f33')=>`<svg class="abs" style="left:${x
 const gris=(x,y,k=1,c='#b8b5c4')=>`<div class="abs" style="left:${x-11*k}px;top:${y-23*k}px;width:${22*k}px;height:${23*k}px;border-radius:50%;background:${c}"></div>`;
 function grandes(e,t,top,tam){ // muestra la última palabra grande
   if(!e.grandes)return '';let g=null;for(const x of e.grandes) if(t>=x[0]) g=x; if(!g) return '';
-  const k=.82+.18*pop(t,g[0],.25);const n=g[1].replace(/\*/g,'').length;const sz=tam||Math.min(64,Math.max(40,560/Math.max(n,6)));
+  const k=.82+.18*pop(t,g[0],.25);const n=g[1].replace(/\*/g,'').length;const sz=tam||Math.min(64,Math.max(28,470/Math.max(n,6)));
   return `<div class="big" style="top:${top}px;font-size:${sz}px;transform:scale(${k})">${fmt(g[1])}</div>`;
 }
 function hayGrande(e,t){return e.grandes&&e.grandes.some(x=>t>=x[0]);}
 const R={
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;
   return `<img class="abs" src="${D.img[e.foto]}" style="left:0;top:${640-560}px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})">`+grandes(e,t,120);},
-grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();const n=g[1].replace(/\*/g,'').length;
+grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();if(!g)return '';const n=g[1].replace(/\*/g,'').length;
   return `<div class="big" style="top:250px;font-size:${n<7?92:Math.min(70,600/n)}px;transform:scale(${.85+.15*pop(t,g[0],.22)})">${fmt(g[1])}</div>`;},
 violeta(e,t,l,d){return `<div class="abs" style="inset:0;background:${D.violeta};--s:#fff"></div>
   ${e.peque?`<div class="sub" style="top:255px;color:#fff;font-size:17px">${e.peque}</div>`:''}
@@ -117,6 +122,16 @@ chat(e,t,l,d){let h=`<div class="card" style="left:30px;top:90px;width:300px;hei
   for(const m of e.mensajes){if(t<m[0])continue;const yo=m[1]=='yo';const k=pop(t,m[0],.22);
    h+=`<div style="display:flex;justify-content:${yo?'flex-end':'flex-start'};margin:7px 0"><div style="max-width:200px;padding:8px 12px;border-radius:16px;font-size:13px;font-weight:500;background:${yo?D.violeta:'#e9e9eb'};color:${yo?'#fff':'#111'};transform:scale(${k});transform-origin:${yo?'right':'left'} bottom">${m[2]}</div></div>`;}
   return h+'</div></div>';},
+lineas(e,t,l,d){let h=`<div class="card" style="left:40px;top:120px;width:280px;padding:18px 20px">${e.titulo?`<div style="font-size:12px;font-weight:600;color:#8e8e93;margin-bottom:8px">${e.titulo}</div>`:''}`;
+  e.lineas.forEach((x,k)=>{const ok=t>=x[0];const fin=k==e.lineas.length-1;
+   h+=`${fin?'<div style="border-top:2px solid #1c1c1e;margin:8px 0"></div>':''}<div style="display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;opacity:${ok?1:.15};transform:scale(${ok?.9+.1*pop(t,x[0],.2):1});transform-origin:left">
+   <span style="font-size:${fin?20:16}px;font-weight:${fin?800:600}">${x[1]}</span><span style="font-size:${fin?40:26}px;font-weight:900;letter-spacing:-.04em;color:${fin?D.violeta:'#1c1c1e'}">${x[2]}</span></div>`;});
+  return h+'</div>';},
+hoja(e,t,l,d){const c=e.columnas;let h=`<div class="card" style="left:20px;top:110px;width:320px;padding:12px;overflow:hidden"><div style="font-size:11px;font-weight:700;color:#1E9E5A;margin-bottom:8px">▦ ${e.titulo||'Cuentas'}</div><table style="width:100%;border-collapse:collapse;font-size:12px">`;
+  h+='<tr>'+c.map((x,k)=>{const on=t>=x[0];return `<th style="text-align:left;padding:6px;border:1px solid #e3e1ea;background:${on?D.violeta:'#f2f1f6'};color:${on?'#fff':'#8e8e93'};transform:scale(${on?.9+.1*pop(t,x[0],.2):1})">${x[1]}</th>`}).join('')+'</tr>';
+  e.filas.forEach(f=>{const on=t>=f[0];h+='<tr style="opacity:'+(on?1:0)+'">'+f.slice(1).map(v=>`<td style="padding:6px;border:1px solid #e3e1ea;font-weight:600;color:${/^\+/.test(v)?'#1E9E5A':/^[−-]/.test(v)?'#E5484D':'#1c1c1e'}">${v}</td>`).join('')+'</tr>';});
+  for(let k=e.filas.length;k<6;k++)h+='<tr>'+c.map(()=>'<td style="padding:6px;border:1px solid #eeedf3;height:28px"></td>').join('')+'</tr>';
+  return h+'</table></div>';},
 contador(e,t,l,d){const p=Math.max(0,Math.min(1,(t-e.desde)/(e.fin-e.desde)));const n=Math.max(1,Math.round(1+p*(e.hasta-1)));
   let h=`<div class="big" style="top:95px;font-size:120px;color:${D.violeta}">${n}</div><div class="big" style="top:215px;font-size:34px"><i class="s">ventas</i></div>`;
   for(let k=0;k<e.hasta;k++){const tk=e.desde+k*(e.fin-e.desde)/(e.hasta-1);const s=pop(t,tk,.22);const x=38+(k%5)*60,y=290+Math.floor(k/5)*62;
@@ -125,7 +140,7 @@ contador(e,t,l,d){const p=Math.max(0,Math.min(1,(t-e.desde)/(e.fin-e.desde)));co
 barra(e,t,l,d){const p=ease((t-e.desde)/1.0);const v=Math.round(p*e.a);
   return `<div class="card" style="left:30px;top:130px;width:300px;height:210px;padding:18px">
   <div style="font-size:12px;font-weight:600;color:#8e8e93">${e.titulo}</div>
-  <div style="font-size:54px;font-weight:900;letter-spacing:-.05em;margin:6px 0 14px">${p<1?v:e.de+'–'+e.a} %</div>
+  <div style="font-size:54px;font-weight:900;letter-spacing:-.05em;margin:6px 0 14px">${p<1||e.de==e.a?v:e.de+'–'+e.a} %</div>
   <div style="position:relative;height:26px;border-radius:13px;background:#eeedf3;overflow:hidden">
    <div class="abs" style="left:0;top:0;bottom:0;width:${p*e.de}%;background:${D.violeta}"></div>
    <div class="abs" style="left:${e.de}%;top:0;bottom:0;width:${Math.max(0,p*e.a-e.de)}%;background:repeating-linear-gradient(45deg,${D.violeta} 0 5px,#7d5fe0 5px 10px)"></div></div>
@@ -263,6 +278,11 @@ def efectos(g):
             ev.append((e["fin"], "ding"))
         if tp == "barra":
             ev.append((e["desde"] + 1.0, "ding"))
+        if tp == "lineas":
+            ev += [(x[0], "pop") for x in e["lineas"]]
+            ev.append((e["lineas"][-1][0], "ding"))
+        if tp == "hoja":
+            ev += [(x[0], "clic") for x in e["columnas"]] + [(x[0], "pop") for x in e["filas"]]
         if tp in ("pregunta",):
             ev.append((e["t"], "ding"))
     return ev
@@ -315,7 +335,7 @@ def escribir_wav(ruta, mono):
 def main():
     ruta = pathlib.Path(sys.argv[1])
     g = json.loads(ruta.read_text(encoding="utf-8"))
-    subs = subtitulos(json.loads((RAIZ / g["palabras"]).read_text(encoding="utf-8")))
+    subs = subtitulos(json.loads((RAIZ / g["palabras"]).read_text(encoding="utf-8")), g.get("corregir"))
     sal = RAIZ / "video/salida/serie"
     sal.mkdir(parents=True, exist_ok=True)
     pag = sal / f"{g['id']}.html"

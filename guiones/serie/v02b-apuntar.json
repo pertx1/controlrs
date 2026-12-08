@@ -1,0 +1,168 @@
+{
+ "id": "v02b-apuntar",
+ "serie": "Valor",
+ "titulo": "Si no lo apuntas, no existe",
+ "voz": "video/voz/serie/v02b.wav",
+ "palabras": "video/voz/serie/v02b.words.json",
+ "corregir": {
+  "Pacturé": "Facturé",
+  "Pecha": "Fecha",
+  "pack": "PACK",
+  "¿qué": "qué",
+  "cuánto?": "cuánto"
+ },
+ "cortes_musica": [
+  [
+   5.8,
+   7.1
+  ],
+  [
+   14.8,
+   15.5
+  ],
+  [
+   21.4,
+   23.2
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "grande",
+   "grandes": [
+    [
+     0.0,
+     "si no lo *apuntas*"
+    ],
+    [
+     0.92,
+     "no *existe.*"
+    ]
+   ]
+  },
+  {
+   "t": 1.8,
+   "tipo": "persona",
+   "foto": "01-base",
+   "grandes": [
+    [
+     2.2,
+     "5.000 €"
+    ],
+    [
+     3.2,
+     "marca de *ropa*"
+    ]
+   ]
+  },
+  {
+   "t": 4.1,
+   "tipo": "violeta",
+   "peque": "¿cuánto me quedó?",
+   "grande": "2.700 €",
+   "desde": 5.86
+  },
+  {
+   "t": 7.1,
+   "tipo": "persona",
+   "foto": "19-libreta"
+  },
+  {
+   "t": 8.9,
+   "tipo": "hoja",
+   "titulo": "Cuentas marca de ropa",
+   "columnas": [
+    [
+     9.64,
+     "Fecha"
+    ],
+    [
+     10.16,
+     "Qué es"
+    ],
+    [
+     10.68,
+     "Cuánto"
+    ]
+   ],
+   "filas": [
+    [
+     11.3,
+     "lunes",
+     "Venta camiseta",
+     "+35 €"
+    ],
+    [
+     12.06,
+     "lunes",
+     "Coste camiseta",
+     "−16 €"
+    ],
+    [
+     12.9,
+     "martes",
+     "Venta camiseta",
+     "+35 €"
+    ]
+   ]
+  },
+  {
+   "t": 13.8,
+   "tipo": "objeto",
+   "foto": "a-libreta",
+   "desde": 13.82
+  },
+  {
+   "t": 14.8,
+   "tipo": "violeta",
+   "peque": "",
+   "grande": "así que…",
+   "desde": 14.84
+  },
+  {
+   "t": 15.5,
+   "tipo": "grande",
+   "grandes": [
+    [
+     15.52,
+     "si no apuntas"
+    ],
+    [
+     16.32,
+     "no sabes si *ganas*"
+    ],
+    [
+     17.2,
+     "o *pierdes.*"
+    ]
+   ]
+  },
+  {
+   "t": 18.0,
+   "tipo": "persona",
+   "foto": "07-movil",
+   "grandes": [
+    [
+     19.04,
+     "PACK"
+    ],
+    [
+     19.32,
+     "9 €"
+    ]
+   ]
+  },
+  {
+   "t": 21.4,
+   "tipo": "persona",
+   "foto": "03-senala-arriba",
+   "grandes": [
+    [
+     21.46,
+     "¿tú apuntas tus *gastos?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 23.0
+}

@@ -1,0 +1,146 @@
+{
+ "id": "v01b-camiseta",
+ "serie": "Valor",
+ "titulo": "La camiseta de 35 €",
+ "voz": "video/voz/serie/v01b.wav",
+ "palabras": "video/voz/serie/v01b.words.json",
+ "corregir": {
+  "Hace": "Haz",
+  "calculadora": "CALCULADORA",
+  "Comenta": "Comenta"
+ },
+ "cortes_musica": [
+  [
+   5.0,
+   5.75
+  ],
+  [
+   12.6,
+   13.7
+  ],
+  [
+   23.2,
+   25.0
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "foto": "09-camiseta",
+   "grandes": [
+    [
+     1.1,
+     "35 €"
+    ]
+   ]
+  },
+  {
+   "t": 2.3,
+   "tipo": "grande",
+   "grandes": [
+    [
+     2.3,
+     "¿cuánto *ganaba?*"
+    ]
+   ]
+  },
+  {
+   "t": 3.3,
+   "tipo": "persona",
+   "foto": "14-piensa",
+   "zoom": true
+  },
+  {
+   "t": 5.05,
+   "tipo": "violeta",
+   "peque": "",
+   "grande": "error.",
+   "desde": 5.12
+  },
+  {
+   "t": 5.8,
+   "tipo": "lineas",
+   "titulo": "La cuenta",
+   "lineas": [
+    [
+     6.64,
+     "Precio",
+     "35 €"
+    ],
+    [
+     8.3,
+     "Coste",
+     "− 16 €"
+    ],
+    [
+     9.76,
+     "Te queda",
+     "19 €"
+    ]
+   ]
+  },
+  {
+   "t": 11.4,
+   "tipo": "barra",
+   "titulo": "Margen por camiseta",
+   "desde": 11.5,
+   "de": 54,
+   "a": 54
+  },
+  {
+   "t": 12.6,
+   "tipo": "violeta",
+   "peque": "",
+   "grande": "pero ahora…",
+   "desde": 12.66
+  },
+  {
+   "t": 13.7,
+   "tipo": "objeto",
+   "foto": "a-caja",
+   "desde": 15.3
+  },
+  {
+   "t": 16.7,
+   "tipo": "grande",
+   "grandes": [
+    [
+     16.76,
+     "sin *cuenta*"
+    ],
+    [
+     18.6,
+     "pierdes *dinero.*"
+    ]
+   ]
+  },
+  {
+   "t": 19.55,
+   "tipo": "persona",
+   "foto": "07-movil",
+   "grandes": [
+    [
+     20.7,
+     "*gratis*"
+    ],
+    [
+     21.7,
+     "CALCULADORA"
+    ]
+   ]
+  },
+  {
+   "t": 23.2,
+   "tipo": "persona",
+   "foto": "03-senala-arriba",
+   "grandes": [
+    [
+     23.28,
+     "¿tú sabes tu *margen?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 24.7
+}

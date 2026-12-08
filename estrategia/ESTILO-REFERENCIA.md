@@ -40,5 +40,7 @@ con transcripción por palabra, separación voz/música (demucs) y espectrograma
 - Ejemplo que acompaña: **la marca de ropa** (lo real) y la app marketplace.
 - Mascota = bolita con gorra = "tú" (el que empieza). Persona en sillón = PERTX (siempre pixelado).
 - Datos solo reales; si no hay número real, se usa el marco sin cifras.
-- Duración 40-90 s (formato "serie"), además de los cortos de 8-20 s.
+- **REGLA (08/12): TODOS los vídeos se hacen con este estilo** (`video/serie.py`), sin excepción: valor de las 14:00, diario de las 19:00 y series.
+  - Serie larga: 40-90 s. Valor y diario: 20-40 s con el mismo lenguaje (gancho en 0 s, golpe violeta, palabra gorda, mascota, pantallazos, música con cortes, efectos).
+  - El motor antiguo (`video/montar.py`) queda solo para rehacer cosas viejas.
 - El carrusel "contraste" (nuevo vs gastado) copia el carrusel de referencia: `video/carruseles.py`, `"estilo": "contraste"`.
