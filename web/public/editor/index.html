@@ -42,7 +42,7 @@ props.forEach((p,i)=>{const y=44+i*19.6;ef+=p[1]===0?`<div class="kv" style="pos
 ef+=`<div style="position:absolute;left:${255+78}px;top:44px;width:1px;height:470px;background:#4a8cff"></div></div>`;$(ef);
 // --- monitor
 $(`<div class="p" style="left:862px;top:30px;width:640px;height:520px;background:#121214"><div class="ph"><span class="on">Programa: camiseta_35 ≡</span><span>Origen: barra_margen.mogrt</span><span>Referencia</span></div>
-<video id="vid" src="/m/serie-v01b4.mp4" poster="big2.jpg" muted loop playsinline autoplay style="position:absolute;left:210px;top:34px;width:221px;height:393px;object-fit:cover;background:#000"></video>
+<video id="vid" src="/m/serie-v01b4.mp4" poster="/editor/big2.jpg" muted loop playsinline autoplay style="position:absolute;left:210px;top:34px;width:221px;height:393px;object-fit:cover;background:#000"></video>
 <div style="position:absolute;left:220px;top:52px;width:201px;height:357px;border:1px solid rgba(255,255,255,.18)"></div><div style="position:absolute;left:232px;top:74px;width:177px;height:313px;border:1px solid rgba(255,255,255,.12)"></div>
 <div style="position:absolute;left:236px;top:212px;width:170px;height:40px;border:1px solid #4a8cff"></div>${[[236,212],[406,212],[236,252],[406,252],[321,212],[321,252]].map(([x,y])=>`<i style="position:absolute;left:${x-3}px;top:${y-3}px;width:6px;height:6px;background:#fff;border:1px solid #4a8cff"></i>`).join('')}
 <div style="position:absolute;left:0;right:0;top:432px;height:20px;display:flex;justify-content:space-between;padding:0 10px;align-items:center"><span class="tc" style="color:#4a8cff;font-size:15px;font-weight:600">00:00:13:28</span><span>Ajustar ▾ · Completa ▾ · 🔧</span><span style="font-size:13px">00:00:24:21</span></div>
@@ -70,7 +70,7 @@ T.forEach(([n,hh])=>{Y[n]=[y,hh];h+=`<div style="position:absolute;left:0;right:
 const C=(tr,a,b,col,txt,o={})=>{const[yy,hh]=Y[tr];h+=`<div class="c" style="left:${x(a)}px;width:${Math.max(3,(b-a)*PX-1)}px;top:${yy+1}px;height:${hh-2}px;background:${col};${o.st||''}">${o.fx?'<b style="color:#ffd23f">fx </b>':''}${txt}${(o.kf||[]).map(k=>`<i class="kf" style="left:${(k-a)*PX-3}px"></i>`).join('')}</div>`;};
 // V1 escenas base con miniaturas
 const th=[[0,2.3,'sillon_camiseta_pixel.png','t1'],[2.3,3.3,'golpe_violeta.mogrt','t3'],[3.3,5.05,'nest_ojo','t4'],[5.05,5.8,'golpe_violeta','t5.5'],[5.8,8.3,'nest_margen_A','t6.5'],[8.3,9.76,'nest_margen_B','t9.5'],[9.76,12.6,'nest_margen_C','t11'],[12.6,13.7,'golpe_violeta','t13.2'],[13.7,16.7,'nest_margen_fugas','t14.5'],[16.7,19.55,'grande_x2','t18'],[19.55,23.2,'calculadora_card','t21.5'],[23.2,24.7,'sillon_senala','t24']];
-th.forEach(([a,b,n,f])=>C('V1',a,b,'#4b5a8a',n,{fx:1,st:`background:#4b5a8a url(${f}.jpg) left/auto 100% repeat-x;padding-top:0`}));
+th.forEach(([a,b,n,f])=>C('V1',a,b,'#4b5a8a',n,{fx:1,st:`background:#4b5a8a url(/editor/${f}.jpg) left/auto 100% repeat-x;padding-top:0`}));
 // transiciones
 [2.3,5.8,12.6,13.7,16.7,19.55].forEach(t=>{const[yy,hh]=Y['V1'];h+=`<div class="c" style="left:${x(t)-9}px;width:18px;top:${yy+1}px;height:${hh-2}px;background:linear-gradient(135deg,#9b9bb0,#55556a);font-size:7px;padding:0;text-align:center;line-height:${hh-2}px">◇</div>`;});
 // V2 zooms (capa de ajuste)
