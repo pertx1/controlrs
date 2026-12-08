@@ -44,3 +44,9 @@ con transcripción por palabra, separación voz/música (demucs) y espectrograma
   - Serie larga: 40-90 s. Valor y diario: 20-40 s con el mismo lenguaje (gancho en 0 s, golpe violeta, palabra gorda, mascota, pantallazos, música con cortes, efectos).
   - El motor antiguo (`video/montar.py`) queda solo para rehacer cosas viejas.
 - El carrusel "contraste" (nuevo vs gastado) copia el carrusel de referencia: `video/carruseles.py`, `"estilo": "contraste"`.
+
+## 6. Decisiones del 08/12 (tras mirar TikTok)
+- **No inventar**: solo los recursos de la referencia. Probados y descartados por Pertx: fondo de puntos, halos, rayos, barridos, subtítulos en píldora.
+- **Más violeta**: portada violeta en el fotograma 0 (campo `"portada": [peque, grande, tamaño]` del guion) que se cierra en círculo a los 0,6 s → la miniatura del perfil ya no sale blanca. Las escenas `grande` van a pantalla completa violeta.
+- **Zoom de cámara a un detalle** (como la referencia): automático en `lineas`, `hoja`, `barra` y `chat`; manual con `"foco": [t, x, y, escala, t_vuelta]`.
+- Portada en Metricool: `videoCoverMilliseconds` 100.

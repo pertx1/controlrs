@@ -93,17 +93,23 @@ const gris=(x,y,k=1,c='#b8b5c4')=>`<div class="abs" style="left:${x-11*k}px;top:
 function grandes(e,t,top,tam){ // muestra la última palabra grande
   if(!e.grandes)return '';let g=null;for(const x of e.grandes) if(t>=x[0]) g=x; if(!g) return '';
   const k=.82+.18*pop(t,g[0],.25);const n=g[1].replace(/\*/g,'').length;const sz=tam||Math.min(64,Math.max(28,470/Math.max(n,6)));
-  return `<div class="big" style="top:${top}px;font-size:${sz}px;transform:scale(${k})">${fmt(g[1])}</div>`;
+  return `<div class="big" style="top:${top}px;font-size:${sz}px;transform:scale(${k});--s:#2E0A9E">${fmt(g[1])}</div>`; 
 }
+function foco(e){ // por defecto: acerca la cámara al dato final de cada pantallazo
+  if(e.tipo=='lineas'){const x=e.lineas[e.lineas.length-1];return [x[0],250,250,1.3];}
+  if(e.tipo=='hoja'&&e.filas.length){const x=e.filas[e.filas.length-1];return [x[0],180,200,1.3];}
+  if(e.tipo=='barra')return [e.desde+1.0,180,190,1.3];
+  if(e.tipo=='chat'){const x=e.mensajes[e.mensajes.length-1];return [x[0],180,260,1.25];}
+  return null;}
 function hayGrande(e,t){return e.grandes&&e.grandes.some(x=>t>=x[0]);}
 const R={
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;
   return `<img class="abs" src="${D.img[e.foto]}" style="left:0;top:${640-560}px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})">`+grandes(e,t,120);},
 grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();if(!g)return '';const n=g[1].replace(/\*/g,'').length;
-  return `<div class="big" style="top:250px;font-size:${n<7?92:Math.min(70,600/n)}px;transform:scale(${.85+.15*pop(t,g[0],.22)})">${fmt(g[1])}</div>`;},
+  return `<div class="abs" style="inset:0;background:${D.violeta}"></div><div class="big" style="top:250px;color:#fff;--s:#D9CCFF;font-size:${n<7?92:Math.min(70,600/n)}px;transform:scale(${.85+.15*pop(t,g[0],.22)}) rotate(${-3*(1-pop(t,g[0],.3))}deg)">${fmt(g[1])}</div>`;},
 violeta(e,t,l,d){return `<div class="abs" style="inset:0;background:${D.violeta};--s:#fff"></div>
   ${e.peque?`<div class="sub" style="top:255px;color:#fff;font-size:17px">${e.peque}</div>`:''}
-  <div class="big" style="top:285px;color:#fff;font-size:${/\*/.test(e.grande)?110:54}px;transform:scale(${t<e.desde?0:.8+.2*pop(t,e.desde,.22)})">${fmt(e.grande)}</div>`;},
+  <div class="big" style="top:285px;color:#fff;--s:#D9CCFF;font-size:${/\*/.test(e.grande)?110:54}px;transform:scale(${t<e.desde?0:.8+.2*pop(t,e.desde,.22)})">${fmt(e.grande)}</div>`;},
 mano(e,t,l,d){const y=110*(1-ease(l/.35));
   return `<img class="abs" src="${D.img[e.foto]}" style="left:40px;top:${300+y}px;width:280px">`+`<div style="--s:${D.violeta}">`+grandes(e,t,150,60)+`</div>`;},
 escalera(e,t,l,d){return escalera(e,t,l,d,e.paso);},
@@ -169,11 +175,20 @@ window.setT=function(t){
   const e=D.escenas[i],t1=i+1<D.escenas.length?D.escenas[i+1].t:D.fin,l=t-e.t,d=t1-e.t;
   const cam=document.getElementById('cam');
   const zin=ease(l/.3);const sc=1.07-.07*zin+.035*(l/d);
-  cam.style.transform=`scale(${sc})`;cam.innerHTML=R[e.tipo](e,t,l,d);
+  // zoom de cámara a un detalle y vuelta (como la referencia): e.foco=[t0,x,y,k]
+  const f=e.foco||foco(e);let fx=180,fy=320,fk=1;
+  if(f&&t>=f[0]){const a=ease((t-f[0])/.45),b=f[4]?ease((t-f[4])/.4):0,m=a*(1-b);fk=1+(f[3]-1)*m;fx=f[1];fy=f[2];}
+  cam.style.transformOrigin=`${fx}px ${fy}px`;cam.style.transform=`scale(${sc*fk})`;
+  cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
   if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(e.tipo=='objeto'?470:440)));
-    s=`<div class="sub" style="top:${y}px;transform:scale(${.9+.1*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
+    s=`<div class="sub" style="top:${y}px;transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
+  // portada: primer fotograma violeta con el gancho, se cierra en círculo
+  if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
+    s+=`<div class="abs" style="inset:0;background:${D.violeta};clip-path:circle(${r}px at 180px 340px)">
+    <div class="sub" style="top:215px;color:#D9CCFF;font-size:15px;letter-spacing:.12em;font-weight:800">${D.portada[0]}</div>
+    <div class="big" style="top:250px;color:#fff;--s:#D9CCFF;font-size:${D.portada[2]||66}px">${fmt(D.portada[1])}</div></div>`;}
   document.getElementById('ov').innerHTML=s;
 };
 setT(0);
@@ -182,7 +197,7 @@ setT(0);
 
 def html(g, subs):
     fotos = {e["foto"] for e in g["escenas"] if "foto" in e} | {"a-camiseta"}
-    data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA,
+    data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA, "portada": g.get("portada"),
             "img": {f: uri(f) for f in fotos}}
     return PAGINA.replace("%PF%", PLAYFAIR).replace("%DATA%", json.dumps(data, ensure_ascii=False))
 
