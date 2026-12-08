@@ -94,8 +94,8 @@ const blob=(x,y,k=1,gorra=true,col='#2f2f33')=>`<svg class="abs" style="left:${x
 const gris=(x,y,k=1,c='#b8b5c4')=>`<div class="abs" style="left:${x-11*k}px;top:${y-23*k}px;width:${22*k}px;height:${23*k}px;border-radius:50%;background:${c}"></div>`;
 function grandes(e,t,top,tam){ // muestra la última palabra grande
   if(!e.grandes)return '';let g=null;for(const x of e.grandes) if(t>=x[0]) g=x; if(!g) return '';
-  const k=.82+.18*pop(t,g[0],.25);const n=g[1].replace(/\*/g,'').length;const sz=tam||Math.min(64,Math.max(28,470/Math.max(n,6)));
-  return `<div class="big" style="top:${top}px;font-size:${sz}px;transform:scale(${k});--s:#2E0A9E">${fmt(g[1])}</div>`; 
+  const k=.82+.18*pop(t,g[0],.25);const n=Math.max(...g[1].replace(/\*/g,'').split('|').map(x=>x.length));const sz=(g[0]==0&&e.tam)||tam||Math.min(64,Math.max(28,470/Math.max(n,6)));const tp=(g[0]==0&&e.top!=null)?e.top:top;
+  return `<div class="big" style="top:${tp}px;font-size:${sz}px;transform:scale(${k});--s:#2E0A9E">${fmt(g[1]).split('|').join('<br>')}</div>`; 
 }
 function foco(e){ // por defecto: acerca la cámara al dato final de cada pantallazo
   if(e.tipo=='lineas'){const x=e.lineas[e.lineas.length-1];return [x[0],250,250,1.3];}
