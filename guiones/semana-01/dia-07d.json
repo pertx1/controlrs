@@ -1,0 +1,165 @@
+{
+ "dia": "07d",
+ "dia_semana": "martes",
+ "tipo": "diario",
+ "hora": "19:00",
+ "serie": "DIARIO",
+ "formato": "Diario",
+ "pilar": "Diario",
+ "titulo": "Día 7 · Preparando la Navidad",
+ "duracion": 21.0,
+ "ganchos": [
+  "Día siete: preparando la Navidad de mi marca de ropa.",
+  "Hoy toca preparar la Navidad.",
+  "Mi oferta de Navidad ya está en marcha."
+ ],
+ "gancho_elegido": 0,
+ "escenas": [
+  {
+   "t": [
+    0,
+    4.0
+   ],
+   "parte": "hook",
+   "quien": "Pertx",
+   "voz": "Día siete: preparando la Navidad de mi marca de ropa.",
+   "visual": "NAVIDAD",
+   "texto": [
+    "NAVIDAD"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "sorprendido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": "whoosh",
+   "plantilla": "contadores",
+   "params": {
+    "items": [
+     {
+      "etiqueta": "Hoy",
+      "valor": "Navidad",
+      "nota": "marca de ropa"
+     },
+     {
+      "etiqueta": "Tarea",
+      "valor": "Oferta",
+      "nota": "y contenido"
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    4.0,
+    10.0
+   ],
+   "parte": "problema",
+   "quien": "Pertx",
+   "voz": "Hoy he trabajado en el contenido y en la oferta de Navidad.",
+   "visual": "CONTENIDO · OFERTA",
+   "texto": [
+    "CONTENIDO · OFERTA"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "decidido",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "camiseta",
+      "anim": "pop",
+      "en": 0.1
+     },
+     {
+      "tipo": "etiqueta",
+      "anim": "pop",
+      "en": 0.5
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    10.0,
+    17.0
+   ],
+   "parte": "solucion",
+   "quien": "Pertx",
+   "voz": "Un truco: ponle fecha límite a la oferta y asegúrate de que llega antes de Nochebuena.",
+   "visual": "FECHA LÍMITE",
+   "texto": [
+    "FECHA LÍMITE"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "pensativo",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "calendario",
+      "anim": "pop",
+      "en": 0.2
+     },
+     {
+      "tipo": "bolsa",
+      "anim": "pop",
+      "en": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "t": [
+    17.0,
+    21.0
+   ],
+   "parte": "cta",
+   "quien": "Pertx",
+   "voz": "¿Qué te hace comprar más: un descuento o un regalo? Comenta.",
+   "visual": "¿DESCUENTO O REGALO?",
+   "texto": [
+    "¿DESCUENTO O REGALO?"
+   ],
+   "grabar": null,
+   "pertx": {
+    "ojos": "feliz",
+    "objeto": null
+   },
+   "auro": null,
+   "sonido": null,
+   "plantilla": "pertx",
+   "params": {
+    "objetos": [
+     {
+      "tipo": "megafono",
+      "anim": "pop",
+      "en": 0.2
+     }
+    ]
+   }
+  }
+ ],
+ "descripcion": "Día 7 construyendo mis negocios: hoy he preparado la Navidad de mi marca de ropa.\nHe trabajado en el contenido y en la oferta. Un truco: ponle fecha límite a la oferta y asegúrate de que el pedido llega antes de Nochebuena, si no, no sirve como regalo.\n👉 ¿Qué te hace comprar más: un descuento o un regalo? Comenta.",
+ "hashtags": [
+  "#diariodeemprendedor",
+  "#marcaderopa",
+  "#navidad",
+  "#pertxlab"
+ ],
+ "cta": "¿Qué te hace comprar más: un descuento o un regalo? Comenta",
+ "necesita_de_ti": [],
+ "etiqueta_ia": false,
+ "estado": "listo"
+}
