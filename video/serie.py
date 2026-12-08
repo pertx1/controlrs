@@ -48,6 +48,8 @@ def subtitulos(palabras, corregir=None):
         base = re.sub(r"[¿?¡!.,:;…]", "", w["w"])
         if base in corregir:
             w["w"] = w["w"].replace(base, corregir[base])
+            if not w["w"].strip():
+                continue
         t = w["w"]
         if ws and (re.fullmatch(r"\.\d+[.,]?|%", t)):
             ws[-1]["w"] += t if t != "%" else " %"
@@ -195,6 +197,39 @@ comenta(e,t,l,d){let h=`<div class="card" style="left:40px;top:95px;width:280px;
   if(t>=e.comenta[0])h+=blob(70,470,1.3)+`<div class="abs" style="left:100px;top:420px;padding:9px 14px;border-radius:16px 16px 16px 4px;background:#e9e9eb;font-weight:800;font-size:16px;transform-origin:left bottom;transform:scale(${pop(t,e.comenta[0],.25)})">${e.comenta[1]}</div>`;
   if(e.dm&&t>=e.dm)h+=`<div class="abs" style="right:24px;top:480px;padding:9px 14px;border-radius:16px 16px 4px 16px;background:${D.violeta};color:#fff;font-weight:700;font-size:14px;transform-origin:right bottom;transform:scale(${pop(t,e.dm,.25)})">te lo paso por privado</div>`;
   return h;},
+pack(e,t,l,d){ // dos prendas se juntan en un pack con su precio
+  const p=ease((t-e.t-.1)/.5);const j=ease((t-e.junta)/.4);
+  let h=`<img class="abs" src="${D.img[e.foto]}" style="left:${-150+(90-(-150))*p+30*j}px;top:200px;width:150px;transform:rotate(${-8*(1-j)}deg)">
+  <img class="abs" src="${D.img[e.foto]}" style="left:${360+(120-360)*p-30*j}px;top:200px;width:150px;transform:rotate(${8*(1-j)}deg)">`;
+  if(t>=e.junta)h+=`<div class="abs" style="left:70px;top:185px;width:220px;height:185px;border:2.5px solid ${D.violeta};border-radius:18px;transform:scale(${pop(t,e.junta,.3)})"></div><div class="abs" style="left:130px;top:160px;width:100px;text-align:center;background:${D.violeta};color:#fff;font-weight:900;font-size:15px;letter-spacing:.1em;border-radius:8px;padding:4px 0;transform:scale(${pop(t,e.junta,.3)})">PACK</div>`;
+  if(t>=e.precio[0])h+=`<div class="card" style="left:200px;top:350px;width:120px;height:62px;border:2px solid #2b2b2b;text-align:center;line-height:58px;font-weight:900;font-size:32px;letter-spacing:-.04em;color:${D.violeta};transform:rotate(-6deg) scale(${pop(t,e.precio[0],.3)})">${e.precio[1]}</div>`;
+  return h+blob(70,440,1.3);},
+versus(e,t,l,d){ // izquierda: el descuento se come el margen · derecha: el pack hace el pedido más grande
+  const B=470;let h=`<svg class="abs" style="left:0;top:0" width="360" height="640"><line x1="180" y1="120" x2="180" y2="${B}" stroke="#d9d7e0" stroke-width="2"/><line x1="20" y1="${B}" x2="340" y2="${B}" stroke="#2b2b2b" stroke-width="2"/></svg>`;
+  h+=`<div class="abs" style="left:20px;top:${B+12}px;width:140px;text-align:center;font-weight:800;font-size:15px">descuento</div><div class="abs" style="left:200px;top:${B+12}px;width:140px;text-align:center;font-weight:800;font-size:15px;color:${D.violeta}">pack</div>`;
+  // izquierda: barra de margen que pierde un trozo
+  const H1=150;const q=t>=e.come?Math.min(1,(t-e.come)/.6):0;const cut=70*ease((t-e.come)/.3)*(t>=e.come?1:0);
+  h+=`<div class="abs" style="left:55px;top:${B-H1}px;width:70px;height:${H1}px;border:2px solid #2b2b2b;border-bottom:none"></div><div class="abs" style="left:57px;top:${B-H1+2+cut}px;width:66px;height:${H1-2-cut}px;background:${D.violeta}"></div>`;
+  if(t>=e.come)h+=`<div class="abs" style="left:${57+40*q}px;top:${B-H1+2+200*q*q}px;width:66px;height:70px;background:${D.violeta};transform:rotate(${25*q}deg);opacity:${1-q}"></div><div class="abs" style="left:20px;top:${B-H1-34}px;width:140px;text-align:center;font-weight:800;color:#E5484D;transform:scale(${pop(t,e.come,.25)})">− margen</div>`;
+  h+=`<div class="abs" style="left:20px;top:${B-H1/2-8}px;width:140px;text-align:center;font-weight:700;font-size:11px;color:#fff;opacity:${t>=e.come?0:1}">margen</div>`;
+  // derecha: pedido que crece con 1 → 2 prendas
+  const g=t>=e.crece?ease((t-e.crece)/.5):0;const H2=90+90*g;
+  h+=`<div class="abs" style="left:235px;top:${B-H2}px;width:70px;height:${H2}px;border:2px solid #2b2b2b;border-bottom:none;background:#fff"></div>`;
+  h+=`<img class="abs" src="${D.img[e.foto]}" style="left:242px;top:${B-80}px;width:56px">`;
+  if(t>=e.crece)h+=`<img class="abs" src="${D.img[e.foto]}" style="left:242px;top:${B-170}px;width:56px;transform:scale(${pop(t,e.crece,.3)})"><div class="abs" style="left:200px;top:${B-H2-78}px;width:140px;text-align:center;font-weight:800;color:#1E9E5A;transform:scale(${pop(t,e.crece,.25)})">+ pedido</div>`;
+  if(t>=e.crece)h+=blob(270,B-H2-2,1.1);
+  return h;},
+calendario(e,t,l,d){ // línea de días hasta Nochebuena, fecha límite y dos pedidos
+  const X0=30,X1=330,y=330,dias=e.dias;const xd=k=>X0+(X1-X0)*k/(dias.length-1);
+  let h=`<svg class="abs" style="left:0;top:0" width="360" height="640"><line x1="${X0}" y1="${y}" x2="${X0+(X1-X0)*Math.min(1,ease(l/.6))}" y2="${y}" stroke="#2b2b2b" stroke-width="2"/>`;
+  dias.forEach((dd,k)=>{h+=`<line x1="${xd(k)}" y1="${y-6}" x2="${xd(k)}" y2="${y+6}" stroke="#2b2b2b" stroke-width="2"/><text x="${xd(k)}" y="${y+26}" text-anchor="middle" font-family="Inter" font-weight="${dd==24?900:600}" font-size="${dd==24?15:12}" fill="${dd==24?D.violeta:'#6b6878'}">${dd}</text>`;});
+  h+='</svg>';const k24=dias.indexOf(24);
+  h+=`<div class="abs" style="left:${Math.min(xd(k24)-55,240)}px;top:${y+40}px;width:110px;text-align:${xd(k24)-55>240?'right':'center'};font-weight:800;font-size:13px;color:${D.violeta}">Nochebuena</div>`;
+  if(t>=e.limite[0]){const k=dias.indexOf(e.limite[1]);h+=`<div class="abs" style="left:${xd(k)-1.5}px;top:${y-120}px;width:3px;height:${120*ease((t-e.limite[0])/.3)}px;background:#E5484D"></div><div class="abs" style="left:${xd(k)-60}px;top:${y-148}px;width:120px;text-align:center;font-weight:800;font-size:13px;color:#E5484D;transform:scale(${pop(t,e.limite[0],.25)})">fecha límite</div>`;}
+  e.pedidos.forEach(([t0,a,b,ok])=>{if(t<t0)return;const p=ease((t-t0)/.8);const x=xd(dias.indexOf(a))+(xd(dias.indexOf(b))-xd(dias.indexOf(a)))*p;
+    h+=`<img class="abs" src="${D.img['a-caja']}" style="left:${x-26}px;top:${y-62-8*Math.abs(Math.sin(p*9))}px;width:52px">`;
+    if(p>=1)h+=`<div class="abs" style="left:${x-15}px;top:${y-100}px;width:30px;height:30px;border-radius:50%;background:${ok?'#1E9E5A':'#E5484D'};color:#fff;text-align:center;line-height:30px;font-weight:900;transform:scale(${pop(t,t0+.8,.25)})">${ok?'✓':'✕'}</div>`;});
+  return h;},
 };
 const NOMBRES=['la idea','1ª venta','10 ventas','margen'];
 function escalera(e,t,l,d,paso){
@@ -226,7 +261,7 @@ window.setT=function(t){
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     s=`<div class="sub" style="top:${y}px;color:${D.violeta};--s:${D.violeta};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -240,7 +275,7 @@ setT(0);
 
 
 def html(g, subs):
-    fotos = {e["foto"] for e in g["escenas"] if "foto" in e} | {"a-camiseta"}
+    fotos = {e["foto"] for e in g["escenas"] if "foto" in e} | {"a-camiseta", "a-caja"}
     data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA, "portada": g.get("portada"),
             "img": {f: uri(f) for f in fotos}}
     return PAGINA.replace("%PF%", PLAYFAIR).replace("%DATA%", json.dumps(data, ensure_ascii=False))
@@ -357,6 +392,12 @@ def efectos(g):
                 ev.append((e["sello"][0], "ding"))
             if e.get("dm"):
                 ev.append((e["dm"], "ding"))
+        if tp == "pack":
+            ev += [(e["t"] + 0.1, "whoosh"), (e["junta"], "pop"), (e["precio"][0], "ding")]
+        if tp == "versus":
+            ev += [(e["come"], "whoosh"), (e["crece"], "pop"), (e["crece"] + 0.4, "ding")]
+        if tp == "calendario":
+            ev += [(e["limite"][0], "clic")] + [(pd[0], "whoosh") for pd in e["pedidos"]] + [(pd[0] + 0.8, "ding" if pd[3] else "pop") for pd in e["pedidos"]]
         if tp in ("pregunta",):
             ev.append((e["t"], "ding"))
     return ev

@@ -1,0 +1,137 @@
+{
+ "id": "d07-navidad",
+ "serie": "Diario",
+ "titulo": "Día 7: la Navidad de mi marca de ropa",
+ "voz": "video/voz/serie/d07.wav",
+ "palabras": "video/voz/serie/d07.words.json",
+ "corregir": {
+  "navidad": "Navidad",
+  "Sólo": "Solo",
+  "al": "",
+  "noche": "Nochebuena",
+  "buena": ""
+ },
+ "cortes_musica": [
+  [
+   4.0,
+   5.1
+  ],
+  [
+   20.15,
+   23.2
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "foto": "06-recostado",
+   "grandes": [
+    [
+     0.0,
+     "Día *7*"
+    ]
+   ]
+  },
+  {
+   "t": 2.0,
+   "tipo": "grande",
+   "grandes": [
+    [
+     2.0,
+     "hoy:"
+    ],
+    [
+     2.74,
+     "*Navidad*"
+    ]
+   ]
+  },
+  {
+   "t": 4.0,
+   "tipo": "violeta",
+   "peque": "mi decisión",
+   "grande": "cero descuentos",
+   "desde": 5.12
+  },
+  {
+   "t": 6.0,
+   "tipo": "pack",
+   "foto": "a-sudadera",
+   "junta": 6.48,
+   "precio": [
+    7.82,
+    "45 €"
+   ]
+  },
+  {
+   "t": 8.8,
+   "tipo": "versus",
+   "foto": "a-sudadera",
+   "come": 9.82,
+   "crece": 11.48
+  },
+  {
+   "t": 13.0,
+   "tipo": "mano",
+   "foto": "a-mano-tarjeta",
+   "grandes": [
+    [
+     13.78,
+     "tarjeta *regalo*"
+    ],
+    [
+     14.92,
+     "para el que llega *tarde*"
+    ]
+   ]
+  },
+  {
+   "t": 15.36,
+   "tipo": "calendario",
+   "dias": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+   ],
+   "limite": [
+    16.42,
+    16
+   ],
+   "pedidos": [
+    [
+     17.5,
+     14,
+     16,
+     true
+    ],
+    [
+     18.9,
+     17,
+     24,
+     false
+    ]
+   ]
+  },
+  {
+   "t": 20.2,
+   "tipo": "persona",
+   "foto": "03-senala-arriba",
+   "grandes": [
+    [
+     20.2,
+     "¿*descuento* o *pack*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 22.9
+}
