@@ -24,7 +24,7 @@
  "escenas": [
   {
    "t": 0.0,
-   "tipo": "grande",
+   "tipo": "persona",
    "grandes": [
     [
      0.0,
@@ -34,7 +34,8 @@
      0.92,
      "no *existe.*"
     ]
-   ]
+   ],
+   "foto": "01-base"
   },
   {
    "t": 1.8,
@@ -159,10 +160,5 @@
    ]
   }
  ],
- "fin": 23.0,
- "portada": [
-  "SI NO LO APUNTAS",
-  "no *existe.*",
-  70
- ]
+ "fin": 23.0
 }
