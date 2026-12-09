@@ -110,7 +110,7 @@ const R={
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   let src=D.img[e.foto];
   if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
-  const st=e.clip?`left:0;top:${mor?-24:-14}px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${(e.escala||(mor?.72:.74))*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
+  const st=e.clip?`left:0;top:-14px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${(e.escala||.74)*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
   let h='';
   const bgM=enMorado(e,t-.07);
   if(bgM)h+=`<div class="abs" style="inset:0;background:#310D77"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 34% 2.4% at 52% 84.8%,rgba(8,1,30,.55),rgba(8,1,30,0))"></div>`;
@@ -141,9 +141,9 @@ escalera(e,t,l,d){return escalera(e,t,l,d,e.paso);},
 pregunta(e,t,l,d){return escalera(e,t,l+5,d,5)+`<div class="big" style="top:90px;font-size:44px;--s:${D.violeta};transform:scale(${.85+.15*pop(t,e.t,.25)})">${fmt(e.grande)}</div>`;},
 objeto(e,t,l,d){const k=pop(t,e.desde);
   return blob(110,410,1.6)+`<img class="abs" src="${D.img[e.foto]}" style="left:170px;top:270px;width:160px;transform:scale(${k}) rotate(${-8*(1-k)}deg)">`;},
-notas(e,t,l,d){let h=`<div class="card" style="left:45px;top:120px;width:270px;height:270px;padding:16px 18px">
+notas(e,t,l,d){let h=`<div class="card" style="left:45px;top:120px;width:270px;height:270px;padding:16px 18px;transform:translateY(${18*(1-ease(Math.min(1,l/.3)))}px) scale(${.94+.06*ease(Math.min(1,l/.3))});opacity:${ease(Math.min(1,l/.2))}">
   <div style="color:#d6a100;font-size:11px;font-weight:600">‹ Notas</div><div style="font-weight:800;font-size:21px;margin:10px 0 12px">${e.titulo}</div>`;
-  e.items.forEach((it,k)=>{const ok=t>=it[0];const ult=k==e.items.length-1;const resalta=ult&&t>=e.t+3.1;
+  e.items.forEach((it,k)=>{const ok=t>=it[0];const ult=k==e.items.length-1;const resalta=ult&&e.resaltar!==false&&t>=e.t+3.1;
    h+=`<div style="display:flex;align-items:center;gap:10px;margin:11px 0;opacity:${ok||resalta?1:.35};filter:blur(${ok||resalta?0:1.5}px)">
    <div style="width:18px;height:18px;border-radius:50%;flex:none;${ok?`background:#e3a900;transform:scale(${pop(t,it[0],.2)})`:`border:1.6px solid ${resalta?D.violeta:'#c7c7cc'}`};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900">${ok?'✓':''}</div>
    <div style="font-size:15px;font-weight:${resalta?800:600};color:${resalta?D.violeta:'#1c1c1e'}">${it[1]}</div></div>`;});

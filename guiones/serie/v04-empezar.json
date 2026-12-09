@@ -11,8 +11,8 @@
  },
  "cortes_musica": [
   [
-   2.8,
-   3.4
+   2.72,
+   3.3
   ]
  ],
  "escenas": [
@@ -33,12 +33,12 @@
    ]
   },
   {
-   "t": 2.8,
+   "t": 2.72,
    "tipo": "notas",
    "titulo": "3 pasos para empezar",
    "items": [
     [
-     3.5,
+     3.42,
      "Algo pequeño que vender esta semana"
     ],
     [
@@ -46,41 +46,42 @@
      "Enséñalo a 10 personas antes de fabricar"
     ],
     [
-     9.22,
+     9.14,
      "Apunta lo que piden y mejora"
     ]
-   ]
+   ],
+   "resaltar": false
   },
   {
-   "t": 11.56,
+   "t": 11.54,
    "tipo": "persona",
    "clip": "k-13-celebra",
    "grandes": [
     [
-     11.56,
-     "una marca de *ropa*"
+     11.54,
+     "mi marca de *ropa*"
     ],
     [
-     12.98,
-     "puede empezar con *30 €*"
+     12.18,
+     "empezó con *30 €*"
     ]
    ]
   },
   {
-   "t": 13.9,
+   "t": 13.52,
    "tipo": "persona",
    "clip": "k-12-hombros",
    "grandes": [
     [
-     13.9,
+     13.52,
      "¿qué negocio *montarías*"
     ],
     [
-     14.94,
+     14.52,
      "si empezaras *mañana?*"
     ]
    ]
   }
  ],
- "fin": 16.3
+ "fin": 16.1
 }
