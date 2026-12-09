@@ -390,6 +390,8 @@ def asignar_clips(g):
     Nunca repite clip dentro del mismo vídeo. Lleva la cuenta en video/clips/uso.json."""
     base = RAIZ / "video/clips"
     hay = sorted(d.name for d in base.glob("k-*") if (d / "info.json").exists())
+    malos = set((base / "vetados.txt").read_text().split()) if (base / "vetados.txt").exists() else set()
+    hay = [c for c in hay if c not in malos]  # clips con fallos (p. ej. 3 manos) no se usan
     uso_p = base / "uso.json"
     uso = json.loads(uso_p.read_text()) if uso_p.exists() else {}
     veces = {c: len([i for i in uso.get(c, []) if i != g["id"]]) for c in hay}
