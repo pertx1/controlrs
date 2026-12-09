@@ -348,11 +348,11 @@ function escalera(e,t,l,d,paso){
   for(let k=1;k<=4;k++){const y=base-k*62;const apar=paso==0?pop(t,e.t+.15+k*.35,.25):1;const act=k<=paso&&paso<5;const lleno=k<paso||paso==5?1:(k==paso?ease((l-.35)/.4):0);
    h+=`<g style="transform-origin:${x0+(k-1)*w+w/2}px ${base}px;transform:scaleY(${apar})"><rect x="${x0+(k-1)*w}" y="${y}" width="${w}" height="${base-y}" fill="#fff" stroke="#2b2b2b" stroke-width="2"/>
    <rect x="${x0+(k-1)*w+1}" y="${y+1}" width="${w-2}" height="${(base-y-2)}" fill="${D.violeta}" opacity="${act||paso==5?lleno:0}"/>
-   <text x="${x0+(k-1)*w+w/2}" y="${y+22}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="9" fill="${(act&&lleno>.5)||paso==5?'#fff':'#9a97a6'}">PELDAÑO ${k}</text>
-   <text x="${x0+(k-1)*w+w/2}" y="${y+38}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="${(act&&lleno>.5)||paso==5?'#fff':'#2b2b2b'}">${NOMBRES[k-1].toUpperCase()}</text></g>`;}
+   <text x="${x0+(k-1)*w+w/2}" y="${y+22}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="9" fill="${(act&&lleno>.5)||paso==5?'#fff':'#9a97a6'}">${e.etiqueta||'PELDAÑO'} ${k}</text>
+   <text x="${x0+(k-1)*w+w/2}" y="${y+38}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="${(act&&lleno>.5)||paso==5?'#fff':'#2b2b2b'}">${(e.nombres||NOMBRES)[k-1].toUpperCase()}</text></g>`;}
   h+=`<line x1="0" y1="${base}" x2="360" y2="${base}" stroke="#2b2b2b" stroke-width="2"/></svg>`;
   // multitud en el peldaño 1
-  const mult=paso>=2||paso==5||(paso==1&&e.multitud&&t>=e.multitud);
+  const mult=!e.sinMultitud&&(paso>=2||paso==5||(paso==1&&e.multitud&&t>=e.multitud));
   if(mult)[[42,0],[58,.08],[74,.16],[50,.24],[66,.32]].forEach(([x,dd],k)=>{const s=paso==1?pop(t,e.multitud+dd,.25):1;h+=`<div style="transform:scale(${s})">${gris(x,base-62-(k>2?5:0),.9)}</div>`;});
   // la bolita salta al peldaño
   if(paso>=1&&paso<5){const p=ease((l-.1)/.45);const from=paso-1,to=paso;const xa=x0+(from-.5)*w+(from==0?-5:0),xb=x0+(to-.5)*w+(to==1?22:10);

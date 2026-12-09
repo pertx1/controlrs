@@ -1,0 +1,24 @@
+{
+ "id": "v06-niveles-ia",
+ "serie": "Valor",
+ "titulo": "4 niveles de IA para un negocio: ¿en cuál estás?",
+ "voz": "video/voz/serie/v06.wav",
+ "palabras": "video/voz/serie/v06.words.json",
+ "corregir": {"comentarios.": "comentarios:", "4.": "4?"},
+ "cortes_musica": [[2.52, 3.4]],
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "clip": "k-11-tres-dedos", "morado": 2.52,
+   "grandes": [[0.0, "*4* niveles de IA"], [2.52, "¿en cuál *estás?*"]]},
+  {"t": 3.4, "tipo": "escalera", "paso": 1, "etiqueta": "NIVEL", "sinMultitud": true, "nombres": ["preguntar", "método", "plantillas", "agentes"]},
+  {"t": 6.2, "tipo": "escalera", "paso": 2, "etiqueta": "NIVEL", "sinMultitud": true, "nombres": ["preguntar", "método", "plantillas", "agentes"]},
+  {"t": 6.96, "tipo": "notas", "titulo": "Pedir con método", "resaltar": false,
+   "items": [[7.14, "Rol: «eres experto en…»"], [7.7, "Contexto: tu negocio y tu cliente"], [8.34, "Tarea y formato"], [8.92, "Un ejemplo de lo que quieres"]]},
+  {"t": 11.54, "tipo": "escalera", "paso": 3, "etiqueta": "NIVEL", "sinMultitud": true, "nombres": ["preguntar", "método", "plantillas", "agentes"]},
+  {"t": 15.9, "tipo": "escalera", "paso": 4, "etiqueta": "NIVEL", "sinMultitud": true, "nombres": ["preguntar", "método", "plantillas", "agentes"]},
+  {"t": 20.74, "tipo": "persona", "clip": "k-07-movil",
+   "grandes": [[20.74, "empieza por el *2*"], [22.38, "en tu *próximo mensaje*"]]},
+  {"t": 23.62, "tipo": "persona", "clip": "k-04-senala-lado",
+   "grandes": [[23.62, "¿*1, 2, 3* o *4*?"]]}
+ ],
+ "fin": 26.7
+}
