@@ -122,7 +122,7 @@ persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   if(e.sobre&&t>=e.sobre[0])h+=`<img class="abs" src="${D.img[e.sobre[1]]}" style="left:120px;top:${e.sobre[2]||70}px;width:120px;transform:scale(${pop(t,e.sobre[0],.3)}) rotate(${-10*(1-pop(t,e.sobre[0],.4))}deg)">`;
   const L=e.lado?e.lado.filter(x=>t>=x[0]).pop():null;
   if(L)h+=`<div class="abs" style="left:22px;top:${e.ladoTop||218}px;display:flex;align-items:flex-start;gap:8px;color:#fff"><span style="font-family:PF;font-style:italic;font-weight:900;font-size:${L[3]||(String(L[1]).length>1?78:100)}px;line-height:.9">${L[1]}</span><span style="font-family:Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;margin-top:6px">${L[2]}</span></div>`;
-  let g=L?'':grandes(e,t,e.clip?185:120);if(bgM)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
+  let g=L?'':grandes(e,t,e.gtop||(e.clip?185:120));if(bgM)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
   return h+g;},
 cierre(e,t,l,d){let h=`<div class="abs" style="inset:0;background:#2E1287"></div>`;const ws=e.palabras.filter(x=>t>=x[0]);
   const peq=ws.filter(x=>!/\*/.test(x[1])),gr=ws.filter(x=>/\*/.test(x[1]));

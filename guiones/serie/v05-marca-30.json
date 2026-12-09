@@ -1,0 +1,97 @@
+{
+ "id": "v05-marca-30",
+ "serie": "Valor",
+ "titulo": "Marca de ropa con poco dinero: el orden",
+ "voz": "video/voz/serie/v05.wav",
+ "palabras": "video/voz/serie/v05.words.json",
+ "corregir": {
+  "vendelas": "véndelas",
+  "tu": "tú",
+  "empezar,": "empezar",
+  "dinero,": "dinero."
+ },
+ "cortes_musica": [
+  [
+   3.68,
+   4.22
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-21-monedas",
+   "morado": 1.3,
+   "grandes": [
+    [
+     0.0,
+     "una marca de *ropa*"
+    ],
+    [
+     1.3,
+     "sin *mucho dinero*"
+    ],
+    [
+     2.88,
+     "hace falta *el orden*"
+    ]
+   ]
+  },
+  {
+   "t": 4.22,
+   "tipo": "notas",
+   "titulo": "El orden",
+   "resaltar": false,
+   "items": [
+    [
+     4.76,
+     "Imprime pocas en una imprenta, sin máquinas"
+    ],
+    [
+     7.22,
+     "Véndelas antes de pedir más"
+    ],
+    [
+     9.5,
+     "Con lo que ganes, compra herramientas"
+    ]
+   ]
+  },
+  {
+   "t": 12.12,
+   "tipo": "persona",
+   "clip": "k-20-plancha",
+   "grandes": [
+    [
+     12.12,
+     "*30 €* en una imprenta"
+    ],
+    [
+     14.5,
+     "*200 €* la primera semana"
+    ],
+    [
+     16.86,
+     "y la *plancha*"
+    ]
+   ],
+   "gtop": 70
+  },
+  {
+   "t": 18.2,
+   "tipo": "persona",
+   "clip": "k-02-explica",
+   "grandes": [
+    [
+     18.2,
+     "¿qué comprarías *primero*"
+    ],
+    [
+     19.12,
+     "con *30 €*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 20.5
+}

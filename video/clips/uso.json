@@ -3,7 +3,8 @@
   "v03-cuentas"
  ],
  "k-21-monedas": [
-  "v03-cuentas"
+  "v03-cuentas",
+  "v05-marca-30"
  ],
  "k-08-portatil": [
   "v03-cuentas"
@@ -28,5 +29,11 @@
  ],
  "k-12-hombros": [
   "v04-empezar"
+ ],
+ "k-20-plancha": [
+  "v05-marca-30"
+ ],
+ "k-02-explica": [
+  "v05-marca-30"
  ]
 }
