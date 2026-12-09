@@ -110,15 +110,19 @@ const R={
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   let src=D.img[e.foto];
   if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
-  const st=e.clip?`left:0;top:-14px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${.9*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
+  const st=e.clip?`left:0;top:-14px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${(e.escala||.74)*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
   let h='';
   const bgM=enMorado(e,t-.07);
-  if(bgM)h+=`<div class="abs" style="inset:0;background:linear-gradient(90deg,#4000A8 0%,#3B00A1 14%,#360098 26%,#340095 38%,#2D008C 50%,#2D008A 62%,#2B0087 74%,#290084 86%,#27007B 100%)"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 45% 14% at 18% 86%,rgba(84,2,200,.55),rgba(84,2,200,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 36% 5% at 51% 89%,rgba(10,2,40,.8),rgba(10,2,40,0))"></div>`;
-  if(e.clip&&!bgM)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse 34% 4% at 51% 89%,rgba(60,50,80,.22),rgba(60,50,80,0))"></div>`;
-  if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||165}px;font-size:${e.detras[3]||92}px;color:${bgM?'#fff':'#141414'};--s:${bgM?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
+  if(bgM)h+=`<div class="abs" style="inset:0;background:linear-gradient(90deg,#4000A8 0%,#3B00A1 14%,#360098 26%,#340095 38%,#2D008C 50%,#2D008A 62%,#2B0087 74%,#290084 86%,#27007B 100%)"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 45% 14% at 18% 86%,rgba(84,2,200,.55),rgba(84,2,200,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 30% 2.6% at 52% 88.6%,rgba(6,0,26,.9),rgba(6,0,26,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 44% 4.5% at 62% 88.8%,rgba(8,1,32,.7),rgba(8,1,32,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 8% at 70% 89.5%,rgba(10,2,40,.4),rgba(10,2,40,0))"></div>`;
+  if(e.clip&&!bgM)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse 30% 2.4% at 52% 88.6%,rgba(50,40,70,.30),rgba(50,40,70,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 46% 4.5% at 62% 88.8%,rgba(60,50,80,.16),rgba(60,50,80,0))"></div>`;
+  if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||(e.clip?232:165)}px;font-size:${e.detras[3]||92}px;color:${bgM?'#fff':'#141414'};--s:${bgM?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
   h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:url(#morado)':''}">`;
+  if(mor){const mk=`-webkit-mask:url(${src}) center/100% 100% no-repeat`;
+    h+=`<div class="abs" style="${st};${mk};background:linear-gradient(90deg,rgba(6,0,32,0) 38%,rgba(6,0,32,.62) 72%,rgba(6,0,32,.8) 100%)"></div>`;
+    h+=`<div class="abs" style="${st};${mk};background:linear-gradient(90deg,rgba(120,90,255,.35) 0%,rgba(120,90,255,0) 42%);mix-blend-mode:screen"></div>`;
+    h+=`<div class="abs" style="${st};${mk};background:linear-gradient(180deg,rgba(6,0,32,0) 55%,rgba(6,0,32,.35) 100%)"></div>`;}
   if(e.sobre&&t>=e.sobre[0])h+=`<img class="abs" src="${D.img[e.sobre[1]]}" style="left:120px;top:${e.sobre[2]||70}px;width:120px;transform:scale(${pop(t,e.sobre[0],.3)}) rotate(${-10*(1-pop(t,e.sobre[0],.4))}deg)">`;
-  let g=grandes(e,t,120);if(bgM)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
+  let g=grandes(e,t,e.clip?185:120);if(bgM)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
   return h+g;},
 cierre(e,t,l,d){let h=`<div class="abs" style="inset:0;background:#2E1287"></div>`;const ws=e.palabras.filter(x=>t>=x[0]);
   const peq=ws.filter(x=>!/\*/.test(x[1])),gr=ws.filter(x=>/\*/.test(x[1]));
