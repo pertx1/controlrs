@@ -34,7 +34,8 @@
   "v05-marca-30"
  ],
  "k-02-explica": [
-  "v05-marca-30"
+  "v05-marca-30",
+  "v06-niveles-ia"
  ],
  "k-11-tres-dedos": [
   "v06-niveles-ia"
@@ -44,5 +45,8 @@
  ],
  "k-04-senala-lado": [
   "v06-niveles-ia"
+ ],
+ "k-25-pie-explica": [
+  "v03-cuentas"
  ]
 }

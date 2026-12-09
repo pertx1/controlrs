@@ -92,6 +92,15 @@ const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x
 const pop=(t,t0,d=.28)=>t<t0?0:(D.golpe?1:back((t-t0)/d));  // golpe: todo entra de golpe («tac»)
 const fmt=s=>s.replace(/\*([^*]+)\*/g,'<i class="s">$1</i>');
 const blob=(x,y,k=1,gorra=true,col='#2f2f33')=>`<svg class="abs" style="left:${x-20*k}px;top:${y-40*k}px" width="${40*k}" height="${44*k}" viewBox="0 0 40 44"><ellipse cx="20" cy="41" rx="13" ry="2.5" fill="rgba(0,0,0,.08)"/><ellipse cx="20" cy="24" rx="15" ry="16" fill="${col}"/>${gorra?'<path d="M7 18 Q8 5 21 5 Q33 5 34 17 Z" fill="#1d1d20"/><rect x="26" y="15" width="13" height="3.4" rx="1.7" fill="#1d1d20"/>':''}</svg>`;
+// salto con anticipación, estirado en el aire, aplastado al caer y rebote suave
+function salto(xa,ya,xb,yb,l,k=1,alto=58){
+  const A=.12,V=.42,C=.14;let x=xa,y=ya,sx=1,sy=1;
+  if(l<A){const q=Math.sin(Math.PI*(l/A)*.5);sx=1+.18*q;sy=1-.2*q;}
+  else if(l<A+V){const p=(l-A)/V;const pe=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;x=xa+(xb-xa)*pe;y=ya+(yb-ya)*pe-alto*4*p*(1-p);
+    const v=Math.abs(1-2*p);sx=1-.12*v;sy=1+.16*v;}
+  else{x=xb;y=yb;const q=l-A-V;if(q<C){const c=Math.sin(Math.PI*q/C);sx=1+.22*c;sy=1-.24*c;}
+    else{const r=q-C;const b=Math.exp(-r*9)*Math.sin(r*26);sx=1-.05*b;sy=1+.06*b;}}
+  return `<div class="abs" style="left:0;top:0;transform-origin:${x}px ${y}px;transform:scale(${sx},${sy})">${blob(x,y,k)}</div>`;}
 const gris=(x,y,k=1,c='#b8b5c4')=>`<div class="abs" style="left:${x-11*k}px;top:${y-23*k}px;width:${22*k}px;height:${23*k}px;border-radius:50%;background:${c}"></div>`;
 function grandes(e,t,top,tam){ // muestra la última palabra grande
   if(!e.grandes)return '';let g=null;for(const x of e.grandes) if(t>=x[0]) g=x; if(!g) return '';
@@ -193,7 +202,7 @@ margen(e,t,l,d){ // barra del precio que se parte en coste y margen; luego se ca
     <div class="abs" style="left:${xr-40}px;top:${Y+H+34+(f[3]||0)}px;width:${f[2]+80}px;text-align:center;font-weight:800;font-size:15px;color:#E5484D;transform:scale(${pop(t,f[0],.25)})">− ${f[1]}</div>`;});
   // la bolita encima del margen
   if(e.bola!==false){ // la bolita encima del margen
-  if(t>=tq){const p=ease((t-tq)/.45);const xb=X+wc+(resto-caido)/2;const xa=X+wc/2;const x=xa+(xb-xa)*p,y=Y-45*Math.sin(Math.PI*p);h+=blob(x,y-2,1.15);}
+  if(t>=tq){const xb=X+wc+(resto-caido)/2;const xa=X+wc/2;h+=salto(xa,Y-2,xb,Y-2,t-tq,1.15,45);}
   else if(t>=tc)h+=blob(X+wc/2,Y-2,1.15);
   }
   return h;},
@@ -350,13 +359,14 @@ function escalera(e,t,l,d,paso){
    <rect x="${x0+(k-1)*w+1}" y="${y+1}" width="${w-2}" height="${(base-y-2)}" fill="${D.violeta}" opacity="${act||paso==5?lleno:0}"/>
    <text x="${x0+(k-1)*w+w/2}" y="${y+22}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="9" fill="${(act&&lleno>.5)||paso==5?'#fff':'#9a97a6'}">${e.etiqueta||'PELDAÑO'} ${k}</text>
    <text x="${x0+(k-1)*w+w/2}" y="${y+38}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12" fill="${(act&&lleno>.5)||paso==5?'#fff':'#2b2b2b'}">${(e.nombres||NOMBRES)[k-1].toUpperCase()}</text></g>`;}
+  if(e.pcts)e.pcts.forEach((pc,k)=>{if(!pc||k+1>paso)return;const y=base-(k+1)*62;const a=k+1==paso?pop(t,e.t+.5,.3):1;const ny=Math.max(y+57,y+(base-y)/2+20);const cx=x0+k*w+w/2;h+=`<text x="${cx}" y="${ny}" text-anchor="middle" font-family="PF" font-style="italic" font-weight="900" font-size="${(k?30:17)*a}" fill="#fff">${pc[0]}</text><text x="${cx}" y="${base+15}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="8" fill="#6b6878" opacity="${a}">${pc[1]}</text>`;});
   h+=`<line x1="0" y1="${base}" x2="360" y2="${base}" stroke="#2b2b2b" stroke-width="2"/></svg>`;
   // multitud en el peldaño 1
   const mult=!e.sinMultitud&&(paso>=2||paso==5||(paso==1&&e.multitud&&t>=e.multitud));
   if(mult)[[42,0],[58,.08],[74,.16],[50,.24],[66,.32]].forEach(([x,dd],k)=>{const s=paso==1?pop(t,e.multitud+dd,.25):1;h+=`<div style="transform:scale(${s})">${gris(x,base-62-(k>2?5:0),.9)}</div>`;});
   // la bolita salta al peldaño
-  if(paso>=1&&paso<5){const p=ease((l-.1)/.45);const from=paso-1,to=paso;const xa=x0+(from-.5)*w+(from==0?-5:0),xb=x0+(to-.5)*w+(to==1?22:10);
-   const ya=base-from*62,yb=base-to*62;const x=xa+(xb-xa)*p,y=ya+(yb-ya)*p-45*Math.sin(Math.PI*p);h+=blob(x,y-1,1.1);}
+  if(paso>=1&&paso<5){const from=paso-1,to=paso;const xa=from==0?14:x0+(from-.5)*w,xb=x0+(to-.5)*w+(to==1?22:10);
+   const ya=base-from*62,yb=base-to*62;h+=salto(xa,ya-1,xb,yb-1,Math.max(0,l-.05),1.1);}
   else if(paso==5){h+=blob(x0+w-14,base-62,1.1)+`<div class="abs" style="left:${x0+w-27}px;top:${base-140}px;width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);text-align:center;font-weight:900;color:${D.violeta};line-height:26px">?</div>`;}
   return h;
 }
