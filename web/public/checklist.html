@@ -1,0 +1,16 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist web · PERTX lab</title>
+<style>:root{--v:#2E0A9E}body{margin:0;background:#f7f6f9;color:#1c1c1e;font-family:Inter,system-ui,sans-serif}main{max-width:480px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:30px;letter-spacing:-.03em;margin:0 0 6px}h1 i{font-family:Georgia,serif;color:var(--v)}p.s{color:#5d5a69;margin:0 0 18px}
+label{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px;margin:8px 0;font-size:16px;line-height:1.35;cursor:pointer}
+input{width:22px;height:22px;accent-color:var(--v);flex:none;margin-top:1px}small{display:block;color:#6b6878;font-size:14px}
+.n{position:sticky;top:0;background:var(--v);color:#fff;border-radius:14px;padding:12px 16px;font-weight:800;font-size:18px;margin-bottom:10px}
+footer{margin-top:24px;font-size:13px;color:#8a8796;text-align:center}</style></head><body><main>
+<h1>12 cosas antes de lanzar tu <i>web</i></h1><p class="s">Ve marcando. Se guarda en este móvil.</p>
+<div class="n" id="n">0 / 12</div><div id="l"></div><footer>@pertx.lab · gratis</footer></main>
+<script>
+const L=[["Aviso legal y política de privacidad","Obligatorios si vendes o recoges datos."],["Banner de cookies","Pedir permiso antes de cargar analítica o píxeles."],["Se ve bien en el móvil","Pruébala en tu propio móvil."],["Carga rápida","Imágenes en WebP y comprimidas."],["Título y descripción en cada página","Es lo que sale en Google."],["Ficha de Google Business","Si tienes local: aparecer en Maps."],["Favicon","El iconito de la pestaña."],["Formulario con antispam","Para no llenarte de basura."],["Sitemap enviado a Google","Desde Google Search Console."],["Analítica","Saber qué páginas funcionan."],["Copia de seguridad","Por si algo se rompe."],["Botón de contacto que funciona","Pruébalo tú: llamada, WhatsApp o email."]];
+let s={};try{s=JSON.parse(localStorage.getItem('chk')||'{}')}catch(e){}
+const l=document.getElementById('l');L.forEach((x,i)=>{const d=document.createElement('label');d.innerHTML=`<input type=checkbox ${s[i]?'checked':''}><span>${x[0]}<small>${x[1]}</small></span>`;d.querySelector('input').onchange=e=>{s[i]=e.target.checked;try{localStorage.setItem('chk',JSON.stringify(s))}catch(_){}c()};l.append(d)});
+function c(){document.getElementById('n').textContent=Object.values(s).filter(Boolean).length+' / 12'}c();
+</script></body></html>

@@ -1,0 +1,12 @@
+{"id":"c16-niveles-ia","fecha":"2026-12-11","titulo":"4 niveles de IA para emprender. ¿En cuál","acento":"estás?","pose":"03-senala-arriba","pose_final":"04-senala-lado",
+"slides":[
+{"n":"1","t":"Preguntar","p":"Le preguntas cosas al chat como a un buscador. Útil, pero cada respuesta empieza de cero.","codigo":"«dame ideas de negocio»","img":"openai"},
+{"n":"2","t":"Pedir con método","p":"Le das contexto, ejemplo y formato. La misma IA da resultados mucho mejores.","codigo":"«eres X, mi cliente es Y,\nhazme Z con este formato»","img":"claude"},
+{"n":"3","t":"Guardar lo que funciona","p":"Los prompts buenos se guardan como plantillas o skills y se reutilizan cada semana.","img":"libreta"},
+{"n":"4","t":"Que trabaje sola","p":"Agentes que hacen tareas enteras: buscar clientes, montar una web, programar posts. Tú revisas.","img":"portatil"},
+{"n":"→","t":"Cómo subir de nivel","p":"No hace falta saltar al 4. Pasar del 1 al 2 ya cambia los resultados esta misma semana.","img":"cohete"}
+],
+"cta":"¿En qué nivel estás? Comenta 1, 2, 3 o 4",
+"final_sub":"Guárdalo y vuelve cuando subas de nivel.",
+"descripcion":"Los 4 niveles de uso de la IA para emprender: preguntar, pedir con método, guardar plantillas y agentes que trabajan solos.\n👉 ¿En qué nivel estás? Comenta 1, 2, 3 o 4.",
+"hashtags":["#inteligenciaartificial","#emprender","#chatgpt","#claude","#pertxlab"]}

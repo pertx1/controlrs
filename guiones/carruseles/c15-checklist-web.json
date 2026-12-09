@@ -1,0 +1,15 @@
+{"id":"c15-checklist-web","fecha":"2026-12-10","titulo":"12 cosas antes de lanzar tu","acento":"web","pose":"05-inclinado","pose_final":"26-pie-senala-arriba",
+"slides":[
+{"n":"1","t":"Aviso legal y privacidad","p":"En España, una web que vende o capta datos los necesita. Sin ellos, te pueden multar.","img":"papel"},
+{"n":"2","t":"Banner de cookies","p":"Si usas analítica o píxeles, hay que pedir permiso antes de cargarlos.","img":"libreta"},
+{"n":"3","t":"Que se vea bien en el móvil","p":"La mayoría de visitas llega desde el móvil. Pruébala en el tuyo antes que en el ordenador.","img":"movil"},
+{"n":"4","t":"Que cargue rápido","p":"Imágenes en WebP y comprimidas. Si tarda, la gente se va antes de verla.","img":"cohete"},
+{"n":"5","t":"Título y descripción en cada página","p":"Es lo que sale en Google. Sin ellos, Google se lo inventa.","img":"grafica"},
+{"n":"6","t":"Ficha de Google Business","p":"Para negocios con local: es lo primero que aparece al buscarte en el mapa.","codigo":"Aparecer en Maps\n= más llamadas","img":"tienda"},
+{"n":"+3","t":"Lo que nadie revisa","p":"Favicon (el iconito de la pestaña) · formulario con antispam · sitemap enviado a Google.","img":"bombilla"},
+{"n":"+3","t":"Lo que salva un mal día","p":"Analítica para saber qué funciona · copia de seguridad · un botón de contacto que funcione de verdad.","img":"mano-pulgar"}
+],
+"cta":"¿Cuántas cumple la tuya? Di el número",
+"final_sub":"Comenta CHECKLIST y te llega la lista gratis para ir marcando.",
+"descripcion":"Checklist de 12 cosas que hay que revisar antes de lanzar una web: legal, móvil, velocidad, Google y seguridad.\n👉 ¿Cuántas cumple la tuya? Comenta el número. Y si comentas CHECKLIST, te mandamos la lista gratis para ir marcando.",
+"hashtags":["#paginaweb","#emprender","#negociolocal","#seo","#pertxlab"]}

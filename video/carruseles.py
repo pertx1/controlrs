@@ -56,7 +56,8 @@ def imagen(nombre):
     elif png.exists():
         dentro = f"<img src='file://{png}' style='width:140px;height:140px;border-radius:30px'>"
     else:
-        return f"<img src='file://{APOYO / f'a-{nombre}.webp'}' style='height:250px'>"
+        f = APOYO / (f"{nombre}.webp" if nombre.startswith("ej-") else f"a-{nombre}.webp")
+        return f"<img src='file://{f}' style='height:250px;max-width:420px;object-fit:contain;border-radius:20px'>"
     return f"<div style='{caja}'>{dentro}</div>"
 
 
@@ -88,7 +89,7 @@ def final(c, total):
 <img src="file://{OK / (c['pose_final'] + '.webp')}" style="position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:640px">
 <div style="position:absolute;left:0;right:0;top:190px;text-align:center;padding:0 80px">
   <h2 style="font-size:88px;line-height:1.02;letter-spacing:-3px;margin:0;color:#fff;font-weight:800">{e(c['cta'])}</h2>
-  <div style="margin-top:40px;font-size:40px;color:#C9B8FF;font-weight:700">Guárdalo y sígueme: cada día cuento lo que me funciona.</div>
+  <div style="margin-top:40px;font-size:40px;color:#C9B8FF;font-weight:700">{e(c.get('final_sub', 'Guárdalo y compártelo con quien lo necesite.'))}</div>
 </div></body></html>"""
 
 
@@ -136,7 +137,11 @@ def paginas_de(c):
 def main():
     js = ["const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1350}});"]
     tmp = []
+    import sys
+    solo = sys.argv[1:]
     for f in sorted(GUIONES.glob("*.json")):
+        if solo and f.stem not in solo:
+            continue
         c = json.loads(f.read_text(encoding="utf-8"))
         out = SALIDA / c["id"]
         out.mkdir(parents=True, exist_ok=True)
