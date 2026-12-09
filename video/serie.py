@@ -11,7 +11,7 @@ escalera, objeto, notas, chat, contador, barra, pregunta.
 from __future__ import annotations
 
 import base64
-import json
+import hashlib, json
 import pathlib
 import re
 import subprocess
@@ -383,6 +383,37 @@ setT(0);
 </script></body></html>"""
 
 
+def asignar_clips(g):
+    """Variedad: foto con clip animado -> usa el clip; "clip":"auto" -> el clip menos usado.
+    Nunca repite clip dentro del mismo vídeo. Lleva la cuenta en video/clips/uso.json."""
+    base = RAIZ / "video/clips"
+    hay = sorted(d.name for d in base.glob("k-*") if (d / "info.json").exists())
+    uso_p = base / "uso.json"
+    uso = json.loads(uso_p.read_text()) if uso_p.exists() else {}
+    veces = {c: len([i for i in uso.get(c, []) if i != g["id"]]) for c in hay}
+    usados = {e["clip"] for e in g["escenas"] if e.get("clip") not in (None, "auto")}
+    for e in g["escenas"]:
+        if e.get("tipo") != "persona" or g.get("animar", True) is False:
+            continue
+        if "clip" not in e and e.get("foto") and f"k-{e['foto']}" in hay and f"k-{e['foto']}" not in usados:
+            e["clip"] = f"k-{e['foto']}"
+        if e.get("clip") == "auto":
+            libres = [c for c in hay if c not in usados] or hay
+            e["clip"] = min(libres, key=lambda c: (veces[c], int(hashlib.md5((c + g["id"]).encode()).hexdigest(), 16)))
+        if e.get("clip"):
+            usados.add(e["clip"])
+    return uso, uso_p
+
+
+def apuntar_uso(g, uso, uso_p):
+    for e in g["escenas"]:
+        if e.get("clip"):
+            l = uso.setdefault(e["clip"], [])
+            if g["id"] not in l:
+                l.append(g["id"])
+    uso_p.write_text(json.dumps(uso, ensure_ascii=False, indent=1))
+
+
 def html(g, subs):
     fotos = {e["foto"] for e in g["escenas"] if "foto" in e} | {"a-camiseta", "a-caja"}
     fotos |= {e["sobre"][1] for e in g["escenas"] if "sobre" in e}
@@ -598,11 +629,13 @@ def main():
     subs = subtitulos(json.loads((RAIZ / g["palabras"]).read_text(encoding="utf-8")), g.get("corregir"))
     sal = RAIZ / "video/salida/serie"
     sal.mkdir(parents=True, exist_ok=True)
+    uso, uso_p = asignar_clips(g)
     pag = sal / f"{g['id']}.html"
     pag.write_text(html(g, subs), encoding="utf-8")
     if "--html" in sys.argv:
         print(pag)
         return
+    apuntar_uso(g, uso, uso_p)
     dur = g["fin"]
     mudo = sal / f".{g['id']}-mudo.mp4"
     subprocess.run(["node", str(RAIZ / "video/render.js"), str(pag), str(dur), str(FPS), str(mudo)], check=True)
