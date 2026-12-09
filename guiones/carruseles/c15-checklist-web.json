@@ -1,15 +1,75 @@
-{"id":"c15-checklist-web","fecha":"2026-12-10","titulo":"12 cosas antes de lanzar tu","acento":"web","pose":"05-inclinado","pose_final":"26-pie-senala-arriba",
-"slides":[
-{"n":"1","t":"Aviso legal y privacidad","p":"En España, una web que vende o capta datos los necesita. Sin ellos, te pueden multar.","img":"papel"},
-{"n":"2","t":"Banner de cookies","p":"Si usas analítica o píxeles, hay que pedir permiso antes de cargarlos.","img":"libreta"},
-{"n":"3","t":"Que se vea bien en el móvil","p":"La mayoría de visitas llega desde el móvil. Pruébala en el tuyo antes que en el ordenador.","img":"movil"},
-{"n":"4","t":"Que cargue rápido","p":"Imágenes en WebP y comprimidas. Si tarda, la gente se va antes de verla.","img":"cohete"},
-{"n":"5","t":"Título y descripción en cada página","p":"Es lo que sale en Google. Sin ellos, Google se lo inventa.","img":"grafica"},
-{"n":"6","t":"Ficha de Google Business","p":"Para negocios con local: es lo primero que aparece al buscarte en el mapa.","codigo":"Aparecer en Maps\n= más llamadas","img":"tienda"},
-{"n":"+3","t":"Lo que nadie revisa","p":"Favicon (el iconito de la pestaña) · formulario con antispam · sitemap enviado a Google.","img":"bombilla"},
-{"n":"+3","t":"Lo que salva un mal día","p":"Analítica para saber qué funciona · copia de seguridad · un botón de contacto que funcione de verdad.","img":"mano-pulgar"}
-],
-"cta":"¿Cuántas cumple la tuya? Di el número",
-"final_sub":"Comenta CHECKLIST y te llega la lista gratis para ir marcando.",
-"descripcion":"Checklist de 12 cosas que hay que revisar antes de lanzar una web: legal, móvil, velocidad, Google y seguridad.\n👉 ¿Cuántas cumple la tuya? Comenta el número. Y si comentas CHECKLIST, te mandamos la lista gratis para ir marcando.",
-"hashtags":["#paginaweb","#emprender","#negociolocal","#seo","#pertxlab"]}
+{
+ "id": "c15-checklist-web",
+ "fecha": "2026-12-10",
+ "titulo": "12 cosas antes de lanzar tu",
+ "acento": "web",
+ "pose": "05-inclinado",
+ "pose_final": "26-pie-senala-arriba",
+ "slides": [
+  {
+   "n": "1",
+   "t": "Lo legal (1-2)",
+   "p": "En España, la LSSI y el RGPD obligan a cualquier web que venda o recoja datos.",
+   "lista": [
+    "**Aviso legal**: nombre o empresa, NIF, email y dirección de contacto.",
+    "**Política de privacidad**: qué datos guardas, para qué y cómo borrarlos.",
+    "**Cookies**: banner que pide permiso ANTES de cargar analítica o píxeles.",
+    "Generadores gratis de textos legales sirven para empezar; revísalos."
+   ]
+  },
+  {
+   "n": "2",
+   "t": "Móvil y velocidad (3-4)",
+   "p": "La mayoría de visitas de tiendas y negocios locales llega desde el móvil.",
+   "lista": [
+    "Ábrela en tu móvil: botones grandes, texto legible, nada se sale.",
+    "Imágenes en **WebP** y de menos de 200 KB (squoosh.app, gratis).",
+    "Mide con **PageSpeed Insights** de Google: apunta a más de 80 en móvil.",
+    "Quita vídeos de fondo y fuentes de más: son lo que más pesa."
+   ]
+  },
+  {
+   "n": "3",
+   "t": "Google (5-6)",
+   "p": "Sin esto, la web existe pero nadie la encuentra.",
+   "lista": [
+    "**Título** de cada página de unos 60 caracteres, con lo que haces y dónde.",
+    "**Descripción** de unos 155 caracteres: es el texto bajo el enlace.",
+    "Ficha de **Google Business Profile** si hay local: horario, fotos y teléfono.",
+    "Pide reseñas a los primeros clientes: suben la ficha en el mapa."
+   ],
+   "codigo": "Ej.: «Peluquería en el centro · cita online en 1 minuto»"
+  },
+  {
+   "n": "4",
+   "t": "Los detalles (7-9)",
+   "p": "Nadie los mira hasta que fallan.",
+   "lista": [
+    "**Favicon**: el icono de la pestaña. Sin él, la web parece a medias.",
+    "**Antispam** en formularios (hCaptcha o Turnstile, gratis).",
+    "**Sitemap** enviado en Google Search Console para que te indexe antes."
+   ]
+  },
+  {
+   "n": "5",
+   "t": "Lo que te salva (10-12)",
+   "p": "Lo que marca la diferencia el día que algo se rompe.",
+   "lista": [
+    "**Analítica** (Google Analytics, Plausible o la de tu plataforma) para ver qué páginas funcionan.",
+    "**Copia de seguridad** automática: Shopify y Wix ya la hacen; WordPress, no siempre.",
+    "**Botón de contacto** probado de verdad: llamada, WhatsApp o email.",
+    "Pídele a alguien que compre o reserve delante de ti: verás lo que falla."
+   ]
+  }
+ ],
+ "cta": "¿Cuántas cumple la tuya? Di el número",
+ "final_sub": "Comenta CHECKLIST y te llega gratis la lista para ir marcando.",
+ "descripcion": "Las 12 cosas que hay que revisar antes de lanzar una web, con cómo hacerlo y herramientas gratis: legal, móvil, velocidad, Google y seguridad.\n👉 ¿Cuántas cumple la tuya? Comenta el número. Si comentas CHECKLIST, te llega la lista gratis para ir marcando.",
+ "hashtags": [
+  "#paginaweb",
+  "#emprender",
+  "#negociolocal",
+  "#seo",
+  "#pertxlab"
+ ]
+}

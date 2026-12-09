@@ -65,17 +65,24 @@ def slide(s, k, total):
     codigo = ""
     if s.get("codigo"):
         codigo = (f"<div style='margin-top:44px;background:#fff;border:4px solid {VIOLETA};border-radius:28px;padding:40px 44px;"
-                  f"font-size:48px;line-height:1.35;color:{NEGRO};font-weight:500'>{e(s['codigo'])}</div>")
+                  f"font-size:{36 if s.get('lista') else 48}px;line-height:1.35;color:{NEGRO};font-weight:500'>{e(s['codigo'])}</div>")
     n = (f"<div style='width:130px;height:130px;border-radius:50%;background:{VIOLETA};color:#fff;font-weight:800;font-size:66px;"
          f"display:flex;align-items:center;justify-content:center'>{e(s['n'])}</div>") if s.get("n") else "<div></div>"
-    n = f"<div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:40px;min-height:130px'>{n}{imagen(s.get('img'))}</div>"
+    n = f"<div style='display:flex;align-items:center;justify-content:space-between;margin-bottom:{24 if s.get('lista') else 40}px;min-height:{100 if s.get('lista') else 130}px'>{n}{'' if s.get('lista') else imagen(s.get('img'))}</div>"
     fu = f"<div style='margin-top:30px;font-size:28px;color:#7a7786;font-weight:600'>Fuente: {e(s['fuente'])}</div>" if s.get("fuente") else ""
-    p = f"<p style='font-size:54px;line-height:1.3;color:#3b3946;margin:34px 0 0;font-weight:500'>{e(s['p'])}</p>" if s.get("p") else ""
+    denso = bool(s.get("lista"))
+    p = (f"<p style='font-size:{40 if denso else 54}px;line-height:1.3;color:#3b3946;margin:{24 if denso else 34}px 0 0;font-weight:500'>{e(s['p'])}</p>" if s.get("p") else "")
+    if denso:
+        p += "<div style='margin-top:30px;display:flex;flex-direction:column;gap:18px'>" + "".join(
+            f"<div style='display:flex;gap:20px;font-size:38px;line-height:1.28;color:{NEGRO};font-weight:500'>"
+            f"<span style='flex:none;width:46px;height:46px;border-radius:12px;background:{LILA};color:{VIOLETA};font-weight:800;font-size:28px;"
+            f"display:flex;align-items:center;justify-content:center;margin-top:2px'>{k}</span><span>{x}</span></div>"
+            for k, x in enumerate((neg(y) for y in s["lista"]), 1)) + "</div>"
     return f"""<html><head>{FUENTES}</head><body style="{BASE};background:{CLARO}">
 {marca(VIOLETA, k, total)}
 <div style="position:absolute;left:72px;right:72px;top:50%;transform:translateY(-46%)">
   {n}
-  <h2 style="font-size:92px;line-height:1.02;letter-spacing:-2.5px;margin:0;color:{NEGRO};font-weight:800">{e(s['t'])}</h2>
+  <h2 style="font-size:{72 if s.get('lista') else 92}px;line-height:1.02;letter-spacing:-2.5px;margin:0;color:{NEGRO};font-weight:800">{e(s['t'])}</h2>
   {p}{codigo}{fu}
 </div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:16px;background:{VIOLETA}"></div>

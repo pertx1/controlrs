@@ -1,12 +1,71 @@
-{"id":"c17-vende-problema","fecha":"2026-12-12","titulo":"Vende el problema, no tu","acento":"habilidad","pose":"02-explica","pose_final":"06-recostado",
-"slides":[
-{"n":"✗","t":"«Hago webs»","p":"Nadie se levanta queriendo una web.","codigo":"✓ «Que te encuentren en Google\ny te llamen»","img":"ej-web-fea"},
-{"n":"✗","t":"«Vendo sudaderas»","p":"Hay mil tiendas que dicen lo mismo.","codigo":"✓ «La sudadera que llevará\ntodo tu grupo en el viaje»","img":"sudadera"},
-{"n":"✗","t":"«Hago vídeos»","p":"Suena a coste, no a resultado.","codigo":"✓ «Más pedidos con el mismo\ndinero en anuncios»","img":"movil"},
-{"n":"✗","t":"«Doy clases»","p":"No dice qué cambia para el alumno.","codigo":"✓ «Aprobar el examen sin\nestudiar la noche antes»","img":"libreta"},
-{"n":"?","t":"La pregunta que lo arregla","p":"¿Qué le pasa a tu cliente antes de encontrarte? Esa frase es la que vende.","img":"bombilla"}
-],
-"cta":"Escribe a qué te dedicas en una frase",
-"final_sub":"Las mejores se reescriben en el próximo vídeo.",
-"descripcion":"La gente no compra habilidades: compra el problema que le quitas. 4 ejemplos de cómo cambiar la frase.\n👉 Escribe a qué te dedicas en una frase: las mejores se reescriben en el próximo vídeo.",
-"hashtags":["#ventas","#emprender","#marketing","#negocio","#pertxlab"]}
+{
+ "id": "c17-vende-problema",
+ "fecha": "2026-12-12",
+ "titulo": "Vende el problema, no tu",
+ "acento": "habilidad",
+ "pose": "02-explica",
+ "pose_final": "06-recostado",
+ "slides": [
+  {
+   "n": "?",
+   "t": "Por qué no te compran",
+   "p": "La gente no busca habilidades: busca quitarse un problema. Si la frase habla de ti, no conecta.",
+   "lista": [
+    "«Hago webs» habla de ti.",
+    "«Que te encuentren y te llamen» habla del cliente.",
+    "La segunda se entiende en 2 segundos y dice qué gana."
+   ]
+  },
+  {
+   "n": "1",
+   "t": "La fórmula",
+   "p": "Una frase con 3 piezas. Sirve para la bio, el primer mensaje o un anuncio.",
+   "lista": [
+    "**Para quién**: el cliente concreto.",
+    "**Qué consigue**: el resultado que se ve.",
+    "**Sin qué**: el miedo o el esfuerzo que se ahorra."
+   ],
+   "codigo": "Ayudo a [quién] a [resultado] sin [miedo o esfuerzo]."
+  },
+  {
+   "n": "2",
+   "t": "4 ejemplos reescritos",
+   "lista": [
+    "«Hago webs» → «Que tu bar salga en Google y te reserven **sin llamar**».",
+    "«Vendo sudaderas» → «La sudadera que llevará **todo tu grupo** en el viaje».",
+    "«Hago vídeos» → «Más pedidos con el **mismo dinero** en anuncios».",
+    "«Doy clases» → «Aprobar el examen **sin estudiar la noche antes**»."
+   ]
+  },
+  {
+   "n": "3",
+   "t": "Cómo encontrar tu frase",
+   "p": "El cliente ya la ha dicho: hay que escucharla.",
+   "lista": [
+    "Lee reseñas y comentarios de tu competencia: copia las **palabras exactas** de las quejas.",
+    "Pregunta a 3 clientes: «¿qué te pasaba antes de comprar?».",
+    "Prueba 2 versiones en la bio o en historias y quédate con la que más respuestas da."
+   ]
+  },
+  {
+   "n": "✓",
+   "t": "Dónde usarla hoy",
+   "lista": [
+    "Bio de Instagram y TikTok.",
+    "Primera línea de la web.",
+    "Primer mensaje a un cliente nuevo.",
+    "Texto del primer segundo de cada vídeo."
+   ]
+  }
+ ],
+ "cta": "Escribe a qué te dedicas en una frase",
+ "final_sub": "Las mejores se reescriben con la fórmula en el próximo vídeo.",
+ "descripcion": "La fórmula para vender el problema que quitas en vez de tu habilidad, con 4 ejemplos reescritos y cómo encontrar tu frase en reseñas y comentarios.\n👉 Escribe a qué te dedicas en una frase: las mejores se reescriben en el próximo vídeo.",
+ "hashtags": [
+  "#ventas",
+  "#emprender",
+  "#marketing",
+  "#negocio",
+  "#pertxlab"
+ ]
+}

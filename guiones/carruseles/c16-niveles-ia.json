@@ -1,12 +1,72 @@
-{"id":"c16-niveles-ia","fecha":"2026-12-11","titulo":"4 niveles de IA para emprender. ¿En cuál","acento":"estás?","pose":"03-senala-arriba","pose_final":"04-senala-lado",
-"slides":[
-{"n":"1","t":"Preguntar","p":"Le preguntas cosas al chat como a un buscador. Útil, pero cada respuesta empieza de cero.","codigo":"«dame ideas de negocio»","img":"openai"},
-{"n":"2","t":"Pedir con método","p":"Le das contexto, ejemplo y formato. La misma IA da resultados mucho mejores.","codigo":"«eres X, mi cliente es Y,\nhazme Z con este formato»","img":"claude"},
-{"n":"3","t":"Guardar lo que funciona","p":"Los prompts buenos se guardan como plantillas o skills y se reutilizan cada semana.","img":"libreta"},
-{"n":"4","t":"Que trabaje sola","p":"Agentes que hacen tareas enteras: buscar clientes, montar una web, programar posts. Tú revisas.","img":"portatil"},
-{"n":"→","t":"Cómo subir de nivel","p":"No hace falta saltar al 4. Pasar del 1 al 2 ya cambia los resultados esta misma semana.","img":"cohete"}
-],
-"cta":"¿En qué nivel estás? Comenta 1, 2, 3 o 4",
-"final_sub":"Guárdalo y vuelve cuando subas de nivel.",
-"descripcion":"Los 4 niveles de uso de la IA para emprender: preguntar, pedir con método, guardar plantillas y agentes que trabajan solos.\n👉 ¿En qué nivel estás? Comenta 1, 2, 3 o 4.",
-"hashtags":["#inteligenciaartificial","#emprender","#chatgpt","#claude","#pertxlab"]}
+{
+ "id": "c16-niveles-ia",
+ "fecha": "2026-12-11",
+ "titulo": "4 niveles de IA para emprender. ¿En cuál",
+ "acento": "estás?",
+ "pose": "03-senala-arriba",
+ "pose_final": "04-senala-lado",
+ "slides": [
+  {
+   "n": "1",
+   "t": "Nivel 1 · Preguntar",
+   "p": "Se usa el chat como un buscador. Cada respuesta empieza de cero y sale genérica.",
+   "lista": [
+    "Preguntas cortas sin contexto.",
+    "Respuestas que valen para cualquiera.",
+    "Se copia y pega sin revisar."
+   ],
+   "codigo": "«dame ideas de negocio»"
+  },
+  {
+   "n": "2",
+   "t": "Nivel 2 · Pedir con método",
+   "p": "La misma IA, con 4 piezas en el mensaje, da resultados mucho más útiles.",
+   "lista": [
+    "**Rol**: «eres un experto en tiendas online».",
+    "**Contexto**: qué vendes, a quién y qué has probado.",
+    "**Tarea** concreta y **formato**: tabla, 5 opciones, 100 palabras…",
+    "**Ejemplo** de lo que te gusta."
+   ],
+   "codigo": "«Eres experto en marcas de ropa. Vendo sudaderas a grupos de amigos en Instagram. Dame 5 ideas de post en una tabla: gancho, foto y texto.»"
+  },
+  {
+   "n": "3",
+   "t": "Nivel 3 · Guardar lo que funciona",
+   "p": "Los mensajes buenos no se reescriben cada vez: se guardan.",
+   "lista": [
+    "Proyectos de ChatGPT o Claude con tus archivos e instrucciones fijas.",
+    "**Skills** o GPTs: una para guiones, otra para emails, otra para precios.",
+    "Una carpeta con tus mejores prompts, listos para copiar."
+   ]
+  },
+  {
+   "n": "4",
+   "t": "Nivel 4 · Que trabaje sola",
+   "p": "Agentes que hacen tareas enteras de principio a fin. La persona revisa y decide.",
+   "lista": [
+    "Programar una semana de posts conectando la IA a la herramienta de redes.",
+    "Montar y desplegar una web desde una descripción.",
+    "Buscar negocios sin web y preparar una demo para cada uno."
+   ]
+  },
+  {
+   "n": "→",
+   "t": "Cómo subir un nivel esta semana",
+   "lista": [
+    "Del 1 al 2: añade **rol + contexto + formato** a tu próximo mensaje.",
+    "Del 2 al 3: guarda tus 3 mejores prompts como plantilla o proyecto.",
+    "Del 3 al 4: elige UNA tarea que repites cada semana y automatízala."
+   ]
+  }
+ ],
+ "cta": "¿En qué nivel estás? Comenta 1, 2, 3 o 4",
+ "final_sub": "Guárdalo y prueba el nivel 2 en tu próximo mensaje.",
+ "descripcion": "Los 4 niveles de uso de la IA para emprender (preguntar, pedir con método, guardar plantillas y agentes) y cómo subir uno esta semana.\n👉 ¿En qué nivel estás? Comenta 1, 2, 3 o 4.",
+ "hashtags": [
+  "#inteligenciaartificial",
+  "#emprender",
+  "#chatgpt",
+  "#claude",
+  "#pertxlab"
+ ]
+}
