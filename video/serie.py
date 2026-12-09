@@ -113,9 +113,62 @@ function foco(e){ // por defecto: acerca la cámara al dato final de cada pantal
   if(e.tipo=='barra')return [e.desde+1.0,180,190,1.3];
   if(e.tipo=='chat'){const x=e.mensajes[e.mensajes.length-1];return [x[0],180,260,1.25];}
   return null;}
-function enMorado(e,t){return e.morado!=null&&t>=e.morado&&!(e.blanco!=null&&t>=e.blanco);}
+function enMorado(e,t){return e.fondo=='morado'||e.morado!=null&&t>=e.morado&&!(e.blanco!=null&&t>=e.blanco);}
 function hayGrande(e,t){return e.grandes&&e.grandes.some(x=>t>=x[0]);}
+// ---- motion graphics elegidos (galería video/motion): escena {"tipo":"mg","mg":"<nombre>", ...}; "fondo":"morado" pinta fondo violeta
+const AM='#E3A900',MAL='#E5484D',OK='#1E9E5A';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const mb=(t,a,d=.35)=>t<a?0:back((t-a)/d);
+const MG={
+tarjetas(e,t,c){let h=mtit(e,t,c,70);(e.cartas||[]).forEach((k,i)=>{const g=io((t-k[2])/.5)*180,dors=g>90,x=i?190:20,col=i?D.violeta:'#1c1c1e';
+  h+=`<div class="abs" style="left:${x}px;top:200px;width:150px;height:210px;perspective:600px"><div style="width:100%;height:100%;border-radius:18px;transform:rotateY(${g}deg);background:${dors?col:'#fff'};box-shadow:0 10px 30px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-weight:900;font-size:${dors?18:21}px;line-height:1.15;color:${dors?'#fff':'#1c1c1e'}"><div style="transform:rotateY(${dors?180:0}deg)">${dors?k[1]:k[0]}</div></div></div>`});return h;},
+billetes(e,t,c){let h=mtit(e,t,c,90);const l=t-e.t;
+  h+=`<img class="abs" src="${D.img['a-cartera']}" style="left:85px;top:290px;width:190px;transform:scale(${mb(t,e.t,.4)})">`;
+  for(let i=0;i<7;i++){const a=.35+i*.24,p=cl((l-a)/1.5);if(p<=0)continue;const x=180+Math.sin(i*2.1)*30+p*(i%2?100:-100)*Math.sin(i+1),y=300-p*250,r=p*(i%2?220:-200);
+   h+=`<div class="abs" style="left:${x-28}px;top:${y}px;width:56px;height:30px;border-radius:6px;background:${OK};border:2px solid #fff;color:#fff;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center;transform:rotate(${r}deg);opacity:${1-p*p}">€</div>`;}
+  if(e.pie&&t>=e.pie[0])h+=`<div class="abs" style="left:0;right:0;top:490px;text-align:center;font-weight:800;font-size:18px;color:${c.sub};opacity:${ease((t-e.pie[0])/.3)}">${fmt(e.pie[1])}</div>`;return h;},
+saldo(e,t,c){const v=Math.round(e.de+(e.a-e.de)*io((t-e.desde)/(e.hasta-e.desde)));const bajo=v<(e.de+e.a)/2;
+  let h=mtit(e,t,c,90)+`<div class="card" style="left:40px;top:190px;width:280px;height:240px;padding:22px;transform:scale(${mb(t,e.t,.4)})"><div style="font-size:13px;font-weight:700;color:#6b6878">${e.etiqueta||''}</div>
+  <div style="font-size:64px;font-weight:900;letter-spacing:-.05em;color:${bajo?MAL:'#1c1c1e'};margin-top:10px">${v} €</div>
+  <div style="height:10px;background:#eee;border-radius:6px;margin-top:16px;overflow:hidden"><div style="height:100%;width:${100*v/Math.max(e.de,1)}%;background:${bajo?MAL:D.violeta};border-radius:6px"></div></div>`;
+  if(e.pie&&t>=e.pie[0])h+=`<div style="font-size:15px;font-weight:800;margin-top:14px;color:${MAL};opacity:${ease((t-e.pie[0])/.3)}">${e.pie[1]}</div>`;return h+'</div>';},
+linea(e,t,c){let h=mtit(e,t,c,70);(e.filas||[]).forEach((f,j)=>{const y=190+j*165,col=f.color=='violeta'?(c.mor?'#fff':D.violeta):(c.mor?'#D9CCFF':'#1c1c1e');
+  h+=`<div class="abs" style="left:30px;top:${y-28}px;font-weight:900;color:${col};font-size:14px;letter-spacing:.06em;opacity:${ease((t-f.t)/.3)}">${f.nombre}</div><div class="abs" style="left:60px;top:${y+21}px;height:3px;background:${col};width:${210*ease((t-f.t)/1)}px"></div>`;
+  f.pasos.forEach((p,i)=>{const k=mb(t,f.t+i*.35,.35);h+=`<div class="abs" style="left:${30+i*105}px;top:${y}px;width:90px;text-align:center;transform:scale(${k})"><div style="width:46px;height:46px;margin:0 auto;border-radius:50%;background:${p[1]?col:(c.mor?D.violeta:'#fff')};border:3px solid ${col};color:${p[1]?(c.mor?D.violeta:'#fff'):col};font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center">${i+1}</div><div style="font-size:14px;font-weight:800;margin-top:7px;color:${c.txt}">${p[0]}</div></div>`;});});return h;},
+palabras(e,t,c){let h='';const n=e.palabras.length;e.palabras.forEach((w,i)=>{const k=mb(t,w[0],.35);if(k<=0)return;const ult=i==n-1;
+  h+=`<div class="abs" style="left:0;right:0;top:${320-n*33+i*66}px;text-align:center;font-weight:900;font-size:${ult?66:50}px;letter-spacing:-.05em;color:${c.txt};--s:${c.acc};transform:scale(${k}) rotate(${(i%2?4:-4)*(1-k)}deg);opacity:${cl(k)}">${fmt(w[1])}</div>`});return h;},
+rotulador(e,t,c){const k=io((t-e.marca)/.5);
+  return `<div class="abs" style="left:30px;top:${e.top||240}px;width:300px;font-weight:900;font-size:44px;line-height:1.12;letter-spacing:-.04em;color:${c.txt};opacity:${ease((t-e.t)/.3)}">${e.antes||''} <span style="position:relative;display:inline-block"><span style="position:absolute;left:-4px;bottom:4px;height:24px;width:${k*108}%;background:${AM};border-radius:4px;transform:rotate(-1.5deg)"></span><span style="position:relative">${e.clave}</span></span> ${e.despues||''}</div>`;},
+notis(e,t,c){let h=mtit(e,t,c,80);(e.items||[]).forEach((n,i)=>{const k=ease((t-n[0])/.4);if(k<=0)return;const pc=n[3]=='%';
+  h+=`<div class="abs" style="left:22px;top:${180+i*84-(1-k)*40}px;width:316px;height:72px;border-radius:18px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(0,0,0,.12);display:flex;align-items:center;gap:12px;padding:0 14px;opacity:${k}"><div style="width:42px;height:42px;border-radius:11px;background:${pc?AM:D.violeta};color:#fff;font-weight:900;font-size:18px;display:flex;align-items:center;justify-content:center">${n[3]||'€'}</div><div><div style="font-weight:800;font-size:15px;color:#1c1c1e">${n[1]}</div><div style="font-size:13px;color:#6b6878">${n[2]}</div></div><div style="margin-left:auto;font-size:11px;color:#8a8796">ahora</div></div>`});
+  if(e.pie)h+=`<div class="abs" style="left:0;right:0;top:${190+(e.items||[]).length*84}px;text-align:center;font-size:12px;color:${c.sub}">${e.pie}</div>`;return h;},
+barras(e,t,c){let h=mtit(e,t,c,70)+`<div class="abs" style="left:40px;top:470px;width:280px;height:3px;background:${c.txt}"></div>`;const n=e.barras.length,w=Math.min(100,220/n);
+  e.barras.forEach((b,i)=>{const k=ease((t-b[3])/.8),x=180-(n*w+(n-1)*30)/2+i*(w+30),col=b[2]=='violeta'?(c.mor?'#fff':D.violeta):(b[2]=='rojo'?MAL:(c.mor?'#D9CCFF':'#1c1c1e'));
+   h+=`<div class="abs" style="left:${x}px;top:${470-270*b[1]*k}px;width:${w}px;height:${270*b[1]*k}px;background:${col};border-radius:12px 12px 4px 4px"></div><div class="abs" style="left:${x-15}px;top:484px;width:${w+30}px;text-align:center;font-weight:800;font-size:15px;color:${c.txt}">${b[0]}</div>`});
+  if(e.pie)h+=`<div class="abs" style="left:0;right:0;top:516px;text-align:center;font-size:12px;color:${c.sub}">${e.pie}</div>`;return h;},
+embudo(e,t,c){let h=mtit(e,t,c,70);const ws=[300,220,140],cols=['#c9bff2','#8f78e6',D.violeta];
+  e.niveles.forEach((f,i)=>{const k=ease((t-f[0])/.45);h+=`<div class="abs" style="left:${180-ws[i]/2*k}px;top:${170+i*95}px;width:${ws[i]*k}px;height:82px;background:${c.mor?['#5a3fd0','#8f78e6','#fff'][i]:cols[i]};border-radius:14px;color:${c.mor&&i==2?D.violeta:'#fff'};font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden">${k>.7?f[1]:''}</div>`});return h;},
+switch(e,t,c){const on=io((t-e.on)/.3);
+  return mtit(e,t,c,110)+`<div class="abs" style="left:100px;top:250px;width:160px;height:84px;border-radius:42px;background:${on>.5?(c.mor?'#fff':D.violeta):'#c7c4d1'}"><div style="position:absolute;top:8px;left:${8+76*on}px;width:68px;height:68px;border-radius:50%;background:${c.mor&&on>.5?D.violeta:'#fff'};box-shadow:0 4px 10px rgba(0,0,0,.2)"></div></div>
+  <div class="abs" style="left:20px;right:20px;top:360px;text-align:center;font-weight:800;font-size:19px;color:${on>.5?c.acc:c.sub}">${fmt(on>.5?e.siTxt:e.noTxt)}</div>`;},
+chat(e,t,c){let h=`<div class="abs" style="left:0;top:0;width:360px;height:74px;background:#fff;border-bottom:1px solid #eee"></div><div class="abs" style="left:20px;top:28px;font-weight:800;color:#1c1c1e">${e.usuario||'@creador'}</div>`;let y=110;
+  e.mensajes.forEach(m=>{const k=mb(t,m[0],.3);const yo=m[1];if(k>0)h+=`<div class="abs" style="${yo?'right':'left'}:16px;top:${y}px;max-width:250px;padding:12px 14px;border-radius:20px;background:${yo?D.violeta:'#fff'};color:${yo?'#fff':'#1c1c1e'};font-size:16px;font-weight:600;line-height:1.25;transform:scale(${k});transform-origin:${yo?'100%':'0'} 100%;box-shadow:0 4px 14px rgba(0,0,0,.07)">${m[2]}</div>`;y+=m[2].length>28?92:66;});
+  if(e.escribe&&t>=e.escribe[0]&&t<e.escribe[1]){h+=`<div class="abs" style="left:16px;top:${y}px;padding:14px 16px;border-radius:20px;background:#fff;display:flex;gap:5px">${[0,1,2].map(i=>`<i style="width:8px;height:8px;border-radius:50%;background:#8a8796;opacity:${.4+.6*Math.abs(Math.sin(t*6+i))}"></i>`).join('')}</div>`}return h;},
+donut(e,t,c){const p=e.pct/100*io((t-e.desde)/1),R=90,C=2*Math.PI*R;
+  let h=mtit(e,t,c,80)+`<svg class="abs" style="left:80px;top:170px" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" stroke="${c.mor?'rgba(255,255,255,.2)':'#e4e1ec'}" stroke-width="24" fill="none"/><circle cx="100" cy="100" r="${R}" stroke="${AM}" stroke-width="24" fill="none" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 100 100)" stroke-linecap="round"/></svg>
+  <div class="abs" style="left:0;right:0;top:238px;text-align:center;font-weight:900;font-size:46px;letter-spacing:-.04em;color:${c.txt}">${Math.round(p*100)} %</div>`;
+  if(e.pie&&t>=e.pie[0])h+=`<div class="abs" style="left:0;right:0;top:400px;text-align:center;font-weight:800;font-size:18px;color:${c.acc};--s:${c.acc};opacity:${ease((t-e.pie[0])/.3)}">${fmt(e.pie[1])}</div>`;
+  if(e.nota)h+=`<div class="abs" style="left:0;right:0;top:432px;text-align:center;font-size:12px;color:${c.sub}">${e.nota}</div>`;return h;},
+zoom(e,t,c){const z=1+.18*mb(t,e.golpe,.25)-.18*ease((t-e.golpe-.3)/.6);const fl=t>=e.golpe?cl(1-(t-e.golpe)/.15):0;
+  return `<div class="abs" style="left:0;top:0;width:360px;height:640px;transform:scale(${z})"><div class="big" style="top:${e.top||250}px;font-size:${e.tam||50}px;color:${c.txt};--s:${c.acc};line-height:1.02">${fmt(e.texto)}</div></div>
+  ${e.pegatina?`<div class="abs" style="left:215px;top:${(e.top||250)-70}px;padding:8px 14px;background:${AM};color:#1c1c1e;border-radius:10px;font-weight:900;font-size:24px;transform:scale(${mb(t,e.golpe+.1,.35)}) rotate(${12-20*(1-mb(t,e.golpe+.1,.45))}deg);box-shadow:0 4px 0 #1c1c1e">${e.pegatina}</div>`:''}
+  <div class="abs" style="left:0;top:0;width:360px;height:640px;background:#fff;opacity:${fl*.7}"></div>`;},
+};
+function mtit(e,t,c,top){return e.titulo?`<div class="abs" style="left:10px;right:10px;top:${top}px;text-align:center;font-weight:900;font-size:32px;letter-spacing:-.04em;color:${c.txt};--s:${c.acc};opacity:${ease((t-e.t)/.3)};transform:translateY(${14*(1-ease((t-e.t)/.4))}px)">${fmt(e.titulo)}</div>`:'';}
 const R={
+mg(e,t,l,d){const mor=e.fondo=='morado';const c={mor,txt:mor?'#fff':'#1c1c1e',acc:mor?'#D9CCFF':D.violeta,sub:mor?'rgba(255,255,255,.75)':'#6b6878'};
+  return (mor?`<div class="abs" style="inset:0;background:${D.violeta}"></div>`:'')+MG[e.mg](e,t,c);},
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   let src=D.img[e.foto];
   if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
@@ -381,8 +434,8 @@ window.setT=function(t){
   cam.style.transformOrigin=`${fx}px ${fy}px`;cam.style.transform=`scale(${sc*fk})`;
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
-  let s='';const sinSub=['violeta','grande','pregunta','contador','cierre'].includes(e.tipo)||hayGrande(e,t)||(e.detras&&t>=e.detras[0]-.3);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
+  let s='';const sinSub=['violeta','grande','pregunta','contador','cierre'].includes(e.tipo)||e.sub===false||hayGrande(e,t)||(e.detras&&t>=e.detras[0]-.3);
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres','mg'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     const cs=enMorado(e,t)?'#fff':D.violeta;s=`<div class="sub" style="top:${y}px;color:${cs};--s:${cs};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -430,6 +483,8 @@ def apuntar_uso(g, uso, uso_p):
 
 def html(g, subs):
     fotos = {e["foto"] for e in g["escenas"] if "foto" in e} | {"a-camiseta", "a-caja"}
+    if any(e.get("mg") == "billetes" for e in g["escenas"]):
+        fotos.add("a-cartera")
     fotos |= {e["sobre"][1] for e in g["escenas"] if "sobre" in e}
     clips = {}
     for nombre in {e["clip"] for e in g["escenas"] if "clip" in e}:
@@ -582,6 +637,16 @@ def efectos(g):
             if e.get("coste"):
                 ev.append((e["coste"], "whoosh"))
             ev += [(f[0], "tic") for f in e.get("filas", [])]
+        if tp == "mg":
+            ev.append((e["t"], "whoosh"))
+            m = e.get("mg")
+            ev += [(x[0], "pop") for x in e.get("palabras", []) + e.get("items", []) + e.get("niveles", []) + e.get("mensajes", [])]
+            ev += [(x[2], "whoosh") for x in e.get("cartas", [])] + [(x[3], "pop") for x in e.get("barras", [])]
+            for k2 in ("on", "marca", "golpe"):
+                if e.get(k2) is not None:
+                    ev.append((e[k2], "clic" if k2 == "on" else "pop"))
+            if m == "saldo":
+                ev.append((e["hasta"], "ding"))
         if tp in ("pregunta",):
             ev.append((e["t"], "ding"))
     return ev
