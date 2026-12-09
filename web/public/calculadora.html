@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de margen · PERTX lab</title>
+<style>
+:root{--v:#2E0A9E;--f:#f7f6f9;--t:#1c1c1e}
+*{box-sizing:border-box}body{margin:0;background:var(--f);color:var(--t);font-family:Inter,system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:30px;line-height:1.05;margin:0 0 6px;letter-spacing:-.03em}h1 i{font-family:Georgia,serif;color:var(--v)}
+p.s{margin:0 0 22px;color:#5d5a69}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input{width:100%;font-size:18px;padding:12px;border:2px solid #dcd8e6;border-radius:12px;background:#fff}
+input:focus{outline:none;border-color:var(--v)}
+.r{margin-top:24px;background:var(--v);color:#fff;border-radius:18px;padding:20px}
+.r b{font-size:44px;display:block;letter-spacing:-.03em}.r small{opacity:.85}
+.fila{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.2);padding:8px 0;font-size:15px}
+.aviso{margin-top:14px;font-size:14px;color:#5d5a69}
+footer{margin-top:30px;font-size:13px;color:#8a8796;text-align:center}
+</style></head><body><main>
+<h1>Calculadora de <i>margen</i></h1>
+<p class="s">Antes de poner precio, mira cuánto te queda de verdad. Gratis, sin registro.</p>
+<label>Precio de venta (€)</label><input id="p" type="number" inputmode="decimal" value="35">
+<label>Coste del producto (€)</label><input id="c" type="number" inputmode="decimal" value="16">
+<label>Envío que pagas tú (€)</label><input id="e" type="number" inputmode="decimal" value="0">
+<label>Comisión de la pasarela de pago (%)</label><input id="k" type="number" inputmode="decimal" value="0">
+<label>¿Cuánto quieres ganar al mes? (€)</label><input id="o" type="number" inputmode="decimal" value="500">
+<div class="r"><small>Te queda por venta</small><b id="m">–</b>
+<div class="fila"><span>Margen</span><span id="pc">–</span></div>
+<div class="fila"><span>Ventas al mes para tu objetivo</span><span id="n">–</span></div>
+<div class="fila"><span>Ventas al día</span><span id="d">–</span></div></div>
+<p class="aviso" id="av"></p>
+<footer>@pertx.lab · emprender siendo menor</footer>
+</main><script>
+const $=id=>document.getElementById(id),v=id=>parseFloat($(id).value)||0,eu=x=>x.toLocaleString('es-ES',{maximumFractionDigits:2})+' €';
+function calc(){const p=v('p'),q=p-v('c')-v('e')-p*v('k')/100,o=v('o');
+$('m').textContent=eu(q);$('pc').textContent=p?Math.round(q/p*100)+' %':'–';
+const n=q>0?Math.ceil(o/q):0;$('n').textContent=q>0?n:'–';$('d').textContent=q>0?(n/30).toFixed(1):'–';
+$('av').textContent=q<=0?'Pierdes dinero con cada venta: sube el precio o baja costes.':(q/p<.3?'Margen bajo: un envío o una devolución te lo come.':'');}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script></body></html>
