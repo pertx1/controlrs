@@ -23,6 +23,7 @@ import numpy as np
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "video"))
 from motor import _toc, _paso_banda, _ruido  # noqa: E402
+from musica_guion import componer  # noqa: E402
 
 SR = 44100
 FPS = 30
@@ -84,7 +85,7 @@ html,body{width:360px;height:640px;overflow:hidden;background:#f7f6f9;font-famil
 .big{position:absolute;left:10px;right:10px;text-align:center;font-weight:900;letter-spacing:-.06em;line-height:.9}
 i.s{font-family:PF;font-style:italic;font-weight:900;letter-spacing:-.02em;color:var(--s,#111)}
 .card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(40,20,90,.10),0 1px 3px rgba(0,0,0,.06)}
-</style></head><body><div id="cam"></div><div id="ov"></div><script>
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="morado" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".8"/><feFuncG type="gamma" exponent=".8"/><feFuncB type="gamma" exponent=".8"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.05 0.17 0.5 0.86"/><feFuncG type="table" tableValues="0.02 0.06 0.3 0.8"/><feFuncB type="table" tableValues="0.18 0.5 0.92 1"/></feComponentTransfer></filter></svg><div id="cam"></div><div id="ov"></div><script>
 const D=%DATA%;
 const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -111,12 +112,12 @@ persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
   const st=`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
   let h='';
-  if(mor)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 58%,#5424F0 0%,#3A10C8 40%,#22077A 100%)"></div>`;
-  if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||165}px;font-size:${e.detras[3]||92}px;color:${mor?'#fff':'#141414'};--s:${mor?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
-  h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:grayscale(1) contrast(1.05) brightness(.95)':''}">`;
-  if(mor){const mk=`-webkit-mask:url(${src}) center/100% 100% no-repeat`;h+=`<div class="abs" style="${st};background:linear-gradient(180deg,#8462FF,#4618D8);mix-blend-mode:multiply;${mk}"></div><div class="abs" style="${st};background:#3A16B0;mix-blend-mode:screen;opacity:.22;${mk}"></div>`;}
+  const bgM=enMorado(e,t-.07);
+  if(bgM)h+=`<div class="abs" style="inset:0;background:linear-gradient(180deg,#30018F 0%,#3800A6 55%,#2C0189 100%)"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 9% at 50% 93%,rgba(8,2,28,.85),rgba(8,2,28,0));"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(70,20,200,0) 40%,rgba(20,0,70,.35) 100%)"></div>`;
+  if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||165}px;font-size:${e.detras[3]||92}px;color:${bgM?'#fff':'#141414'};--s:${bgM?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
+  h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:url(#morado)':''}">`;
   if(e.sobre&&t>=e.sobre[0])h+=`<img class="abs" src="${D.img[e.sobre[1]]}" style="left:120px;top:${e.sobre[2]||70}px;width:120px;transform:scale(${pop(t,e.sobre[0],.3)}) rotate(${-10*(1-pop(t,e.sobre[0],.4))}deg)">`;
-  let g=grandes(e,t,120);if(mor)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
+  let g=grandes(e,t,120);if(bgM)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
   return h+g;},
 cierre(e,t,l,d){let h=`<div class="abs" style="inset:0;background:#2E1287"></div>`;const ws=e.palabras.filter(x=>t>=x[0]);
   const peq=ws.filter(x=>!/\*/.test(x[1])),gr=ws.filter(x=>/\*/.test(x[1]));
@@ -549,10 +550,16 @@ def mezcla(g, dur):
     voz[:min(n, len(v))] = v[:n]
     rms = lambda x: np.sqrt(np.mean(x[np.abs(x) > 1e-4] ** 2)) if np.any(np.abs(x) > 1e-4) else 1
     voz *= 0.25 / rms(voz)
-    mus = musica_serie(dur)
-    mus *= 0.25 / rms(mus) * 10 ** (-6 / 20)       # música ~6 dB por debajo de la voz (la referencia: 1-4 dB)
+    if g.get("musica") == "serie":
+        mus = musica_serie(dur)
+        mus *= 0.25 / rms(mus) * 10 ** (-6 / 20)       # música ~6 dB por debajo de la voz (la referencia: 1-4 dB)
+        cortes = g.get("cortes_musica", [])
+    else:                                              # música a medida del guion (video/musica_guion.py)
+        mus = componer(g, g["_subs"], voz, dur)
+        mus *= 0.25 / rms(mus) * 10 ** (-7 / 20)
+        cortes = []
     gan = np.ones(n)
-    for a, b in g.get("cortes_musica", []):
+    for a, b in cortes:
         i, j = int(a * SR), min(n, int(b * SR))
         gan[i:j] = 0
     k = int(0.03 * SR)
@@ -595,6 +602,7 @@ def main():
     mudo = sal / f".{g['id']}-mudo.mp4"
     subprocess.run(["node", str(RAIZ / "video/render.js"), str(pag), str(dur), str(FPS), str(mudo)], check=True)
     audio = sal / f".{g['id']}.wav"
+    g["_subs"] = subs
     escribir_wav(audio, mezcla(g, dur))
     final = sal / f"{g['id']}.mp4"
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mudo), "-i", str(audio),

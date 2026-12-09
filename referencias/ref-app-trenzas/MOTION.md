@@ -35,3 +35,10 @@ Vídeo de otra cuenta, guardado SOLO como referencia de estilo. No se publica na
 ## Qué ya tenemos en `video/serie.py` y qué es nuevo
 - Ya teníamos: gancho grande, serif cursiva con `*palabra*`, pantalla violeta y subtítulos.
 - Nuevo: `morado` (corte a la persona iluminada en morado), `video` en la escena persona (clips de Kreo/Kling en movimiento), marca detrás de la cabeza, emoji sobre la cabeza y cierre morado palabra a palabra. Pruebas en `video/salida/pruebas/`.
+
+## Música (copiada del patrón, no de la pista)
+- 0–4 s: sin bajo ni bombo, solo algo suave bajo la voz.
+- Justo antes del cambio de plano: 0,1 s de silencio total → entra el ritmo con bajo.
+- Las notas caen a la vez que aparecen los textos.
+- Final: vuelve arriba y corta seco.
+- En nuestro motor: `video/musica_guion.py`. Cada guion tiene su propio tono, tempo, acordes y timbre (semilla = id), una nota por cada texto que aparece, y el golpe en el «morado» o en la 2.ª escena.
