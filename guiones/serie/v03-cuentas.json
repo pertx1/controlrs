@@ -1,0 +1,23 @@
+{
+ "id": "v03-cuentas",
+ "serie": "Valor",
+ "titulo": "Si no lo apuntas, no existe (informativo)",
+ "voz": "video/voz/serie/v03.wav",
+ "palabras": "video/voz/serie/v03.words.json",
+ "corregir": {"¿qué": "qué", "cuánto?": "cuánto", "saberlo,": "saberlo"},
+ "cortes_musica": [[14.68, 15.4]],
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "clip": "k-19-libreta", "morado": 0.96,
+   "grandes": [[0.0, "si no lo *apuntas*"], [0.96, "no *existe.*"]]},
+  {"t": 1.88, "tipo": "margen", "foto": "a-camiseta", "precio": [2.78, 35], "coste": [6.28, 16], "queda": [6.5, 19],
+   "fugas": [[6.9, "envío", 60, 0], [7.52, "comisión", 45, 24]]},
+  {"t": 8.18, "tipo": "hoja", "titulo": "Cuentas",
+   "columnas": [[10.38, "Fecha"], [10.94, "Qué es"], [11.58, "Cuánto"]],
+   "filas": [[12.34, "lunes", "Venta camiseta", "+35 €"], [13.6, "lunes", "Coste camiseta", "−16 €"]]},
+  {"t": 14.68, "tipo": "persona", "clip": "auto",
+   "grandes": [[14.68, "a final de *mes*"], [16.26, "¿*ganas*"], [16.78, "o *pierdes?*"]]},
+  {"t": 17.32, "tipo": "cierre",
+   "palabras": [[17.32, "¿tú"], [17.36, "apuntas"], [17.82, "tus gastos"], [18.52, "o vas a *ojo?*"]]}
+ ],
+ "fin": 19.5
+}
