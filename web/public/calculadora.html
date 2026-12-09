@@ -15,9 +15,19 @@ input:focus{outline:none;border-color:var(--v)}
 .fila{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.2);padding:8px 0;font-size:15px}
 .aviso{margin-top:14px;font-size:14px;color:#5d5a69}
 footer{margin-top:30px;font-size:13px;color:#8a8796;text-align:center}
-</style></head><body><main>
+#gate{position:fixed;inset:0;background:rgba(247,246,249,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#gate .c{background:#fff;border-radius:20px;padding:24px 20px;max-width:400px;width:100%;box-shadow:0 10px 40px rgba(46,10,158,.18)}
+#gate h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}#gate h2 i{font-family:Georgia,serif;color:var(--v)}
+#gate p{margin:0 0 14px;color:#5d5a69;font-size:15px}
+#gate button{width:100%;margin-top:14px;font-size:17px;font-weight:800;padding:14px;border:0;border-radius:12px;background:var(--v);color:#fff;cursor:pointer}
+#gate button:disabled{opacity:.6}
+#gate .ok{display:flex;gap:8px;align-items:flex-start;font-weight:500;font-size:13px;color:#5d5a69;margin-top:12px}
+#gate .ok input{width:auto;margin-top:2px}#gate .err{color:#c62828;font-size:14px;min-height:18px;margin-top:8px}
+#gate .trampa{position:absolute;left:-9999px}
+body.bloq main{filter:blur(3px);pointer-events:none;user-select:none}
+</style></head><body class="bloq"><main>
 <h1>Calculadora de <i>margen</i></h1>
-<p class="s">Antes de poner precio, mira cuánto te queda de verdad. Gratis, sin registro.</p>
+<p class="s">Antes de poner precio, mira cuánto te queda de verdad. Gratis: solo te pedimos tu email para desbloquearla.</p>
 <label>Precio de venta (€)</label><input id="p" type="number" inputmode="decimal" value="35">
 <label>Coste del producto (€)</label><input id="c" type="number" inputmode="decimal" value="16">
 <label>Envío que pagas tú (€)</label><input id="e" type="number" inputmode="decimal" value="0">
@@ -36,4 +46,28 @@ $('m').textContent=eu(q);$('pc').textContent=p?Math.round(q/p*100)+' %':'–';
 const n=q>0?Math.ceil(o/q):0;$('n').textContent=q>0?n:'–';$('d').textContent=q>0?(n/30).toFixed(1):'–';
 $('av').textContent=q<=0?'Pierdes dinero con cada venta: sube el precio o baja costes.':(q/p<.3?'Margen bajo: un envío o una devolución te lo come.':'');}
 document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+</script><div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><form class="c" id="gf">
+<h2 id="gt">Desbloquea la <i>calculadora</i></h2>
+<p>Pon tu email y se abre al momento. Sin contraseña. De vez en cuando te mandaremos ideas útiles para tu negocio; te das de baja cuando quieras.</p>
+<label for="gm">Tu email</label><input id="gm" type="email" autocomplete="email" required maxlength="120" placeholder="tu@email.com">
+<input class="trampa" id="gw" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="ok"><input type="checkbox" id="ga" required> <span>Acepto la <a href="/privacidad" target="_blank">política de privacidad</a> y recibir emails de PERTX lab.</span></label>
+<button id="gb">Desbloquear gratis</button><div class="err" id="ge"></div>
+</form></div>
+<script>
+(function(){
+var U='https://qowvtzqqrmccuavqtsgr.supabase.co/rest/v1/pertx_suscriptores',K='sb_publishable_MSBNOeTtAUubumJYd3bIiA_yst950aO';
+function abrir(){document.body.classList.remove('bloq');var g=document.getElementById('gate');if(g)g.remove();}
+try{if(localStorage.getItem('pertx_calc')==='1')abrir();}catch(e){}
+var f=document.getElementById('gf');if(!f)return;
+f.addEventListener('submit',function(ev){ev.preventDefault();var e=document.getElementById('ge'),b=document.getElementById('gb');
+var m=document.getElementById('gm').value.trim().toLowerCase();e.textContent='';
+if(document.getElementById('gw').value){abrir();return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){e.textContent='Ese email no parece válido.';return;}
+if(!document.getElementById('ga').checked){e.textContent='Tienes que aceptar la política de privacidad.';return;}
+b.disabled=true;b.textContent='Desbloqueando…';
+fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:m,recurso:'calculadora',consentimiento:true})})
+.then(function(r){if(r.ok||r.status===409){try{localStorage.setItem('pertx_calc','1');}catch(x){}abrir();}else{throw 0;}})
+.catch(function(){b.disabled=false;b.textContent='Desbloquear gratis';e.textContent='No se ha podido guardar. Inténtalo otra vez.';});});
+})();
 </script></body></html>

@@ -365,7 +365,7 @@ function escalera(e,t,l,d,paso){
   const mult=!e.sinMultitud&&(paso>=2||paso==5||(paso==1&&e.multitud&&t>=e.multitud));
   if(mult)[[42,0],[58,.08],[74,.16],[50,.24],[66,.32]].forEach(([x,dd],k)=>{const s=paso==1?pop(t,e.multitud+dd,.25):1;h+=`<div style="transform:scale(${s})">${gris(x,base-62-(k>2?5:0),.9)}</div>`;});
   // la bolita salta al peldaño
-  if(paso>=1&&paso<5){const from=paso-1,to=paso;const xa=from==0?14:x0+(from-.5)*w,xb=x0+(to-.5)*w+(to==1?22:10);
+  if(paso>=1&&paso<5){const from=paso-1,to=paso;const xa=from==0?14:x0+(from-.5)*w,xb=x0+(to-.5)*w;
    const ya=base-from*62,yb=base-to*62;h+=salto(xa,ya-1,xb,yb-1,Math.max(0,l-.05),1.1);}
   else if(paso==5){h+=blob(x0+w-14,base-62,1.1)+`<div class="abs" style="left:${x0+w-27}px;top:${base-140}px;width:26px;height:26px;border-radius:8px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.12);text-align:center;font-weight:900;color:${D.violeta};line-height:26px">?</div>`;}
   return h;
