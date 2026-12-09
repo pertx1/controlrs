@@ -1,0 +1,86 @@
+{
+ "id": "v04-empezar",
+ "serie": "Valor",
+ "titulo": "Cómo empezar un negocio sin saber nada (informativo)",
+ "voz": "video/voz/serie/v04.wav",
+ "palabras": "video/voz/serie/v04.words.json",
+ "corregir": {
+  "Uno,": "Uno:",
+  "Dos,": "Dos:",
+  "Tres,": "Tres:"
+ },
+ "cortes_musica": [
+  [
+   2.8,
+   3.4
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-05-inclinado",
+   "morado": 0.56,
+   "grandes": [
+    [
+     0.0,
+     "nadie te da *permiso*"
+    ],
+    [
+     1.7,
+     "se aprende *haciendo*"
+    ]
+   ]
+  },
+  {
+   "t": 2.8,
+   "tipo": "notas",
+   "titulo": "3 pasos para empezar",
+   "items": [
+    [
+     3.5,
+     "Algo pequeño que vender esta semana"
+    ],
+    [
+     6.2,
+     "Enséñalo a 10 personas antes de fabricar"
+    ],
+    [
+     9.22,
+     "Apunta lo que piden y mejora"
+    ]
+   ]
+  },
+  {
+   "t": 11.56,
+   "tipo": "persona",
+   "clip": "k-13-celebra",
+   "grandes": [
+    [
+     11.56,
+     "una marca de *ropa*"
+    ],
+    [
+     12.98,
+     "puede empezar con *30 €*"
+    ]
+   ]
+  },
+  {
+   "t": 13.9,
+   "tipo": "persona",
+   "clip": "k-12-hombros",
+   "grandes": [
+    [
+     13.9,
+     "¿qué negocio *montarías*"
+    ],
+    [
+     14.94,
+     "si empezaras *mañana?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 16.3
+}
