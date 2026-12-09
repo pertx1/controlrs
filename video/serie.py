@@ -192,8 +192,10 @@ margen(e,t,l,d){ // barra del precio que se parte en coste y margen; luego se ca
     h+=`<div class="abs" style="left:${xr}px;top:${Y+2+230*q*q}px;width:${f[2]}px;height:${H-4}px;background:${D.violeta};transform:rotate(${25*q}deg);opacity:${1-q*.4}"></div>
     <div class="abs" style="left:${xr-40}px;top:${Y+H+34+(f[3]||0)}px;width:${f[2]+80}px;text-align:center;font-weight:800;font-size:15px;color:#E5484D;transform:scale(${pop(t,f[0],.25)})">− ${f[1]}</div>`;});
   // la bolita encima del margen
+  if(e.bola){ // la bolita encima del margen (solo si se pide)
   if(t>=tq){const p=ease((t-tq)/.45);const xb=X+wc+(resto-caido)/2;const xa=X+wc/2;const x=xa+(xb-xa)*p,y=Y-45*Math.sin(Math.PI*p);h+=blob(x,y-2,1.15);}
   else if(t>=tc)h+=blob(X+wc/2,Y-2,1.15);
+  }
   return h;},
 ojo(e,t,l,d){const ps=e.precios;const k=Math.floor(Math.max(0,l)/.22)%ps.length;
   return blob(115,420,2)+`<div class="card" style="left:185px;top:250px;width:140px;height:84px;border:2px solid #2b2b2b;transform-origin:20px 42px;transform:rotate(${6*Math.sin(t*5)}deg) scale(${pop(t,e.t,.25)})"><div style="position:absolute;left:12px;top:34px;width:12px;height:12px;border-radius:50%;border:2px solid #2b2b2b"></div><div style="text-align:center;line-height:80px;font-weight:900;font-size:36px;letter-spacing:-.04em;padding-left:18px;color:${ps[k]=='¿?'?D.violeta:'#1c1c1e'}">${ps[k]}</div></div>
