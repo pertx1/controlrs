@@ -4,16 +4,106 @@
  "titulo": "Día 9 (prueba): clips en movimiento + corte a morado",
  "voz": "video/voz/serie/d09.wav",
  "palabras": "video/voz/serie/d09.words.json",
- "corregir": {"períodos": "pedidos"},
- "cortes_musica": [[2.85, 3.74], [8.5, 10.9]],
+ "corregir": {
+  "períodos": "pedidos"
+ },
+ "cortes_musica": [
+  [
+   2.85,
+   3.74
+  ],
+  [
+   8.5,
+   10.9
+  ]
+ ],
  "escenas": [
-  {"t": 0.0, "tipo": "persona", "clip": "k-01-base", "morado": 0.76,
-   "grandes": [[0.0, "Día *9*"], [0.76, "2 pedidos"], [1.8, "*57 €*", 120]], "tam": 96, "top": 40},
-  {"t": 2.85, "tipo": "violeta", "peque": "mi decisión", "grande": "0 € en anuncios", "desde": 3.74},
-  {"t": 4.78, "tipo": "mano", "foto": "a-mano-abierta", "grandes": [[4.78, "ni *uno*"]]},
-  {"t": 5.45, "tipo": "persona", "clip": "k-02-explica", "desde": 0.5, "detras": [5.68, "gratis."]},
-  {"t": 6.85, "tipo": "interruptor", "limite": 7.4, "etiqueta": "si baja de aquí,<br>me lo pienso"},
-  {"t": 8.5, "tipo": "cierre", "palabras": [[8.54, "¿tú"], [8.72, "pagarías"], [9.12, "anuncios"], [9.52, "*ya?*"]], "extra": [9.9, "¿sí o no?"]}
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-01-base",
+   "morado": 0.76,
+   "grandes": [
+    [
+     0.0,
+     "Día *9*"
+    ]
+   ],
+   "tam": 96,
+   "top": 40,
+   "lado": [
+    [
+     0.76,
+     "2",
+     "pedidos"
+    ],
+    [
+     1.8,
+     "57",
+     "euros hoy"
+    ]
+   ]
+  },
+  {
+   "t": 2.85,
+   "tipo": "violeta",
+   "peque": "mi decisión",
+   "grande": "0 € en anuncios",
+   "desde": 3.74
+  },
+  {
+   "t": 4.78,
+   "tipo": "mano",
+   "foto": "a-mano-abierta",
+   "grandes": [
+    [
+     4.78,
+     "ni *uno*"
+    ]
+   ]
+  },
+  {
+   "t": 5.45,
+   "tipo": "persona",
+   "clip": "k-02-explica",
+   "desde": 0.5,
+   "detras": [
+    5.68,
+    "gratis."
+   ]
+  },
+  {
+   "t": 6.85,
+   "tipo": "interruptor",
+   "limite": 7.4,
+   "etiqueta": "si baja de aquí,<br>me lo pienso"
+  },
+  {
+   "t": 8.5,
+   "tipo": "cierre",
+   "palabras": [
+    [
+     8.54,
+     "¿tú"
+    ],
+    [
+     8.72,
+     "pagarías"
+    ],
+    [
+     9.12,
+     "anuncios"
+    ],
+    [
+     9.52,
+     "*ya?*"
+    ]
+   ],
+   "extra": [
+    9.9,
+    "¿sí o no?"
+   ]
+  }
  ],
  "fin": 10.9
 }

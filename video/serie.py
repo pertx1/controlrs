@@ -85,7 +85,7 @@ html,body{width:360px;height:640px;overflow:hidden;background:#f7f6f9;font-famil
 .big{position:absolute;left:10px;right:10px;text-align:center;font-weight:900;letter-spacing:-.06em;line-height:.9}
 i.s{font-family:PF;font-style:italic;font-weight:900;letter-spacing:-.02em;color:var(--s,#111)}
 .card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(40,20,90,.10),0 1px 3px rgba(0,0,0,.06)}
-</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="morado" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.039 0.054 0.080 0.140 0.205 0.265 0.325 0.385 0.445 0.505 0.561 0.600 0.640 0.680 0.719 0.759 0.798 0.838 0.878 0.917 0.957"/><feFuncG type="table" tableValues="0.031 0.046 0.065 0.096 0.137 0.183 0.229 0.275 0.321 0.367 0.414 0.466 0.518 0.570 0.622 0.674 0.726 0.778 0.830 0.881 0.933"/><feFuncB type="table" tableValues="0.212 0.258 0.324 0.424 0.500 0.557 0.613 0.670 0.726 0.782 0.831 0.848 0.865 0.882 0.899 0.915 0.932 0.949 0.966 0.983 1.000"/></feComponentTransfer></filter></svg><div id="cam"></div><div id="ov"></div><script>
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="morado" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.004 0.007 0.010 0.013 0.016 0.020 0.030 0.040 0.050 0.060 0.071 0.087 0.104 0.120 0.136 0.153 0.177 0.202 0.226 0.250 0.275"/><feFuncG type="table" tableValues="0.000 0.001 0.002 0.002 0.003 0.004 0.009 0.015 0.020 0.026 0.031 0.042 0.053 0.064 0.075 0.086 0.107 0.129 0.150 0.171 0.192"/><feFuncB type="table" tableValues="0.012 0.030 0.048 0.066 0.084 0.102 0.125 0.149 0.173 0.196 0.220 0.250 0.281 0.311 0.342 0.373 0.404 0.435 0.467 0.498 0.529"/></feComponentTransfer></filter></svg><div id="cam"></div><div id="ov"></div><script>
 const D=%DATA%;
 const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -110,19 +110,19 @@ const R={
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   let src=D.img[e.foto];
   if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
-  const st=e.clip?`left:0;top:-14px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${(e.escala||.74)*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
+  const st=e.clip?`left:0;top:${mor?-24:-14}px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${(e.escala||(mor?.72:.74))*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
   let h='';
   const bgM=enMorado(e,t-.07);
-  if(bgM)h+=`<div class="abs" style="inset:0;background:linear-gradient(90deg,#4000A8 0%,#3B00A1 14%,#360098 26%,#340095 38%,#2D008C 50%,#2D008A 62%,#2B0087 74%,#290084 86%,#27007B 100%)"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 45% 14% at 18% 86%,rgba(84,2,200,.55),rgba(84,2,200,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 30% 2.6% at 52% 88.6%,rgba(6,0,26,.9),rgba(6,0,26,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 44% 4.5% at 62% 88.8%,rgba(8,1,32,.7),rgba(8,1,32,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 8% at 70% 89.5%,rgba(10,2,40,.4),rgba(10,2,40,0))"></div>`;
+  if(bgM)h+=`<div class="abs" style="inset:0;background:#310D77"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 34% 2.4% at 52% 84.8%,rgba(8,1,30,.55),rgba(8,1,30,0))"></div>`;
   if(e.clip&&!bgM)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse 30% 2.4% at 52% 88.6%,rgba(50,40,70,.30),rgba(50,40,70,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 46% 4.5% at 62% 88.8%,rgba(60,50,80,.16),rgba(60,50,80,0))"></div>`;
   if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||(e.clip?232:165)}px;font-size:${e.detras[3]||92}px;color:${bgM?'#fff':'#141414'};--s:${bgM?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
   h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:url(#morado)':''}">`;
   if(mor){const mk=`-webkit-mask:url(${src}) center/100% 100% no-repeat`;
-    h+=`<div class="abs" style="${st};${mk};background:linear-gradient(90deg,rgba(6,0,32,0) 38%,rgba(6,0,32,.62) 72%,rgba(6,0,32,.8) 100%)"></div>`;
-    h+=`<div class="abs" style="${st};${mk};background:linear-gradient(90deg,rgba(120,90,255,.35) 0%,rgba(120,90,255,0) 42%);mix-blend-mode:screen"></div>`;
     h+=`<div class="abs" style="${st};${mk};background:linear-gradient(180deg,rgba(6,0,32,0) 55%,rgba(6,0,32,.35) 100%)"></div>`;}
   if(e.sobre&&t>=e.sobre[0])h+=`<img class="abs" src="${D.img[e.sobre[1]]}" style="left:120px;top:${e.sobre[2]||70}px;width:120px;transform:scale(${pop(t,e.sobre[0],.3)}) rotate(${-10*(1-pop(t,e.sobre[0],.4))}deg)">`;
-  let g=grandes(e,t,e.clip?185:120);if(bgM)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
+  const L=e.lado?e.lado.filter(x=>t>=x[0]).pop():null;
+  if(L)h+=`<div class="abs" style="left:22px;top:${e.ladoTop||218}px;display:flex;align-items:flex-start;gap:8px;color:#fff"><span style="font-family:PF;font-style:italic;font-weight:900;font-size:${L[3]||(String(L[1]).length>1?78:100)}px;line-height:.9">${L[1]}</span><span style="font-family:Inter,sans-serif;font-weight:700;font-size:26px;letter-spacing:-.02em;margin-top:6px">${L[2]}</span></div>`;
+  let g=L?'':grandes(e,t,e.clip?185:120);if(bgM)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
   return h+g;},
 cierre(e,t,l,d){let h=`<div class="abs" style="inset:0;background:#2E1287"></div>`;const ws=e.palabras.filter(x=>t>=x[0]);
   const peq=ws.filter(x=>!/\*/.test(x[1])),gr=ws.filter(x=>/\*/.test(x[1]));
