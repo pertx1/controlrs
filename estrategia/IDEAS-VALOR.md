@@ -40,7 +40,8 @@ Sacadas de Notion: «📌 Favoritos de TikTok» (39 vídeos analizados, los de 8
 Solo se promete lo que ya existe:
 - CALCULADORA → https://pertx-lab.vercel.app/calculadora.html (calculadora de margen y de ventas al mes).
 - PROMPT → guiones/recursos/prompt-web.md (prompt para hacer una web con IA).
-- Por hacer: CHECKLIST (12 cosas antes de lanzar tu web) y PLANTILLA (guion en 6 partes).
+- CHECKLIST → https://pertx-lab.vercel.app/checklist.html (12 cosas antes de lanzar tu web, para ir marcando).
+- Por hacer: PLANTILLA (guion en 6 partes).
 
 ## Más ideas, más variadas (9/12)
 **Formatos nuevos**
