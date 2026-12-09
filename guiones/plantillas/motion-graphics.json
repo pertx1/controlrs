@@ -1,0 +1,16 @@
+{
+ "_uso": "Plantillas de escenas motion graphic para cualquier vídeo de la serie. Copia una escena en 'escenas' del guion y cambia textos y tiempos (segundos absolutos del vídeo). 'fondo':'morado' pinta fondo violeta; 'sub':false quita subtítulos. Cifras: reales o marcadas como ejemplo/orientativo. Galería: video/motion/galeria.mp4",
+ "tarjetas":   {"t": 0, "tipo": "mg", "mg": "tarjetas", "titulo": "lo que *no* te cuentan", "cartas": [["Opción A", "Lo malo de A", 1.0], ["Opción B", "Lo malo de B", 1.9]]},
+ "billetes":   {"t": 0, "tipo": "mg", "mg": "billetes", "titulo": "*anuncios*", "pie": [0.6, "pagas <b>antes</b> de vender"], "sub": false},
+ "saldo":      {"t": 0, "tipo": "mg", "mg": "saldo", "etiqueta": "Dinero en anuncios (ejemplo)", "de": 200, "a": 0, "desde": 0.2, "hasta": 1.6, "pie": [1.5, "Ventas: 0"]},
+ "linea":      {"t": 0, "tipo": "mg", "mg": "linea", "titulo": "¿cuándo *pagas?*", "filas": [{"nombre": "ANUNCIOS", "color": "negro", "t": 0.4, "pasos": [["Pagas", 1], ["Publicas", 0], ["¿Venta?", 0]]}, {"nombre": "COMISIÓN", "color": "violeta", "t": 1.6, "pasos": [["Publican", 0], ["Venta", 0], ["Pagas", 1]]}]},
+ "palabras":   {"t": 0, "tipo": "mg", "mg": "palabras", "palabras": [[0, "solo"], [0.3, "pagas"], [0.6, "cuando"], [0.95, "*vendes*"]], "sub": false},
+ "rotulador":  {"t": 0, "tipo": "mg", "mg": "rotulador", "fondo": "morado", "antes": "no controlas", "clave": "cuándo", "despues": "publican", "marca": 0.6, "sub": false},
+ "notis":      {"t": 0, "tipo": "mg", "mg": "notis", "titulo": "el creador *publica*", "items": [[0.8, "Nueva venta", "Camiseta · 35 €", "€"], [1.4, "Nueva venta", "Sudadera · 45 €", "€"], [2.0, "Comisión", "Pagas solo por esas ventas", "%"]], "pie": "cifras de ejemplo"},
+ "barras":     {"t": 0, "tipo": "mg", "mg": "barras", "titulo": "riesgo si *no vendes*", "barras": [["Anuncios", 0.95, "negro", 0.5], ["Comisión", 0.15, "violeta", 0.9]], "pie": "orientativo"},
+ "embudo":     {"t": 0, "tipo": "mg", "mg": "embudo", "titulo": "el *embudo*", "niveles": [[0.5, "Ven el vídeo"], [1.0, "Entran a la web"], [1.5, "Compran"]]},
+ "switch":     {"t": 0, "tipo": "mg", "mg": "switch", "titulo": "el *control*", "on": 0.4, "noTxt": "decide el creador", "siTxt": "decides <i class=\"s\">tú</i>", "sub": false},
+ "chat":       {"t": 0, "tipo": "mg", "mg": "chat", "usuario": "@creador", "mensajes": [[0.2, true, "¿Te mando una camiseta y te llevas un % de cada venta?"], [1.2, false, "Me interesa, ¿qué %?"]], "escribe": [0.7, 1.2]},
+ "donut":      {"t": 0, "tipo": "mg", "mg": "donut", "titulo": "el creador se lleva", "pct": 10, "desde": 0.4, "pie": [1.5, "y tú el *resto*"], "nota": "ejemplo"},
+ "zoom":       {"t": 0, "tipo": "mg", "mg": "zoom", "fondo": "morado", "texto": "si tienes<br>poco <i class=\"s\">dinero</i>", "golpe": 0.15, "pegatina": "OJO", "tam": 50, "sub": false}
+}

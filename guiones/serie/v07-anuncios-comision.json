@@ -5,177 +5,20 @@
  "voz": "video/voz/serie/v07.wav",
  "palabras": "video/voz/serie/v07.words.json",
  "corregir": {},
- "cortes_musica": [
-  [
-   4.26,
-   4.8
-  ],
-  [
-   10.16,
-   10.6
-  ]
- ],
+ "cortes_musica": [[4.26, 4.8]],
  "escenas": [
-  {
-   "t": 0.0,
-   "tipo": "mg",
-   "mg": "zoom",
-   "fondo": "morado",
-   "texto": "¿anuncios<br>o <i class=\"s\">comisión?</i>",
-   "golpe": 0.15,
-   "pegatina": "OJO",
-   "tam": 56,
-   "sub": false
-  },
-  {
-   "t": 1.86,
-   "tipo": "persona",
-   "clip": "k-02-explica",
-   "grandes": [
-    [
-     1.86,
-     "para una marca *pequeña*"
-    ],
-    [
-     2.94,
-     "esto lo cambia *todo*"
-    ]
-   ]
-  },
-  {
-   "t": 4.26,
-   "tipo": "mg",
-   "mg": "billetes",
-   "titulo": "*anuncios*",
-   "pie": [
-    4.84,
-    "pagas <b>antes</b> de vender"
-   ],
-   "sub": false
-  },
-  {
-   "t": 6.12,
-   "tipo": "mg",
-   "mg": "saldo",
-   "etiqueta": "Dinero en anuncios (ejemplo)",
-   "de": 200,
-   "a": 0,
-   "desde": 6.3,
-   "hasta": 7.5,
-   "pie": [
-    7.4,
-    "Ventas: 0"
-   ]
-  },
-  {
-   "t": 7.98,
-   "tipo": "mg",
-   "mg": "switch",
-   "titulo": "el *control*",
-   "on": 8.3,
-   "noTxt": "",
-   "siTxt": "tú decides <i class=\"s\">cuándo</i><br>y a quién llega",
-   "sub": false
-  },
-  {
-   "t": 10.16,
-   "tipo": "mg",
-   "mg": "notis",
-   "titulo": "creadores a *comisión*",
-   "items": [
-    [
-     11.34,
-     "Nueva venta",
-     "Camiseta · 35 €",
-     "€"
-    ],
-    [
-     11.9,
-     "Nueva venta",
-     "Sudadera · 45 €",
-     "€"
-    ],
-    [
-     12.4,
-     "Comisión",
-     "Pagas solo por esas ventas",
-     "%"
-    ]
-   ],
-   "pie": "cifras de ejemplo"
-  },
-  {
-   "t": 13.06,
-   "tipo": "mg",
-   "mg": "chat",
-   "usuario": "@creador",
-   "mensajes": [
-    [
-     13.1,
-     true,
-     "¿Te mando una camiseta y te llevas un % de cada venta?"
-    ],
-    [
-     13.95,
-     false,
-     "Lo pienso 🤔"
-    ]
-   ],
-   "escribe": [
-    13.5,
-    13.95
-   ]
-  },
-  {
-   "t": 14.3,
-   "tipo": "mg",
-   "mg": "rotulador",
-   "fondo": "morado",
-   "antes": "no controlas",
-   "clave": "cuándo",
-   "despues": "publican",
-   "marca": 14.96,
-   "sub": false
-  },
-  {
-   "t": 15.94,
-   "tipo": "mg",
-   "mg": "palabras",
-   "palabras": [
-    [
-     15.94,
-     "¿poco"
-    ],
-    [
-     16.36,
-     "dinero?"
-    ],
-    [
-     16.9,
-     "empieza a"
-    ],
-    [
-     17.34,
-     "*comisión*"
-    ]
-   ],
-   "sub": false
-  },
-  {
-   "t": 18.98,
-   "tipo": "persona",
-   "clip": "k-12-hombros",
-   "grandes": [
-    [
-     18.98,
-     "¿tú qué *harías?*"
-    ],
-    [
-     19.68,
-     "¿anuncios o *comisión?*"
-    ]
-   ]
-  }
+  {"t": 0.0, "tipo": "persona", "clip": "k-02-explica", "morado": 1.86,
+   "grandes": [[0.0, "¿anuncios o *comisión?*"], [1.86, "esto lo cambia *todo*"]]},
+  {"t": 4.26, "tipo": "notas", "titulo": "Anuncios",
+   "items": [[4.84, "Pagas antes de vender"], [6.12, "Si no funcionan, pierdes ese dinero"], [7.98, "Tú decides cuándo y a quién llega"]],
+   "resaltar": false},
+  {"t": 10.16, "tipo": "notas", "titulo": "Creadores a comisión",
+   "items": [[11.34, "Solo pagas cuando hay venta"], [13.06, "Tienes que convencerles"], [14.3, "No controlas cuándo publican"]],
+   "resaltar": false},
+  {"t": 15.94, "tipo": "persona", "clip": "k-21-monedas",
+   "grandes": [[15.94, "¿poco *dinero?*"], [16.9, "empieza a *comisión*"]]},
+  {"t": 18.98, "tipo": "persona", "clip": "k-12-hombros",
+   "grandes": [[18.98, "¿tú qué *harías?*"], [19.68, "¿anuncios o *comisión?*"]]}
  ],
  "fin": 21.4
 }
