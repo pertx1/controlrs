@@ -78,6 +78,16 @@ def riser(rng, dur):
     return (out * 0.5 + tono) * (t / dur) ** 2
 
 
+def tac(rng, vol=0.5):
+    """Golpe seco y corto (como un chasquido de dedos) para cada cosa que entra de golpe."""
+    n = int(0.06 * SR)
+    tt = np.arange(n) / SR
+    x = rng.standard_normal(n)
+    x = x - np.convolve(x, np.ones(6) / 6, "same")
+    cuerpo = np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt / 0.004)
+    return vol * (x * np.exp(-tt / 0.006) * 0.7 + cuerpo * 0.5)
+
+
 def boom(vol=1.0):
     n = int(1.2 * SR)
     t = np.arange(n) / SR

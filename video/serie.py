@@ -85,11 +85,11 @@ html,body{width:360px;height:640px;overflow:hidden;background:#f7f6f9;font-famil
 .big{position:absolute;left:10px;right:10px;text-align:center;font-weight:900;letter-spacing:-.06em;line-height:.9}
 i.s{font-family:PF;font-style:italic;font-weight:900;letter-spacing:-.02em;color:var(--s,#111)}
 .card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(40,20,90,.10),0 1px 3px rgba(0,0,0,.06)}
-</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="morado" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".8"/><feFuncG type="gamma" exponent=".8"/><feFuncB type="gamma" exponent=".8"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues="0.05 0.17 0.5 0.86"/><feFuncG type="table" tableValues="0.02 0.06 0.3 0.8"/><feFuncB type="table" tableValues="0.18 0.5 0.92 1"/></feComponentTransfer></filter></svg><div id="cam"></div><div id="ov"></div><script>
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="morado" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues="0.039 0.054 0.080 0.140 0.205 0.265 0.325 0.385 0.445 0.505 0.561 0.600 0.640 0.680 0.719 0.759 0.798 0.838 0.878 0.917 0.957"/><feFuncG type="table" tableValues="0.031 0.046 0.065 0.096 0.137 0.183 0.229 0.275 0.321 0.367 0.414 0.466 0.518 0.570 0.622 0.674 0.726 0.778 0.830 0.881 0.933"/><feFuncB type="table" tableValues="0.212 0.258 0.324 0.424 0.500 0.557 0.613 0.670 0.726 0.782 0.831 0.848 0.865 0.882 0.899 0.915 0.932 0.949 0.966 0.983 1.000"/></feComponentTransfer></filter></svg><div id="cam"></div><div id="ov"></div><script>
 const D=%DATA%;
 const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 const back=x=>{x=Math.max(0,Math.min(1,x));const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
-const pop=(t,t0,d=.28)=>t<t0?0:back((t-t0)/d);
+const pop=(t,t0,d=.28)=>t<t0?0:(D.golpe?1:back((t-t0)/d));  // golpe: todo entra de golpe («tac»)
 const fmt=s=>s.replace(/\*([^*]+)\*/g,'<i class="s">$1</i>');
 const blob=(x,y,k=1,gorra=true,col='#2f2f33')=>`<svg class="abs" style="left:${x-20*k}px;top:${y-40*k}px" width="${40*k}" height="${44*k}" viewBox="0 0 40 44"><ellipse cx="20" cy="41" rx="13" ry="2.5" fill="rgba(0,0,0,.08)"/><ellipse cx="20" cy="24" rx="15" ry="16" fill="${col}"/>${gorra?'<path d="M7 18 Q8 5 21 5 Q33 5 34 17 Z" fill="#1d1d20"/><rect x="26" y="15" width="13" height="3.4" rx="1.7" fill="#1d1d20"/>':''}</svg>`;
 const gris=(x,y,k=1,c='#b8b5c4')=>`<div class="abs" style="left:${x-11*k}px;top:${y-23*k}px;width:${22*k}px;height:${23*k}px;border-radius:50%;background:${c}"></div>`;
@@ -110,10 +110,11 @@ const R={
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   let src=D.img[e.foto];
   if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
-  const st=`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
+  const st=e.clip?`left:0;top:-14px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${.9*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
   let h='';
   const bgM=enMorado(e,t-.07);
-  if(bgM)h+=`<div class="abs" style="inset:0;background:linear-gradient(180deg,#30018F 0%,#3800A6 55%,#2C0189 100%)"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 60% 9% at 50% 93%,rgba(8,2,28,.85),rgba(8,2,28,0));"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(70,20,200,0) 40%,rgba(20,0,70,.35) 100%)"></div>`;
+  if(bgM)h+=`<div class="abs" style="inset:0;background:linear-gradient(90deg,#4000A8 0%,#3B00A1 14%,#360098 26%,#340095 38%,#2D008C 50%,#2D008A 62%,#2B0087 74%,#290084 86%,#27007B 100%)"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 45% 14% at 18% 86%,rgba(84,2,200,.55),rgba(84,2,200,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 36% 5% at 51% 89%,rgba(10,2,40,.8),rgba(10,2,40,0))"></div>`;
+  if(e.clip&&!bgM)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse 34% 4% at 51% 89%,rgba(60,50,80,.22),rgba(60,50,80,0))"></div>`;
   if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||165}px;font-size:${e.detras[3]||92}px;color:${bgM?'#fff':'#141414'};--s:${bgM?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
   h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:url(#morado)':''}">`;
   if(e.sobre&&t>=e.sobre[0])h+=`<img class="abs" src="${D.img[e.sobre[1]]}" style="left:120px;top:${e.sobre[2]||70}px;width:120px;transform:scale(${pop(t,e.sobre[0],.3)}) rotate(${-10*(1-pop(t,e.sobre[0],.4))}deg)">`;
@@ -130,7 +131,7 @@ grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();if(!g)return `<div cl
 violeta(e,t,l,d){return `<div class="abs" style="inset:0;background:${D.violeta};--s:#fff"></div>
   ${e.peque?`<div class="sub" style="top:255px;color:#fff;font-size:17px">${e.peque}</div>`:''}
   <div class="big" style="top:285px;color:#fff;--s:#D9CCFF;font-size:${/\*/.test(e.grande)?110:54}px;transform:scale(${t<e.desde?0:.8+.2*pop(t,e.desde,.22)})">${fmt(e.grande)}</div>`;},
-mano(e,t,l,d){const y=110*(1-ease(l/.35));
+mano(e,t,l,d){const y=D.golpe?0:110*(1-ease(l/.35));
   return `<img class="abs" src="${D.img[e.foto]}" style="left:40px;top:${300+y}px;width:280px">`+`<div style="--s:${D.violeta}">`+grandes(e,t,150,60)+`</div>`;},
 escalera(e,t,l,d){return escalera(e,t,l,d,e.paso);},
 pregunta(e,t,l,d){return escalera(e,t,l+5,d,5)+`<div class="big" style="top:90px;font-size:44px;--s:${D.violeta};transform:scale(${.85+.15*pop(t,e.t,.25)})">${fmt(e.grande)}</div>`;},
@@ -357,7 +358,7 @@ window.setT=function(t){
   let i=0;for(let k=0;k<D.escenas.length;k++) if(t>=D.escenas[k].t) i=k;
   const e=D.escenas[i],t1=i+1<D.escenas.length?D.escenas[i+1].t:D.fin,l=t-e.t,d=t1-e.t;
   const cam=document.getElementById('cam');
-  const zin=ease(l/.3);const sc=1.07-.07*zin+.035*(l/d);
+  const zin=D.golpe?1:ease(l/.3);const sc=1.07-.07*zin+.035*(l/d);
   // zoom de cámara a un detalle y vuelta (como la referencia): e.foco=[t0,x,y,k]
   const f=e.foco||foco(e);let fx=180,fy=320,fk=1;
   if(f&&t>=f[0]){const a=ease((t-f[0])/.45),b=f[4]?ease((t-f[4])/.4):0,m=a*(1-b);fk=1+(f[3]-1)*m;fx=f[1];fy=f[2];}
@@ -387,7 +388,7 @@ def html(g, subs):
         info = json.loads((d / "info.json").read_text())
         clips[nombre] = {"fps": info["fps"], "f": ["data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
                                                    for f in sorted(d.glob("*.webp"))]}
-    data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA, "portada": g.get("portada"),
+    data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA, "portada": g.get("portada"), "golpe": g.get("golpe", True),
             "img": {f: uri(f) for f in fotos}, "clip": clips}
     return PAGINA.replace("%PF%", PLAYFAIR).replace("%DATA%", json.dumps(data, ensure_ascii=False))
 
