@@ -1,0 +1,24 @@
+{
+ "id": "v07-anuncios-comision",
+ "serie": "Valor",
+ "titulo": "¿Anuncios o creadores a comisión? (informativo)",
+ "voz": "video/voz/serie/v07.wav",
+ "palabras": "video/voz/serie/v07.words.json",
+ "corregir": {},
+ "cortes_musica": [[4.26, 4.8]],
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "clip": "k-02-explica", "morado": 1.86,
+   "grandes": [[0.0, "¿anuncios o *comisión?*"], [1.86, "esto lo cambia *todo*"]]},
+  {"t": 4.26, "tipo": "notas", "titulo": "Anuncios",
+   "items": [[4.84, "Pagas antes de vender"], [6.12, "Si no funcionan, pierdes ese dinero"], [7.98, "Tú decides cuándo y a quién llega"]],
+   "resaltar": false},
+  {"t": 10.16, "tipo": "notas", "titulo": "Creadores a comisión",
+   "items": [[11.34, "Solo pagas cuando hay venta"], [13.06, "Tienes que convencerles"], [14.3, "No controlas cuándo publican"]],
+   "resaltar": false},
+  {"t": 15.94, "tipo": "persona", "clip": "k-21-monedas",
+   "grandes": [[15.94, "¿poco *dinero?*"], [16.9, "empieza a *comisión*"]]},
+  {"t": 18.98, "tipo": "persona", "clip": "k-12-hombros",
+   "grandes": [[18.98, "¿tú qué *harías?*"], [19.68, "¿anuncios o *comisión?*"]]}
+ ],
+ "fin": 21.4
+}

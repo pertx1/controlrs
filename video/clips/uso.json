@@ -4,7 +4,8 @@
  ],
  "k-21-monedas": [
   "v03-cuentas",
-  "v05-marca-30"
+  "v05-marca-30",
+  "v07-anuncios-comision"
  ],
  "k-08-portatil": [
   "v03-cuentas"
@@ -28,14 +29,16 @@
   "v04-empezar"
  ],
  "k-12-hombros": [
-  "v04-empezar"
+  "v04-empezar",
+  "v07-anuncios-comision"
  ],
  "k-20-plancha": [
   "v05-marca-30"
  ],
  "k-02-explica": [
   "v05-marca-30",
-  "v06-niveles-ia"
+  "v06-niveles-ia",
+  "v07-anuncios-comision"
  ],
  "k-11-tres-dedos": [
   "v06-niveles-ia"
