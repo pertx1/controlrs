@@ -10,6 +10,11 @@ Sacadas de Notion: «📌 Favoritos de TikTok» (39 vídeos analizados, los de 8
 - Prohibido el relleno genérico («5 datos de IA», «5 mentiras sobre IA»). Mejor algo que Pertx usa de verdad, enseñado paso a paso.
 - Formatos que funcionan en la competencia: reto con contador, «si empezara de cero», niveles («¿en cuál estás?»), preguntas con bandos y número en el primer segundo.
 
+## Tono (decisión de Pertx, 9/12)
+- **Informar, no contar mi vida.** La cuenta explica cómo funcionan las cosas, en impersonal o hablando al que mira («se hace así», «tu web», «la mayoría…»).
+- La primera persona solo aparece en el diario de las 19:00 o como **un ejemplo corto** dentro de algo informativo («ejemplo real: una camiseta a 35 €…»).
+- Cada carrusel lleva información de verdad: 3-4 puntos por diapositiva, con herramienta, cifra o ejemplo. Nada de diapositivas con una frase suelta.
+
 ## Carruseles (para guardar y compartir)
 1. **Checklist: 12 cosas antes de lanzar tu web.** Aviso legal, cookies, móvil, menos de 3 s, WebP, SEO, sitemap, ficha de Google, favicon, antispam, analítica y copia. Cierre: «¿Cuántas cumple la tuya? Di el número».
 2. **14 fallos que tiene una app hecha con IA.** /admin abierto, claves a la vista, precios que se cambian, cupones repetidos, cantidades negativas, .env… Cierre: «¿Cuál has visto tú?».
@@ -36,3 +41,25 @@ Solo se promete lo que ya existe:
 - CALCULADORA → https://pertx-lab.vercel.app/calculadora.html (calculadora de margen y de ventas al mes).
 - PROMPT → guiones/recursos/prompt-web.md (prompt para hacer una web con IA).
 - Por hacer: CHECKLIST (12 cosas antes de lanzar tu web) y PLANTILLA (guion en 6 partes).
+
+## Más ideas, más variadas (9/12)
+**Formatos nuevos**
+- **Glosario rápido**: qué es margen, CAC, ticket medio, ROI, stock, dropshipping, preventa. Una palabra por diapositiva, con un ejemplo con números.
+- **Comparativas**: Shopify vs Wix vs WordPress · Canva vs CapCut para vídeos · ChatGPT vs Claude vs Gemini para un negocio. Una tabla: precio, para qué sirve y qué falla.
+- **Cómo lo hace una marca grande**: el truco de una marca conocida, explicado y aplicado a un negocio pequeño. Solo datos públicos y con fuente.
+- **Mito vs realidad con fuente**: «hace falta mucho dinero para empezar», «el algoritmo te castiga si publicas poco»… Cada mito con el dato que lo desmonta.
+- **Errores comunes**: 5 errores al poner precio · al hacer la primera web · al hacer fotos de producto con el móvil.
+- **Tutorial de 30 s**: una herramienta, una tarea, 3 pasos en pantalla (quitar el fondo de una foto, crear un código QR, hacer un logo).
+- **Plantillas**: calendario de contenido de 1 semana · mensaje para pedir reseñas · respuesta a un cliente enfadado.
+- **Test / quiz**: «¿tu idea es un negocio o un hobby?» con 5 preguntas sí o no y el resultado en la última diapositiva.
+- **Esto o esto**: dos opciones y que la gente vote en comentarios (anuncios o creadores, tienda propia o marketplace, precio bajo o pack).
+- **Calendario de fechas**: fechas de venta de enero a marzo (rebajas, San Valentín, vuelta al gimnasio) con qué preparar en cada una.
+- **Legal para menores**: qué se puede y qué no, sin dar la edad: cuentas a nombre de los padres, facturar, edades mínimas de cada app. Siempre con fuente oficial.
+- **Noticias útiles**: una novedad de IA o de redes de la semana y qué cambia para un negocio pequeño (con fuente y fecha).
+
+**Comunidad**
+- **Reescribimos tu bio**: la gente comenta su bio y el siguiente carrusel arregla 3, sin nombres.
+- **Respuesta a comentarios**: vídeo que contesta la mejor pregunta de la semana.
+- **Reto de 7 días**: un paso al día (día 1 la idea, día 2 hablar con 3 clientes…). La gente comenta su avance.
+- **Encuesta en historias → carrusel** con los resultados.
+- **Mini caso anónimo**: un negocio de un seguidor (con permiso), qué falla y 3 cambios.
