@@ -94,7 +94,7 @@ const blob=(x,y,k=1,gorra=true,col='#2f2f33')=>`<svg class="abs" style="left:${x
 const gris=(x,y,k=1,c='#b8b5c4')=>`<div class="abs" style="left:${x-11*k}px;top:${y-23*k}px;width:${22*k}px;height:${23*k}px;border-radius:50%;background:${c}"></div>`;
 function grandes(e,t,top,tam){ // muestra la última palabra grande
   if(!e.grandes)return '';let g=null;for(const x of e.grandes) if(t>=x[0]) g=x; if(!g) return '';
-  const k=.82+.18*pop(t,g[0],.25);const n=Math.max(...g[1].replace(/\*/g,'').split('|').map(x=>x.length));const sz=(g[0]==0&&e.tam)||tam||Math.min(64,Math.max(28,470/Math.max(n,6)));const tp=(g[0]==0&&e.top!=null)?e.top:top;
+  const k=.82+.18*pop(t,g[0],.25);const n=Math.max(...g[1].replace(/\*/g,'').split('|').map(x=>x.length));const sz=g[2]||(g[0]==0&&e.tam)||tam||Math.min(64,Math.max(28,470/Math.max(n,6)));const tp=(g[0]==0&&e.top!=null)?e.top:top;
   return `<div class="big" style="top:${tp}px;font-size:${sz}px;transform:scale(${k});--s:#2E0A9E">${fmt(g[1]).split('|').join('<br>')}</div>`; 
 }
 function foco(e){ // por defecto: acerca la cámara al dato final de cada pantallazo
@@ -103,10 +103,27 @@ function foco(e){ // por defecto: acerca la cámara al dato final de cada pantal
   if(e.tipo=='barra')return [e.desde+1.0,180,190,1.3];
   if(e.tipo=='chat'){const x=e.mensajes[e.mensajes.length-1];return [x[0],180,260,1.25];}
   return null;}
+function enMorado(e,t){return e.morado!=null&&t>=e.morado&&!(e.blanco!=null&&t>=e.blanco);}
 function hayGrande(e,t){return e.grandes&&e.grandes.some(x=>t>=x[0]);}
 const R={
-persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;
-  return `<img class="abs" src="${D.img[e.foto]}" style="left:0;top:${640-560}px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})">`+grandes(e,t,120);},
+persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
+  let src=D.img[e.foto];
+  if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
+  const st=`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
+  let h='';
+  if(mor)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 58%,#5424F0 0%,#3A10C8 40%,#22077A 100%)"></div>`;
+  if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||165}px;font-size:${e.detras[3]||92}px;color:${mor?'#fff':'#141414'};--s:${mor?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
+  h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:grayscale(1) contrast(1.05) brightness(.95)':''}">`;
+  if(mor){const mk=`-webkit-mask:url(${src}) center/100% 100% no-repeat`;h+=`<div class="abs" style="${st};background:linear-gradient(180deg,#8462FF,#4618D8);mix-blend-mode:multiply;${mk}"></div><div class="abs" style="${st};background:#3A16B0;mix-blend-mode:screen;opacity:.22;${mk}"></div>`;}
+  if(e.sobre&&t>=e.sobre[0])h+=`<img class="abs" src="${D.img[e.sobre[1]]}" style="left:120px;top:${e.sobre[2]||70}px;width:120px;transform:scale(${pop(t,e.sobre[0],.3)}) rotate(${-10*(1-pop(t,e.sobre[0],.4))}deg)">`;
+  let g=grandes(e,t,120);if(mor)g=g.replace('--s:#2E0A9E','--s:#fff;color:#fff');
+  return h+g;},
+cierre(e,t,l,d){let h=`<div class="abs" style="inset:0;background:#2E1287"></div>`;const ws=e.palabras.filter(x=>t>=x[0]);
+  const peq=ws.filter(x=>!/\*/.test(x[1])),gr=ws.filter(x=>/\*/.test(x[1]));
+  h+=`<div class="sub" style="top:${gr.length?255:290}px;color:#fff;font-size:30px;font-weight:800;letter-spacing:-.04em">${peq.map(x=>`<span style="display:inline-block;transform:scale(${.7+.3*pop(t,x[0],.2)})">${x[1]}</span>`).join(' ')}</div>`;
+  if(gr.length){const g=gr[gr.length-1];const n=g[1].replace(/\*/g,'').length;h+=`<div class="big" style="top:300px;color:#fff;--s:#fff;font-size:${Math.min(110,640/n)}px;transform:scale(${.8+.2*pop(t,g[0],.25)})">${fmt(g[1])}</div>`;}
+  if(e.extra&&t>=e.extra[0])h+=`<div class="sub" style="top:420px;color:#D9CCFF;font-size:22px;font-weight:800;transform:scale(${pop(t,e.extra[0],.25)})">${e.extra[1]}</div>`;
+  return h;},
 grande(e,t,l,d){const g=e.grandes.filter(x=>t>=x[0]).pop();if(!g)return `<div class="abs" style="inset:0;background:${D.violeta}"></div>`;const n=g[1].replace(/\*/g,'').length;
   return `<div class="abs" style="inset:0;background:${D.violeta}"></div><div class="big" style="top:250px;color:#fff;--s:#D9CCFF;font-size:${n<7?92:Math.min(70,600/n)}px;transform:scale(${.85+.15*pop(t,g[0],.22)}) rotate(${-3*(1-pop(t,g[0],.3))}deg)">${fmt(g[1])}</div>`;},
 violeta(e,t,l,d){return `<div class="abs" style="inset:0;background:${D.violeta};--s:#fff"></div>
@@ -346,9 +363,9 @@ window.setT=function(t){
   cam.style.transformOrigin=`${fx}px ${fy}px`;cam.style.transform=`scale(${sc*fk})`;
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
-  let s='';const sinSub=['violeta','grande','pregunta','contador'].includes(e.tipo)||hayGrande(e,t);
+  let s='';const sinSub=['violeta','grande','pregunta','contador','cierre'].includes(e.tipo)||hayGrande(e,t)||(e.detras&&t>=e.detras[0]-.3);
   if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
-    s=`<div class="sub" style="top:${y}px;color:${D.violeta};--s:${D.violeta};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
+    const cs=enMorado(e,t)?'#fff':D.violeta;s=`<div class="sub" style="top:${y}px;color:${cs};--s:${cs};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
     s+=`<div class="abs" style="inset:0;background:${D.violeta};clip-path:circle(${r}px at 180px 340px)">
@@ -362,8 +379,15 @@ setT(0);
 
 def html(g, subs):
     fotos = {e["foto"] for e in g["escenas"] if "foto" in e} | {"a-camiseta", "a-caja"}
+    fotos |= {e["sobre"][1] for e in g["escenas"] if "sobre" in e}
+    clips = {}
+    for nombre in {e["clip"] for e in g["escenas"] if "clip" in e}:
+        d = RAIZ / "video/clips" / nombre
+        info = json.loads((d / "info.json").read_text())
+        clips[nombre] = {"fps": info["fps"], "f": ["data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
+                                                   for f in sorted(d.glob("*.webp"))]}
     data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA, "portada": g.get("portada"),
-            "img": {f: uri(f) for f in fotos}}
+            "img": {f: uri(f) for f in fotos}, "clip": clips}
     return PAGINA.replace("%PF%", PLAYFAIR).replace("%DATA%", json.dumps(data, ensure_ascii=False))
 
 
