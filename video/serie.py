@@ -192,7 +192,7 @@ margen(e,t,l,d){ // barra del precio que se parte en coste y margen; luego se ca
     h+=`<div class="abs" style="left:${xr}px;top:${Y+2+230*q*q}px;width:${f[2]}px;height:${H-4}px;background:${D.violeta};transform:rotate(${25*q}deg);opacity:${1-q*.4}"></div>
     <div class="abs" style="left:${xr-40}px;top:${Y+H+34+(f[3]||0)}px;width:${f[2]+80}px;text-align:center;font-weight:800;font-size:15px;color:#E5484D;transform:scale(${pop(t,f[0],.25)})">− ${f[1]}</div>`;});
   // la bolita encima del margen
-  if(e.bola){ // la bolita encima del margen (solo si se pide)
+  if(e.bola!==false){ // la bolita encima del margen
   if(t>=tq){const p=ease((t-tq)/.45);const xb=X+wc+(resto-caido)/2;const xa=X+wc/2;const x=xa+(xb-xa)*p,y=Y-45*Math.sin(Math.PI*p);h+=blob(x,y-2,1.15);}
   else if(t>=tc)h+=blob(X+wc/2,Y-2,1.15);
   }
