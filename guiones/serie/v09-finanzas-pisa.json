@@ -1,0 +1,93 @@
+{
+ "id": "v09-finanzas-pisa",
+ "serie": "Valor",
+ "titulo": "Los jóvenes en España, por debajo en finanzas (informativo)",
+ "voz": "video/voz/serie/v09.wav",
+ "palabras": "video/voz/serie/v09.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   2.58,
+   3.0
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "mg",
+   "mg": "zoom",
+   "fondo": "morado",
+   "texto": "por debajo<br>en <i class=\"s\">dinero</i>",
+   "golpe": 1.5,
+   "pegatina": "PISA",
+   "tam": 54,
+   "sub": false
+  },
+  {
+   "t": 2.58,
+   "tipo": "mg",
+   "mg": "barras",
+   "titulo": "puntos en *finanzas*",
+   "barras": [
+    [
+     "España · 486",
+     0.84,
+     "violeta",
+     2.7
+    ],
+    [
+     "OCDE · 498",
+     0.86,
+     "negro",
+     7.2
+    ]
+   ],
+   "pie": "Fuente: informe PISA (publicado en 2024)"
+  },
+  {
+   "t": 9.78,
+   "tipo": "mg",
+   "mg": "donut",
+   "titulo": "ya compraba *online*",
+   "pct": 85,
+   "desde": 9.85,
+   "nota": "Fuente: informe PISA"
+  },
+  {
+   "t": 13.3,
+   "tipo": "mg",
+   "mg": "palabras",
+   "palabras": [
+    [
+     13.3,
+     "pero no"
+    ],
+    [
+     13.6,
+     "tanto"
+    ],
+    [
+     13.98,
+     "*gestionar*"
+    ]
+   ],
+   "sub": false
+  },
+  {
+   "t": 14.68,
+   "tipo": "persona",
+   "clip": "k-04-senala-lado",
+   "grandes": [
+    [
+     14.68,
+     "¿quién te *enseñó*"
+    ],
+    [
+     15.56,
+     "a gestionar el *dinero?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 17.2
+}
