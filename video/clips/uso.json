@@ -44,12 +44,17 @@
   "v06-niveles-ia"
  ],
  "k-07-movil": [
-  "v06-niveles-ia"
+  "v06-niveles-ia",
+  "v08-primeros-segundos"
  ],
  "k-04-senala-lado": [
-  "v06-niveles-ia"
+  "v06-niveles-ia",
+  "v08-primeros-segundos"
  ],
  "k-25-pie-explica": [
   "v03-cuentas"
+ ],
+ "k-29-pie-movil": [
+  "v08-primeros-segundos"
  ]
 }

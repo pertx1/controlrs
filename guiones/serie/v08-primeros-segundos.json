@@ -1,0 +1,136 @@
+{
+ "id": "v08-primeros-segundos",
+ "serie": "Valor",
+ "titulo": "Tu vídeo se juega en los primeros segundos (informativo)",
+ "voz": "video/voz/serie/v08.wav",
+ "palabras": "video/voz/serie/v08.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   2.0,
+   2.5
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-07-movil",
+   "morado": 1.42,
+   "grandes": [
+    [
+     0.0,
+     "tu vídeo se *juega*"
+    ],
+    [
+     0.92,
+     "en los primeros *segundos*"
+    ]
+   ]
+  },
+  {
+   "t": 2.0,
+   "tipo": "mg",
+   "mg": "donut",
+   "titulo": "6 primeros segundos",
+   "pct": 90,
+   "desde": 5.4,
+   "pie": [
+    6.26,
+    "del *recuerdo*"
+   ],
+   "nota": "Fuente: TikTok Marketing Science (anuncios)",
+   "sub": false
+  },
+  {
+   "t": 7.2,
+   "tipo": "mg",
+   "mg": "chat",
+   "usuario": "tu vídeo",
+   "mensajes": [
+    [
+     8.5,
+     true,
+     "Hola, hoy os voy a contar…"
+    ],
+    [
+     9.75,
+     false,
+     "😴 desliza al siguiente vídeo"
+    ]
+   ],
+   "escribe": [
+    7.4,
+    8.5
+   ],
+   "sub": false
+  },
+  {
+   "t": 10.36,
+   "tipo": "mg",
+   "mg": "palabras",
+   "palabras": [
+    [
+     10.36,
+     "empieza por"
+    ],
+    [
+     10.96,
+     "el resultado"
+    ],
+    [
+     11.88,
+     "un dato"
+    ],
+    [
+     12.54,
+     "*una pregunta*"
+    ]
+   ],
+   "sub": false
+  },
+  {
+   "t": 13.34,
+   "tipo": "mg",
+   "mg": "rotulador",
+   "fondo": "morado",
+   "antes": "pon subtítulos",
+   "clave": "grandes",
+   "despues": "",
+   "marca": 14.0,
+   "sub": false
+  },
+  {
+   "t": 14.84,
+   "tipo": "persona",
+   "clip": "k-29-pie-movil",
+   "grandes": [
+    [
+     14.84,
+     "mucha gente lo ve"
+    ],
+    [
+     15.54,
+     "sin *sonido*"
+    ]
+   ],
+   "gtop": 60
+  },
+  {
+   "t": 16.24,
+   "tipo": "persona",
+   "clip": "k-04-senala-lado",
+   "grandes": [
+    [
+     16.24,
+     "¿qué dices tú"
+    ],
+    [
+     16.98,
+     "en el primer *segundo?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 18.4
+}
