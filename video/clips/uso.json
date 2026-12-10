@@ -6,11 +6,13 @@
   "v03-cuentas",
   "v05-marca-30",
   "v07-anuncios-comision",
-  "v09-finanzas-pisa"
+  "v09-finanzas-pisa",
+  "d16-diario-dia9"
  ],
  "k-08-portatil": [
   "v03-cuentas",
-  "v09-chatgpt-novedades"
+  "v09-chatgpt-novedades",
+  "d16-diario-dia9"
  ],
  "k-03-senala-arriba": [
   "v03-cuentas"
@@ -55,7 +57,8 @@
   "v06-niveles-ia",
   "v08-primeros-segundos",
   "v09-chatgpt-novedades",
-  "v09-finanzas-pisa"
+  "v09-finanzas-pisa",
+  "d16-diario-dia9"
  ],
  "k-25-pie-explica": [
   "v03-cuentas"

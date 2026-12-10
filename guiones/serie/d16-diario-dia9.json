@@ -1,0 +1,107 @@
+{
+ "id": "d16-diario-dia9",
+ "serie": "Diario",
+ "titulo": "Día 9: marketplace, Upgrade y 4 pedidos",
+ "voz": "video/voz/serie/d16.wav",
+ "palabras": "video/voz/serie/d16.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   3.1,
+   3.5
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-08-portatil",
+   "morado": 1.8,
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     0.0,
+     "día *9*"
+    ],
+    [
+     1.8,
+     "siendo *menor*"
+    ]
+   ]
+  },
+  {
+   "t": 3.1,
+   "tipo": "notas",
+   "titulo": "Hoy",
+   "items": [
+    [
+     3.7,
+     "Funciones nuevas en el marketplace",
+     ""
+    ]
+   ],
+   "resaltar": false
+  },
+  {
+   "t": 5.32,
+   "tipo": "mano",
+   "foto": "a-mano-movil",
+   "abajo": true,
+   "pantalla": [
+    [
+     5.94,
+     "*UPGRADE*"
+    ],
+    [
+     7.92,
+     "MUY *FÁCIL* DE USAR"
+    ]
+   ],
+   "grandes": [
+    [
+     5.94,
+     "he probado *Upgrade*"
+    ],
+    [
+     7.92,
+     "muy *fácil* de usar"
+    ]
+   ]
+  },
+  {
+   "t": 10.3,
+   "tipo": "persona",
+   "clip": "k-21-monedas",
+   "gtop": 60,
+   "grandes": [
+    [
+     10.88,
+     "*4* pedidos"
+    ],
+    [
+     11.84,
+     "*237 €*"
+    ]
+   ]
+  },
+  {
+   "t": 13.66,
+   "tipo": "persona",
+   "clip": "k-04-senala-lado",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     13.66,
+     "¿qué has hecho *hoy*"
+    ],
+    [
+     14.36,
+     "por lo *tuyo?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 15.6
+}
