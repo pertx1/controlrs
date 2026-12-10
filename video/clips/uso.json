@@ -1,6 +1,7 @@
 {
  "k-19-libreta": [
-  "v03-cuentas"
+  "v03-cuentas",
+  "d18-diario-dia9"
  ],
  "k-21-monedas": [
   "v03-cuentas",
@@ -22,13 +23,15 @@
   "v03-cuentas"
  ],
  "k-15-brazos-cruzados": [
-  "v04-empezar"
+  "v04-empezar",
+  "d18-diario-dia9"
  ],
  "k-09-camiseta": [
   "v04-empezar"
  ],
  "k-14-piensa": [
-  "v04-empezar"
+  "v04-empezar",
+  "d18-diario-dia9"
  ],
  "k-05-inclinado": [
   "v04-empezar"
@@ -51,7 +54,8 @@
   "v09-finanzas-pisa"
  ],
  "k-11-tres-dedos": [
-  "v06-niveles-ia"
+  "v06-niveles-ia",
+  "d18-diario-dia9"
  ],
  "k-07-movil": [
   "v06-niveles-ia",
@@ -74,5 +78,8 @@
  ],
  "k-29-pie-movil": [
   "v08-primeros-segundos"
+ ],
+ "k-23-saluda": [
+  "d18-diario-dia9"
  ]
 }

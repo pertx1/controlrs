@@ -1,0 +1,127 @@
+{
+ "id": "d18-diario-dia9",
+ "serie": "Diario",
+ "titulo": "Día 9: 4 pedidos y 237 €",
+ "voz": "video/voz/serie/d18.wav",
+ "palabras": "video/voz/serie/d18.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   2.7,
+   3.0
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-19-libreta",
+   "morado": 1.5,
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     0.0,
+     "día *9*"
+    ],
+    [
+     1.44,
+     "montando mis *negocios*"
+    ]
+   ]
+  },
+  {
+   "t": 2.7,
+   "tipo": "notas",
+   "titulo": "Pedidos de hoy",
+   "items": [
+    [
+     3.06,
+     "4 pedidos",
+     ""
+    ],
+    [
+     4.04,
+     "237 € en total",
+     ""
+    ]
+   ],
+   "resaltar": false
+  },
+  {
+   "t": 5.94,
+   "tipo": "persona",
+   "clip": "k-14-piensa",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     6.42,
+     "funciones *nuevas*"
+    ],
+    [
+     7.6,
+     "en el *marketplace*"
+    ]
+   ]
+  },
+  {
+   "t": 8.32,
+   "tipo": "persona",
+   "clip": "k-15-brazos-cruzados",
+   "gtop": 60,
+   "tras": [
+    8.98,
+    "a-upgrade",
+    175,
+    150,
+    150,
+    -10
+   ],
+   "grandes": [
+    [
+     8.98,
+     "probando *Upgrade*"
+    ],
+    [
+     10.0,
+     "de *Sergi Mejuto*"
+    ]
+   ]
+  },
+  {
+   "t": 10.86,
+   "tipo": "persona",
+   "clip": "k-11-tres-dedos",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     10.86,
+     "me ha *sorprendido*"
+    ],
+    [
+     11.82,
+     "*sencilla* y útil"
+    ]
+   ]
+  },
+  {
+   "t": 13.6,
+   "tipo": "persona",
+   "clip": "k-23-saluda",
+   "gtop": 60,
+   "grandes": [
+    [
+     13.6,
+     "¿qué has *avanzado*"
+    ],
+    [
+     14.62,
+     "*hoy?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 15.6
+}
