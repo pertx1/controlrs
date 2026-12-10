@@ -1,0 +1,107 @@
+{
+ "id": "v09-chatgpt-novedades",
+ "serie": "Valor",
+ "titulo": "ChatGPT ha cambiado: 3 cosas útiles para vender (informativo)",
+ "voz": "video/voz/serie/v09.wav",
+ "palabras": "video/voz/serie/v09.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   3.14,
+   3.6
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-08-portatil",
+   "morado": 1.46,
+   "grandes": [
+    [
+     0.0,
+     "ChatGPT ha *cambiado*"
+    ],
+    [
+     1.46,
+     "3 cosas para *vender*"
+    ]
+   ]
+  },
+  {
+   "t": 3.14,
+   "tipo": "notas",
+   "titulo": "Novedades de ChatGPT",
+   "items": [
+    [
+     3.25,
+     "Imágenes más rápidas y fieles",
+     ""
+    ],
+    [
+     7.1,
+     "Guarda tu logo de referencia",
+     ""
+    ]
+   ],
+   "resaltar": false
+  },
+  {
+   "t": 10.52,
+   "tipo": "mano",
+   "foto": "a-mano-movil",
+   "abajo": true,
+   "pantalla": [
+    [
+     10.6,
+     "🎤 DICTA TU *PRODUCTO*"
+    ],
+    [
+     12.0,
+     "«SUDADERA NEGRA, *ALGODÓN*…»"
+    ]
+   ],
+   "grandes": [
+    [
+     10.6,
+     "tres: *dicta*"
+    ],
+    [
+     12.0,
+     "la *descripción*"
+    ]
+   ]
+  },
+  {
+   "t": 13.36,
+   "tipo": "persona",
+   "clip": "k-04-senala-lado",
+   "grandes": [
+    [
+     13.36,
+     "ojo: el plan *gratis*"
+    ],
+    [
+     14.18,
+     "tiene *límites*"
+    ]
+   ]
+  },
+  {
+   "t": 15.44,
+   "tipo": "persona",
+   "clip": "k-12-hombros",
+   "grandes": [
+    [
+     15.44,
+     "¿cuál pruebas *primero?*"
+    ],
+    [
+     16.44,
+     "*comenta*"
+    ]
+   ]
+  }
+ ],
+ "fin": 16.9
+}
