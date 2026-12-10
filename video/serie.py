@@ -211,7 +211,7 @@ notas(e,t,l,d){let h=`<div class="card" style="left:45px;top:120px;width:270px;h
    <div style="font-size:15px;font-weight:${resalta?800:600};color:${resalta?D.violeta:'#1c1c1e'}">${it[1]}</div></div>`;});
   return h+'</div>';},
 chat(e,t,l,d){let h=`<div class="card" style="left:30px;top:90px;width:300px;height:330px;padding:14px">
-  <div style="text-align:center"><div style="width:30px;height:30px;border-radius:50%;background:#cfcbe0;margin:0 auto"></div><div style="font-size:10px;font-weight:600;margin-top:4px">cliente</div></div><div style="margin-top:14px">`;
+  <div style="text-align:center"><div style="width:30px;height:30px;border-radius:50%;background:#cfcbe0;margin:0 auto"></div><div style="font-size:10px;font-weight:600;margin-top:4px">${e.nombre||"cliente"}</div></div><div style="margin-top:14px">`;
   for(const m of e.mensajes){if(t<m[0])continue;const yo=m[1]=='yo';const k=pop(t,m[0],.22);
    h+=`<div style="display:flex;justify-content:${yo?'flex-end':'flex-start'};margin:7px 0"><div style="max-width:200px;padding:8px 12px;border-radius:16px;font-size:13px;font-weight:500;background:${yo?D.violeta:'#e9e9eb'};color:${yo?'#fff':'#111'};transform:scale(${k});transform-origin:${yo?'right':'left'} bottom">${m[2]}</div></div>`;}
   return h+'</div></div>';},
@@ -237,7 +237,7 @@ barra(e,t,l,d){const p=ease((t-e.desde)/1.0);const v=Math.round(p*e.a);
   <div style="position:relative;height:26px;border-radius:13px;background:#eeedf3;overflow:hidden">
    <div class="abs" style="left:0;top:0;bottom:0;width:${p*e.de}%;background:${D.violeta}"></div>
    <div class="abs" style="left:${e.de}%;top:0;bottom:0;width:${Math.max(0,p*e.a-e.de)}%;background:repeating-linear-gradient(45deg,${D.violeta} 0 5px,#7d5fe0 5px 10px)"></div></div>
-  <div style="display:flex;justify-content:space-between;font-size:10px;color:#8e8e93;margin-top:8px;font-weight:600"><span>lo que ganas</span><span>lo que cuesta</span></div></div>`;},
+  <div style="display:flex;justify-content:space-between;font-size:10px;color:#8e8e93;margin-top:8px;font-weight:600"><span>${e.izq??"lo que ganas"}</span><span>${e.der??"lo que cuesta"}</span></div></div>`;},
 margen(e,t,l,d){ // barra del precio que se parte en coste y margen; luego se caen trozos (envíos, comisiones)
   const X=40,W=280,Y=330,H=58,[tp,pr]=e.precio,[tc,co]=e.coste,[tq,qu]=e.queda;const wc=W*co/pr;
   let h=`<img class="abs" src="${D.img[e.foto]}" style="left:115px;top:95px;width:130px;transform:scale(${pop(t,e.t-.05,.3)})">`;

@@ -30,91 +30,68 @@
   },
   {
    "t": 2.0,
-   "tipo": "mg",
-   "mg": "donut",
-   "titulo": "6 primeros segundos",
-   "pct": 90,
+   "tipo": "barra",
+   "titulo": "En los 6 primeros segundos de un anuncio · estudio de TikTok",
    "desde": 5.4,
-   "pie": [
-    6.26,
-    "del *recuerdo*"
-   ],
-   "nota": "Fuente: TikTok Marketing Science (anuncios)",
-   "sub": false
+   "de": 90,
+   "a": 90,
+   "izq": "del recuerdo se gana aquí",
+   "der": ""
   },
   {
    "t": 7.2,
-   "tipo": "mg",
-   "mg": "chat",
-   "usuario": "tu vídeo",
+   "tipo": "chat",
    "mensajes": [
     [
      8.5,
-     true,
-     "Hola, hoy os voy a contar…"
+     "yo",
+     "hola, hoy os voy a contar…"
     ],
     [
      9.75,
-     false,
-     "😴 desliza al siguiente vídeo"
+     "ellos",
+     "siguiente vídeo 👆"
     ]
    ],
-   "escribe": [
-    7.4,
-    8.5
-   ],
-   "sub": false
+   "nombre": "quien te ve"
   },
   {
    "t": 10.36,
-   "tipo": "mg",
-   "mg": "palabras",
-   "palabras": [
-    [
-     10.36,
-     "empieza por"
-    ],
+   "tipo": "notas",
+   "titulo": "Empieza por",
+   "items": [
     [
      10.96,
-     "el resultado"
+     "El resultado",
+     ""
     ],
     [
      11.88,
-     "un dato"
+     "Un dato",
+     ""
     ],
     [
-     12.54,
-     "*una pregunta*"
+     12.66,
+     "Una pregunta",
+     ""
     ]
    ],
-   "sub": false
+   "resaltar": false
   },
   {
    "t": 13.34,
-   "tipo": "mg",
-   "mg": "rotulador",
-   "fondo": "morado",
-   "antes": "pon subtítulos",
-   "clave": "grandes",
-   "despues": "",
-   "marca": 14.0,
-   "sub": false
-  },
-  {
-   "t": 14.84,
-   "tipo": "persona",
-   "clip": "k-29-pie-movil",
+   "tipo": "mano",
+   "foto": "a-mano-movil",
    "grandes": [
     [
-     14.84,
-     "mucha gente lo ve"
+     13.56,
+     "subtítulos *grandes*"
     ],
     [
-     15.54,
-     "sin *sonido*"
+     14.84,
+     "mucha gente lo ve *sin sonido*"
     ]
-   ],
-   "gtop": 60
+   ]
   },
   {
    "t": 16.24,
