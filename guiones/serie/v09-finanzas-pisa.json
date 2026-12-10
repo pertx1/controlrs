@@ -14,64 +14,74 @@
  "escenas": [
   {
    "t": 0.0,
-   "tipo": "mg",
-   "mg": "zoom",
-   "fondo": "morado",
-   "texto": "por debajo<br>en <i class=\"s\">dinero</i>",
-   "golpe": 1.5,
-   "pegatina": "PISA",
-   "tam": 54,
-   "sub": false
+   "tipo": "persona",
+   "clip": "k-21-monedas",
+   "morado": 1.5,
+   "grandes": [
+    [
+     0.0,
+     "los jóvenes en *España*"
+    ],
+    [
+     1.5,
+     "por debajo en *dinero*"
+    ]
+   ]
   },
   {
    "t": 2.58,
-   "tipo": "mg",
-   "mg": "barras",
-   "titulo": "puntos en *finanzas*",
-   "barras": [
+   "tipo": "notas",
+   "titulo": "Prueba PISA de finanzas",
+   "items": [
     [
-     "España · 486",
-     0.84,
-     "violeta",
-     2.7
+     2.7,
+     "España: 486 puntos",
+     ""
     ],
     [
-     "OCDE · 498",
-     0.86,
-     "negro",
-     7.2
+     7.2,
+     "Media OCDE: 498 puntos",
+     ""
     ]
    ],
-   "pie": "Fuente: informe PISA (publicado en 2024)"
+   "resaltar": false
   },
   {
    "t": 9.78,
-   "tipo": "mg",
-   "mg": "donut",
-   "titulo": "ya compraba *online*",
-   "pct": 85,
-   "desde": 9.85,
-   "nota": "Fuente: informe PISA"
+   "tipo": "barra",
+   "titulo": "Alumnos que ya habían comprado online · PISA",
+   "desde": 9.9,
+   "dur": 0.6,
+   "de": 85,
+   "a": 85,
+   "izq": "ya compraba online",
+   "der": ""
   },
   {
-   "t": 13.3,
-   "tipo": "mg",
-   "mg": "palabras",
-   "palabras": [
+   "t": 12.36,
+   "tipo": "mano",
+   "foto": "a-mano-movil",
+   "abajo": true,
+   "pantalla": [
+    [
+     12.4,
+     "SABEMOS *GASTAR*"
+    ],
     [
      13.3,
-     "pero no"
-    ],
-    [
-     13.6,
-     "tanto"
-    ],
-    [
-     13.98,
-     "*gestionar*"
+     "PERO NO TANTO *GESTIONAR*"
     ]
    ],
-   "sub": false
+   "grandes": [
+    [
+     12.4,
+     "sabemos *gastar*"
+    ],
+    [
+     13.3,
+     "no tanto *gestionar*"
+    ]
+   ]
   },
   {
    "t": 14.68,
