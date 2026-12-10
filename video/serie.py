@@ -198,6 +198,13 @@ violeta(e,t,l,d){return `<div class="abs" style="inset:0;background:${D.violeta}
   ${e.peque?`<div class="sub" style="top:255px;color:#fff;font-size:17px">${e.peque}</div>`:''}
   <div class="big" style="top:285px;color:#fff;--s:#D9CCFF;font-size:${/\*/.test(e.grande)?110:54}px;transform:scale(${t<e.desde?0:.8+.2*pop(t,e.desde,.22)})">${fmt(e.grande)}</div>`;},
 mano(e,t,l,d){const y=D.golpe?0:110*(1-ease(l/.35));
+  if(e.abajo){const W=340,X=10,T=350+y,k=W/1024;let h=`<img class="abs" src="${D.img[e.foto]}" style="left:${X}px;top:${T}px;width:${W}px">`;
+   if(e.pantalla){const sx=X+343*k,sy=T+162*k,sw=340*k,sh=699*k;const vis=e.pantalla.filter(x=>t>=x[0]).pop();
+    h+=`<div class="abs" style="left:${sx+2}px;top:${sy+2}px;width:${sw-4}px;height:${sh-4}px;border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#3b2a8f,#120a3a)">
+     <div style="position:absolute;left:50%;top:38%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:rgba(255,255,255,.18)"></div><div style="position:absolute;left:50%;top:52%;width:70px;height:60px;margin-left:-35px;border-radius:30px 30px 0 0;background:rgba(255,255,255,.18)"></div>
+     <div style="position:absolute;right:8px;top:10px;font-size:13px">🔇</div>
+     ${vis?`<div style="position:absolute;left:6px;right:6px;top:68%;text-align:center;font-weight:900;font-size:17px;line-height:1.05;color:#fff;letter-spacing:-.02em;text-shadow:0 2px 6px rgba(0,0,0,.5);transform:scale(${pop(t,vis[0],.2)})">${vis[1].replace(/\*([^*]+)\*/g,'<span style="color:#FFD43B">$1</span>')}</div>`:''}</div>`;}
+   return h+`<div style="--s:${D.violeta}">`+grandes(e,t,e.gtop||120,60)+`</div>`;}
   return `<img class="abs" src="${D.img[e.foto]}" style="left:40px;top:${300+y}px;width:280px">`+`<div style="--s:${D.violeta}">`+grandes(e,t,150,60)+`</div>`;},
 escalera(e,t,l,d){return escalera(e,t,l,d,e.paso);},
 pregunta(e,t,l,d){return escalera(e,t,l+5,d,5)+`<div class="big" style="top:90px;font-size:44px;--s:${D.violeta};transform:scale(${.85+.15*pop(t,e.t,.25)})">${fmt(e.grande)}</div>`;},
@@ -230,7 +237,7 @@ contador(e,t,l,d){const p=Math.max(0,Math.min(1,(t-e.desde)/(e.fin-e.desde)));co
   for(let k=0;k<e.hasta;k++){const tk=e.desde+k*(e.fin-e.desde)/(e.hasta-1);const s=pop(t,tk,.22);const x=38+(k%5)*60,y=290+Math.floor(k/5)*62;
    h+=`<img class="abs" src="${D.img['a-camiseta']}" style="left:${x}px;top:${y}px;width:48px;transform:scale(${s})">`;}
   return h;},
-barra(e,t,l,d){const p=ease((t-e.desde)/1.0);const v=Math.round(p*e.a);
+barra(e,t,l,d){const p=ease((t-e.desde)/(e.dur||1.0));const v=Math.round(p*e.a);
   return `<div class="card" style="left:30px;top:130px;width:300px;height:210px;padding:18px">
   <div style="font-size:12px;font-weight:600;color:#8e8e93">${e.titulo}</div>
   <div style="font-size:54px;font-weight:900;letter-spacing:-.05em;margin:6px 0 14px">${p<1||e.de==e.a?v:e.de+'–'+e.a} %</div>
