@@ -45,19 +45,10 @@
   },
   {
    "t": 5.32,
-   "tipo": "mano",
-   "foto": "a-mano-movil",
-   "abajo": true,
-   "pantalla": [
-    [
-     5.94,
-     "*UPGRADE*"
-    ],
-    [
-     7.92,
-     "MUY *FÁCIL* DE USAR"
-    ]
-   ],
+   "tipo": "persona",
+   "clip": "k-07-movil",
+   "zoom": true,
+   "gtop": 60,
    "grandes": [
     [
      5.94,
