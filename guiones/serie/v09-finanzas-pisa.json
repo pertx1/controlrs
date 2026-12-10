@@ -9,6 +9,10 @@
   [
    2.58,
    3.0
+  ],
+  [
+   9.78,
+   10.1
   ]
  ],
  "escenas": [
@@ -17,6 +21,7 @@
    "tipo": "persona",
    "clip": "k-21-monedas",
    "morado": 1.5,
+   "zoom": true,
    "grandes": [
     [
      0.0,
@@ -26,20 +31,38 @@
      1.5,
      "por debajo en *dinero*"
     ]
-   ]
+   ],
+   "gtop": 70
   },
   {
    "t": 2.58,
+   "tipo": "persona",
+   "clip": "k-02-explica",
+   "zoom": true,
+   "grandes": [
+    [
+     2.58,
+     "prueba *PISA*"
+    ],
+    [
+     3.4,
+     "de *finanzas*"
+    ]
+   ],
+   "gtop": 70
+  },
+  {
+   "t": 4.08,
    "tipo": "notas",
    "titulo": "Prueba PISA de finanzas",
    "items": [
     [
-     2.7,
+     5.28,
      "España: 486 puntos",
      ""
     ],
     [
-     7.2,
+     8.26,
      "Media OCDE: 498 puntos",
      ""
     ]
@@ -50,7 +73,7 @@
    "t": 9.78,
    "tipo": "barra",
    "titulo": "Alumnos que ya habían comprado online · PISA",
-   "desde": 9.9,
+   "desde": 10.0,
    "dur": 0.6,
    "de": 85,
    "a": 85,
@@ -64,21 +87,21 @@
    "abajo": true,
    "pantalla": [
     [
-     12.4,
+     12.36,
      "SABEMOS *GASTAR*"
     ],
     [
-     13.3,
+     13.98,
      "PERO NO TANTO *GESTIONAR*"
     ]
    ],
    "grandes": [
     [
-     12.4,
+     12.36,
      "sabemos *gastar*"
     ],
     [
-     13.3,
+     13.98,
      "no tanto *gestionar*"
     ]
    ]
@@ -87,6 +110,7 @@
    "t": 14.68,
    "tipo": "persona",
    "clip": "k-04-senala-lado",
+   "zoom": true,
    "grandes": [
     [
      14.68,
@@ -96,7 +120,8 @@
      15.56,
      "a gestionar el *dinero?*"
     ]
-   ]
+   ],
+   "gtop": 70
   }
  ],
  "fin": 17.2

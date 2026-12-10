@@ -213,7 +213,7 @@ objeto(e,t,l,d){const k=pop(t,e.desde);
 notas(e,t,l,d){let h=`<div class="card" style="left:45px;top:120px;width:270px;height:270px;padding:16px 18px;transform:translateY(${18*(1-ease(Math.min(1,l/.3)))}px) scale(${.94+.06*ease(Math.min(1,l/.3))});opacity:${ease(Math.min(1,l/.2))}">
   <div style="color:#d6a100;font-size:11px;font-weight:600">‹ Notas</div><div style="font-weight:800;font-size:21px;margin:10px 0 12px">${e.titulo}</div>`;
   e.items.forEach((it,k)=>{const ok=t>=it[0];const ult=k==e.items.length-1;const resalta=ult&&e.resaltar!==false&&t>=e.t+3.1;
-   h+=`<div style="display:flex;align-items:center;gap:10px;margin:11px 0;opacity:${ok||resalta?1:.35};filter:blur(${ok||resalta?0:1.5}px)">
+   const vis=ok||resalta?ease((t-it[0])/.3):0;h+=`<div style="display:flex;align-items:center;gap:10px;margin:11px 0;opacity:${resalta&&!ok?1:vis};transform:translateX(${ok?14*(1-vis):0}px)">
    <div style="width:18px;height:18px;border-radius:50%;flex:none;${ok?`background:#e3a900;transform:scale(${pop(t,it[0],.2)})`:`border:1.6px solid ${resalta?D.violeta:'#c7c7cc'}`};display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900">${ok?'✓':''}</div>
    <div style="font-size:15px;font-weight:${resalta?800:600};color:${resalta?D.violeta:'#1c1c1e'}">${it[1]}</div></div>`;});
   return h+'</div>';},
