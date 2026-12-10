@@ -178,6 +178,7 @@ persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   if(bgM)h+=`<div class="abs" style="inset:0;background:#310D77"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 34% 2.4% at 52% 84.8%,rgba(8,1,30,.55),rgba(8,1,30,0))"></div>`;
   if(e.clip&&!bgM)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse 30% 2.4% at 52% 88.6%,rgba(50,40,70,.30),rgba(50,40,70,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 46% 4.5% at 62% 88.8%,rgba(60,50,80,.16),rgba(60,50,80,0))"></div>`;
   if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||(e.clip?232:165)}px;font-size:${e.detras[3]||92}px;color:${bgM?'#fff':'#141414'};--s:${bgM?'#fff':D.violeta};transform:scale(${.85+.15*pop(t,e.detras[0],.25)})">${fmt(e.detras[1])}</div>`;
+  if(e.tras&&t>=e.tras[0]){const k=mb(t,e.tras[0],.45),r=e.tras[5]??10;h+=`<img class="abs" src="${D.img[e.tras[1]]}" style="left:${e.tras[2]}px;top:${e.tras[3]+40*(1-ease((t-e.tras[0])/.45))}px;width:${e.tras[4]}px;border-radius:22%;box-shadow:0 14px 30px rgba(0,0,0,.18);opacity:${cl((t-e.tras[0])/.15)};transform:scale(${k}) rotate(${r+14*(1-k)}deg)">`;}
   h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:url(#morado)':''}">`;
   if(mor){const mk=`-webkit-mask:url(${src}) center/100% 100% no-repeat`;
     h+=`<div class="abs" style="${st};${mk};background:linear-gradient(180deg,rgba(6,0,32,0) 55%,rgba(6,0,32,.35) 100%)"></div>`;}
@@ -493,6 +494,7 @@ def html(g, subs):
     if any(e.get("mg") == "billetes" for e in g["escenas"]):
         fotos.add("a-cartera")
     fotos |= {e["sobre"][1] for e in g["escenas"] if "sobre" in e}
+    fotos |= {e["tras"][1] for e in g["escenas"] if "tras" in e}
     clips = {}
     for nombre in {e["clip"] for e in g["escenas"] if "clip" in e}:
         d = RAIZ / "video/clips" / nombre

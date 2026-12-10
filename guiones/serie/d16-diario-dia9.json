@@ -47,7 +47,6 @@
    "t": 5.32,
    "tipo": "persona",
    "clip": "k-07-movil",
-   "zoom": true,
    "gtop": 60,
    "grandes": [
     [
@@ -58,6 +57,14 @@
      7.92,
      "muy *fácil* de usar"
     ]
+   ],
+   "tras": [
+    5.94,
+    "a-upgrade",
+    175,
+    150,
+    150,
+    10
    ]
   },
   {
