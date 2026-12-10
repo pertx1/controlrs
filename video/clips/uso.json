@@ -7,12 +7,14 @@
   "v05-marca-30",
   "v07-anuncios-comision",
   "v09-finanzas-pisa",
-  "d16-diario-dia9"
+  "d16-diario-dia9",
+  "d16-diario-dia8"
  ],
  "k-08-portatil": [
   "v03-cuentas",
   "v09-chatgpt-novedades",
-  "d16-diario-dia9"
+  "d16-diario-dia9",
+  "d16-diario-dia8"
  ],
  "k-03-senala-arriba": [
   "v03-cuentas"
@@ -52,14 +54,16 @@
  "k-07-movil": [
   "v06-niveles-ia",
   "v08-primeros-segundos",
-  "d16-diario-dia9"
+  "d16-diario-dia9",
+  "d16-diario-dia8"
  ],
  "k-04-senala-lado": [
   "v06-niveles-ia",
   "v08-primeros-segundos",
   "v09-chatgpt-novedades",
   "v09-finanzas-pisa",
-  "d16-diario-dia9"
+  "d16-diario-dia9",
+  "d16-diario-dia8"
  ],
  "k-25-pie-explica": [
   "v03-cuentas"
