@@ -1,0 +1,82 @@
+{
+ "id": "v10-objetivo-5000",
+ "serie": "Valor",
+ "titulo": "5.000 € al mes son 167 € al día",
+ "voz": "video/voz/serie/v10.wav",
+ "palabras": "video/voz/serie/v10.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   4.56,
+   4.9
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-15-brazos-cruzados",
+   "morado": 1.0,
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     0.0,
+     "*5.000 €* al mes"
+    ],
+    [
+     1.18,
+     "*167 €* cada día"
+    ]
+   ]
+  },
+  {
+   "t": 3.44,
+   "tipo": "persona",
+   "clip": "k-19-libreta",
+   "gtop": 60,
+   "grandes": [
+    [
+     3.44,
+     "mi *objetivo*"
+    ]
+   ]
+  },
+  {
+   "t": 4.56,
+   "tipo": "notas",
+   "titulo": "Mi mejor día",
+   "resaltar": false,
+   "items": [
+    [
+     5.2,
+     "187 € en un solo día",
+     ""
+    ],
+    [
+     7.3,
+     "Ahora: todos los días",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 8.92,
+   "tipo": "persona",
+   "clip": "k-04-senala-lado",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     8.92,
+     "¿lo *consigo*"
+    ],
+    [
+     9.68,
+     "antes del *verano?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 11.0
+}
