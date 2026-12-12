@@ -1,0 +1,90 @@
+{
+ "id": "v05c-marca-30",
+ "serie": "Valor",
+ "titulo": "Con 30 € empecé mi marca de ropa",
+ "voz": "video/voz/serie/v05c.wav",
+ "palabras": "video/voz/serie/v05c.words.json",
+ "corregir": {},
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-21-monedas",
+   "morado": 0.54,
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     0.0,
+     "tengo *15 años*"
+    ],
+    [
+     1.1,
+     "con *30 €*"
+    ],
+    [
+     1.82,
+     "mi marca de *ropa*"
+    ]
+   ]
+  },
+  {
+   "t": 3.2,
+   "tipo": "persona",
+   "clip": "k-20-plancha",
+   "gtop": 20,
+   "grandes": [
+    [
+     3.2,
+     "la primera *semana*"
+    ],
+    [
+     4.18,
+     "*200 €* de beneficio"
+    ]
+   ],
+   "zoom": true
+  },
+  {
+   "t": 5.66,
+   "tipo": "notas",
+   "titulo": "El orden",
+   "resaltar": false,
+   "items": [
+    [
+     6.28,
+     "Imprime pocas en una imprenta",
+     ""
+    ],
+    [
+     8.4,
+     "Véndelas antes de pedir más",
+     ""
+    ],
+    [
+     10.58,
+     "Con lo que ganes, compra herramientas",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 13.1,
+   "tipo": "persona",
+   "clip": "k-14-piensa",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     13.1,
+     "¿qué comprarías *tú*"
+    ],
+    [
+     13.96,
+     "con *30 €*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 14.9
+}

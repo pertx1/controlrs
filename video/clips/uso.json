@@ -3,7 +3,8 @@
   "v03-cuentas",
   "d18-diario-dia9",
   "v10-objetivo-5000",
-  "v10b-objetivo-5000"
+  "v10b-objetivo-5000",
+  "v10c-objetivo-5000"
  ],
  "k-21-monedas": [
   "v03-cuentas",
@@ -13,7 +14,8 @@
   "d16-diario-dia9",
   "d16-diario-dia8",
   "d17-diario-dia9",
-  "v05b-marca-30"
+  "v05b-marca-30",
+  "v05c-marca-30"
  ],
  "k-08-portatil": [
   "v03-cuentas",
@@ -30,7 +32,8 @@
   "v04-empezar",
   "d18-diario-dia9",
   "v10-objetivo-5000",
-  "v10b-objetivo-5000"
+  "v10b-objetivo-5000",
+  "v10c-objetivo-5000"
  ],
  "k-09-camiseta": [
   "v04-empezar"
@@ -39,7 +42,9 @@
   "v04-empezar",
   "d18-diario-dia9",
   "v05b-marca-30",
-  "v10b-objetivo-5000"
+  "v10b-objetivo-5000",
+  "v05c-marca-30",
+  "v10c-objetivo-5000"
  ],
  "k-05-inclinado": [
   "v04-empezar"
@@ -55,7 +60,8 @@
  ],
  "k-20-plancha": [
   "v05-marca-30",
-  "v05b-marca-30"
+  "v05b-marca-30",
+  "v05c-marca-30"
  ],
  "k-02-explica": [
   "v05-marca-30",
@@ -85,7 +91,8 @@
   "d16-diario-dia8",
   "d17-diario-dia9",
   "v10-objetivo-5000",
-  "v10b-objetivo-5000"
+  "v10b-objetivo-5000",
+  "v10c-objetivo-5000"
  ],
  "k-25-pie-explica": [
   "v03-cuentas"
