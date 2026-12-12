@@ -47,7 +47,8 @@
   "v05b-marca-30",
   "v10b-objetivo-5000",
   "v05c-marca-30",
-  "v10c-objetivo-5000"
+  "v10c-objetivo-5000",
+  "n03-no-es-raro"
  ],
  "k-05-inclinado": [
   "v04-empezar",
@@ -55,7 +56,8 @@
  ],
  "k-13-celebra": [
   "v04-empezar",
-  "n02-chatgpt-3-frases"
+  "n02-chatgpt-3-frases",
+  "n03-no-es-raro"
  ],
  "k-12-hombros": [
   "v04-empezar",
@@ -119,5 +121,11 @@
  ],
  "k-16-de-pie": [
   "r02-reto-5000"
+ ],
+ "k-01-base": [
+  "n03-no-es-raro"
+ ],
+ "k-17-andando": [
+  "n03-no-es-raro"
  ]
 }

@@ -1,0 +1,17 @@
+{
+ "id": "n03-no-es-raro",
+ "serie": "Valor",
+ "titulo": "¿No es raro? Profes, amigos y clientes ven a otra persona",
+ "voz": "video/voz/serie/n03.wav",
+ "palabras": "video/voz/serie/n03.words.json",
+ "corregir": {},
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "clip": "k-01-base", "morado": 0.4, "gtop": 30, "grandes": [[0.0, "¿no es *raro*?"]]},
+  {"t": 0.92, "tipo": "miradas", "grupos": [[1.04, "profes", "un alumno"], [2.82, "amigos", "uno más"], [4.42, "clientes", "una marca"]]},
+  {"t": 6.24, "tipo": "persona", "clip": "k-14-piensa", "zoom": true, "gtop": 20, "grandes": [[6.24, "*ninguno*"], [6.8, "ve las *tres*"]]},
+  {"t": 8.18, "tipo": "persona", "clip": "k-17-andando", "gtop": 20, "detras": [8.2, "*15*", 60, 260, "sube"], "grandes": [[8.18, "tengo *15 años*"]]},
+  {"t": 9.32, "tipo": "miradas", "grupos": [[9.0, "profes", "un alumno"], [9.0, "amigos", "uno más"], [9.0, "clientes", "una marca"]], "todas": 9.5},
+  {"t": 10.84, "tipo": "persona", "clip": "k-13-celebra", "gtop": 30, "grandes": [[10.84, "*sígueme*"], [11.36, "¿quién te *conoce*?"]]}
+ ],
+ "fin": 12.8
+}
