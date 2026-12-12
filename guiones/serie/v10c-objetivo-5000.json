@@ -11,37 +11,56 @@
    "tipo": "persona",
    "clip": "k-15-brazos-cruzados",
    "morado": 0.54,
-   "zoom": false,
-   "gtop": 20,
+   "zoom": true,
+   "gtop": 70,
    "grandes": [
     [
      0.0,
      "tengo *15 años*"
-    ],
+    ]
+   ]
+  },
+  {
+   "t": 1.14,
+   "tipo": "persona",
+   "clip": "k-03-senala-arriba",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
     [
      1.14,
      "mi *objetivo*"
-    ],
-    [
-     1.98,
-     "*5.000 €* de beneficio"
     ]
-   ],
+   ]
+  },
+  {
+   "t": 1.98,
+   "tipo": "persona",
+   "clip": "k-21-monedas",
+   "morado": 1.98,
+   "gtop": 20,
    "tras": [
-    1.98,
+    2.1,
     "c-ventas-30d",
     28,
     88,
     285,
     -3,
     "14px"
+   ],
+   "grandes": [
+    [
+     1.98,
+     "*5.000 €* de beneficio"
+    ]
    ]
   },
   {
    "t": 3.82,
    "tipo": "persona",
-   "clip": "k-19-libreta",
-   "gtop": 60,
+   "clip": "k-11-tres-dedos",
+   "zoom": true,
+   "gtop": 70,
    "grandes": [
     [
      3.82,

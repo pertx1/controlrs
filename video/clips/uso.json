@@ -15,7 +15,8 @@
   "d16-diario-dia8",
   "d17-diario-dia9",
   "v05b-marca-30",
-  "v05c-marca-30"
+  "v05c-marca-30",
+  "v10c-objetivo-5000"
  ],
  "k-08-portatil": [
   "v03-cuentas",
@@ -26,7 +27,8 @@
   "d19-diario-dia10"
  ],
  "k-03-senala-arriba": [
-  "v03-cuentas"
+  "v03-cuentas",
+  "v10c-objetivo-5000"
  ],
  "k-15-brazos-cruzados": [
   "v04-empezar",
@@ -72,7 +74,8 @@
  ],
  "k-11-tres-dedos": [
   "v06-niveles-ia",
-  "d18-diario-dia9"
+  "d18-diario-dia9",
+  "v10c-objetivo-5000"
  ],
  "k-07-movil": [
   "v06-niveles-ia",
