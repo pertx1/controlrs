@@ -61,7 +61,8 @@
   "v04-empezar",
   "v07-anuncios-comision",
   "v09-chatgpt-novedades",
-  "d19-diario-dia10"
+  "d19-diario-dia10",
+  "r02-reto-5000"
  ],
  "k-20-plancha": [
   "v05-marca-30",
@@ -101,7 +102,8 @@
   "d17-diario-dia9",
   "v10-objetivo-5000",
   "v10b-objetivo-5000",
-  "v10c-objetivo-5000"
+  "v10c-objetivo-5000",
+  "r02-reto-5000"
  ],
  "k-25-pie-explica": [
   "v03-cuentas"
@@ -114,5 +116,8 @@
  ],
  "k-06-recostado": [
   "n01-navidad-4-dias"
+ ],
+ "k-16-de-pie": [
+  "r02-reto-5000"
  ]
 }
