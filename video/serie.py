@@ -426,6 +426,16 @@ miradas(e,t,l,d){ // tú en el centro; 3 grupos que ven solo una parte de ti; lu
   if(nadie)h+=`<div class="abs" style="left:${C[0]+22}px;top:${C[1]-48}px;width:34px;height:34px;border-radius:50%;background:#E5484D;color:#fff;text-align:center;line-height:34px;font-weight:900;font-size:18px;transform:scale(${pop(t,e.ninguno,.25)})">✕</div>`;
   if(todas)h+=`<div class="abs" style="left:${C[0]+22}px;top:${C[1]-48}px;width:34px;height:34px;border-radius:50%;background:#1E9E5A;color:#fff;text-align:center;line-height:34px;font-weight:900;font-size:18px;transform:scale(${pop(t,e.todas,.25)})">✓</div>`;
   return h;},
+recibo(e,t,l,d){ // ticket mensual: las líneas entran una a una y el total va sumando; al final, total en violeta
+  const V=D.violeta,L=e.lineas;let h=`<div class="abs" style="left:0;top:70px;width:360px;text-align:center;font-weight:900;font-size:26px;letter-spacing:-.04em;--s:${V};opacity:${pop(t,e.t,.25)}">${fmt(e.titulo)}</div>`;
+  const a=pop(t,e.t+.05,.3);h+=`<div class="card" style="left:40px;top:118px;width:280px;height:${90+L.length*50}px;transform:scale(${a});transform-origin:50% 0"></div>`;
+  let suma=0;L.forEach((x,k)=>{const q=pop(t,x[0],.25);if(t>=x[0])suma+=x[2]*Math.min(1,ease((t-x[0])/.4));
+    h+=`<div class="abs" style="left:60px;top:${138+k*50}px;width:240px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:20px;color:#1c1c1e;opacity:${Math.min(1,q)};transform:translateX(${-20*(1-Math.min(1,q))}px)"><span>${x[1]}</span><span>${x[2]} €</span></div>`;});
+  const yT=138+L.length*50,fin=t>=e.total;
+  h+=`<div class="abs" style="left:60px;top:${yT-8}px;width:240px;border-top:2px dashed #c9c6d3"></div>`;
+  h+=`<div class="abs" style="left:60px;top:${yT+4}px;width:240px;display:flex;justify-content:space-between;align-items:baseline;font-weight:900;color:${fin?V:'#1c1c1e'}"><span style="font-size:18px">TOTAL</span><span style="font-size:${fin?40:34}px;letter-spacing:-.04em;display:inline-block;transform:scale(${fin?pop(t,e.total,.3):1});transform-origin:100% 50%">${fin?e.valorTotal:Math.round(suma)} €</span></div>`;
+  if(e.pie&&t>=e.total)h+=`<div class="abs" style="left:0;top:${yT+70}px;width:360px;text-align:center;font-weight:800;font-size:16px;color:#6b6878;opacity:${pop(t,e.total+.2,.3)}">${e.pie}</div>`;
+  return h;},
 lista3(e,t,l,d){ // 3 pasos con título; debajo, un mini motion graphic del paso activo (tarjeta, mano, reyes)
   const V=D.violeta,IT=e.items;let n=0;IT.forEach((x,k)=>{if(t>=x[0])n=k+1;});
   let h=`<div class="abs" style="left:0;top:74px;width:360px;text-align:center;font-weight:900;font-size:26px;letter-spacing:-.04em;--s:${V};opacity:${pop(t,e.t,.25)}">${fmt(e.titulo)}</div>`;
@@ -490,7 +500,7 @@ window.setT=function(t){
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador','cierre'].includes(e.tipo)||e.sub===false||hayGrande(e,t)||(e.detras&&t>=e.detras[0]-.3);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres','lista3','miradas','mg'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres','lista3','miradas','recibo','mg'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     const cs=enMorado(e,t)?'#fff':D.violeta;s=`<div class="sub" style="top:${y}px;color:${cs};--s:${cs};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -695,6 +705,8 @@ def efectos(g):
             ev += [(f[0], "tic") for f in e.get("filas", [])]
         if tp == "miradas":
             ev += [(g[0], "pop") for g in e["grupos"]] + ([(e["ninguno"], "pop")] if e.get("ninguno") else []) + ([(e["todas"], "ding")] if e.get("todas") else [])
+        if tp == "recibo":
+            ev += [(x[0], "pop") for x in e["lineas"]] + [(e["total"], "ding")]
         if tp == "lista3":
             ev += [(it[0], "pop") for it in e["items"]]
         if tp == "mg":
