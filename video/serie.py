@@ -420,6 +420,11 @@ lista3(e,t,l,d){ // 3 pasos con título; debajo, un mini motion graphic del paso
     <span style="font-weight:800;font-size:15px;color:${on?'#fff':(hecho?'#1c1c1e':'#b8b5c4')}">${t>=x[0]?x[1]:'· · ·'}</span></div>`;});
   if(!n)return h+blob(180,445,1.1);
   const [t0,,ilu]=IT[n-1];const Y=300;
+  if(ilu=='prompt'){const txt=IT[n-1][3]||'';const k=Math.min(txt.length,Math.floor(Math.max(0,t-t0-.1)*38));const done=k>=txt.length;
+    h+=`<div class="abs" style="left:32px;top:${Y+14}px;font-weight:800;font-size:12px;color:#6b6878;letter-spacing:.08em;opacity:${pop(t,t0,.25)}">COPIA ESTA FRASE</div>`;
+    h+=`<div class="abs" style="left:32px;top:${Y+36}px;width:296px;padding:14px 16px;border-radius:18px 18px 4px 18px;background:${V};color:#fff;font-weight:800;font-size:18px;line-height:1.3;transform:scale(${pop(t,t0,.3)});transform-origin:right bottom">«${txt.slice(0,k)}${done?'»':'<span style="opacity:.6">|</span>'}</div>`;
+    if(done){const tr=t0+.1+txt.length/38;h+=`<div class="card" style="left:32px;top:${Y+170}px;width:84px;padding:10px 14px;border-radius:18px 18px 18px 4px;display:flex;gap:6px;transform:scale(${pop(t,tr,.3)})">${[0,1,2].map(j=>`<span style="width:10px;height:10px;border-radius:50%;background:#b8b5c4;opacity:${.4+.6*Math.abs(Math.sin(t*6+j))}"></span>`).join('')}</div>`;}
+    return h;}
   if(ilu=='tarjeta'){const k=pop(t,t0+.1,.35);
     h+=`<div class="abs" style="left:70px;top:${Y+40}px;width:220px;height:132px;border-radius:16px;background:${V};box-shadow:0 14px 30px rgba(49,13,119,.28);transform:scale(${k}) rotate(${-6+6*(1-k)}deg);overflow:hidden">
       <div style="position:absolute;left:188px;top:0;width:16px;height:132px;background:#D9CCFF"></div><div style="position:absolute;left:0;top:44px;width:220px;height:18px;background:#D9CCFF"></div>
