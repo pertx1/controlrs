@@ -1,0 +1,127 @@
+{
+ "id": "n04-empezaron-solos",
+ "serie": "Valor",
+ "titulo": "Los que más ayudan a empezar casi siempre empezaron solos",
+ "voz": "video/voz/serie/n04.wav",
+ "palabras": "video/voz/serie/n04.words.json",
+ "corregir": {},
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-08-portatil",
+   "morado": 0.4,
+   "gtop": 30,
+   "grandes": [
+    [
+     0.0,
+     "¿no es *raro*?"
+    ]
+   ]
+  },
+  {
+   "t": 0.86,
+   "tipo": "escalera",
+   "paso": 1,
+   "etiqueta": "PASO",
+   "nombres": [
+    "empezar",
+    "solo",
+    "aprender",
+    "enseñar"
+   ],
+   "multitud": 1.8
+  },
+  {
+   "t": 3.28,
+   "tipo": "escalera",
+   "paso": 2,
+   "etiqueta": "PASO",
+   "nombres": [
+    "empezar",
+    "solo",
+    "aprender",
+    "enseñar"
+   ],
+   "sinMultitud": true
+  },
+  {
+   "t": 4.34,
+   "tipo": "escalera",
+   "paso": 3,
+   "etiqueta": "PASO",
+   "nombres": [
+    "empezar",
+    "solo",
+    "aprender",
+    "enseñar"
+   ],
+   "sinMultitud": true
+  },
+  {
+   "t": 5.54,
+   "tipo": "escalera",
+   "paso": 4,
+   "etiqueta": "PASO",
+   "nombres": [
+    "empezar",
+    "solo",
+    "aprender",
+    "enseñar"
+   ]
+  },
+  {
+   "t": 6.62,
+   "tipo": "persona",
+   "clip": "k-16-de-pie",
+   "gtop": 20,
+   "detras": [
+    6.9,
+    "*15*",
+    60,
+    260,
+    "sube"
+   ],
+   "grandes": [
+    [
+     6.62,
+     "empecé con *15 años*"
+    ],
+    [
+     7.98,
+     "y *30 €*"
+    ]
+   ]
+  },
+  {
+   "t": 10.18,
+   "tipo": "persona",
+   "clip": "k-07-movil",
+   "zoom": true,
+   "gtop": 20,
+   "grandes": [
+    [
+     10.18,
+     "lo cuento *todo* aquí"
+    ]
+   ]
+  },
+  {
+   "t": 12.04,
+   "tipo": "persona",
+   "clip": "k-04-senala-lado",
+   "gtop": 30,
+   "grandes": [
+    [
+     12.04,
+     "*sígueme*"
+    ],
+    [
+     12.6,
+     "¿*solo* o con *ayuda*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 14.3
+}
