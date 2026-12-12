@@ -1,0 +1,116 @@
+{
+ "id": "d19-diario-dia10",
+ "serie": "Diario",
+ "titulo": "Día 10: like de un referente, 2 pedidos y 135 €",
+ "voz": "video/voz/serie/d19.wav",
+ "palabras": "video/voz/serie/d19.words.json",
+ "corregir": {},
+ "cortes_musica": [
+  [
+   4.52,
+   4.9
+  ]
+ ],
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-07-movil",
+   "morado": 1.9,
+   "gtop": 40,
+   "tras": [
+    0.4,
+    "c-like-founderale",
+    10,
+    150,
+    340,
+    -3,
+    "14px"
+   ],
+   "grandes": [
+    [
+     0.0,
+     "me ha dado *like*"
+    ],
+    [
+     1.24,
+     "uno de mis *referentes*"
+    ]
+   ]
+  },
+  {
+   "t": 2.8,
+   "tipo": "persona",
+   "clip": "k-08-portatil",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     2.8,
+     "día *10*"
+    ],
+    [
+     3.6,
+     "siendo *menor*"
+    ]
+   ]
+  },
+  {
+   "t": 4.52,
+   "tipo": "notas",
+   "titulo": "Ventas de hoy",
+   "resaltar": false,
+   "items": [
+    [
+     4.52,
+     "2 pedidos",
+     ""
+    ],
+    [
+     5.32,
+     "135 € en total",
+     ""
+    ],
+    [
+     7.44,
+     "67 € de media por pedido",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 8.96,
+   "tipo": "persona",
+   "clip": "k-02-explica",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     9.46,
+     "funciones *nuevas*"
+    ],
+    [
+     11.2,
+     "en el *marketplace*"
+    ]
+   ]
+  },
+  {
+   "t": 11.9,
+   "tipo": "persona",
+   "clip": "k-12-hombros",
+   "gtop": 60,
+   "grandes": [
+    [
+     12.4,
+     "¿muchos *pequeños*"
+    ],
+    [
+     13.74,
+     "o pocos *grandes?*"
+    ]
+   ]
+  }
+ ],
+ "fin": 15.3
+}
