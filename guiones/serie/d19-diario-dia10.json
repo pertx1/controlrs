@@ -7,8 +7,8 @@
  "corregir": {},
  "cortes_musica": [
   [
-   4.52,
-   4.9
+   5.08,
+   5.4
   ]
  ],
  "escenas": [
@@ -16,7 +16,7 @@
    "t": 0.0,
    "tipo": "persona",
    "clip": "k-07-movil",
-   "morado": 1.9,
+   "morado": 0.4,
    "gtop": 40,
    "tras": [
     0.4,
@@ -33,84 +33,88 @@
      "me ha dado *like*"
     ],
     [
-     1.24,
+     1.38,
      "uno de mis *referentes*"
     ]
    ]
   },
   {
-   "t": 2.8,
+   "t": 2.98,
    "tipo": "persona",
    "clip": "k-08-portatil",
    "zoom": true,
    "gtop": 70,
    "grandes": [
     [
-     2.8,
+     2.98,
      "día *10*"
     ],
     [
-     3.6,
+     3.34,
+     "*emprendiendo*"
+    ],
+    [
+     3.92,
      "siendo *menor*"
     ]
    ]
   },
   {
-   "t": 4.52,
+   "t": 5.08,
    "tipo": "notas",
    "titulo": "Ventas de hoy",
    "resaltar": false,
    "items": [
     [
-     4.52,
+     5.08,
      "2 pedidos",
      ""
     ],
     [
-     5.32,
+     5.66,
      "135 € en total",
      ""
     ],
     [
-     7.44,
+     7.96,
      "67 € de media por pedido",
      ""
     ]
    ]
   },
   {
-   "t": 8.96,
+   "t": 9.54,
    "tipo": "persona",
    "clip": "k-02-explica",
    "zoom": true,
    "gtop": 70,
    "grandes": [
     [
-     9.46,
+     9.98,
      "funciones *nuevas*"
     ],
     [
-     11.2,
+     11.66,
      "en el *marketplace*"
     ]
    ]
   },
   {
-   "t": 11.9,
+   "t": 12.34,
    "tipo": "persona",
    "clip": "k-12-hombros",
    "gtop": 60,
    "grandes": [
     [
-     12.4,
+     12.82,
      "¿muchos *pequeños*"
     ],
     [
-     13.74,
+     14.14,
      "o pocos *grandes?*"
     ]
    ]
   }
  ],
- "fin": 15.3
+ "fin": 15.6
 }
