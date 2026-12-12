@@ -1,0 +1,106 @@
+{
+ "id": "v10b-objetivo-5000",
+ "serie": "Valor",
+ "titulo": "5.000 € de beneficio al mes son 167 € limpios al día",
+ "voz": "video/voz/serie/v10.wav",
+ "palabras": "video/voz/serie/v10.words.json",
+ "corregir": {},
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-15-brazos-cruzados",
+   "morado": 0.9,
+   "zoom": false,
+   "gtop": 20,
+   "grandes": [
+    [
+     0.0,
+     "*5.000 €* de beneficio"
+    ],
+    [
+     1.66,
+     "*167 €* limpios al día"
+    ]
+   ],
+   "tras": [
+    0.9,
+    "c-ventas-30d",
+    28,
+    88,
+    285,
+    -3,
+    "14px"
+   ]
+  },
+  {
+   "t": 4.36,
+   "tipo": "persona",
+   "clip": "k-19-libreta",
+   "gtop": 60,
+   "grandes": [
+    [
+     4.36,
+     "mi *objetivo*"
+    ]
+   ]
+  },
+  {
+   "t": 5.54,
+   "tipo": "notas",
+   "titulo": "El otro día",
+   "resaltar": false,
+   "items": [
+    [
+     5.98,
+     "Vendí 187 € en un día",
+     ""
+    ],
+    [
+     7.14,
+     "Eso son ventas",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 8.06,
+   "tipo": "persona",
+   "clip": "k-14-piensa",
+   "zoom": true,
+   "gtop": 70,
+   "grandes": [
+    [
+     8.06,
+     "no es *beneficio*"
+    ],
+    [
+     9.54,
+     "quitando *costes*"
+    ],
+    [
+     10.38,
+     "queda *menos*"
+    ]
+   ]
+  },
+  {
+   "t": 11.3,
+   "tipo": "persona",
+   "clip": "k-04-senala-lado",
+   "gtop": 70,
+   "grandes": [
+    [
+     11.3,
+     "me queda *camino*"
+    ],
+    [
+     12.1,
+     "¿lo *consigo* antes del *verano?*"
+    ]
+   ],
+   "zoom": true
+  }
+ ],
+ "fin": 14.3
+}
