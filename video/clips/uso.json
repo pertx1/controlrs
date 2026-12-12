@@ -28,7 +28,8 @@
  ],
  "k-03-senala-arriba": [
   "v03-cuentas",
-  "v10c-objetivo-5000"
+  "v10c-objetivo-5000",
+  "n01-navidad-4-dias"
  ],
  "k-15-brazos-cruzados": [
   "v04-empezar",
@@ -49,7 +50,8 @@
   "v10c-objetivo-5000"
  ],
  "k-05-inclinado": [
-  "v04-empezar"
+  "v04-empezar",
+  "n01-navidad-4-dias"
  ],
  "k-13-celebra": [
   "v04-empezar"
@@ -106,5 +108,8 @@
  ],
  "k-23-saluda": [
   "d18-diario-dia9"
+ ],
+ "k-06-recostado": [
+  "n01-navidad-4-dias"
  ]
 }

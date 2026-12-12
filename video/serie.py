@@ -411,6 +411,33 @@ tres(e,t,l,d){ // 3 cosas: lista de 3 tarjetas; la activa grande con su mini-gr�
     fs.forEach(f=>{if(t>=f[0])h+=`<div style="display:flex;justify-content:space-between;border-top:1px solid #eee;padding:7px 0;font-weight:800;font-size:18px;transform:scale(${pop(t,f[0],.2)})"><span>${f[1]}</span><span style="color:${f[3]}">${f[2]}</span></div>`;});
     return h+`</div>`+blob(300,Y+12,1);}
   return h+blob(180,Y+120,1.1);},
+lista3(e,t,l,d){ // 3 pasos con título; debajo, un mini motion graphic del paso activo (tarjeta, mano, reyes)
+  const V=D.violeta,IT=e.items;let n=0;IT.forEach((x,k)=>{if(t>=x[0])n=k+1;});
+  let h=`<div class="abs" style="left:0;top:74px;width:360px;text-align:center;font-weight:900;font-size:26px;letter-spacing:-.04em;--s:${V};opacity:${pop(t,e.t,.25)}">${fmt(e.titulo)}</div>`;
+  IT.forEach((x,k)=>{const on=k+1==n,hecho=k+1<n;const y=124+k*52;const a=pop(t,e.t+.1+k*.08,.25);
+    h+=`<div class="abs" style="left:24px;top:${y}px;width:312px;height:42px;border-radius:12px;border:2px solid ${on||hecho?V:'#d9d7e0'};background:${on?V:'#fff'};transform:scale(${a});display:flex;align-items:center;gap:10px;padding:0 12px">
+    <span style="width:24px;height:24px;border-radius:50%;background:${on?'#fff':(hecho?V:'#efedf4')};color:${on?V:(hecho?'#fff':'#9a97a6')};text-align:center;line-height:24px;font-weight:900;font-size:13px">${hecho?'✓':k+1}</span>
+    <span style="font-weight:800;font-size:15px;color:${on?'#fff':(hecho?'#1c1c1e':'#b8b5c4')}">${t>=x[0]?x[1]:'· · ·'}</span></div>`;});
+  if(!n)return h+blob(180,445,1.1);
+  const [t0,,ilu]=IT[n-1];const Y=300;
+  if(ilu=='tarjeta'){const k=pop(t,t0+.1,.35);
+    h+=`<div class="abs" style="left:70px;top:${Y+40}px;width:220px;height:132px;border-radius:16px;background:${V};box-shadow:0 14px 30px rgba(49,13,119,.28);transform:scale(${k}) rotate(${-6+6*(1-k)}deg);overflow:hidden">
+      <div style="position:absolute;left:188px;top:0;width:16px;height:132px;background:#D9CCFF"></div><div style="position:absolute;left:0;top:44px;width:220px;height:18px;background:#D9CCFF"></div>
+      <div style="position:absolute;left:16px;bottom:14px;font-weight:900;font-size:22px;letter-spacing:-.03em;color:#fff">tarjeta regalo</div></div>`;
+    const tn=t0+.9;if(t>=tn)h+=`<div class="card" style="left:80px;top:${Y+188}px;width:200px;padding:9px 12px;white-space:nowrap;display:flex;align-items:center;gap:8px;transform:scale(${pop(t,tn,.3)})"><span style="width:22px;height:22px;border-radius:50%;background:#1E9E5A;color:#fff;text-align:center;line-height:22px;font-weight:900;font-size:13px">✓</span><span style="font-weight:800;font-size:14px">llega al momento</span></div>`;
+    return h;}
+  if(ilu=='mano'){const A=[80,Y+110],B=[280,Y+110];const k=ease((t-t0-.3)/.9);
+    h+=`<svg class="abs" style="left:0;top:0" width="360" height="640"><line x1="${A[0]}" y1="${A[1]}" x2="${A[0]+(B[0]-A[0])*ease((t-t0)/.4)}" y2="${B[1]}" stroke="${V}" stroke-width="3" stroke-dasharray="7 6"/></svg>`;
+    [[A,'tú'],[B,'cliente']].forEach(([p,nm],j)=>{h+=`<div class="abs" style="left:${p[0]-26}px;top:${p[1]-26}px;width:52px;height:52px;border-radius:50%;background:${j?'#fff':V};border:2.5px solid #2b2b2b;transform:scale(${pop(t,t0+j*.12,.3)})"></div><div class="abs" style="left:${p[0]-50}px;top:${p[1]+34}px;width:100px;text-align:center;font-weight:800;font-size:15px;color:${j?'#1c1c1e':V}">${nm}</div>`;});
+    const x=A[0]+(B[0]-A[0])*k;h+=`<div class="abs" style="left:${x-17}px;top:${A[1]-70-14*Math.sin(Math.PI*k)}px;width:34px;height:30px;border-radius:5px;background:#E5484D;border:2px solid #2b2b2b"><div style="position:absolute;left:12px;top:0;width:6px;height:26px;background:#fff"></div></div>`;
+    const tv=t0+1.3;if(t>=tv)h+=`<div class="abs" style="left:0;top:${Y+180}px;width:360px;text-align:center;font-weight:900;font-size:30px;letter-spacing:-.04em;color:#1E9E5A;transform:scale(${pop(t,tv,.3)})">0 € de envío</div>`;
+    return h;}
+  if(ilu=='reyes'){const X0=50,X1=310,y=Y+120;const k=ease((t-t0)/.5);
+    h+=`<svg class="abs" style="left:0;top:0" width="360" height="640"><line x1="${X0}" y1="${y}" x2="${X0+(X1-X0)*k}" y2="${y}" stroke="#2b2b2b" stroke-width="2"/></svg>`;
+    [[X0,'24 dic','Nochebuena'],[X1,'6 ene','Reyes']].forEach(([x,f,nm],j)=>{const a=pop(t,t0+j*.35,.3);h+=`<div class="abs" style="left:${x-9}px;top:${y-9}px;width:18px;height:18px;border-radius:50%;background:${j?V:'#d9d7e0'};border:2px solid #2b2b2b;transform:scale(${a})"></div><div class="abs" style="left:${x-60}px;top:${y+18}px;width:120px;text-align:center;font-weight:900;font-size:17px;color:${j?V:'#6b6878'};opacity:${a}">${f}</div><div class="abs" style="left:${x-60}px;top:${y+40}px;width:120px;text-align:center;font-weight:700;font-size:12px;color:#6b6878;opacity:${a}">${nm}</div>`;});
+    const tp=t0+.8;if(t>=tp)h+=`<div class="abs" style="left:${X1-150}px;top:${y-74}px;width:150px;text-align:right"><span style="display:inline-block;padding:6px 14px;border-radius:10px;background:${V};color:#fff;font-weight:900;font-size:17px;transform:scale(${pop(t,tp,.3)})">preventa ✓</span></div>`;
+    return h+blob(X0+(X1-X0)*ease((t-t0-.2)/.6),y-11,.9);}
+  return h;},
 };
 const NOMBRES=['la idea','1ª venta','10 ventas','margen'];
 function escalera(e,t,l,d,paso){
@@ -443,7 +470,7 @@ window.setT=function(t){
   cam.innerHTML=R[e.tipo](e,t,l,d);
   // subtítulo
   let s='';const sinSub=['violeta','grande','pregunta','contador','cierre'].includes(e.tipo)||e.sub===false||hayGrande(e,t)||(e.detras&&t>=e.detras[0]-.3);
-  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres','mg'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
+  if(!sinSub){const tr=D.subs.find(x=>t>=x.s&&t<x.e);if(tr){const y=e.tipo=='persona'?150:(e.tipo=='mano'?190:(e.tipo=='escalera'?560:(['objeto','margen','ojo','comenta','pack','versus','calendario','audiencia','semana','pedidos','interruptor','reto','tres','lista3','mg'].includes(e.tipo)?560:(e.tipo=='cascada'?575:440))));
     const cs=enMorado(e,t)?'#fff':D.violeta;s=`<div class="sub" style="top:${y}px;color:${cs};--s:${cs};transform:scale(${.85+.15*pop(t,tr.s,.15)})">${fmt(tr.txt)}</div>`;}}
   // portada: primer fotograma violeta con el gancho, se cierra en círculo
   if(D.portada&&t<.6){const r=t<.3?900:900*(1-ease((t-.3)/.3));
@@ -646,6 +673,8 @@ def efectos(g):
             if e.get("coste"):
                 ev.append((e["coste"], "whoosh"))
             ev += [(f[0], "tic") for f in e.get("filas", [])]
+        if tp == "lista3":
+            ev += [(it[0], "pop") for it in e["items"]]
         if tp == "mg":
             ev.append((e["t"], "whoosh"))
             m = e.get("mg")

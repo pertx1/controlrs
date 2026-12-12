@@ -1,0 +1,15 @@
+{
+ "id": "n01-navidad-4-dias",
+ "serie": "Valor",
+ "titulo": "Quedan 4 días para Nochebuena: así lo aprovecharía para vender",
+ "voz": "video/voz/serie/n01.wav",
+ "palabras": "video/voz/serie/n01.words.json",
+ "corregir": {},
+ "escenas": [
+  {"t": 0.0, "tipo": "persona", "clip": "k-06-recostado", "morado": 0.54, "gtop": 20, "detras": [0.15, "*4*", 60, 300, "sube"], "grandes": [[0.0, "quedan *4 días*"], [1.06, "para *Nochebuena*"]]},
+  {"t": 1.8, "tipo": "persona", "clip": "k-03-senala-arriba", "gtop": 20, "tras": [1.8, "s-regalos", 214, 250, 130, 6, "14px"], "grandes": [[1.8, "tengo *15 años*"], [3.34, "así lo *aprovecharía*"]]},
+  {"t": 4.52, "tipo": "lista3", "titulo": "*Navidad*: 3 ideas", "items": [[5.0, "Tarjeta regalo", "tarjeta"], [7.32, "Entrega en mano", "mano"], [9.52, "Preventa para Reyes", "reyes"]]},
+  {"t": 11.36, "tipo": "persona", "clip": "k-05-inclinado", "zoom": true, "gtop": 40, "grandes": [[11.36, "¿compras el *último día*?"]]}
+ ],
+ "fin": 13.0
+}
