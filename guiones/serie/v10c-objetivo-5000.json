@@ -11,22 +11,18 @@
    "tipo": "persona",
    "clip": "k-15-brazos-cruzados",
    "morado": 0.54,
-   "zoom": true,
-   "gtop": 70,
+   "gtop": 20,
+   "detras": [
+    0.2,
+    "*15*",
+    60,
+    260
+   ],
    "grandes": [
     [
      0.0,
      "tengo *15 años*"
-    ]
-   ]
-  },
-  {
-   "t": 1.14,
-   "tipo": "persona",
-   "clip": "k-03-senala-arriba",
-   "zoom": true,
-   "gtop": 70,
-   "grandes": [
+    ],
     [
      1.14,
      "mi *objetivo*"
@@ -36,11 +32,12 @@
   {
    "t": 1.98,
    "tipo": "persona",
-   "clip": "k-21-monedas",
+   "clip": "k-15-brazos-cruzados",
+   "desde": 1.98,
    "morado": 1.98,
    "gtop": 20,
    "tras": [
-    2.1,
+    1.98,
     "c-ventas-30d",
     28,
     88,
@@ -58,9 +55,8 @@
   {
    "t": 3.82,
    "tipo": "persona",
-   "clip": "k-11-tres-dedos",
-   "zoom": true,
-   "gtop": 70,
+   "clip": "k-02-explica",
+   "gtop": 60,
    "grandes": [
     [
      3.82,
