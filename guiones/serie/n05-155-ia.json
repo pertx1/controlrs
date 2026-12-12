@@ -9,7 +9,7 @@
   {"t": 0.0, "tipo": "persona", "clip": "k-21-monedas", "morado": 0.5, "gtop": 20, "detras": [0.18, "*155*", 60, 260, "sube"], "grandes": [[0.0, "*155 €* al mes"], [1.76, "en *IA*"]]},
   {"t": 3.08, "tipo": "persona", "clip": "k-16-de-pie", "gtop": 20, "detras": [3.32, "*15*", 60, 300, "sube"], "grandes": [[3.08, "tengo *15 años*"]]},
   {"t": 4.1, "tipo": "recibo", "titulo": "*Mi IA* este mes", "lineas": [[4.1, "Claude", 108], [5.32, "ChatGPT", 15], [6.76, "Otras 2", 32]], "total": 7.84, "valorTotal": 155, "pie": "números reales de diciembre"},
-  {"t": 8.22, "tipo": "persona", "clip": "k-29-pie-movil", "gtop": 20, "tras": [9.12, "l-chatgpt", 226, 250, 96, 8, "22%"], "grandes": [[8.22, "¿*mucho*?"], [9.12, "la uso *cada día*"]]},
+  {"t": 8.22, "tipo": "persona", "clip": "k-29-pie-movil", "gtop": 20, "tras": [9.12, "l-claude", 226, 250, 96, 8, "22%"], "grandes": [[8.22, "¿*mucho*?"], [9.12, "*Claude*, cada día"]]},
   {"t": 12.5, "tipo": "persona", "clip": "k-13-celebra", "zoom": true, "gtop": 40, "grandes": [[12.5, "*sígueme*"], [14.22, "¿tú cuánto *pagas*?"]]}
  ],
  "fin": 15.5
