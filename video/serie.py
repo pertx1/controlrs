@@ -145,8 +145,9 @@ notis(e,t,c){let h=mtit(e,t,c,80);(e.items||[]).forEach((n,i)=>{const k=ease((t-
   if(e.pie)h+=`<div class="abs" style="left:0;right:0;top:${190+(e.items||[]).length*84}px;text-align:center;font-size:12px;color:${c.sub}">${e.pie}</div>`;return h;},
 barras(e,t,c){let h=mtit(e,t,c,70)+`<div class="abs" style="left:40px;top:470px;width:280px;height:3px;background:${c.txt}"></div>`;const n=e.barras.length,w=Math.min(100,220/n);
   e.barras.forEach((b,i)=>{const k=ease((t-b[3])/.8),x=180-(n*w+(n-1)*30)/2+i*(w+30),col=b[2]=='violeta'?(c.mor?'#fff':D.violeta):(b[2]=='rojo'?MAL:(c.mor?'#D9CCFF':'#1c1c1e'));
-   h+=`<div class="abs" style="left:${x}px;top:${470-270*b[1]*k}px;width:${w}px;height:${270*b[1]*k}px;background:${col};border-radius:12px 12px 4px 4px"></div><div class="abs" style="left:${x-15}px;top:484px;width:${w+30}px;text-align:center;font-weight:800;font-size:15px;color:${c.txt}">${b[0]}</div>`});
-  if(e.pie)h+=`<div class="abs" style="left:0;right:0;top:516px;text-align:center;font-size:12px;color:${c.sub}">${e.pie}</div>`;return h;},
+   h+=`<div class="abs" style="left:${x}px;top:${470-270*b[1]*k}px;width:${w}px;height:${270*b[1]*k}px;background:${col};border-radius:12px 12px 4px 4px"></div><div class="abs" style="left:${x-15}px;top:484px;width:${w+30}px;text-align:center;font-weight:800;font-size:15px;color:${c.txt};opacity:${t>=b[3]?pop(t,b[3],.25):0}">${b[0]}</div>`});
+  const pT=e.pieT!=null?e.pieT:Math.max(...e.barras.map(b=>b[3]));
+  if(e.pie&&t>=pT)h+=`<div class="abs" style="left:0;right:0;top:516px;text-align:center;font-size:12px;color:${c.sub};opacity:${pop(t,pT,.3)}">${e.pie}</div>`;return h;},
 embudo(e,t,c){let h=mtit(e,t,c,70);const ws=[300,220,140],cols=['#c9bff2','#8f78e6',D.violeta];
   e.niveles.forEach((f,i)=>{const k=ease((t-f[0])/.45);h+=`<div class="abs" style="left:${180-ws[i]/2*k}px;top:${170+i*95}px;width:${ws[i]*k}px;height:82px;background:${c.mor?['#5a3fd0','#8f78e6','#fff'][i]:cols[i]};border-radius:14px;color:${c.mor&&i==2?D.violeta:'#fff'};font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden">${k>.7?f[1]:''}</div>`});return h;},
 switch(e,t,c){const on=io((t-e.on)/.3);

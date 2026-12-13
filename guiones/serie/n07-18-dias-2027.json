@@ -32,7 +32,7 @@
   {
    "t": 2.26,
    "tipo": "persona",
-   "clip": "k-11-tres-dedos",
+   "clip": "k-02-explica",
    "detras": [
     2.4,
     "*15*",
@@ -91,7 +91,7 @@
   {
    "t": 14.1,
    "tipo": "persona",
-   "clip": "k-37-pie-saluda",
+   "clip": "k-06-recostado",
    "grandes": [
     [
      14.1,
@@ -101,7 +101,8 @@
      14.96,
      "¿cuál es *el tuyo*?"
     ]
-   ]
+   ],
+   "zoom": true
   }
  ],
  "fin": 16.3

@@ -81,13 +81,13 @@
   "v09-finanzas-pisa",
   "d19-diario-dia10",
   "v10c-objetivo-5000",
-  "n02-chatgpt-3-frases"
+  "n02-chatgpt-3-frases",
+  "n07-18-dias-2027"
  ],
  "k-11-tres-dedos": [
   "v06-niveles-ia",
   "d18-diario-dia9",
-  "v10c-objetivo-5000",
-  "n07-18-dias-2027"
+  "v10c-objetivo-5000"
  ],
  "k-07-movil": [
   "v06-niveles-ia",
@@ -122,11 +122,11 @@
   "n05-155-ia"
  ],
  "k-23-saluda": [
-  "d18-diario-dia9",
-  "n06-13-dias-noviembre"
+  "d18-diario-dia9"
  ],
  "k-06-recostado": [
-  "n01-navidad-4-dias"
+  "n01-navidad-4-dias",
+  "n07-18-dias-2027"
  ],
  "k-16-de-pie": [
   "r02-reto-5000",
@@ -141,25 +141,20 @@
   "n03-no-es-raro",
   "n07-18-dias-2027"
  ],
- "k-26-pie-senala-arriba": [
-  "n06-13-dias-noviembre"
- ],
- "k-33-pie-celebra": [
-  "n06-13-dias-noviembre"
- ],
+ "k-26-pie-senala-arriba": [],
+ "k-33-pie-celebra": [],
  "k-24-secreto": [
   "n07-18-dias-2027"
  ],
- "k-37-pie-saluda": [
-  "n07-18-dias-2027"
- ],
- "k-27-pie-senala-lado": [
-  "n08-275-pedidos"
- ],
+ "k-37-pie-saluda": [],
+ "k-27-pie-senala-lado": [],
  "k-22-facepalm": [
   "n08-275-pedidos"
  ],
  "k-32-pie-hombros": [
+  "n08-275-pedidos"
+ ],
+ "k-28-pie-brazos-cruzados": [
   "n08-275-pedidos"
  ]
 }

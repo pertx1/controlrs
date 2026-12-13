@@ -9,7 +9,7 @@
   {
    "t": 0.0,
    "tipo": "persona",
-   "clip": "k-27-pie-senala-lado",
+   "clip": "k-28-pie-brazos-cruzados",
    "morado": 0.5,
    "detras": [
     0.1,
@@ -88,7 +88,8 @@
      11.52
     ]
    ],
-   "pie": "5.000 ÷ 18 = 275 · unos 9 al día"
+   "pie": "5.000 ÷ 18 = 275 · unos 9 al día",
+   "pieT": 10.12
   },
   {
    "t": 12.28,
