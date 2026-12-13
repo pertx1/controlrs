@@ -172,12 +172,18 @@ mg(e,t,l,d){const mor=e.fondo=='morado';const c={mor,txt:mor?'#fff':'#1c1c1e',ac
   return (mor?`<div class="abs" style="inset:0;background:${D.violeta}"></div>`:'')+MG[e.mg](e,t,c);},
 persona(e,t,l,d){const z=e.zoom?1+.35*ease(l/d):1;const mor=enMorado(e,t);
   let src=D.img[e.foto];
-  if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde||0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
+  if(e.clip){const c=D.clip[e.clip],n=c.f.length;let i=Math.max(0,Math.floor((l+(e.desde??c.ini??0))*c.fps));i=i%(2*n-2);if(i>=n)i=2*n-2-i;src=c.f[i];}
   const st=e.clip?`left:0;top:-14px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;transform:scale(${(e.escala||.74)*z})`:`left:0;top:80px;width:360px;height:640px;object-fit:contain;object-position:50% 100%;transform-origin:50% 38%;transform:scale(${z})`;
   let h='';
   const bgM=enMorado(e,t-.07);
-  if(bgM)h+=`<div class="abs" style="inset:0;background:#310D77"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 34% 2.4% at 52% 84.8%,rgba(8,1,30,.55),rgba(8,1,30,0))"></div>`;
-  if(e.clip&&!bgM)h+=`<div class="abs" style="inset:0;background:radial-gradient(ellipse 30% 2.4% at 52% 88.6%,rgba(50,40,70,.30),rgba(50,40,70,0))"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse 46% 4.5% at 62% 88.8%,rgba(60,50,80,.16),rgba(60,50,80,0))"></div>`;
+  if(bgM)h+=`<div class="abs" style="inset:0;background:#310D77"></div>`;
+  // sombra pegada al suelo: sale de dónde tocan pies y patas en el clip y sigue al zoom
+  const C=e.clip&&D.clip[e.clip].contactos;
+  if(C&&C.length){const s=(e.escala||.74)*z,X=f=>180+(f*360-180)*s,Y=f=>626-640*(1-f)*s,col=bgM?'8,1,30':'40,30,60';
+    const capa=(cx,cy,rx,ry,a)=>`<div class="abs" style="left:${cx-rx}px;top:${cy-ry}px;width:${2*rx}px;height:${2*ry}px;background:radial-gradient(closest-side,rgba(${col},${a}),rgba(${col},${a*.4}) 60%,rgba(${col},0))"></div>`;
+    const P=C.map(k=>[X(k[0]),X(k[1]),Y(k[2])]),x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[1])),y0=Math.min(...P.map(p=>p[2])),y1=Math.max(...P.map(p=>p[2]));
+    h+=capa((x0+x1)/2,(y0+y1)/2+2*s,(x1-x0)/2+34*s,(y1-y0)/2+14*s,bgM?.45:.2);   // sombra suave bajo silla y pies
+    P.forEach(p=>{h+=capa((p[0]+p[1])/2,p[2]-1*s,Math.max(12*s,(p[1]-p[0])*.75),7*s,bgM?.7:.52);});}   // apoyo de cada pie / pata
   if(e.detras&&t>=e.detras[0])h+=`<div class="big" style="top:${e.detras[2]||(e.clip?232:165)}px;font-size:${e.detras[3]||92}px;color:${bgM?'#fff':'#141414'};--s:${bgM?'#fff':D.violeta};transform:${e.detras[4]==='sube'?`translateY(${300*(1-ease(cl((t-e.detras[0])/.5)))}px)`:`scale(${.85+.15*pop(t,e.detras[0],.25)})`}">${fmt(e.detras[1])}</div>`;
   if(e.tras&&t>=e.tras[0]){const k=mb(t,e.tras[0],.45),r=e.tras[5]??10;h+=`<img class="abs" src="${D.img[e.tras[1]]}" style="left:${e.tras[2]}px;top:${e.tras[3]+40*(1-ease((t-e.tras[0])/.45))}px;width:${e.tras[4]}px;border-radius:${e.tras[6]??'22%'};box-shadow:0 14px 30px rgba(0,0,0,.18);opacity:${cl((t-e.tras[0])/.15)};transform:scale(${k}) rotate(${r+14*(1-k)}deg)">`;}
   h+=`<img class="abs" src="${src}" style="${st};${mor?'filter:url(#morado)':''}">`;
@@ -557,7 +563,7 @@ def html(g, subs):
     for nombre in {e["clip"] for e in g["escenas"] if "clip" in e}:
         d = RAIZ / "video/clips" / nombre
         info = json.loads((d / "info.json").read_text())
-        clips[nombre] = {"fps": info["fps"], "f": ["data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
+        clips[nombre] = {"fps": info["fps"], "suelo": info.get("suelo"), "contactos": info.get("contactos"), "ini": info.get("ini", 0), "f": ["data:image/webp;base64," + base64.b64encode(f.read_bytes()).decode()
                                                    for f in sorted(d.glob("*.webp"))]}
     data = {"escenas": g["escenas"], "fin": g["fin"], "subs": subs, "violeta": VIOLETA, "portada": g.get("portada"), "golpe": g.get("golpe", True),
             "img": {f: uri(f) for f in fotos}, "clip": clips}
