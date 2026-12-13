@@ -9,7 +9,7 @@
   {
    "t": 0.0,
    "tipo": "persona",
-   "clip": "k-21-monedas",
+   "clip": "k-27-pie-senala-lado",
    "morado": 0.5,
    "detras": [
     0.1,
@@ -32,7 +32,7 @@
   {
    "t": 3.44,
    "tipo": "persona",
-   "clip": "k-16-de-pie",
+   "clip": "k-01-base",
    "detras": [
     3.5,
     "*15*",
@@ -50,7 +50,7 @@
   {
    "t": 4.6,
    "tipo": "persona",
-   "clip": "k-19-libreta",
+   "clip": "k-25-pie-explica",
    "detras": [
     5.62,
     "*18*",
@@ -93,7 +93,7 @@
   {
    "t": 12.28,
    "tipo": "persona",
-   "clip": "k-14-piensa",
+   "clip": "k-22-facepalm",
    "grandes": [
     [
      12.28,
@@ -104,8 +104,7 @@
   {
    "t": 13.7,
    "tipo": "persona",
-   "clip": "k-13-celebra",
-   "zoom": true,
+   "clip": "k-32-pie-hombros",
    "grandes": [
     [
      13.7,

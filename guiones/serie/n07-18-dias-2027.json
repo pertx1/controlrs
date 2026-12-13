@@ -9,7 +9,7 @@
   {
    "t": 0.0,
    "tipo": "persona",
-   "clip": "k-21-monedas",
+   "clip": "k-17-andando",
    "morado": 0.5,
    "detras": [
     0.1,
@@ -32,7 +32,7 @@
   {
    "t": 2.26,
    "tipo": "persona",
-   "clip": "k-16-de-pie",
+   "clip": "k-11-tres-dedos",
    "detras": [
     2.4,
     "*15*",
@@ -80,7 +80,7 @@
   {
    "t": 13.12,
    "tipo": "persona",
-   "clip": "k-19-libreta",
+   "clip": "k-24-secreto",
    "grandes": [
     [
      13.12,
@@ -91,8 +91,7 @@
   {
    "t": 14.1,
    "tipo": "persona",
-   "clip": "k-13-celebra",
-   "zoom": true,
+   "clip": "k-37-pie-saluda",
    "grandes": [
     [
      14.1,

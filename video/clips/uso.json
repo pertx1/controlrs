@@ -4,9 +4,7 @@
   "d18-diario-dia9",
   "v10-objetivo-5000",
   "v10b-objetivo-5000",
-  "v10c-objetivo-5000",
-  "n07-18-dias-2027",
-  "n08-275-pedidos"
+  "v10c-objetivo-5000"
  ],
  "k-21-monedas": [
   "v03-cuentas",
@@ -19,10 +17,7 @@
   "v05b-marca-30",
   "v05c-marca-30",
   "v10c-objetivo-5000",
-  "n05-155-ia",
-  "n06-13-dias-noviembre",
-  "n07-18-dias-2027",
-  "n08-275-pedidos"
+  "n05-155-ia"
  ],
  "k-08-portatil": [
   "v03-cuentas",
@@ -55,8 +50,7 @@
   "v10b-objetivo-5000",
   "v05c-marca-30",
   "v10c-objetivo-5000",
-  "n03-no-es-raro",
-  "n08-275-pedidos"
+  "n03-no-es-raro"
  ],
  "k-05-inclinado": [
   "v04-empezar",
@@ -66,10 +60,7 @@
   "v04-empezar",
   "n02-chatgpt-3-frases",
   "n03-no-es-raro",
-  "n05-155-ia",
-  "n06-13-dias-noviembre",
-  "n07-18-dias-2027",
-  "n08-275-pedidos"
+  "n05-155-ia"
  ],
  "k-12-hombros": [
   "v04-empezar",
@@ -95,7 +86,8 @@
  "k-11-tres-dedos": [
   "v06-niveles-ia",
   "d18-diario-dia9",
-  "v10c-objetivo-5000"
+  "v10c-objetivo-5000",
+  "n07-18-dias-2027"
  ],
  "k-07-movil": [
   "v06-niveles-ia",
@@ -122,14 +114,16 @@
   "n04-empezaron-solos"
  ],
  "k-25-pie-explica": [
-  "v03-cuentas"
+  "v03-cuentas",
+  "n08-275-pedidos"
  ],
  "k-29-pie-movil": [
   "v08-primeros-segundos",
   "n05-155-ia"
  ],
  "k-23-saluda": [
-  "d18-diario-dia9"
+  "d18-diario-dia9",
+  "n06-13-dias-noviembre"
  ],
  "k-06-recostado": [
   "n01-navidad-4-dias"
@@ -137,15 +131,35 @@
  "k-16-de-pie": [
   "r02-reto-5000",
   "n04-empezaron-solos",
-  "n05-155-ia",
-  "n06-13-dias-noviembre",
-  "n07-18-dias-2027",
-  "n08-275-pedidos"
+  "n05-155-ia"
  ],
  "k-01-base": [
-  "n03-no-es-raro"
+  "n03-no-es-raro",
+  "n08-275-pedidos"
  ],
  "k-17-andando": [
-  "n03-no-es-raro"
+  "n03-no-es-raro",
+  "n07-18-dias-2027"
+ ],
+ "k-26-pie-senala-arriba": [
+  "n06-13-dias-noviembre"
+ ],
+ "k-33-pie-celebra": [
+  "n06-13-dias-noviembre"
+ ],
+ "k-24-secreto": [
+  "n07-18-dias-2027"
+ ],
+ "k-37-pie-saluda": [
+  "n07-18-dias-2027"
+ ],
+ "k-27-pie-senala-lado": [
+  "n08-275-pedidos"
+ ],
+ "k-22-facepalm": [
+  "n08-275-pedidos"
+ ],
+ "k-32-pie-hombros": [
+  "n08-275-pedidos"
  ]
 }
