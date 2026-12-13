@@ -1,0 +1,122 @@
+{
+ "id": "n08-275-pedidos",
+ "serie": "Números",
+ "titulo": "Para ganar 5.000 € al mes necesito 275 pedidos",
+ "voz": "video/voz/serie/n08.wav",
+ "palabras": "video/voz/serie/n08.words.json",
+ "corregir": {},
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-21-monedas",
+   "morado": 0.5,
+   "detras": [
+    0.1,
+    "*275*",
+    150,
+    210,
+    "sube"
+   ],
+   "grandes": [
+    [
+     0.0,
+     "*5.000 €* al mes"
+    ],
+    [
+     1.76,
+     "= *275 pedidos*"
+    ]
+   ]
+  },
+  {
+   "t": 3.44,
+   "tipo": "persona",
+   "clip": "k-16-de-pie",
+   "detras": [
+    3.5,
+    "*15*",
+    150,
+    300,
+    "sube"
+   ],
+   "grandes": [
+    [
+     3.44,
+     "tengo *15 años*"
+    ]
+   ]
+  },
+  {
+   "t": 4.6,
+   "tipo": "persona",
+   "clip": "k-19-libreta",
+   "detras": [
+    5.62,
+    "*18*",
+    150,
+    230,
+    "sube"
+   ],
+   "grandes": [
+    [
+     4.6,
+     "cada pedido me deja"
+    ],
+    [
+     5.62,
+     "*18 €* limpios"
+    ]
+   ]
+  },
+  {
+   "t": 6.9,
+   "tipo": "mg",
+   "mg": "barras",
+   "titulo": "*Pedidos* al mes",
+   "barras": [
+    [
+     "necesito · 275",
+     1.0,
+     "gris",
+     8.26
+    ],
+    [
+     "llevo · 24",
+     0.09,
+     "violeta",
+     11.52
+    ]
+   ],
+   "pie": "5.000 ÷ 18 = 275 · unos 9 al día"
+  },
+  {
+   "t": 12.28,
+   "tipo": "persona",
+   "clip": "k-14-piensa",
+   "grandes": [
+    [
+     12.28,
+     "me falta *mucho*"
+    ]
+   ]
+  },
+  {
+   "t": 13.7,
+   "tipo": "persona",
+   "clip": "k-13-celebra",
+   "zoom": true,
+   "grandes": [
+    [
+     13.7,
+     "*sígueme*"
+    ],
+    [
+     14.98,
+     "¿cuántos *al día*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 17.1
+}

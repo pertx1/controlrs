@@ -1,0 +1,109 @@
+{
+ "id": "n07-18-dias-2027",
+ "serie": "Números",
+ "titulo": "Quedan 18 días para 2027: 3 cosas que haría",
+ "voz": "video/voz/serie/n07.wav",
+ "palabras": "video/voz/serie/n07.words.json",
+ "corregir": {},
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-21-monedas",
+   "morado": 0.5,
+   "detras": [
+    0.1,
+    "*18*",
+    150,
+    300,
+    "sube"
+   ],
+   "grandes": [
+    [
+     0.0,
+     "quedan *18 días*"
+    ],
+    [
+     1.0,
+     "para *2027*"
+    ]
+   ]
+  },
+  {
+   "t": 2.26,
+   "tipo": "persona",
+   "clip": "k-16-de-pie",
+   "detras": [
+    2.4,
+    "*15*",
+    150,
+    300,
+    "sube"
+   ],
+   "grandes": [
+    [
+     2.26,
+     "tengo *15 años*"
+    ],
+    [
+     3.4,
+     "*3 cosas* antes de enero"
+    ]
+   ]
+  },
+  {
+   "t": 5.3,
+   "tipo": "lista3",
+   "titulo": "*3 cosas* antes de 2027",
+   "items": [
+    [
+     5.46,
+     "Mira lo que ganas",
+     "prompt",
+     "Lo que ganas, no lo que vendes"
+    ],
+    [
+     8.34,
+     "Apunta qué funcionó",
+     "prompt",
+     "Lo que funcionó… y lo que no"
+    ],
+    [
+     10.64,
+     "Un solo objetivo",
+     "prompt",
+     "Uno. Solo uno. Para enero."
+    ]
+   ],
+   "etiqueta": "APÚNTATELO"
+  },
+  {
+   "t": 13.12,
+   "tipo": "persona",
+   "clip": "k-19-libreta",
+   "grandes": [
+    [
+     13.12,
+     "yo ya tengo *el mío*"
+    ]
+   ]
+  },
+  {
+   "t": 14.1,
+   "tipo": "persona",
+   "clip": "k-13-celebra",
+   "zoom": true,
+   "grandes": [
+    [
+     14.1,
+     "*sígueme*"
+    ],
+    [
+     14.96,
+     "¿cuál es *el tuyo*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 16.3
+}

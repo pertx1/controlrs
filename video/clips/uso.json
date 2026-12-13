@@ -4,7 +4,9 @@
   "d18-diario-dia9",
   "v10-objetivo-5000",
   "v10b-objetivo-5000",
-  "v10c-objetivo-5000"
+  "v10c-objetivo-5000",
+  "n07-18-dias-2027",
+  "n08-275-pedidos"
  ],
  "k-21-monedas": [
   "v03-cuentas",
@@ -17,7 +19,10 @@
   "v05b-marca-30",
   "v05c-marca-30",
   "v10c-objetivo-5000",
-  "n05-155-ia"
+  "n05-155-ia",
+  "n06-13-dias-noviembre",
+  "n07-18-dias-2027",
+  "n08-275-pedidos"
  ],
  "k-08-portatil": [
   "v03-cuentas",
@@ -50,7 +55,8 @@
   "v10b-objetivo-5000",
   "v05c-marca-30",
   "v10c-objetivo-5000",
-  "n03-no-es-raro"
+  "n03-no-es-raro",
+  "n08-275-pedidos"
  ],
  "k-05-inclinado": [
   "v04-empezar",
@@ -60,7 +66,10 @@
   "v04-empezar",
   "n02-chatgpt-3-frases",
   "n03-no-es-raro",
-  "n05-155-ia"
+  "n05-155-ia",
+  "n06-13-dias-noviembre",
+  "n07-18-dias-2027",
+  "n08-275-pedidos"
  ],
  "k-12-hombros": [
   "v04-empezar",
@@ -128,7 +137,10 @@
  "k-16-de-pie": [
   "r02-reto-5000",
   "n04-empezaron-solos",
-  "n05-155-ia"
+  "n05-155-ia",
+  "n06-13-dias-noviembre",
+  "n07-18-dias-2027",
+  "n08-275-pedidos"
  ],
  "k-01-base": [
   "n03-no-es-raro"
