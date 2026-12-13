@@ -17,7 +17,7 @@
    "tipo": "persona",
    "clip": "k-07-movil",
    "morado": 0.4,
-   "gtop": 40,
+   
    "tras": [
     0.4,
     "c-like-founderale",
@@ -43,7 +43,7 @@
    "tipo": "persona",
    "clip": "k-08-portatil",
    "zoom": true,
-   "gtop": 70,
+   
    "grandes": [
     [
      2.98,
@@ -87,7 +87,7 @@
    "tipo": "persona",
    "clip": "k-02-explica",
    "zoom": true,
-   "gtop": 70,
+   
    "grandes": [
     [
      9.98,
@@ -103,7 +103,7 @@
    "t": 12.34,
    "tipo": "persona",
    "clip": "k-12-hombros",
-   "gtop": 60,
+   
    "grandes": [
     [
      12.82,
