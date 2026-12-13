@@ -1,0 +1,120 @@
+{
+ "id": "d20-diario-dia11",
+ "serie": "Diario",
+ "titulo": "Día 11: día flojo, 3 pedidos y 70 €",
+ "voz": "video/voz/serie/d20.wav",
+ "palabras": "video/voz/serie/d20.words.json",
+ "corregir": {},
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-07-movil",
+   "morado": 0.4,
+   "tras": [
+    0.3,
+    "c-shopify-dia11",
+    10,
+    168,
+    340,
+    -3,
+    "14px"
+   ],
+   "grandes": [
+    [
+     0.0,
+     "*3 pedidos*"
+    ],
+    [
+     0.8,
+     "*70 €*"
+    ]
+   ]
+  },
+  {
+   "t": 1.8,
+   "tipo": "persona",
+   "clip": "k-03-senala-arriba",
+   "detras": [
+    2.78,
+    "*11*",
+    150,
+    300,
+    "sube"
+   ],
+   "grandes": [
+    [
+     1.8,
+     "día *flojo*"
+    ],
+    [
+     2.62,
+     "día *11*"
+    ],
+    [
+     3.66,
+     "siendo *menor*"
+    ]
+   ]
+  },
+  {
+   "t": 4.5,
+   "tipo": "persona",
+   "clip": "k-16-de-pie",
+   "grandes": [
+    [
+     4.5,
+     "y aun así…"
+    ],
+    [
+     5.62,
+     "a *por todas*"
+    ]
+   ]
+  },
+  {
+   "t": 6.4,
+   "tipo": "notas",
+   "titulo": "Hoy he…",
+   "resaltar": false,
+   "items": [
+    [
+     7.12,
+     "creado contenido",
+     ""
+    ],
+    [
+     7.84,
+     "hecho una colección nueva",
+     ""
+    ],
+    [
+     9.82,
+     "cerrado la fecha del marketplace",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 11.8,
+   "tipo": "persona",
+   "clip": "k-01-base",
+   "zoom": true,
+   "grandes": [
+    [
+     11.8,
+     "*sígueme*"
+    ],
+    [
+     12.4,
+     "te digo *cuándo sale*"
+    ],
+    [
+     13.34,
+     "¿qué haces en un *día flojo*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 15.4
+}
