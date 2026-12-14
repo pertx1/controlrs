@@ -750,7 +750,7 @@ def mezcla(g, dur):
         cortes = g.get("cortes_musica", [])
     else:                                              # música a medida del guion (video/musica_guion.py)
         mus = componer(g, g["_subs"], voz, dur)
-        mus *= 0.25 / rms(mus) * 10 ** (-7 / 20)
+        mus *= 0.25 / rms(mus) * 10 ** (-10 / 20)   # más baja: con -7 dB tapaba la voz y sonaba a eco
         cortes = []
     gan = np.ones(n)
     for a, b in cortes:

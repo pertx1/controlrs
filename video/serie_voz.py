@@ -18,7 +18,8 @@ d.mkdir(parents=True, exist_ok=True)
 wav = d / f"{ide}.wav"
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", ent, "-af",
                 "silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse,"
-                f"silenceremove=stop_periods=-1:stop_duration=0.18:stop_threshold=-40dB:stop_silence=0.12,atempo={tempo}",
+                f"silenceremove=stop_periods=-1:stop_duration=0.18:stop_threshold=-40dB:stop_silence=0.12,"
+                f"rubberband=tempo={tempo}:pitchq=quality:window=short:formant=preserved",  # atempo dejaba la voz doblada (eco)
                 "-ar", "44100", "-ac", "1", str(wav)], check=True)
 raw = subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
                      check=True, capture_output=True).stdout

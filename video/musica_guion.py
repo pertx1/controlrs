@@ -233,7 +233,14 @@ def componer(g, subs, voz, dur):
     # mientras habla: filtro y baja (sidechain con la voz); en el cierre, arriba
     envv = np.convolve(np.abs(voz), np.ones(int(0.08 * SR)) / int(0.08 * SR), "same")
     envv = envv / (envv.max() + 1e-9)
-    duck = 1 - 0.45 * np.clip(envv * 4, 0, 1)
+    # suelta despacio (0,5 s): si la música sube entre palabra y palabra suena a eco
+    paso = 100
+    e2 = np.clip(envv[::paso] * 4, 0, 1)
+    rel = np.exp(-paso / (0.5 * SR))
+    for i in range(1, len(e2)):
+        e2[i] = max(e2[i], e2[i - 1] * rel)
+    e2 = np.repeat(e2, paso)[:n]
+    duck = 1 - 0.7 * e2
     mus = mus * duck
     cerr = np.zeros(n)
     cerr[int(cierre * SR):] = 1
