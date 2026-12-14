@@ -26,7 +26,8 @@
   "d16-diario-dia8",
   "d17-diario-dia9",
   "d19-diario-dia10",
-  "n04-empezaron-solos"
+  "n04-empezaron-solos",
+  "n09-3-fechas-enero-marzo"
  ],
  "k-03-senala-arriba": [
   "v03-cuentas",
@@ -55,7 +56,8 @@
  ],
  "k-05-inclinado": [
   "v04-empezar",
-  "n01-navidad-4-dias"
+  "n01-navidad-4-dias",
+  "n09-3-fechas-enero-marzo"
  ],
  "k-13-celebra": [
   "v04-empezar",
@@ -123,7 +125,8 @@
   "n05-155-ia"
  ],
  "k-23-saluda": [
-  "d18-diario-dia9"
+  "d18-diario-dia9",
+  "n09-3-fechas-enero-marzo"
  ],
  "k-06-recostado": [
   "n01-navidad-4-dias"
@@ -142,7 +145,9 @@
  "k-17-andando": [
   "n03-no-es-raro"
  ],
- "k-26-pie-senala-arriba": [],
+ "k-26-pie-senala-arriba": [
+  "n09-3-fechas-enero-marzo"
+ ],
  "k-33-pie-celebra": [],
  "k-24-secreto": [],
  "k-37-pie-saluda": [],

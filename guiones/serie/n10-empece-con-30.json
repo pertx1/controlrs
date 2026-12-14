@@ -1,0 +1,13 @@
+{"id":"n10-empece-con-30","serie":"Números","titulo":"Empecé con 30 €",
+ "voz":"video/voz/serie/n10.wav","palabras":"video/voz/serie/n10.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-17-andando","morado":0.5,"detras":[0.1,"*30*",150,300,"sube"],
+   "grandes":[[0.0,"empecé con *30 €*"]]},
+  {"t":2.1,"tipo":"persona","clip":"k-02-explica","detras":[2.2,"*15*",150,300,"sube"],
+   "grandes":[[2.1,"tengo *15 años*"],[3.22,"no esperé a *tenerlo perfecto*"]]},
+  {"t":4.9,"tipo":"persona","clip":"k-24-secreto","tras":[5.0,"c-ventas-30d",14,165,330,-3,"14px"],
+   "grandes":[[4.98,"cada camiseta,"],[6.4,"*ya vendida*"]]},
+  {"t":7.2,"tipo":"mg","mg":"palabras","palabras":[[7.8,"el lunes"],[8.32,"año nuevo"],[9.18,"más dinero"],[10.02,"*nunca*"]]},
+  {"t":10.9,"tipo":"persona","clip":"k-06-recostado","zoom":true,
+   "grandes":[[10.98,"*sígueme*"],[12.52,"¿tú qué estás *esperando*?"]]}
+ ],"fin":13.9}

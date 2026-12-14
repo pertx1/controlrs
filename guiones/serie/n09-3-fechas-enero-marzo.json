@@ -1,0 +1,13 @@
+{"id":"n09-3-fechas-enero-marzo","serie":"Números","titulo":"3 fechas para vender de enero a marzo",
+ "voz":"video/voz/serie/n09.wav","palabras":"video/voz/serie/n09.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-26-pie-senala-arriba","morado":0.5,"detras":[0.1,"*3*",150,300,"sube"],
+   "grandes":[[0.0,"*3 fechas* para vender"],[1.1,"de *enero* a *marzo*"]]},
+  {"t":2.0,"tipo":"persona","clip":"k-23-saluda","tras":[3.3,"a-calendario",20,160,300,-4,"18px"],"detras":[2.1,"*15*",150,300,"sube"],
+   "grandes":[[2.0,"tengo *15 años*"],[3.3,"ya las tengo *apuntadas*"]]},
+  {"t":4.0,"tipo":"notas","titulo":"Apúntalas","resaltar":false,
+   "items":[[4.12,"7 enero · rebajas",""],[6.66,"14 febrero · San Valentín",""],[9.06,"19 marzo · Día del Padre",""]]},
+  {"t":11.4,"tipo":"persona","clip":"k-08-portatil","grandes":[[11.48,"prepara cada una"],[12.1,"*2 semanas antes*"]]},
+  {"t":13.15,"tipo":"persona","clip":"k-05-inclinado","zoom":true,
+   "grandes":[[13.22,"*sígueme*"],[15.04,"¿cuál se te *olvida*?"]]}
+ ],"fin":16.4}
