@@ -1,0 +1,11 @@
+{"id":"n04b-empezaron-solos","serie":"Reflexión","titulo":"Tengo 15 años y nadie me enseñó a emprender","voz":"video/voz/serie/n04b.wav","palabras":"video/voz/serie/n04b.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-32-pie-hombros","morado":0.5,"detras":[0.1,"*15*",150,300,"sube"],"grandes":[[0.0,"tengo *15 años*"],[1.04,"nadie me *enseñó*"]]},
+  {"t":2.3,"tipo":"persona","clip":"k-03-senala-arriba","grandes":[[2.4,"¿no es *raro*?"]]},
+  {"t":3.1,"tipo":"escalera","paso":1,"etiqueta":"PASO","nombres":["empezar","solo","aprender","enseñar"],"multitud":3.9},
+  {"t":5.28,"tipo":"escalera","paso":2,"etiqueta":"PASO","nombres":["empezar","solo","aprender","enseñar"],"sinMultitud":true},
+  {"t":6.24,"tipo":"escalera","paso":3,"etiqueta":"PASO","nombres":["empezar","solo","aprender","enseñar"],"sinMultitud":true},
+  {"t":7.42,"tipo":"escalera","paso":4,"etiqueta":"PASO","nombres":["empezar","solo","aprender","enseñar"]},
+  {"t":8.4,"tipo":"persona","clip":"k-07-movil","grandes":[[8.46,"lo cuento *todo* aquí"]]},
+  {"t":10.1,"tipo":"persona","clip":"k-01-base","zoom":true,"grandes":[[10.16,"*sígueme*"],[10.68,"¿*solo* o con *ayuda*?"]]}
+ ],"fin":12.9}

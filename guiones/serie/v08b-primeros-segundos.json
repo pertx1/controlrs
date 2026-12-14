@@ -1,0 +1,9 @@
+{"id":"v08b-primeros-segundos","serie":"Valor","titulo":"El 40–89 % se va de mis vídeos en 3 segundos","voz":"video/voz/serie/v08b.wav","palabras":"video/voz/serie/v08b.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-29-pie-movil","morado":0.5,"detras":[0.1,"*89*",150,280,"sube"],"grandes":[[0.0,"el *40–89 %*"],[1.92,"se va en *3 segundos*"]]},
+  {"t":4.4,"tipo":"persona","clip":"k-07-movil","detras":[4.5,"*15*",150,300,"sube"],"grandes":[[4.44,"tengo *15 años*"],[5.38,"lo he *medido*"]]},
+  {"t":6.1,"tipo":"mg","mg":"barras","titulo":"Se van en *3 s*","barras":[["empieza con número · 41 %",0.41,"violeta",7.66],["tema general · 84 %",0.84,"gris",9.8]],"pie":"datos reales de mis reels","pieT":9.96},
+  {"t":10.6,"tipo":"chat","mensajes":[[11.08,"yo","hola, hoy os voy a contar…"],[12.6,"ellos","siguiente vídeo 👆"]],"nombre":"quien te ve"},
+  {"t":13.5,"tipo":"persona","clip":"k-26-pie-senala-arriba","grandes":[[13.58,"empieza por el *resultado*"]]},
+  {"t":14.9,"tipo":"persona","clip":"k-02-explica","zoom":true,"grandes":[[14.94,"*sígueme*"],[16.4,"¿y tu *primer segundo*?"]]}
+ ],"fin":18.4}

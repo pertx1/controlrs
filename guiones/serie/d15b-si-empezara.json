@@ -1,0 +1,7 @@
+{"id":"d15b-si-empezara","serie":"Valor","titulo":"Un error me costó 500 €: si empezara de cero","voz":"video/voz/serie/d15b.wav","palabras":"video/voz/serie/d15b.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-16-de-pie","morado":0.5,"detras":[0.1,"*500*",150,180,"sube"],"grandes":[[0.0,"tengo *15 años*"],[1.08,"un error: *500 €*"]]},
+  {"t":2.9,"tipo":"persona","clip":"k-02-explica","grandes":[[2.96,"si empezara *de cero*"],[3.8,"haría *3 cosas*"]]},
+  {"t":4.8,"tipo":"notas","titulo":"Si empezara de cero","resaltar":false,"items":[[4.88,"Vender antes de fabricar",""],[9.06,"Comparar envíos antes de firmar",""],[12.44,"Apuntar cada venta y cada gasto",""]]},
+  {"t":14.9,"tipo":"persona","clip":"k-03-senala-arriba","zoom":true,"grandes":[[14.94,"*sígueme*"],[15.48,"¿cuál te *falta*?"]]}
+ ],"fin":17.1}

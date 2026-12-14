@@ -34,7 +34,8 @@
   "v03-cuentas",
   "v10c-objetivo-5000",
   "n01-navidad-4-dias",
-  "d20-diario-dia11"
+  "d20-diario-dia11",
+  "d15b-si-empezara"
  ],
  "k-15-brazos-cruzados": [
   "v04-empezar",
@@ -58,7 +59,8 @@
  "k-05-inclinado": [
   "v04-empezar",
   "n01-navidad-4-dias",
-  "n09-3-fechas-enero-marzo"
+  "n09-3-fechas-enero-marzo",
+  "v07b-anuncios-comision"
  ],
  "k-13-celebra": [
   "v04-empezar",
@@ -86,7 +88,8 @@
   "v09-finanzas-pisa",
   "d19-diario-dia10",
   "v10c-objetivo-5000",
-  "n02-chatgpt-3-frases"
+  "n02-chatgpt-3-frases",
+  "d15b-si-empezara"
  ],
  "k-11-tres-dedos": [
   "v06-niveles-ia",
@@ -121,7 +124,8 @@
  ],
  "k-25-pie-explica": [
   "v03-cuentas",
-  "n08-275-pedidos"
+  "n08-275-pedidos",
+  "v07b-anuncios-comision"
  ],
  "k-29-pie-movil": [
   "v08-primeros-segundos",
@@ -129,7 +133,8 @@
  ],
  "k-23-saluda": [
   "d18-diario-dia9",
-  "n09-3-fechas-enero-marzo"
+  "n09-3-fechas-enero-marzo",
+  "v07b-anuncios-comision"
  ],
  "k-06-recostado": [
   "n01-navidad-4-dias"
@@ -138,7 +143,8 @@
   "r02-reto-5000",
   "n04-empezaron-solos",
   "n05-155-ia",
-  "d20-diario-dia11"
+  "d20-diario-dia11",
+  "d15b-si-empezara"
  ],
  "k-01-base": [
   "n03-no-es-raro",
@@ -162,6 +168,7 @@
   "n08-275-pedidos"
  ],
  "k-28-pie-brazos-cruzados": [
-  "n08-275-pedidos"
+  "n08-275-pedidos",
+  "v07b-anuncios-comision"
  ]
 }

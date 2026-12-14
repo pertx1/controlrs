@@ -1,0 +1,8 @@
+{"id":"v09b-finanzas-pisa","serie":"Números","titulo":"Tengo 15 años, la edad de PISA","voz":"video/voz/serie/v09b.wav","palabras":"video/voz/serie/v09b.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-21-monedas","morado":0.5,"detras":[0.1,"*15*",150,300,"sube"],"grandes":[[0.0,"tengo *15 años*"],[1.04,"la edad de *PISA*"]]},
+  {"t":2.7,"tipo":"mg","mg":"barras","titulo":"PISA de *finanzas*","barras":[["España · 486",0.81,"violeta",4.6],["Media OCDE · 498",0.83,"gris",6.98]],"pie":"Fuente: OCDE, PISA 2022","pieT":7.62},
+  {"t":8.9,"tipo":"barra","titulo":"Alumnos que ya habían comprado online · PISA","desde":9.16,"dur":0.6,"de":85,"a":85,"izq":"ya compraba online","der":""},
+  {"t":11.5,"tipo":"mano","foto":"a-mano-movil","abajo":true,"pantalla":[[11.54,"SABEMOS *GASTAR*"],[12.4,"PERO NO TANTO *GESTIONAR*"]],"grandes":[[11.54,"sabemos *gastar*"],[12.4,"no tanto *gestionar*"]]},
+  {"t":13.8,"tipo":"persona","clip":"k-06-recostado","zoom":true,"grandes":[[13.88,"*sígueme*"],[15.7,"¿quién te *enseñó*?"]]}
+ ],"fin":17.6}
