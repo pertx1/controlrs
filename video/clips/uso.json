@@ -60,7 +60,8 @@
   "v04-empezar",
   "n01-navidad-4-dias",
   "n09-3-fechas-enero-marzo",
-  "v07b-anuncios-comision"
+  "v07b-anuncios-comision",
+  "n06c-14-dias-noviembre"
  ],
  "k-13-celebra": [
   "v04-empezar",
@@ -135,7 +136,8 @@
  "k-23-saluda": [
   "d18-diario-dia9",
   "n09-3-fechas-enero-marzo",
-  "v07b-anuncios-comision"
+  "v07b-anuncios-comision",
+  "n06c-14-dias-noviembre"
  ],
  "k-06-recostado": [
   "n01-navidad-4-dias"
@@ -156,7 +158,8 @@
   "n03-no-es-raro"
  ],
  "k-26-pie-senala-arriba": [
-  "n09-3-fechas-enero-marzo"
+  "n09-3-fechas-enero-marzo",
+  "n06c-14-dias-noviembre"
  ],
  "k-33-pie-celebra": [],
  "k-24-secreto": [],

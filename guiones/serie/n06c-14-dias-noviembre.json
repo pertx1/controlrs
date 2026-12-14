@@ -1,0 +1,10 @@
+{"id":"n06c-14-dias-noviembre","serie":"Números","titulo":"En 14 días he ganado más que en todo noviembre",
+ "voz":"video/voz/serie/n06c.wav","palabras":"video/voz/serie/n06c.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-26-pie-senala-arriba","morado":0.5,"detras":[0.1,"*14*",150,300,"sube"],
+   "grandes":[[0.0,"en *14 días*"],[1.24,"más que *noviembre*"]]},
+  {"t":2.75,"tipo":"persona","clip":"k-23-saluda","detras":[2.8,"*15*",150,300,"sube"],"grandes":[[2.8,"tengo *15 años*"]]},
+  {"t":3.7,"tipo":"mg","mg":"barras","titulo":"*Beneficio*","barras":[["nov · 120 €",0.686,"gris",5.12],["dic · 175 €",1.0,"violeta",9.02]],"pie":"nov: 31 pedidos · dic (14 días): 27 pedidos","pieT":8.0},
+  {"t":10.3,"tipo":"mg","mg":"barras","titulo":"*Gastos*","barras":[["nov · 806 €",1.0,"gris",11.78],["dic · 606 €",0.752,"violeta",13.06]],"pie":"datos reales de mis negocios","pieT":13.06},
+  {"t":14.4,"tipo":"persona","clip":"k-05-inclinado","zoom":true,"grandes":[[14.46,"*sígueme*"],[16.12,"¿*vendes* o *ganas*?"]]}
+ ],"fin":18.0}
