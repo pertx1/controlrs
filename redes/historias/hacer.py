@@ -37,8 +37,13 @@ PAG = {
  "reto-3": historia(T(f"{v('19 €')}.<br>Escríbeme<br>«GUÍA».", 96, 46) + T("Te aviso el primero<br>el día que salga.", 280, 19), "k-24-secreto", "060", 260, "RETO"),
 }
 lista = []
+def emo(html):  # emojis de Apple (imágenes) en vez de los del sistema
+    for ch in {c for c in html if ord(c) >= 0x1F300}:
+        f = OUT/"emoji"/f"{ord(ch):x}.png"
+        html = html.replace(ch, f'<img src="data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}" style="height:1.15em;vertical-align:-.2em">')
+    return html
 for k, body in PAG.items():
-    h = OUT/f"_{k}.html"; h.write_text(f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head>{body}</html>"); lista.append([str(h), str(OUT/f"{k}.png")])
+    h = OUT/f"_{k}.html"; h.write_text(f"<!doctype html><html><head><meta charset='utf-8'><style>{CSS}</style></head>{emo(body)}</html>"); lista.append([str(h), str(OUT/f"{k}.png")])
 JS = """const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:360,height:640},deviceScaleFactor:3});
 for(const [h,o] of JSON.parse(process.argv[1])){await p.goto('file://'+h);await p.waitForTimeout(300);await p.screenshot({path:o});console.log(o)}await b.close()})()"""
 subprocess.run(["node", "-e", JS, json.dumps(lista)], check=True, cwd=R/"video")
