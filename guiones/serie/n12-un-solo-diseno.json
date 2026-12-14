@@ -1,0 +1,11 @@
+{"id":"n12-un-solo-diseno","serie":"Números","titulo":"La mitad de lo que vendí fue un solo diseño",
+ "voz":"video/voz/serie/n12.wav","palabras":"video/voz/serie/n12.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-17-andando","morado":0.5,"detras":[0.1,"*50*",150,300,"sube"],
+   "grandes":[[0.0,"la *mitad* de mis ventas"],[1.58,"*un solo* diseño"]]},
+  {"t":2.75,"tipo":"persona","clip":"k-16-de-pie","detras":[2.8,"*15*",150,300,"sube"],
+   "grandes":[[2.8,"tengo *15 años*"],[3.7,"vendo *varios*"]]},
+  {"t":4.35,"tipo":"mg","mg":"barras","titulo":"Ventas de *noviembre*","barras":[["1 diseño · 476 €",0.514,"violeta",5.48],["total · 926 €",1.0,"gris",7.2]],"pie":"datos reales de mi negocio","pieT":7.2},
+  {"t":8.25,"tipo":"persona","clip":"k-03-senala-arriba","grandes":[[8.4,"en diciembre, *el primero*"],[10.04,"no necesitas *muchos productos*"],[11.52,"saber *cuál funciona*"]]},
+  {"t":13.2,"tipo":"persona","clip":"k-06-recostado","zoom":true,"grandes":[[13.3,"*sígueme*"],[13.82,"¿tu producto *estrella*?"]]}
+ ],"fin":16.0}

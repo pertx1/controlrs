@@ -35,7 +35,8 @@
   "v10c-objetivo-5000",
   "n01-navidad-4-dias",
   "d20-diario-dia11",
-  "d15b-si-empezara"
+  "d15b-si-empezara",
+  "n12-un-solo-diseno"
  ],
  "k-15-brazos-cruzados": [
   "v04-empezar",
@@ -140,14 +141,16 @@
   "n06c-14-dias-noviembre"
  ],
  "k-06-recostado": [
-  "n01-navidad-4-dias"
+  "n01-navidad-4-dias",
+  "n12-un-solo-diseno"
  ],
  "k-16-de-pie": [
   "r02-reto-5000",
   "n04-empezaron-solos",
   "n05-155-ia",
   "d20-diario-dia11",
-  "d15b-si-empezara"
+  "d15b-si-empezara",
+  "n12-un-solo-diseno"
  ],
  "k-01-base": [
   "n03-no-es-raro",
@@ -155,7 +158,8 @@
   "d20-diario-dia11"
  ],
  "k-17-andando": [
-  "n03-no-es-raro"
+  "n03-no-es-raro",
+  "n12-un-solo-diseno"
  ],
  "k-26-pie-senala-arriba": [
   "n09-3-fechas-enero-marzo",
