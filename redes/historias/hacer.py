@@ -15,8 +15,8 @@ def portada(txt, size):
     return f"""<body style="background:{MOR}"><div class="abs" style="left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center">
 <div style="width:250px;height:250px;border-radius:50%;border:5px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center">
 <i style="color:#fff;font-size:{size}px;line-height:1">{txt}</i></div></div></body>"""
-def historia(cuerpo, clip, n, h=300):
-    return f"""<body style="background:#f7f6f9"><div class="abs" style="left:24px;top:56px;font-weight:800;font-size:13px;letter-spacing:.12em;color:{VIO}">EMPIEZA AQUÍ</div>
+def historia(cuerpo, clip, n, h=300, et="EMPIEZA AQUÍ"):
+    return f"""<body style="background:#f7f6f9"><div class="abs" style="left:24px;top:56px;font-weight:800;font-size:13px;letter-spacing:.12em;color:{VIO}">{et}</div>
 {cuerpo}<img class="abs" src="{frame(clip,n)}" style="left:50%;transform:translateX(-50%);bottom:30px;height:{h}px">
 <div class="abs" style="left:0;right:0;bottom:12px;text-align:center;font-weight:800;font-size:12px;color:#6b6878">@pertx.lab</div></body>"""
 T = lambda s, top, sz=40: f'<div class="abs" style="left:24px;right:24px;top:{top}px;font-weight:900;font-size:{sz}px;line-height:1.02;letter-spacing:-.05em;color:#1c1c1e">{s}</div>'
@@ -30,6 +30,11 @@ PAG = {
  "historia-1": historia(T(f"Tengo {v('15 años')}<br>y una marca<br>de ropa.", 96) + T("Aquí lo cuento todo,<br>con números reales.", 250, 19), "k-02-explica", "040", 290),
  "historia-2": historia(T(f"Mi reto:<br>{v('5.000 €')}<br>de beneficio<br>al mes.", 96, 42) + T("Lo cuento día a día<br>en «Reto».", 300, 19), "k-06-recostado", "060", 250),
  "historia-3": historia(T(f"Qué vas a<br>ver {v('aquí')}", 96) + items(["Números reales de mi negocio", "Cómo uso la IA cada día", "Errores que no debes cometer"], 200) + T(f"{v('Sígueme')} 👆", 370, 30), "k-13-celebra", "050", 200),
+ "gratis-1": historia(T(f"Mi prompt para<br>hacer una web<br>con IA. {v('Gratis.')}", 96) + T("El que uso yo. Lo copias,<br>lo pegas en Claude o ChatGPT<br>y cambias lo de los corchetes.", 268, 17), "k-08-portatil", "060", 270, "GRATIS"),
+ "gratis-2": historia(T(f"Lo tienes<br>en el {v('link')}<br>de mi perfil.", 96) + T("Sin pagar nada.<br>Pon aquí el sticker de enlace 👇", 268, 17), "k-03-senala-arriba", "060", 250, "GRATIS"),
+ "reto-1": historia(T(f"{v('5.000 €')}<br>facturados con<br>mi marca de ropa.", 96, 34) + T("Y 2.700 € limpios en 3 meses.<br>Tengo 15 años.", 240, 19), "k-16-de-pie", "050", 280, "RETO"),
+ "reto-2": historia(T(f"Voy a sacar<br>una {v('guía')} con<br>todo lo que sé.", 96) + items(["Elige qué vender en una tarde", "Tu web en 2 horas con IA", "Facturar no es ganar", "Mis errores y lo que costaron"], 250), "k-04-senala-lado", "060", 190, "RETO"),
+ "reto-3": historia(T(f"{v('19 €')}.<br>Escríbeme<br>«GUÍA».", 96, 46) + T("Te aviso el primero<br>el día que salga.", 280, 19), "k-24-secreto", "060", 260, "RETO"),
 }
 lista = []
 for k, body in PAG.items():
