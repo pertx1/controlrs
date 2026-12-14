@@ -1,0 +1,10 @@
+{"id":"v06b-niveles-ia","serie":"Valor","titulo":"4 niveles de usar la IA","voz":"video/voz/serie/v06b.wav","palabras":"video/voz/serie/v06b.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-29-pie-movil","morado":0.5,"detras":[0.1,"*15*",150,300,"sube"],"grandes":[[0.0,"tengo *15 años*"],[1.12,"uso la *IA* cada día"]]},
+  {"t":3.2,"tipo":"escalera","etiqueta":"NIVEL","sinMultitud":true,"nombres":["preguntar","método","plantillas","agentes"],"pcts":[["100 %","orientativo"],["50 %","orientativo"],["25 %","orientativo"],["1 %","orientativo"]],"paso":1},
+  {"t":6.6,"tipo":"escalera","etiqueta":"NIVEL","sinMultitud":true,"nombres":["preguntar","método","plantillas","agentes"],"pcts":[["100 %","orientativo"],["50 %","orientativo"],["25 %","orientativo"],["1 %","orientativo"]],"paso":2},
+  {"t":9.1,"tipo":"escalera","etiqueta":"NIVEL","sinMultitud":true,"nombres":["preguntar","método","plantillas","agentes"],"pcts":[["100 %","orientativo"],["50 %","orientativo"],["25 %","orientativo"],["1 %","orientativo"]],"paso":3},
+  {"t":11.6,"tipo":"escalera","etiqueta":"NIVEL","sinMultitud":true,"nombres":["preguntar","método","plantillas","agentes"],"pcts":[["100 %","orientativo"],["50 %","orientativo"],["25 %","orientativo"],["1 %","orientativo"]],"paso":4},
+  {"t":13.8,"tipo":"persona","clip":"k-08-portatil","grandes":[[13.88,"empieza por el *2*"],[14.64,"*hoy mismo*"]]},
+  {"t":15.45,"tipo":"persona","clip":"k-12-hombros","zoom":true,"grandes":[[15.5,"*sígueme*"],[17.0,"¿tú en *cuál* estás?"]]}
+ ],"fin":18.7}

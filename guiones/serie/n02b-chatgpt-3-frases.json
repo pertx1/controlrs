@@ -1,0 +1,7 @@
+{"id":"n02b-chatgpt-3-frases","serie":"Valor","titulo":"3 frases para ChatGPT si vendes algo","voz":"video/voz/serie/n02b.wav","palabras":"video/voz/serie/n02b.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-21-monedas","morado":0.5,"detras":[0.1,"*15*",150,300,"sube"],"grandes":[[0.0,"tengo *15 años*"],[1.1,"y vendo por *internet*"]]},
+  {"t":2.0,"tipo":"persona","clip":"k-04-senala-lado","tras":[3.66,"l-chatgpt",226,250,96,8,"22%"],"grandes":[[2.44,"*3 frases*"],[3.66,"para *ChatGPT*"]]},
+  {"t":5.0,"tipo":"lista3","titulo":"*3 frases* para vender","items":[[5.18,"La descripción","prompt","Escríbeme la descripción como si la leyera alguien de 17 años"],[8.72,"Los títulos","prompt","Dame 3 títulos de menos de 5 palabras"],[11.4,"La duda del cliente","prompt","Dime qué duda tendría un cliente antes de comprar"]]},
+  {"t":14.1,"tipo":"persona","clip":"k-13-celebra","zoom":true,"grandes":[[14.22,"*sígueme*"],[15.16,"¿qué *cuarta* frase?"]]}
+ ],"fin":17.3}

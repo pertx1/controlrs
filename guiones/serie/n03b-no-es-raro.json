@@ -1,0 +1,8 @@
+{"id":"n03b-no-es-raro","serie":"Reflexión","titulo":"Tengo 15 años y me pasa algo raro","voz":"video/voz/serie/n03b.wav","palabras":"video/voz/serie/n03b.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-17-andando","morado":0.5,"detras":[0.1,"*15*",150,300,"sube"],"grandes":[[0.0,"tengo *15 años*"],[1.0,"y me pasa algo *raro*"]]},
+  {"t":2.0,"tipo":"miradas","grupos":[[2.18,"profes","un alumno"],[3.82,"amigos","uno más"],[5.2,"clientes","una marca"]]},
+  {"t":6.6,"tipo":"persona","clip":"k-24-secreto","grandes":[[6.74,"*ninguno*"],[7.3,"ve las *tres*"]]},
+  {"t":8.4,"tipo":"miradas","grupos":[[8.44,"profes","un alumno"],[8.44,"amigos","uno más"],[8.44,"clientes","una marca"]],"todas":8.6},
+  {"t":9.6,"tipo":"persona","clip":"k-06-recostado","zoom":true,"grandes":[[9.66,"*sígueme*"],[10.18,"¿quién te *conoce*?"]]}
+ ],"fin":12.3}
