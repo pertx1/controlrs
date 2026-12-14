@@ -1,0 +1,12 @@
+{"id":"n11-me-quedan-22","serie":"Números","titulo":"De cada 100 € que vendo, me quedan 22",
+ "voz":"video/voz/serie/n11.wav","palabras":"video/voz/serie/n11.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-28-pie-brazos-cruzados","morado":0.5,"detras":[0.1,"*22*",150,300,"sube"],
+   "grandes":[[0.0,"de cada *100 €*"],[1.38,"me quedan *22*"]]},
+  {"t":2.4,"tipo":"persona","clip":"k-32-pie-hombros","detras":[2.45,"*15*",150,300,"sube"],
+   "grandes":[[2.42,"tengo *15 años*"],[3.36,"mis números de *diciembre*"]]},
+  {"t":5.3,"tipo":"mg","mg":"barras","titulo":"Lo que *me queda*","barras":[["781 €",1.0,"violeta",5.46],["606 €",0.776,"gris",6.72],["175 €",0.224,"violeta",8.12]],"pie":"1–14 dic · datos reales","pieT":8.44},
+  {"t":9.6,"tipo":"persona","clip":"k-22-facepalm","grandes":[[9.66,"vender *no es ganar*"]]},
+  {"t":10.8,"tipo":"persona","clip":"k-12-hombros","zoom":true,
+   "grandes":[[10.86,"*sígueme*"],[12.48,"¿sabes *cuánto te queda*?"]]}
+ ],"fin":13.9}
