@@ -1,0 +1,11 @@
+{"id":"n13-perdi-882","serie":"Números","titulo":"En septiembre perdí 882 €",
+ "voz":"video/voz/serie/n13.wav","palabras":"video/voz/serie/n13.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-22-facepalm","morado":0.5,"detras":[0.1,"*882*",150,190,"sube"],
+   "grandes":[[0.0,"en septiembre"],[0.5,"*perdí 882 €*"]]},
+  {"t":2.5,"tipo":"persona","clip":"k-32-pie-hombros","detras":[2.56,"*15*",150,300,"sube"],"grandes":[[2.56,"tengo *15 años*"]]},
+  {"t":3.5,"tipo":"mg","mg":"barras","titulo":"*Septiembre*","barras":[["ventas · 674 €",0.433,"violeta",3.88],["gastos · 1.556 €",1.0,"gris",5.66]],"pie":"resultado: −882 € · datos reales","pieT":6.5},
+  {"t":7.35,"tipo":"persona","clip":"k-13-celebra","detras":[8.4,"*1.145*",150,150,"sube"],"grandes":[[8.38,"en julio"],[9.06,"había ganado *1.145 €*"]]},
+  {"t":10.85,"tipo":"persona","clip":"k-02-explica","grandes":[[10.92,"un mes bueno *no significa nada*"],[12.7,"mira *todos* los meses"]]},
+  {"t":13.85,"tipo":"persona","clip":"k-01-base","zoom":true,"grandes":[[13.94,"*sígueme*"],[14.46,"¿tu *peor mes*?"]]}
+ ],"fin":16.2}
