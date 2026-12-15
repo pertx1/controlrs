@@ -28,7 +28,8 @@
   "d17-diario-dia9",
   "d19-diario-dia10",
   "n04-empezaron-solos",
-  "n09-3-fechas-enero-marzo"
+  "n09-3-fechas-enero-marzo",
+  "a01-dia1-app"
  ],
  "k-03-senala-arriba": [
   "v03-cuentas",
@@ -134,12 +135,14 @@
  "k-25-pie-explica": [
   "v03-cuentas",
   "n08-275-pedidos",
-  "v07b-anuncios-comision"
+  "v07b-anuncios-comision",
+  "a01-dia1-app"
  ],
  "k-29-pie-movil": [
   "v08-primeros-segundos",
   "n05-155-ia",
-  "v08b-primeros-segundos"
+  "v08b-primeros-segundos",
+  "a01-dia1-app"
  ],
  "k-23-saluda": [
   "d18-diario-dia9",
@@ -170,11 +173,13 @@
  "k-17-andando": [
   "n03-no-es-raro",
   "n12-un-solo-diseno",
-  "n10-empece-con-30"
+  "n10-empece-con-30",
+  "a01-dia1-app"
  ],
  "k-26-pie-senala-arriba": [
   "n09-3-fechas-enero-marzo",
-  "v08b-primeros-segundos"
+  "v08b-primeros-segundos",
+  "a01-dia1-app"
  ],
  "k-33-pie-celebra": [],
  "k-24-secreto": [

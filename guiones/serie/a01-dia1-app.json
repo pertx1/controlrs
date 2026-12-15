@@ -1,0 +1,123 @@
+{
+ "id": "a01-dia1-app",
+ "serie": "Creando la app",
+ "titulo": "Día 1 creando mi app",
+ "voz": "video/voz/serie/a01.wav",
+ "palabras": "video/voz/serie/a01.words.json",
+ "corregir": {},
+ "escenas": [
+  {
+   "t": 0.0,
+   "tipo": "persona",
+   "clip": "k-26-pie-senala-arriba",
+   "morado": 0.5,
+   "detras": [
+    0.75,
+    "*15*",
+    150,
+    300,
+    "sube"
+   ],
+   "grandes": [
+    [
+     0.0,
+     "*día 1*"
+    ],
+    [
+     0.72,
+     "tengo *15 años*"
+    ]
+   ]
+  },
+  {
+   "t": 1.98,
+   "tipo": "persona",
+   "clip": "k-25-pie-explica",
+   "grandes": [
+    [
+     1.98,
+     "creando mi *primera app*"
+    ]
+   ]
+  },
+  {
+   "t": 3.5,
+   "tipo": "persona",
+   "clip": "k-17-andando",
+   "grandes": [
+    [
+     3.52,
+     "la uso *cada día*"
+    ],
+    [
+     4.76,
+     "para mis *negocios*"
+    ]
+   ]
+  },
+  {
+   "t": 5.66,
+   "tipo": "notas",
+   "titulo": "Lo que lleva",
+   "resaltar": false,
+   "items": [
+    [
+     5.68,
+     "Pedidos",
+     ""
+    ],
+    [
+     6.24,
+     "Gastos",
+     ""
+    ],
+    [
+     6.8,
+     "Lo que gano de verdad",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 7.9,
+   "tipo": "persona",
+   "clip": "k-29-pie-movil",
+   "tras": [
+    8.58,
+    "l-claude",
+    226,
+    250,
+    96,
+    8,
+    "22%"
+   ],
+   "grandes": [
+    [
+     7.92,
+     "la hago con *Claude*"
+    ],
+    [
+     9.16,
+     "y será para *todos*"
+    ]
+   ]
+  },
+  {
+   "t": 10.4,
+   "tipo": "persona",
+   "clip": "k-08-portatil",
+   "zoom": true,
+   "grandes": [
+    [
+     10.46,
+     "*sígueme*"
+    ],
+    [
+     12.22,
+     "¿qué le *meterías*?"
+    ]
+   ]
+  }
+ ],
+ "fin": 13.3
+}
