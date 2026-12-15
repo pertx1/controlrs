@@ -30,94 +30,99 @@
    ]
   },
   {
-   "t": 1.98,
+   "t": 1.86,
    "tipo": "persona",
    "clip": "k-25-pie-explica",
    "grandes": [
     [
-     1.98,
+     1.86,
      "creando mi *primera app*"
+    ],
+    [
+     3.04,
+     "desde *cero*"
     ]
    ]
   },
   {
-   "t": 3.5,
+   "t": 4.3,
+   "tipo": "notas",
+   "titulo": "Hoy",
+   "resaltar": false,
+   "items": [
+    [
+     4.36,
+     "Nombre",
+     ""
+    ],
+    [
+     5.22,
+     "Logo",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 5.62,
+   "tipo": "persona",
+   "clip": "k-24-secreto",
+   "grandes": [
+    [
+     5.62,
+     "pero *aún no*"
+    ],
+    [
+     6.5,
+     "te los puedo *enseñar*"
+    ]
+   ]
+  },
+  {
+   "t": 7.24,
    "tipo": "persona",
    "clip": "k-17-andando",
    "grandes": [
     [
-     3.52,
+     7.24,
      "la uso *cada día*"
     ],
     [
-     4.76,
+     8.68,
      "para mis *negocios*"
     ]
    ]
   },
   {
-   "t": 5.66,
-   "tipo": "notas",
-   "titulo": "Lo que lleva",
-   "resaltar": false,
-   "items": [
-    [
-     5.68,
-     "Pedidos",
-     ""
-    ],
-    [
-     6.24,
-     "Gastos",
-     ""
-    ],
-    [
-     6.8,
-     "Lo que gano de verdad",
-     ""
-    ]
-   ]
-  },
-  {
-   "t": 7.9,
+   "t": 9.66,
    "tipo": "persona",
-   "clip": "k-29-pie-movil",
-   "tras": [
-    8.58,
-    "l-claude",
-    226,
-    250,
-    96,
-    8,
-    "22%"
-   ],
+   "clip": "k-13-celebra",
    "grandes": [
     [
-     7.92,
-     "la hago con *Claude*"
+     9.66,
+     "y será para *todos*"
     ],
     [
-     9.16,
-     "y será para *todos*"
+     11.08,
+     "*muy pronto*, más"
     ]
    ]
   },
   {
-   "t": 10.4,
+   "t": 12.1,
    "tipo": "persona",
    "clip": "k-08-portatil",
    "zoom": true,
    "grandes": [
     [
-     10.46,
+     12.1,
      "*sígueme*"
     ],
     [
-     12.22,
+     13.36,
      "¿qué le *meterías*?"
     ]
    ]
   }
  ],
- "fin": 13.3
+ "fin": 14.5
 }
