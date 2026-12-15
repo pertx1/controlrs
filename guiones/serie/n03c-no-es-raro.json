@@ -1,0 +1,10 @@
+{"id":"n03c-no-es-raro","serie":"Reflexión","titulo":"Si emprendes joven, nadie te va a entender",
+ "voz":"video/voz/serie/n03c.wav","palabras":"video/voz/serie/n03c.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-17-andando","morado":0.5,"grandes":[[0.0,"si emprendes *joven*"],[1.02,"nadie te va a *entender*"]]},
+  {"t":2.58,"tipo":"persona","clip":"k-24-secreto","detras":[2.82,"*15*",150,300,"sube"],"grandes":[[2.58,"tengo *15 años*"],[3.64,"y me pasa *esto*"]]},
+  {"t":4.52,"tipo":"miradas","grupos":[[4.62,"profes","un alumno"],[6.42,"amigos","uno más"],[7.98,"clientes","una marca"]]},
+  {"t":9.7,"tipo":"persona","clip":"k-23-saluda","grandes":[[9.76,"*ninguno*"],[10.34,"ve las *tres*"]]},
+  {"t":11.58,"tipo":"miradas","grupos":[[11.6,"profes","un alumno"],[11.6,"amigos","uno más"],[11.6,"clientes","una marca"]],"todas":11.8},
+  {"t":13.08,"tipo":"persona","clip":"k-06-recostado","zoom":true,"grandes":[[13.08,"*sígueme*"],[13.56,"¿quién te *conoce*?"]]}
+ ],"fin":15.2}

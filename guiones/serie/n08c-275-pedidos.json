@@ -1,0 +1,11 @@
+{"id":"n08c-275-pedidos","serie":"Números","titulo":"Nadie te dice cuántos pedidos hacen falta",
+ "voz":"video/voz/serie/n08c.wav","palabras":"video/voz/serie/n08c.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-28-pie-brazos-cruzados","morado":0.5,"grandes":[[0.0,"nadie te *dice esto*"]]},
+  {"t":1.2,"tipo":"persona","clip":"k-18-espaldas","detras":[3.14,"*275*",150,210,"sube"],"grandes":[[1.58,"*5.000 €* al mes"],[3.14,"= *275 pedidos*"]]},
+  {"t":4.86,"tipo":"persona","clip":"k-01-base","detras":[5.02,"*15*",150,300,"sube"],"grandes":[[4.86,"tengo *15 años*"],[5.78,"he hecho *la cuenta*"]]},
+  {"t":6.6,"tipo":"persona","clip":"k-25-pie-explica","detras":[7.46,"*18*",150,230,"sube"],"grandes":[[6.6,"cada pedido me deja"],[7.46,"*18 €* limpios"]]},
+  {"t":8.9,"tipo":"mg","mg":"barras","titulo":"*Pedidos* al mes","barras":[["necesito · 275",1.0,"gris",10.42],["llevo · 24",0.09,"violeta",13.56]],"pie":"5.000 ÷ 18 = 275 · unos 9 al día","pieT":12.1},
+  {"t":14.28,"tipo":"persona","clip":"k-22-facepalm","grandes":[[14.28,"me falta *mucho*"]]},
+  {"t":15.64,"tipo":"persona","clip":"k-05-inclinado","zoom":true,"grandes":[[15.64,"*sígueme*"],[16.96,"¿cuántos *al día*?"]]}
+ ],"fin":18.9}

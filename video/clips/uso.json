@@ -63,7 +63,9 @@
   "v04-empezar",
   "n09-3-fechas-enero-marzo",
   "n01-navidad-4-dias",
-  "v07b-anuncios-comision"
+  "v07b-anuncios-comision",
+  "n08c-275-pedidos",
+  "v187c-sin-estar"
  ],
  "k-13-celebra": [
   "v04-empezar",
@@ -137,12 +139,14 @@
   "v03-cuentas",
   "n08-275-pedidos",
   "v07b-anuncios-comision",
-  "a01-dia1-app"
+  "a01-dia1-app",
+  "n08c-275-pedidos"
  ],
  "k-29-pie-movil": [
   "v08-primeros-segundos",
   "n05-155-ia",
-  "v08b-primeros-segundos"
+  "v08b-primeros-segundos",
+  "v187c-sin-estar"
  ],
  "k-23-saluda": [
   "d18-diario-dia9",
@@ -161,14 +165,16 @@
   "d20-diario-dia11",
   "d15b-si-empezara",
   "r02-reto-5000",
-  "n05-155-ia"
+  "n05-155-ia",
+  "v187c-sin-estar"
  ],
  "k-01-base": [
   "n03-no-es-raro",
   "d20-diario-dia11",
   "n08-275-pedidos",
   "n04b-empezaron-solos",
-  "n13-perdi-882"
+  "n13-perdi-882",
+  "n08c-275-pedidos"
  ],
  "k-17-andando": [
   "n03-no-es-raro",
@@ -190,7 +196,8 @@
  "k-22-facepalm": [
   "n08-275-pedidos",
   "n11-me-quedan-22",
-  "n13-perdi-882"
+  "n13-perdi-882",
+  "n08c-275-pedidos"
  ],
  "k-32-pie-hombros": [
   "n08-275-pedidos",
@@ -201,6 +208,10 @@
  "k-28-pie-brazos-cruzados": [
   "n08-275-pedidos",
   "n11-me-quedan-22",
-  "v07b-anuncios-comision"
+  "v07b-anuncios-comision",
+  "n08c-275-pedidos"
+ ],
+ "k-18-espaldas": [
+  "n08c-275-pedidos"
  ]
 }

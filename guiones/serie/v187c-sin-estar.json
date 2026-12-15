@@ -1,0 +1,8 @@
+{"id":"v187c-sin-estar","serie":"Emprender siendo menor","titulo":"Tu negocio tiene que vender aunque no estés",
+ "voz":"video/voz/serie/v187c.wav","palabras":"video/voz/serie/v187c.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-29-pie-movil","morado":0.5,"grandes":[[0.0,"tu negocio tiene que *vender*"],[1.12,"aunque *no estés*"]]},
+  {"t":2.48,"tipo":"persona","clip":"k-16-de-pie","detras":[2.66,"*15*",150,300,"sube"],"grandes":[[2.48,"tengo *15 años*"]]},
+  {"t":3.68,"tipo":"pedidos","pedidos":[4.6,5.3,6.0,6.7,7.1],"valor":37.4,"total":"187","sinvalor":true,"envio":11.0},
+  {"t":11.82,"tipo":"persona","clip":"k-05-inclinado","zoom":true,"grandes":[[11.82,"*sígueme*"],[12.34,"¿has vendido *sin estar*?"]]}
+ ],"fin":14.6}
