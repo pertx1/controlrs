@@ -12,7 +12,7 @@
    "clip": "k-26-pie-senala-arriba",
    "morado": 0.5,
    "detras": [
-    0.75,
+    0.8,
     "*15*",
     150,
     300,
@@ -24,7 +24,7 @@
      "*día 1*"
     ],
     [
-     0.72,
+     0.78,
      "tengo *15 años*"
     ]
    ]
@@ -39,90 +39,97 @@
      "creando mi *primera app*"
     ],
     [
-     3.04,
+     3.46,
      "desde *cero*"
+    ],
+    [
+     4.24,
+     "de momento *solo*"
     ]
    ]
   },
   {
-   "t": 4.3,
+   "t": 5.1,
    "tipo": "notas",
-   "titulo": "Hoy",
+   "titulo": "Lo que hay",
    "resaltar": false,
    "items": [
     [
-     4.36,
+     5.14,
      "Nombre",
      ""
     ],
     [
-     5.22,
+     5.58,
      "Logo",
      ""
     ]
    ]
   },
   {
-   "t": 5.62,
+   "t": 6.0,
    "tipo": "persona",
    "clip": "k-24-secreto",
    "grandes": [
     [
-     5.62,
-     "pero *aún no*"
+     6.12,
+     "y aún *no te los*"
     ],
     [
-     6.5,
-     "te los puedo *enseñar*"
+     7.0,
+     "puedo *enseñar*"
     ]
+   ],
+   "tras": [
+    6.12,
+    "x-logo-borroso",
+    216,
+    240,
+    110,
+    8,
+    "22%"
    ]
   },
   {
-   "t": 7.24,
-   "tipo": "persona",
-   "clip": "k-17-andando",
-   "grandes": [
-    [
-     7.24,
-     "la uso *cada día*"
-    ],
-    [
-     8.68,
-     "para mis *negocios*"
-    ]
-   ]
-  },
-  {
-   "t": 9.66,
+   "t": 7.86,
    "tipo": "persona",
    "clip": "k-13-celebra",
    "grandes": [
     [
-     9.66,
-     "y será para *todos*"
+     7.86,
+     "*muy pronto*"
     ],
     [
-     11.08,
-     "*muy pronto*, más"
+     8.34,
+     "sabrás *más*"
     ]
+   ],
+   "tras": [
+    7.86,
+    "x-logo-borroso",
+    216,
+    240,
+    110,
+    -8,
+    "22%"
    ]
   },
   {
-   "t": 12.1,
+   "t": 9.2,
    "tipo": "persona",
    "clip": "k-08-portatil",
    "zoom": true,
    "grandes": [
     [
-     12.1,
+     9.22,
      "*sígueme*"
     ],
     [
-     13.36,
+     10.72,
      "¿qué le *meterías*?"
     ]
    ]
   }
  ],
- "fin": 14.5
+ "fin": 12.0
 }
