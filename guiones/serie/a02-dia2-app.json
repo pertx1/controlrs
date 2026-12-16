@@ -1,0 +1,9 @@
+{"id":"a02-dia2-app","serie":"Creando la app","titulo":"Día 2: ya sé para quién es mi app",
+ "voz":"video/voz/serie/a02.wav","palabras":"video/voz/serie/a02.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-03-senala-arriba","morado":0.5,"grandes":[[0.0,"*día 2*"],[0.7,"ya sé *para quién*"]]},
+  {"t":2.06,"tipo":"persona","clip":"k-12-hombros","detras":[2.22,"*15*",150,300,"sube"],"grandes":[[2.06,"tengo *15 años*"],[3.64,"para gente *como yo*"],[5.22,"que gana dinero *en redes*"]]},
+  {"t":6.28,"tipo":"persona","clip":"k-29-pie-movil","tras":[6.3,"x-logo-borroso",216,240,110,8,"22%"],"grandes":[[6.28,"va a hacer *3 cosas*"]]},
+  {"t":7.42,"tipo":"notas","titulo":"Lo que va a hacer","resaltar":false,"items":[[7.46,"No perder ningún pedido",""],[8.86,"Tu primer negocio paso a paso",""],[11.06,"Todo tu contenido en un sitio",""]]},
+  {"t":13.36,"tipo":"persona","clip":"k-06-recostado","zoom":true,"grandes":[[13.36,"*sígueme*"],[14.7,"¿cuál te *ayudaría más*?"],[15.7,"*1 · 2 · 3*"]]}
+ ],"fin":17.7}
