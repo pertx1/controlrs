@@ -1,0 +1,9 @@
+{"id":"a03-dia3-app","serie":"Creando la app","titulo":"Día 3: un Duolingo para aprender a emprender",
+ "voz":"video/voz/serie/a03.wav","palabras":"video/voz/serie/a03.words.json","corregir":{},
+ "escenas":[
+  {"t":0.0,"tipo":"persona","clip":"k-26-pie-senala-arriba","morado":0.5,"grandes":[[0.0,"*día 3*"],[1.4,"un *Duolingo*"],[2.2,"para aprender a *emprender*"]]},
+  {"t":3.28,"tipo":"persona","clip":"k-24-secreto","detras":[3.44,"*15*",150,300,"sube"],"grandes":[[3.28,"tengo *15 años*"],[4.38,"en clase *nadie* te enseña"],[5.72,"a *montar un negocio*"]]},
+  {"t":6.64,"tipo":"persona","clip":"k-17-andando","grandes":[[6.64,"así que *la app* te lo enseña"]]},
+  {"t":8.1,"tipo":"notas","titulo":"Como un juego","resaltar":false,"items":[[8.14,"Lecciones cortas",""],[9.18,"5 vidas",""],[9.98,"Racha de días",""]]},
+  {"t":11.34,"tipo":"persona","clip":"k-23-saluda","zoom":true,"grandes":[[11.34,"*sígueme*"],[12.66,"¿lo *usarías*?"],[13.32,"*sí* · *no*"]]}
+ ],"fin":14.8}
