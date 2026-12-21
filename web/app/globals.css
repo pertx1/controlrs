@@ -244,6 +244,17 @@ body:has(.bm) .pie { display: none; }
 @media (max-width: 560px) { .bm-tabla th:nth-child(2), .bm-tabla td:nth-child(2) { display: none; } .bm-tabla td, .bm-tabla th { padding: 12px 14px; } }
 .bm-esquina { display: block; }
 .bm .sitio .sp-precio { background: none; border: 0; box-shadow: none; padding: 0; }
-.manzana { position: absolute; left: 50%; top: 51%; width: 12%; height: auto; transform: translate(-50%, -50%); fill: #3a3a3f; opacity: 0.85; pointer-events: none; }
 .bm .sitio .sp-pujar { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--a); color: #fff; font-weight: 700; font-size: clamp(9px, 1.5vw, 15px); white-space: nowrap; border-radius: 999px; padding: 6px 12px; box-shadow: 0 4px 14px rgba(10,108,255,0.35); }
 .bm .sitio:hover .sp-pujar, .bm .sitio.activo .sp-pujar { display: block; }
+
+/* Mac de foto: los sitios van sobre la tapa con la misma inclinación (matrix3d calculada con las 4 esquinas de la tapa) */
+.mac-foto { position: relative; width: min(100%, 900px); margin: 18px auto 0; aspect-ratio: 1536 / 1024; }
+.mac-img { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.12)); }
+.mac-lienzo { position: absolute; left: 0; top: 0; width: 1536px; height: 1024px; transform-origin: 0 0; transform: scale(var(--k)); pointer-events: none; }
+.mac-tapa { position: absolute; left: 0; top: 0; width: 1000px; height: 645px; transform-origin: 0 0; transform: matrix3d(1.0682812,-0.13529835,0,9.0054882e-05,-0.17647933,1.1719961,0,-8.1196585e-05,0,0,1,0,545,168,0,1); pointer-events: auto; }
+.mac-tapa .sitio { gap: 6px; border-radius: 16px; border-width: 3px; background: rgba(255,255,255,0.18); }
+.mac-tapa .sitio .num { font-size: 40px; }
+.mac-tapa .sitio .sp-precio { font-size: 26px; }
+.mac-tapa .sitio .sp-pujar { font-size: 26px; padding: 10px 20px; }
+.mac-tapa .sitio .pega { font-size: 34px; border-radius: 12px; padding: 8px 14px; }
+.bm .mac-tapa .sitio:hover, .bm .mac-tapa .sitio.activo { transform: none; }
