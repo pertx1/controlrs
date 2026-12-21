@@ -1,71 +1,68 @@
-import { META, PUJAS, COMENTARIO } from "../lib/mac";
+"use client";
+import { useState } from "react";
+import { SITIOS, TALLAS, MINIMO, SUBIDA, COMENTARIO } from "../lib/mac";
+import { SITIO } from "../lib/config";
 
-// Treemap «squarified»: reparte el rectángulo del Mac en proporción a cada importe
-function repartir(items, x, y, w, h) {
-  const out = [];
-  let resto = items.slice();
-  while (resto.length) {
-    const total = resto.reduce((s, i) => s + i.v, 0);
-    const corto = Math.min(w, h);
-    let fila = [];
-    let peor = Infinity;
-    for (const it of resto) {
-      const prueba = [...fila, it];
-      const suma = prueba.reduce((s, i) => s + i.v, 0);
-      const area = (suma / total) * w * h;
-      const lado = area / corto;
-      const p = Math.max(...prueba.map((i) => {
-        const a = (i.v / suma) * lado * corto / lado;
-        return Math.max(lado / a, a / lado);
-      }));
-      if (p > peor) break;
-      peor = p;
-      fila = prueba;
-    }
-    const suma = fila.reduce((s, i) => s + i.v, 0);
-    const frac = suma / total;
-    if (w >= h) {
-      const fw = w * frac;
-      let yy = y;
-      for (const i of fila) { const fh = h * (i.v / suma); out.push({ ...i, x, y: yy, w: fw, h: fh }); yy += fh; }
-      x += fw; w -= fw;
-    } else {
-      const fh = h * frac;
-      let xx = x;
-      for (const i of fila) { const fw = w * (i.v / suma); out.push({ ...i, x: xx, y, w: fw, h: fh }); xx += fw; }
-      y += fh; h -= fh;
-    }
-    resto = resto.slice(fila.length);
-  }
-  return out;
-}
+const eur = (n) => String(n).replace(".", ",") + "\u00a0€";
 
 export default function Mac() {
-  const pujas = PUJAS.filter((p) => p.importe > 0).sort((a, b) => b.importe - a.importe);
-  const recaudado = pujas.reduce((s, p) => s + p.importe, 0);
-  const libre = Math.max(META - recaudado, 0);
-  const items = [
-    ...pujas.map((p) => ({ v: p.importe, tipo: "marca", ...p })),
-    { v: META * 0.03, tipo: "comentario" },
-    ...(libre > 0 ? [{ v: libre, tipo: "libre" }] : []),
-  ];
-  const zonas = repartir(items, 0, 0, 100, 100);
+  const [sel, setSel] = useState(null);
+  const s = SITIOS.find((x) => x.n === sel);
+  const siguiente = s ? (s.puja ? s.puja + SUBIDA : MINIMO) : 0;
   return (
-    <div className="mac" role="img" aria-label={`Mac con ${pujas.length} marcas. ${recaudado} € de ${META} €.`}>
-      <div className="mac-tapa">
-        {zonas.map((z, i) => (
-          <div
-            key={i}
-            className={`zona zona-${z.tipo}`}
-            style={{ left: `${z.x}%`, top: `${z.y}%`, width: `${z.w}%`, height: `${z.h}%`, background: z.tipo === "marca" ? z.color || "var(--violeta)" : undefined }}
-          >
-            {z.tipo === "marca" && <span>{z.marca}<small>{z.importe} €</small></span>}
-            {z.tipo === "comentario" && <span>{COMENTARIO.texto ? `«${COMENTARIO.texto}»` : "💬 tu comentario"}</span>}
-            {z.tipo === "libre" && <span>libre<small>desde 1 €</small></span>}
+    <>
+      <div className="escena">
+        <div className="portatil">
+          <div className="tapa">
+            <div className="tapa-cara">
+              {SITIOS.map((x) => (
+                <button
+                  key={x.n}
+                  type="button"
+                  className={`sitio${x.marca ? " ocupado" : ""}${x.comentario ? " sitio-comentario" : ""}${sel === x.n ? " activo" : ""}`}
+                  style={{ left: `${x.x}%`, top: `${x.y}%`, width: `${x.w}%`, height: `${x.h}%`, "--c": x.color || "#d4ff3a" }}
+                  onClick={() => setSel(sel === x.n ? null : x.n)}
+                  aria-label={x.comentario ? "Sitio 11: comentario ganador" : `Sitio ${x.n}, ${TALLAS[x.talla]}: ${x.marca ? `${x.marca}, ${x.puja} €` : "libre"}`}
+                >
+                  {x.comentario ? (
+                    <span>💬</span>
+                  ) : x.marca ? (
+                    <span>{x.marca}<small>{eur(x.puja)}</small></span>
+                  ) : (
+                    <span><i>{x.n}</i><small>{eur(MINIMO)}</small></span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <div className="tapa-pantalla" />
+            <div className="canto canto-arriba" />
+            <div className="canto canto-izq" />
+            <div className="canto canto-der" />
           </div>
-        ))}
+          <div className="base">
+            <div className="base-arriba" />
+          </div>
+        </div>
       </div>
-      <div className="mac-base" aria-hidden="true" />
-    </div>
+      <p className="toca">Toca un sitio del Mac para ver cómo pujar</p>
+
+      {s && (
+        <div className="mp-card ficha" role="status">
+          {s.comentario ? (
+            <>
+              <h2>Sitio 11 · el comentario ganador</h2>
+              <p>{COMENTARIO.texto ? `«${COMENTARIO.texto}» — @${COMENTARIO.usuario}` : "Este no se compra: se lo queda el comentario con más likes de todos los vídeos de la serie."}</p>
+            </>
+          ) : (
+            <>
+              <h2>Sitio {s.n} · {TALLAS[s.talla]}</h2>
+              <p>{s.marca ? <>Ahora lo tiene <b>{s.marca}</b> con <b>{eur(s.puja)}</b>.</> : "Libre. Nadie ha pujado todavía."}</p>
+              <p className="ficha-puja">Puja mínima: <b>{eur(siguiente)}</b></p>
+              <a className="mp-boton" href={SITIO.instagram} rel="noopener">Pujar por Instagram</a>
+            </>
+          )}
+        </div>
+      )}
+    </>
   );
 }
