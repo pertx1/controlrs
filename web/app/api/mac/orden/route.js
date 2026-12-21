@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { put } from "@vercel/blob";
-import { SITIOS, eur } from "../../../../lib/mac";
+import { SITIOS, DIAS_EXTRA, eur } from "../../../../lib/mac";
 import { activa, leerEstado, minimoDe, prohibida, guardarPuja, paypal } from "../../../../lib/subasta";
 
 // Crea la orden de PayPal para una puja. Todavía no cobra: cobra al confirmar (capturar).
@@ -20,6 +20,7 @@ export async function POST(req) {
   if (prohibida(web)) return NextResponse.json({ error: "Esa marca no puede entrar: odio, apuestas, alcohol, tabaco/vapeo o +18." }, { status: 400 });
   if (!(importe > 0) || importe > 10000) return NextResponse.json({ error: "Importe no válido" }, { status: 400 });
   const { datos } = await leerEstado();
+  if (datos.metaFecha && Date.now() > new Date(datos.metaFecha).getTime() + DIAS_EXTRA * 864e5) return NextResponse.json({ error: "La subasta ya se ha cerrado. ¡Gracias!" }, { status: 410 });
   const minimo = minimoDe(datos, n);
   if (importe < minimo) return NextResponse.json({ error: `La puja mínima ahora es ${eur(minimo)}` }, { status: 409 });
 

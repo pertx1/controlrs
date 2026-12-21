@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { eur } from "../../../../lib/mac";
+import { eur, META } from "../../../../lib/mac";
 import { activa, leerPuja, guardarPuja, cambiarEstado, minimoDe, paypal, devolver } from "../../../../lib/subasta";
 
 // Cobra la puja y, si sigue siendo la más alta, se queda el sitio al momento (aprobación automática).
@@ -23,6 +23,8 @@ export async function POST(req) {
     if (p.importe < minimoDe(e, p.sitio)) return { perdida: true };
     const antes = e.sitios[p.sitio] || null;
     e.sitios[p.sitio] = { sitio: p.sitio, id: p.id, marca: p.marca, web: p.web, importe: p.importe, logo: p.logo, captura: p.captura, fecha: p.pagada };
+    const total = Object.values(e.sitios).reduce((t, x) => t + x.importe, 0);
+    if (total >= META && !e.metaFecha) e.metaFecha = p.pagada;
     e.historial = [{ fecha: p.pagada.slice(0, 10), sitio: p.sitio, marca: p.marca, importe: p.importe }, ...(e.historial || [])].slice(0, 500);
     return { antes };
   });

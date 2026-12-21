@@ -2,6 +2,7 @@
 // Solo se apuntan pujas YA COBRADAS (las cobra y confirma su padre o su madre).
 // La barra suma la puja ganadora de cada sitio. La serie no para hasta llegar a META.
 export const META = 1500;
+export const DIAS_EXTRA = 7; // al llegar a META la subasta sigue 7 días; lo que pase de META va a una asociación benéfica
 export const MINIMO = 1;
 export const SUBIDA = 1; // cada puja nueva supera a la anterior en al menos 1 €
 

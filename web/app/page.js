@@ -1,5 +1,5 @@
 import Mac from "../components/Mac";
-import { ESQUINA, ESQUINA_ANTES, TALLAS, META, SUBIDA, eur } from "../lib/mac";
+import { ESQUINA, ESQUINA_ANTES, TALLAS, META, SUBIDA, DIAS_EXTRA, eur } from "../lib/mac";
 import { SITIO } from "../lib/config";
 import { cargarSubasta } from "../lib/subasta";
 
@@ -7,18 +7,19 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: { absolute: "Marcas en mi Mac" },
-  description: "Tengo 15 años y subasto los sitios de mi Mac. Todos empiezan en 1 €. No paro hasta llegar a 1.500 €.",
+  description: "Tengo 15 años y no tengo Mac: subasto los sitios de su tapa a marcas. Todos empiezan en 1 €. No paro hasta llegar a 1.500 €.",
 };
 export const viewport = { themeColor: "#ffffff" };
 
 const PREGUNTAS = [
-  ["¿Esto va en serio?", "Sí. Cuando la barra llegue a 1.500 €, pego las pegatinas de verdad en mi Mac y lo enseño en vídeo."],
+  ["¿Esto va en serio?", "Sí. No tengo Mac: cuando la barra llegue a 1.500 €, me lo compro, pego las pegatinas de verdad y lo enseño en vídeo."],
   ["¿Cuánto cuesta un sitio?", "Todos empiezan en 1 €. Se lo queda la puja más alta. Para superar a alguien tienes que poner al menos 1 € más."],
   ["¿Qué me llevo?", "Tu pegatina en mi Mac, tu marca en los vídeos de la serie (marcados como publicidad) y un enlace a tu web en esta página."],
   ["¿Cómo se paga?", "Con tarjeta o PayPal, aquí mismo: tocas un sitio, pones tu puja y pagas. El sitio es tuyo al momento. Como tengo 15 años, los cobros los gestiona mi padre o mi madre."],
   ["¿Y si alguien me supera?", "Te devolvemos el dinero solo, al momento, y puedes volver a pujar."],
   ["¿Puede entrar cualquier marca?", "Casi todas. No entran las que fomentan el odio ni las que la ley no deja anunciar a un menor: apuestas, alcohol, tabaco/vapeo y +18. Si alguna se cuela, se quita y se le devuelve el dinero."],
-  ["¿Cuándo acaba?", "Cuando lleguemos a 1.500 €. Hasta entonces no paro."],
+  ["¿Cuándo acaba?", `Al llegar a 1.500 € la subasta sigue ${DIAS_EXTRA} días más. Después se cierra.`],
+  ["¿Y si se pasa de 1.500 €?", "Todo lo que pase de 1.500 € va a una asociación benéfica. La elige la marca con la puja más alta al cerrar (tiene que ser una asociación registrada, sin partidos políticos ni religión). Publicaré aquí el justificante de la donación."],
 ];
 
 const fecha = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
@@ -62,7 +63,7 @@ export default async function Inicio() {
             <span><b>{HISTORIAL.length}</b> pujas</span>
           </div>
           <h1>Tu marca, en mi Mac.</h1>
-          <p className="bm-sub">Tengo 15 años y subasto los sitios de mi Mac. Tu logo sale en todos los vídeos de la serie.</p>
+          <p className="bm-sub">Tengo 15 años y no tengo Mac. Subasto los sitios de su tapa: tu logo sale en todos los vídeos de la serie. Lo que pase de 1.500&nbsp;€, para una asociación benéfica.</p>
           <div className="bm-barra">
             <div className="bm-barra-cifras">
               <b>{eur(total)}</b><span>recaudados</span>
@@ -71,7 +72,7 @@ export default async function Inicio() {
             <div className="bm-barra-fondo" role="progressbar" aria-valuemin={0} aria-valuemax={META} aria-valuenow={total}>
               <div className="bm-barra-relleno" style={{ width: `${Math.max(pct, 1)}%` }} />
             </div>
-            <p>{pct >= 100 ? "¡Meta conseguida! 🎉" : "La subasta no se cierra hasta llegar a 1.500\u00a0€."}</p>
+            <p>{pct >= 100 ? <>¡Mac conseguido! 🎉 Para la asociación benéfica: <b>{eur(Math.max(total - META, 0))}</b></> : `La subasta no se cierra hasta llegar a 1.500\u00a0€. Lo que pase, para una asociación benéfica.`}</p>
           </div>
         </header>
         <Mac sitios={SITIOS} pagos={activa ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : ""} />
@@ -135,7 +136,7 @@ export default async function Inicio() {
           <div className="bm-pasos">
             <div className="bm-paso"><b>1</b><h3>Elige un sitio</h3><p>Toca un sitio del Mac. Cuanto más grande, más se ve en los vídeos.</p></div>
             <div className="bm-paso"><b>2</b><h3>Puja</h3><p>{activa ? "Toca un sitio y paga con tarjeta o PayPal." : "Toca un sitio y mándame tu puja por Instagram."} Desde 1&nbsp;€, o {SUBIDA}&nbsp;€ más que la puja actual.</p></div>
-            <div className="bm-paso"><b>3</b><h3>A tu Mac… bueno, al mío</h3><p>Al llegar a 1.500&nbsp;€ pego las pegatinas de verdad y lo enseño en vídeo.</p></div>
+            <div className="bm-paso"><b>3</b><h3>A tu Mac… bueno, al mío</h3><p>Al llegar a 1.500&nbsp;€ me compro el Mac, pego las pegatinas de verdad y lo enseño en vídeo. Lo que sobre, a una asociación benéfica.</p></div>
           </div>
         </div>
       </section>
