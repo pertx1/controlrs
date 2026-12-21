@@ -51,15 +51,68 @@ export default function Mac() {
           </div>
         </div>
       </div>
-      <p className="bm-toca">{s ? "\u00a0" : "Toca cualquier sitio para pujar."}</p>
-      {s && (
-        <div className="bm-ficha" role="status">
-          <h3>Sitio {s.n} · {s.nombre}</h3>
-          <p>{TALLAS[s.talla]}. {s.marca ? <>Ahora lo tiene <b>{s.marca}</b> con <b>{eur(s.puja)}</b>.</> : "Libre: nadie ha pujado todavía."}</p>
-          <p>Para quedártelo: <b>{eur(s.puja ? s.puja + SUBIDA : MINIMO)}</b> o más.</p>
-          <a className="bm-boton" href={SITIO.instagram} rel="noopener">Pujar por Instagram</a>
-        </div>
-      )}
+      <p className="bm-toca">Toca cualquier sitio para pujar.</p>
+      {s && <Puja s={s} cerrar={() => setSel(null)} />}
     </>
+  );
+}
+
+// Ventana de puja. Todavía no cobra: prepara el mensaje y abre Instagram. Cuando estén los pagos, el botón irá al cobro.
+function Puja({ s, cerrar }) {
+  const minimo = s.puja ? s.puja + SUBIDA : MINIMO;
+  const [importe, setImporte] = useState(minimo);
+  const [web, setWeb] = useState("");
+  const [email, setEmail] = useState("");
+  const [logo, setLogo] = useState("");
+  const [copiado, setCopiado] = useState(false);
+  useEffect(() => {
+    const esc = (e) => e.key === "Escape" && cerrar();
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, [cerrar]);
+  const valida = importe >= minimo && web.trim() && /.+@.+\..+/.test(email);
+  const nombre = web.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  const pujar = async () => {
+    const texto = `Puja · Sitio ${s.n} (${s.nombre}) · ${eur(importe)} · Web: ${web.trim()} · Email: ${email.trim()}`;
+    try { await navigator.clipboard.writeText(texto); setCopiado(true); } catch {}
+    window.open(SITIO.instagram, "_blank", "noopener");
+  };
+  return (
+    <div className="bm-modal-fondo" onClick={cerrar}>
+      <div className="bm-modal" role="dialog" aria-modal="true" aria-labelledby="puja-titulo" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="bm-cerrar" onClick={cerrar} aria-label="Cerrar">×</button>
+        <h3 id="puja-titulo">Sitio {s.n} · {s.nombre}</h3>
+        <p className="bm-sub">Pegatina {TALLAS[s.talla].toLowerCase()} · sale en todos los vídeos de la serie</p>
+        <p className="bm-actual">{s.marca ? <>Ahora lo tiene <b>{s.marca}</b> con <b>{eur(s.puja)}</b></> : <>Libre · desde <b>{eur(MINIMO)}</b></>}</p>
+
+        <label className="bm-campo bm-campo-importe">
+          <span>Tu puja</span>
+          <div className="bm-importe">
+            <input type="number" inputMode="decimal" min={minimo} step="1" value={importe} onChange={(e) => setImporte(Number(e.target.value))} />
+            <b>€</b>
+          </div>
+          <small>Mínimo {eur(minimo)}</small>
+        </label>
+        <div className="bm-dos">
+          <label className="bm-campo"><span>Web</span><input autoFocus placeholder="tumarca.com" value={web} onChange={(e) => setWeb(e.target.value)} /></label>
+          <label className="bm-campo"><span>Email</span><input type="email" placeholder="tu@tumarca.com" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+        </div>
+
+        <span className="bm-etiqueta">En la pegatina</span>
+        <div className="bm-pegatina">
+          {logo ? <img src={logo} alt="Tu logo" /> : nombre ? <b>{nombre}</b> : <span>Aquí sale el logo y el nombre de tu marca.</span>}
+        </div>
+        <label className="bm-subir">
+          Subir mi logo
+          <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setLogo(URL.createObjectURL(f)); }} />
+        </label>
+
+        <div className="bm-pie">
+          <button type="button" className="bm-pujar" disabled={!valida} onClick={pujar}>Pujar {eur(Math.max(importe || 0, 0))}</button>
+          <p>{copiado ? "Puja copiada. Pégala en un mensaje a @pertx.lab y mándame tu logo." : "De momento la puja se confirma por mensaje en Instagram. No pagas nada hasta que lo confirmemos."}</p>
+          <p className="bm-prohibido">No acepto apuestas, alcohol, vapeadores, cripto ni +18.</p>
+        </div>
+      </div>
+    </div>
   );
 }
