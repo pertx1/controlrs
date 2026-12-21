@@ -31,11 +31,13 @@ export default function Mac() {
                         {x.logo ? <img src={x.logo} alt={x.marca} /> : x.marca}
                       </span>
                       <span className="sp-precio">{eur(x.puja)}</span>
+                      <span className="sp-pujar">Pujar · {eur(x.puja + SUBIDA)}</span>
                     </>
                   ) : (
                     <>
                       <span className="num">{x.n}</span>
                       <span className="sp-precio">{eur(MINIMO)}</span>
+                      <span className="sp-pujar">Pujar · {eur(MINIMO)}</span>
                     </>
                   )}
                 </button>

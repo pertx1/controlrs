@@ -245,3 +245,5 @@ body:has(.bm) .pie { display: none; }
 .bm-esquina { display: block; }
 .bm .sitio .sp-precio { background: none; border: 0; box-shadow: none; padding: 0; }
 .manzana { position: absolute; left: 50%; top: 51%; width: 11%; transform: translate(-50%, -50%); fill: #3a3a3f; opacity: 0.85; pointer-events: none; }
+.bm .sitio .sp-pujar { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--a); color: #fff; font-weight: 700; font-size: clamp(9px, 1.5vw, 15px); white-space: nowrap; border-radius: 999px; padding: 6px 12px; box-shadow: 0 4px 14px rgba(10,108,255,0.35); }
+.bm .sitio:hover .sp-pujar, .bm .sitio.activo .sp-pujar { display: block; }
