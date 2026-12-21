@@ -12,7 +12,10 @@ export default function Mac() {
         <div className="portatil">
           <div className="tapa">
             <div className="tapa-cara">
-              <span className="marca-centro">@pertx.lab</span>
+              <svg className="manzana" viewBox="0 0 100 110" aria-hidden="true">
+                <path d="M58 6c-7 2-12 9-11 17 8 0 14-8 11-17z" />
+                <path d="M50 30c-6-4-14-6-22-4C14 30 6 44 8 62c2 20 14 42 28 44 6 1 9-2 14-2s8 3 14 2c14-2 26-24 28-44 2-18-6-32-20-36-8-2-16 0-22 4z" />
+              </svg>
               {SITIOS.map((x) => (
                 <button
                   key={x.n}

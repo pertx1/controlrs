@@ -244,3 +244,4 @@ body:has(.bm) .pie { display: none; }
 @media (max-width: 560px) { .bm-tabla th:nth-child(2), .bm-tabla td:nth-child(2) { display: none; } .bm-tabla td, .bm-tabla th { padding: 12px 14px; } }
 .bm-esquina { display: block; }
 .bm .sitio .sp-precio { background: none; border: 0; box-shadow: none; padding: 0; }
+.manzana { position: absolute; left: 50%; top: 51%; width: 11%; transform: translate(-50%, -50%); fill: #3a3a3f; opacity: 0.85; pointer-events: none; }
