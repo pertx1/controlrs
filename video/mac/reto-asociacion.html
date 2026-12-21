@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:I;src:local("Inter Display"),local("Inter");}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#f5f5f7;font-family:"Inter Display","Inter",sans-serif;color:#1d1d1f}
+#tit{position:absolute;left:60px;right:60px;top:210px;text-align:center;font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-3px}
+#tit small{display:block;font-size:44px;font-weight:600;color:#6e6e73;letter-spacing:-1px;margin-top:18px}
+#mac{position:absolute;left:40px;top:500px;width:1000px;height:667px}
+#mac img{width:100%;height:100%;filter:drop-shadow(0 40px 50px rgba(0,0,0,.14))}
+#lienzo{position:absolute;left:0;top:0;width:1536px;height:1024px;transform-origin:0 0;transform:scale(.651)}
+#tapa{position:absolute;left:0;top:0;width:1000px;height:645px;transform-origin:0 0;transform:matrix3d(1.0682812,-0.13529835,0,9.0054882e-05,-0.17647933,1.1719961,0,-8.1196585e-05,0,0,1,0,545,168,0,1)}
+.s{position:absolute;border:4px dashed rgba(60,60,67,.35);border-radius:18px;background:rgba(255,255,255,.25);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;color:rgba(60,60,67,.6);font-size:44px}
+.s b{font-size:52px;color:#1a8f3c}
+.s.peg{border:0;color:#fff;font-size:40px;letter-spacing:-1px}
+.s.peg i{font-style:normal;font-size:22px;font-weight:600;opacity:.85}
+#barra{position:absolute;left:90px;right:90px;top:1250px}
+#barra .cif{display:flex;justify-content:space-between;align-items:baseline;font-size:46px;font-weight:800;margin-bottom:16px}
+#barra .cif span{font-size:34px;color:#6e6e73;font-weight:600}
+#fondo{height:44px;border-radius:99px;background:#e5e5ea;overflow:visible;position:relative}
+#lleno{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#1a8f3c}
+#extra{position:absolute;top:0;bottom:0;border-radius:0 99px 99px 0;background:#ff375f}
+#ong{position:absolute;left:90px;right:90px;top:1390px;text-align:center;font-size:44px;font-weight:700;color:#ff375f}
+#sub{position:absolute;left:70px;right:70px;top:1560px;text-align:center;font-size:66px;font-weight:800;line-height:1.12;letter-spacing:-1.5px}
+#sub span{color:#b9b9c0}
+#sub span.on{color:#1d1d1f}
+#cta{position:absolute;left:120px;right:120px;top:1740px;text-align:center;background:#0a6cff;color:#fff;font-weight:800;font-size:46px;border-radius:99px;padding:26px}
+#cor{position:absolute;left:0;right:0;top:620px;text-align:center;font-size:420px;line-height:1;color:#ff375f}
+#rank{position:absolute;left:150px;right:150px;top:600px;background:#fff;border-radius:40px;padding:44px 50px;box-shadow:0 30px 60px rgba(0,0,0,.08)}
+#rank .rt{font-size:46px;font-weight:800;margin-bottom:24px}
+#rank .r{display:flex;justify-content:space-between;font-size:48px;font-weight:700;padding:22px 0;border-top:2px solid #e5e5ea;color:#6e6e73}
+#rank .r.on{color:#1d1d1f}#rank .r.on b{color:#1a8f3c}
+#rank .ej{font-size:28px;color:#a1a1a6;text-align:right;margin-top:8px}
+</style></head><body>
+<div id="tit"></div>
+<div id="cor">❤</div>
+<div id="rank"><div class="rt">🏆 Elige la asociación</div><div class="r on"><span>Marca A</span><b>120 €</b></div><div class="r"><span>Marca B</span><b>85 €</b></div><div class="r"><span>Marca C</span><b>40 €</b></div><div class="ej">ejemplo</div></div>
+<div id="mac"><img src="mac.webp"><div id="lienzo"><div id="tapa"></div></div></div>
+<div id="barra"><div class="cif"><b id="eur">0 €</b><span>meta 1.500 €</span></div><div id="fondo"><div id="lleno"></div><div id="extra"></div></div></div>
+<div id="ong">❤ Lo que pase de 1.500 €, a una asociación benéfica</div>
+<div id="sub"></div>
+<div id="cta">Puja desde 1 € · link en mi perfil</div>
+<script>
+const S=[[1,4,5,29,30],[2,35.5,5,29,30],[3,67,5,29,30],[4,4,38,14,26],[5,19.5,38,14,26],[6,66.5,38,14,26],[7,82,38,14,26],[8,4,67,29,28],[9,35.5,67,29,28],[10,67,67,29,28]];
+const COL=["#ff9f0a","#0a6cff","#30d158","#bf5af2","#ff375f","#64d2ff","#ffd60a","#5e5ce6","#ff6b35","#1a8f3c"];
+const tapa=document.getElementById("tapa");
+const els=S.map(([n,x,y,w,h])=>{const d=document.createElement("div");d.className="s";Object.assign(d.style,{left:x+"%",top:y+"%",width:w+"%",height:h+"%"});tapa.appendChild(d);return d});
+let W=[];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), ease=v=>1-Math.pow(1-cl(v),3);
+const pop=(t,t0,d=.25)=>{const v=cl((t-t0)/d);return v<=0?0:v<1?(1-Math.pow(1-v,3))*(1+.12*Math.sin(v*Math.PI)):1};
+const eur=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";
+function frase(t){ // grupos de ~4 palabras
+  const g=[];let cur=[];W.forEach((w,i)=>{cur.push(w);if(cur.length>=4||/[.,:?]$/.test(w.w)||i==W.length-1){g.push(cur);cur=[]}});
+  let a=g.find(x=>t>=x[0].s-.05&&t<(x[x.length-1].e+.25))||g.filter(x=>x[0].s<=t).pop()||g[0];
+  return a.map(w=>`<span class="${t>=w.s-.03?'on':''}">${w.w}</span>`).join(" ");
+}
+window.render=function(t){
+  const set=(id,css)=>Object.assign(document.getElementById(id).style,css);
+  const E=[[0,`Lo que pase de 1.500 €<small>va a una asociación benéfica</small>`],[3.5,`¿Cuál?<small>la elige la marca que más puje</small>`],[5.3,`Te explico`],[6.0,`15 años<small>y sin Mac</small>`],[7.9,`Vendo la tapa<small>a marcas, desde 1 €</small>`],[11.1,`Meta: 1.500 €<small>y me compro el Mac</small>`],[14.4,`Lo que sobre<small>para la asociación ❤</small>`],[16.1,`Hoy estoy en<small style="font-size:150px;color:#ff375f;letter-spacing:-5px;margin-top:10px">0 €</small>`],[17.6,`¿Me ayudas<small>a llegar?</small>`]];
+  const ei=E.filter(e=>e[0]<=t).length-1, tt=E[ei][0];
+  document.getElementById("tit").innerHTML=E[ei][1];
+  const pt=pop(t,tt,.3); set("tit",{opacity:pt,transform:`translateY(${(1-pt)*30}px)`});
+  // gancho: corazón (0-3.5) y ranking (3.5-5.3)
+  const hc=pop(t,.15,.35); set("cor",{opacity:t<3.5?hc:0,transform:`scale(${t<3.5?hc*(1+.05*Math.sin(t*6)):0})`});
+  const hr=pop(t,3.55,.3); set("rank",{opacity:t>=3.5&&t<5.3?hr:0,transform:`translateY(${(1-hr)*40}px)`});
+  // mac
+  const showMac=t>=6.0;
+  const m=t<7.9?.18:Math.min(1,.18+.82*ease((t-7.9)/.4));
+  set("mac",{opacity:showMac?m*pop(t,6.0,.3):0,transform:`scale(${t<7.9?.94:.94+.06*ease((t-7.9)/.5)})`});
+  els.forEach((d,i)=>{
+    const ap=pop(t,8.5+i*.08,.25);
+    const peg=t>=13.3+i*.05 && t<16.1;
+    d.className="s"+(peg?" peg":"");
+    if(peg){d.style.background=COL[i];d.innerHTML=`TU MARCA<i>ejemplo</i>`}
+    else{d.style.background="";d.innerHTML=t>=9.8+i*.06?`<span>${i+1}</span><b>1 €</b>`:`<span>${i+1}</span>`}
+    const pp=peg?pop(t,13.3+i*.05,.22):1;
+    const pulse=t>=17.6?1+.04*Math.sin((t-17.6)*7+i):1;
+    d.style.opacity=ap; d.style.transform=`scale(${ap*pp*pulse})`;
+  });
+  // barra: en el gancho (0-3.5) ya llena con lo que sobra, luego desde 11.1
+  let val=0, vis=0;
+  if(t<3.5){vis=pop(t,.3,.3); val=1500+500*ease((t-.9)/1.2);}
+  else if(t>=11.1){vis=pop(t,11.1,.3);
+    if(t<14.4) val=1500*ease((t-11.4)/1.0);
+    else if(t<16.1) val=1500+400*ease((t-14.5)/1.0);
+    else val=1500*(1-ease((t-16.15)/.5));}
+  set("barra",{opacity:vis,transform:`translateY(${(1-vis)*30}px)`, top: t<3.5?"1250px":"1250px"});
+  const tope=Math.max(val,1500);
+  set("lleno",{width:(Math.min(val,1500)/tope*100)+"%",borderRadius:val>1500?"99px 0 0 99px":"99px"});
+  set("extra",{left:(1500/tope*100)+"%",width:(Math.max(val-1500,0)/tope*100)+"%",display:val>1500?"block":"none"});
+  const cero=t>=16.6;
+  document.getElementById("eur").textContent=cero?"0 €":eur(val);
+  document.getElementById("eur").style.color=cero?"#ff375f":"#1d1d1f";
+  document.querySelector("#barra .cif span").textContent=(!cero&&val>0)?"ejemplo · meta 1.500 €":"meta 1.500 €";
+  const ongOn=(t>=.9&&t<3.5)||(t>=14.6&&t<16.1);
+  set("ong",{opacity:ongOn?pop(t,t<3.5?.9:14.6,.3):0});
+  document.getElementById("sub").innerHTML=frase(t);
+  const c=pop(t,17.65,.3); set("cta",{opacity:t>=17.6?c:0,transform:`scale(${t>=17.6?.9+.1*c:1})`});
+};
+window.cargar=function(w){W=w};
+</script></body></html>
