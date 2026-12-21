@@ -170,7 +170,7 @@ function Puja({ s, pagos, cerrar }) {
               )}
               {aviso && <p className="bm-aviso">{aviso}</p>}
               <p>{pagos ? "Pagas con tarjeta o PayPal y el sitio es tuyo al momento. Si otra marca puja más, te devolvemos el dinero solo." : "De momento la puja se confirma por mensaje en Instagram. No pagas nada hasta que lo confirmemos."}</p>
-              <p className="bm-prohibido">No acepto apuestas, alcohol, vapeadores, cripto ni +18. Si una pegatina no cumple, se quita y se devuelve el dinero.</p>
+              <p className="bm-prohibido">Entran todas las marcas menos las que fomentan el odio y las que la ley no deja anunciar a un menor (apuestas, alcohol, tabaco/vapeo y +18). Si una pegatina no cumple, se quita y se devuelve el dinero.</p>
             </div>
           </>
         )}

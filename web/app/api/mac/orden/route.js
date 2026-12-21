@@ -17,7 +17,7 @@ export async function POST(req) {
   if (!sitio) return NextResponse.json({ error: "Ese sitio no existe" }, { status: 400 });
   if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(web.replace(/^https?:\/\//i, ""))) return NextResponse.json({ error: "Pon la web de tu marca, por ejemplo tumarca.com" }, { status: 400 });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Ese email no parece válido" }, { status: 400 });
-  if (prohibida(web)) return NextResponse.json({ error: "No acepto apuestas, alcohol, vapeadores, cripto ni +18." }, { status: 400 });
+  if (prohibida(web)) return NextResponse.json({ error: "Esa marca no puede entrar: odio, apuestas, alcohol, tabaco/vapeo o +18." }, { status: 400 });
   if (!(importe > 0) || importe > 10000) return NextResponse.json({ error: "Importe no válido" }, { status: 400 });
   const { datos } = await leerEstado();
   const minimo = minimoDe(datos, n);

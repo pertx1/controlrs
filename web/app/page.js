@@ -15,9 +15,9 @@ const PREGUNTAS = [
   ["¿Esto va en serio?", "Sí. Cuando la barra llegue a 1.500 €, pego las pegatinas de verdad en mi Mac y lo enseño en vídeo."],
   ["¿Cuánto cuesta un sitio?", "Todos empiezan en 1 €. Se lo queda la puja más alta. Para superar a alguien tienes que poner al menos 1 € más."],
   ["¿Qué me llevo?", "Tu pegatina en mi Mac, tu marca en los vídeos de la serie (marcados como publicidad) y un enlace a tu web en esta página."],
-  ["¿Cómo se paga?", "Me escribes por Instagram y te paso cómo pagar. Como tengo 15 años, los pagos los gestiona mi padre o mi madre. Tu marca solo entra cuando está pagado."],
-  ["¿Y si alguien me supera?", "Te avisamos y puedes volver a pujar. Si no pujas, te devolvemos lo que pagaste."],
-  ["¿Puede entrar cualquier marca?", "No: nada de apuestas, alcohol, vapeadores, cripto ni nada para mayores de 18. Las reviso todas a mano."],
+  ["¿Cómo se paga?", "Con tarjeta o PayPal, aquí mismo: tocas un sitio, pones tu puja y pagas. El sitio es tuyo al momento. Como tengo 15 años, los cobros los gestiona mi padre o mi madre."],
+  ["¿Y si alguien me supera?", "Te devolvemos el dinero solo, al momento, y puedes volver a pujar."],
+  ["¿Puede entrar cualquier marca?", "Casi todas. No entran las que fomentan el odio ni las que la ley no deja anunciar a un menor: apuestas, alcohol, tabaco/vapeo y +18. Si alguna se cuela, se quita y se le devuelve el dinero."],
   ["¿Cuándo acaba?", "Cuando lleguemos a 1.500 €. Hasta entonces no paro."],
 ];
 
@@ -134,7 +134,7 @@ export default async function Inicio() {
           <h2>Cómo funciona</h2>
           <div className="bm-pasos">
             <div className="bm-paso"><b>1</b><h3>Elige un sitio</h3><p>Toca un sitio del Mac. Cuanto más grande, más se ve en los vídeos.</p></div>
-            <div className="bm-paso"><b>2</b><h3>Puja</h3><p>Escríbeme por Instagram. Desde 1&nbsp;€, o {SUBIDA}&nbsp;€ más que la puja actual.</p></div>
+            <div className="bm-paso"><b>2</b><h3>Puja</h3><p>{activa ? "Toca un sitio y paga con tarjeta o PayPal." : "Toca un sitio y mándame tu puja por Instagram."} Desde 1&nbsp;€, o {SUBIDA}&nbsp;€ más que la puja actual.</p></div>
             <div className="bm-paso"><b>3</b><h3>A tu Mac… bueno, al mío</h3><p>Al llegar a 1.500&nbsp;€ pego las pegatinas de verdad y lo enseño en vídeo.</p></div>
           </div>
         </div>
@@ -142,7 +142,7 @@ export default async function Inicio() {
 
       <section className="bm-sec bm-faq">
         <h2>Preguntas</h2>
-        {PREGUNTAS.map(([p, r]) => (
+        {(activa ? PREGUNTAS : PREGUNTAS.map(([q, r]) => [q, q === "¿Cómo se paga?" ? "De momento, me escribes por Instagram y te paso cómo pagar. Muy pronto se podrá pagar aquí mismo con tarjeta o PayPal. Como tengo 15 años, los cobros los gestiona mi padre o mi madre." : q === "¿Y si alguien me supera?" ? "Te avisamos, te devolvemos el dinero y puedes volver a pujar." : r])).map(([p, r]) => (
           <details key={p}><summary>{p}</summary><p>{r}</p></details>
         ))}
       </section>

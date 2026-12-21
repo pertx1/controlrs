@@ -6,8 +6,9 @@ import { SITIOS, MINIMO, SUBIDA } from "./mac";
 const ESTADO = "subasta/estado.json";
 export const activa = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN && process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID && process.env.PAYPAL_SECRET);
 
-// Categorías que no se aceptan. Si la web o el nombre las lleva, la puja se rechaza sola.
-const PROHIBIDAS = ["apuesta", "apostar", "bet", "casino", "poker", "slot", "alcohol", "cerveza", "beer", "vodka", "whisky", "ron", "gin", "vino", "wine", "vape", "vaper", "vapeo", "cbd", "tabaco", "crypto", "cripto", "bitcoin", "btc", "token", "nft", "forex", "porn", "xxx", "sex", "onlyfans", "adult", "escort", "18+"];
+// Entran todas las marcas menos: las que fomentan el odio y las que la ley no deja anunciar
+// en el canal de un menor (apuestas, alcohol, tabaco/vapeo y +18).
+const PROHIBIDAS = ["odio", "hate", "nazi", "kkk", "racis", "homofob", "apuesta", "apostar", "bet", "casino", "poker", "slot", "alcohol", "cerveza", "beer", "vodka", "whisky", "ron", "gin", "vino", "wine", "vape", "vaper", "vapeo", "tabaco", "porn", "xxx", "sex", "onlyfans", "adult", "escort", "18+"];
 export function prohibida(texto) {
   const t = String(texto).toLowerCase();
   return PROHIBIDAS.some((p) => (p.length <= 3 ? new RegExp(`(^|[^a-z])${p.replace("+", "\\+")}([^a-z]|$)`).test(t) : t.includes(p)));
