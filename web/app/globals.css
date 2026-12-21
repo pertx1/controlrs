@@ -286,3 +286,10 @@ body:has(.bm) .pie { display: none; }
 .bm .bm-pujar:disabled { background: #a7c6f5; cursor: not-allowed; }
 .bm-pie p { margin: 10px 0 0; font-size: 12.5px; color: var(--g); line-height: 1.45; }
 .bm-pie .bm-prohibido { margin-top: 4px; }
+.bm-paypal { min-height: 48px; }
+.bm-aviso { color: #c4271c !important; font-weight: 600; font-size: 14px !important; }
+.bm-hecho { margin: 18px 0 6px; padding: 18px; border-radius: 14px; background: #e8f6ec; color: var(--v); font-weight: 700; font-size: 18px; text-align: center; }
+.bm-admin { max-width: 720px; margin: 40px auto; padding: 0 16px; }
+.bm-admin input { font: inherit; padding: 10px 12px; border: 1px solid #d2d2d7; border-radius: 10px; width: 100%; box-sizing: border-box; }
+.bm-admin li { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--l); }
+.bm-admin img { height: 40px; max-width: 90px; object-fit: contain; }

@@ -1,6 +1,9 @@
 import Mac from "../components/Mac";
-import { SITIOS, HISTORIAL, ESQUINA, ESQUINA_ANTES, TALLAS, META, SUBIDA, recaudado, eur } from "../lib/mac";
+import { ESQUINA, ESQUINA_ANTES, TALLAS, META, SUBIDA, eur } from "../lib/mac";
 import { SITIO } from "../lib/config";
+import { cargarSubasta } from "../lib/subasta";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: { absolute: "Marcas en mi Mac" },
@@ -20,8 +23,9 @@ const PREGUNTAS = [
 
 const fecha = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
 
-export default function Inicio() {
-  const total = recaudado();
+export default async function Inicio() {
+  const { sitios: SITIOS, historial: HISTORIAL, activa } = await cargarSubasta();
+  const total = SITIOS.reduce((t, x) => t + (x.puja || 0), 0);
   const pct = Math.min((total / META) * 100, 100);
   const ocupados = SITIOS.filter((s) => s.marca).length;
   const ranking = SITIOS.filter((s) => s.marca).sort((a, b) => b.puja - a.puja);
@@ -70,7 +74,7 @@ export default function Inicio() {
             <p>{pct >= 100 ? "¡Meta conseguida! 🎉" : "La subasta no se cierra hasta llegar a 1.500\u00a0€."}</p>
           </div>
         </header>
-        <Mac />
+        <Mac sitios={SITIOS} pagos={activa ? process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID : ""} />
       </div>
 
       <section className="bm-sec" id="subasta">

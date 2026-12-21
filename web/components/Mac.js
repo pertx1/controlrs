@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { SITIOS, TALLAS, MINIMO, SUBIDA, eur } from "../lib/mac";
+import { SITIOS as BASE, TALLAS, MINIMO, SUBIDA, eur } from "../lib/mac";
 import { SITIO } from "../lib/config";
 
-export default function Mac() {
+export default function Mac({ sitios: SITIOS = BASE, pagos = "" }) {
   const [sel, setSel] = useState(null);
   const s = SITIOS.find((x) => x.n === sel);
   // La foto mide 1536x1024; los sitios se dibujan en ese tamaño y se escalan al ancho real.
@@ -52,29 +52,80 @@ export default function Mac() {
         </div>
       </div>
       <p className="bm-toca">Toca cualquier sitio para pujar.</p>
-      {s && <Puja s={s} cerrar={() => setSel(null)} />}
+      {s && <Puja s={s} pagos={pagos} cerrar={() => setSel(null)} />}
     </>
   );
 }
 
-// Ventana de puja. Todavía no cobra: prepara el mensaje y abre Instagram. Cuando estén los pagos, el botón irá al cobro.
-function Puja({ s, cerrar }) {
+// Ventana de puja. Con PayPal activado cobra al momento y el sitio es tuyo (aprobación automática).
+// Si PayPal aún no está activado, prepara el mensaje y abre Instagram.
+function Puja({ s, pagos, cerrar }) {
   const minimo = s.puja ? s.puja + SUBIDA : MINIMO;
   const [importe, setImporte] = useState(minimo);
   const [web, setWeb] = useState("");
   const [email, setEmail] = useState("");
+  const [archivo, setArchivo] = useState(null);
   const [logo, setLogo] = useState("");
-  const [copiado, setCopiado] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const [hecho, setHecho] = useState("");
+  const botones = useRef(null);
+  const datos = useRef({});
   useEffect(() => {
     const esc = (e) => e.key === "Escape" && cerrar();
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [cerrar]);
-  const valida = importe >= minimo && web.trim() && /.+@.+\..+/.test(email);
-  const nombre = web.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-  const pujar = async () => {
+  const valida = importe >= minimo && /^[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(web.trim().replace(/^https?:\/\//i, "")) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  datos.current = { importe, web, email, archivo };
+  const nombre = web.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+
+  // Botones de PayPal (tarjeta o PayPal)
+  useEffect(() => {
+    if (!pagos || !valida || hecho || !botones.current) return;
+    let vivo = true;
+    const pintar = () => {
+      if (!vivo || !window.paypal || !botones.current) return;
+      botones.current.innerHTML = "";
+      window.paypal.Buttons({
+        style: { shape: "pill", label: "pay", height: 48 },
+        createOrder: async () => {
+          setAviso("");
+          const d = datos.current;
+          const f = new FormData();
+          f.set("sitio", String(s.n)); f.set("importe", String(d.importe)); f.set("web", d.web.trim()); f.set("email", d.email.trim());
+          if (d.archivo) f.set("logo", d.archivo);
+          const r = await fetch("/api/mac/orden", { method: "POST", body: f });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) { setAviso(j.error || "No se ha podido crear el pago."); throw new Error(j.error); }
+          return j.id;
+        },
+        onApprove: async ({ orderID }) => {
+          const r = await fetch("/api/mac/capturar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ orderID }) });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) { setAviso(j.error || "El pago no se ha completado."); return; }
+          setHecho(j.mensaje || "¡Sitio tuyo!");
+          setTimeout(() => window.location.reload(), 2500);
+        },
+        onError: () => setAviso((a) => a || "Algo ha fallado con el pago. No se te ha cobrado."),
+      }).render(botones.current);
+    };
+    if (window.paypal) pintar();
+    else {
+      let sc = document.getElementById("paypal-sdk");
+      if (!sc) {
+        sc = document.createElement("script");
+        sc.id = "paypal-sdk";
+        sc.src = `https://www.paypal.com/sdk/js?client-id=${encodeURIComponent(pagos)}&currency=EUR&intent=capture&components=buttons&enable-funding=card&locale=es_ES`;
+        document.head.appendChild(sc);
+      }
+      sc.addEventListener("load", pintar);
+    }
+    return () => { vivo = false; };
+  }, [pagos, valida, hecho, s.n]);
+
+  const porInstagram = async () => {
     const texto = `Puja · Sitio ${s.n} (${s.nombre}) · ${eur(importe)} · Web: ${web.trim()} · Email: ${email.trim()}`;
-    try { await navigator.clipboard.writeText(texto); setCopiado(true); } catch {}
+    try { await navigator.clipboard.writeText(texto); setAviso("Puja copiada. Pégala en un mensaje a @pertx.lab y mándame tu logo."); } catch {}
     window.open(SITIO.instagram, "_blank", "noopener");
   };
   return (
@@ -85,33 +136,44 @@ function Puja({ s, cerrar }) {
         <p className="bm-sub">Pegatina {TALLAS[s.talla].toLowerCase()} · sale en todos los vídeos de la serie</p>
         <p className="bm-actual">{s.marca ? <>Ahora lo tiene <b>{s.marca}</b> con <b>{eur(s.puja)}</b></> : <>Libre · desde <b>{eur(MINIMO)}</b></>}</p>
 
-        <label className="bm-campo bm-campo-importe">
-          <span>Tu puja</span>
-          <div className="bm-importe">
-            <input type="number" inputMode="decimal" min={minimo} step="1" value={importe} onChange={(e) => setImporte(Number(e.target.value))} />
-            <b>€</b>
-          </div>
-          <small>Mínimo {eur(minimo)}</small>
-        </label>
-        <div className="bm-dos">
-          <label className="bm-campo"><span>Web</span><input autoFocus placeholder="tumarca.com" value={web} onChange={(e) => setWeb(e.target.value)} /></label>
-          <label className="bm-campo"><span>Email</span><input type="email" placeholder="tu@tumarca.com" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-        </div>
+        {hecho ? (
+          <p className="bm-hecho">{hecho}</p>
+        ) : (
+          <>
+            <label className="bm-campo bm-campo-importe">
+              <span>Tu puja</span>
+              <div className="bm-importe">
+                <input type="number" inputMode="decimal" min={minimo} step="1" value={importe} onChange={(e) => setImporte(Number(e.target.value))} />
+                <b>€</b>
+              </div>
+              <small>Mínimo {eur(minimo)}</small>
+            </label>
+            <div className="bm-dos">
+              <label className="bm-campo"><span>Web</span><input autoFocus placeholder="tumarca.com" value={web} onChange={(e) => setWeb(e.target.value)} /></label>
+              <label className="bm-campo"><span>Email</span><input type="email" placeholder="tu@tumarca.com" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
+            </div>
 
-        <span className="bm-etiqueta">En la pegatina</span>
-        <div className="bm-pegatina">
-          {logo ? <img src={logo} alt="Tu logo" /> : nombre ? <b>{nombre}</b> : <span>Aquí sale el logo y el nombre de tu marca.</span>}
-        </div>
-        <label className="bm-subir">
-          Subir mi logo
-          <input type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) setLogo(URL.createObjectURL(f)); }} />
-        </label>
+            <span className="bm-etiqueta">En la pegatina</span>
+            <div className="bm-pegatina">
+              {logo ? <img src={logo} alt="Tu logo" /> : nombre ? <b>{nombre}</b> : <span>Aquí sale el logo y el nombre de tu marca.</span>}
+            </div>
+            <label className="bm-subir">
+              {archivo ? "Cambiar logo" : "Subir mi logo"}
+              <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) { setArchivo(f); setLogo(URL.createObjectURL(f)); } }} />
+            </label>
 
-        <div className="bm-pie">
-          <button type="button" className="bm-pujar" disabled={!valida} onClick={pujar}>Pujar {eur(Math.max(importe || 0, 0))}</button>
-          <p>{copiado ? "Puja copiada. Pégala en un mensaje a @pertx.lab y mándame tu logo." : "De momento la puja se confirma por mensaje en Instagram. No pagas nada hasta que lo confirmemos."}</p>
-          <p className="bm-prohibido">No acepto apuestas, alcohol, vapeadores, cripto ni +18.</p>
-        </div>
+            <div className="bm-pie">
+              {pagos ? (
+                valida ? <div ref={botones} className="bm-paypal" /> : <button type="button" className="bm-pujar" disabled>Pujar {eur(Math.max(importe || 0, 0))}</button>
+              ) : (
+                <button type="button" className="bm-pujar" disabled={!valida} onClick={porInstagram}>Pujar {eur(Math.max(importe || 0, 0))}</button>
+              )}
+              {aviso && <p className="bm-aviso">{aviso}</p>}
+              <p>{pagos ? "Pagas con tarjeta o PayPal y el sitio es tuyo al momento. Si otra marca puja más, te devolvemos el dinero solo." : "De momento la puja se confirma por mensaje en Instagram. No pagas nada hasta que lo confirmemos."}</p>
+              <p className="bm-prohibido">No acepto apuestas, alcohol, vapeadores, cripto ni +18. Si una pegatina no cumple, se quita y se devuelve el dinero.</p>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
