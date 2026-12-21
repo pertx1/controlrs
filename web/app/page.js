@@ -1,98 +1,185 @@
 import Mac from "../components/Mac";
-import Barra, { eur } from "../components/Barra";
-import { SITIOS, TALLAS, SUBIDA } from "../lib/mac";
+import { SITIOS, HISTORIAL, ESQUINA, ESQUINA_ANTES, TALLAS, META, SUBIDA, recaudado, eur } from "../lib/mac";
 import { SITIO } from "../lib/config";
 
 export const metadata = {
   title: { absolute: "Marcas en mi Mac" },
-  description: "Tengo 15 años y subasto sitios de mi Mac para marcas. Desde 1 €. No paro hasta llegar a 1.500 €.",
+  description: "Tengo 15 años y subasto los sitios de mi Mac. Todos empiezan en 1 €. No paro hasta llegar a 1.500 €.",
 };
-
-export const viewport = { themeColor: "#0b0b0e" };
+export const viewport = { themeColor: "#ffffff" };
 
 const PREGUNTAS = [
-  ["¿Cuánto cuesta?", "Todos los sitios empiezan en 1 €. Gana la puja más alta. Para superar a alguien tienes que poner al menos 1 € más."],
-  ["¿Cómo pago?", "Me escribes por Instagram y te paso cómo pagar. Los pagos los gestiona mi padre o mi madre. Tu marca solo entra cuando está pagado."],
-  ["¿Y si me superan?", "Te avisamos por Instagram y puedes volver a pujar. Si no pujas, te devolvemos lo que pagaste."],
-  ["¿Hasta cuándo?", "Hasta que la barra llegue a 1.500 €. Entonces el Mac se cierra y pego las pegatinas de verdad."],
-  ["¿Qué marcas no?", "Apuestas, alcohol, vapeadores, cripto y cualquier cosa para mayores de 18. Las reviso todas a mano."],
+  ["¿Esto va en serio?", "Sí. Cuando la barra llegue a 1.500 €, pego las pegatinas de verdad en mi Mac y lo enseño en vídeo."],
+  ["¿Cuánto cuesta un sitio?", "Todos empiezan en 1 €. Se lo queda la puja más alta. Para superar a alguien tienes que poner al menos 1 € más."],
+  ["¿Qué me llevo?", "Tu pegatina en mi Mac, tu marca en los vídeos de la serie (marcados como publicidad) y un enlace a tu web en esta página."],
+  ["¿Cómo se paga?", "Me escribes por Instagram y te paso cómo pagar. Como tengo 15 años, los pagos los gestiona mi padre o mi madre. Tu marca solo entra cuando está pagado."],
+  ["¿Y si alguien me supera?", "Te avisamos y puedes volver a pujar. Si no pujas, te devolvemos lo que pagaste."],
+  ["¿Puede entrar cualquier marca?", "No: nada de apuestas, alcohol, vapeadores, cripto ni nada para mayores de 18. Las reviso todas a mano."],
+  ["¿Cuándo acaba?", "Cuando lleguemos a 1.500 €. Hasta entonces no paro."],
 ];
 
+const fecha = (f) => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+
 export default function Inicio() {
-  const ranking = SITIOS.filter((s) => s.marca && !s.comentario).sort((a, b) => b.puja - a.puja);
+  const total = recaudado();
+  const pct = Math.min((total / META) * 100, 100);
+  const ocupados = SITIOS.filter((s) => s.marca).length;
+  const ranking = SITIOS.filter((s) => s.marca).sort((a, b) => b.puja - a.puja);
+  const dias = Object.entries(
+    HISTORIAL.reduce((acc, h) => ((acc[h.fecha] ||= []).push(h), acc), {})
+  ).sort((a, b) => (a[0] < b[0] ? 1 : -1));
+
   return (
-    <main className="mp">
-      <Barra />
+    <div className="bm">
+      <div className="bm-aviso">Todos los sitios empiezan en 1&nbsp;€ · No paro hasta llegar a 1.500&nbsp;€</div>
+      <nav className="bm-nav">
+        <div className="bm-nav-in">
+          <a className="bm-logo" href="#"><i>💻</i> Marcas en mi Mac</a>
+          <div className="bm-links">
+            <a href="#subasta">La subasta</a>
+            <a href="#ranking">Ranking</a>
+            <a href="#como">Cómo funciona</a>
+            <a href="#esquina">La esquina</a>
+          </div>
+          <a className="bm-cta" href={SITIO.instagram} rel="noopener">Pujar</a>
+        </div>
+      </nav>
 
-      <header style={{ marginTop: 22 }}>
-        <span className="chip">@pertx.lab</span>
-        <h1>
-          Marcas en mi <em>Mac</em>
-        </h1>
-        <p className="intro">Tengo 15 años y subasto los sitios de mi Mac. Todos empiezan en 1&nbsp;€ y se queda el que más pone. No paro hasta llegar a 1.500&nbsp;€.</p>
-      </header>
+      <div className="bm-blanco">
+        <header className="bm-hero">
+          <a className="bm-esquina" href="#esquina">
+            <small>💬 la esquina · comentario con más likes</small>
+            <b>{ESQUINA.texto ? `«${ESQUINA.texto}»` : "Aquí irá tu comentario"}</b>
+            {ESQUINA.usuario ? `@${ESQUINA.usuario} · ${ESQUINA.likes} likes` : "Comenta en mis vídeos"}
+          </a>
+          <div className="bm-stats">
+            <span><b>{SITIOS.length}</b> sitios</span>
+            <span><b>{ocupados}/{SITIOS.length}</b> ocupados</span>
+            <span><b>{HISTORIAL.length}</b> pujas</span>
+          </div>
+          <h1>Tu marca, en mi Mac.</h1>
+          <p className="bm-sub">Tengo 15 años y subasto los sitios de mi Mac. Tu logo sale en todos los vídeos de la serie.</p>
+          <div className="bm-barra">
+            <div className="bm-barra-cifras">
+              <b>{eur(total)}</b><span>recaudados</span>
+              <em>meta 1.500&nbsp;€ · <b>{Math.floor(pct)}&nbsp;%</b></em>
+            </div>
+            <div className="bm-barra-fondo" role="progressbar" aria-valuemin={0} aria-valuemax={META} aria-valuenow={total}>
+              <div className="bm-barra-relleno" style={{ width: `${Math.max(pct, 1)}%` }} />
+            </div>
+            <p>{pct >= 100 ? "¡Meta conseguida! 🎉" : "La subasta no se cierra hasta llegar a 1.500\u00a0€."}</p>
+          </div>
+        </header>
+        <Mac />
+      </div>
 
-      <Mac />
+      <section className="bm-sec" id="subasta">
+        <p className="bm-estado"><i /> Subasta abierta · {ocupados} de {SITIOS.length} sitios con dueño</p>
+        <h2>La subasta, abierta.</h2>
+        <p className="bm-texto">Todos los sitios empiezan en 1&nbsp;€: grandes, medianos y pequeños. Gana la puja más alta. Para superar a alguien, al menos {SUBIDA}&nbsp;€ más.</p>
 
-      <section className="mp-card">
-        <h2>Los sitios</h2>
-        <table className="mp-tabla">
-          <tbody>
-            {SITIOS.map((s) => (
-              <tr key={s.n}>
-                <td>#{s.n}</td>
-                <td>{s.comentario ? "Comentario" : TALLAS[s.talla]}</td>
-                <td>{s.comentario ? "con más likes" : s.marca || "libre"}</td>
-                <td>{s.comentario ? "—" : s.puja ? eur(s.puja) : "desde 1\u00a0€"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="bm-caja" id="ranking">
+          <div className="bm-caja-tit"><span>Top marcas en el Mac</span></div>
+          {ranking.length ? ranking.slice(0, 3).map((s, i) => (
+            <div className="bm-fila" key={s.n}>
+              <span className={`bm-medalla m${i + 1}`}>{i + 1}</span>
+              <span>{s.web ? <a href={s.web} rel="noopener sponsored">{s.marca}</a> : s.marca} <span className="gris">· {s.nombre}</span></span>
+              <span className="der">{eur(s.puja)}</span>
+            </div>
+          )) : <p className="bm-vacio">Todavía no hay ninguna marca. La primera puja sale en el próximo vídeo.</p>}
+        </div>
+
+        <div className="bm-caja">
+          <table className="bm-tabla">
+            <thead><tr><th>Sitio</th><th>Tamaño</th><th>De</th><th>Puja actual</th></tr></thead>
+            <tbody>
+              {SITIOS.map((s) => (
+                <tr key={s.n}>
+                  <td>#{s.n} {s.nombre}</td>
+                  <td>{TALLAS[s.talla]}</td>
+                  <td className={s.marca ? "" : "libre"}>{s.marca || "libre"}</td>
+                  <td className={s.puja ? "puja" : "libre"}>{s.puja ? eur(s.puja) : "desde 1\u00a0€"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style={{ fontSize: 15, margin: "30px 0 4px" }}>Día a día</h3>
+        <p className="bm-texto" style={{ marginBottom: 12 }}>Cada puja cobrada, el día que entró.</p>
+        <div className="bm-caja">
+          {dias.length ? dias.map(([f, hs]) => (
+            <details key={f} className="bm-dia">
+              <summary className="bm-fila">
+                <span>{fecha(f)}<br /><small className="gris">{hs.length} {hs.length === 1 ? "puja" : "pujas"}</small></span>
+                <span className="der" style={{ color: "var(--t)" }}>{eur(hs.reduce((s, h) => s + h.importe, 0))}</span>
+              </summary>
+              {hs.map((h, i) => (
+                <div className="bm-fila" key={i} style={{ background: "#fafafa" }}>
+                  <span>{h.marca} <span className="gris">· sitio {h.sitio}</span></span>
+                  <span className="der">{eur(h.importe)}</span>
+                </div>
+              ))}
+            </details>
+          )) : <p className="bm-vacio">Aún no hay pujas. ¿Serás la primera marca?</p>}
+        </div>
       </section>
 
-      {ranking.length > 0 && (
-        <section className="mp-card">
-          <h2>🏆 Top marcas</h2>
-          <ol className="podio">
-            {ranking.slice(0, 3).map((s) => (
-              <li key={s.n}>
-                <b>{s.web ? <a href={s.web} rel="noopener sponsored">{s.marca}</a> : s.marca}</b>
-                <span>{eur(s.puja)}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
-
-      <section className="mp-card">
-        <h2>Cómo funciona</h2>
-        <ol>
-          <li>Elige un sitio del Mac. Cuanto más grande, más se ve.</li>
-          <li>Puja por Instagram. Mínimo 1&nbsp;€, o {SUBIDA}&nbsp;€ más que la puja actual.</li>
-          <li>Cuando la barra llega a 1.500&nbsp;€, pego tu pegatina y sale en vídeo, marcado como publicidad.</li>
-        </ol>
+      <section className="bm-sec bm-blanco" id="como" style={{ maxWidth: "none" }}>
+        <div style={{ maxWidth: 860, margin: "0 auto" }}>
+          <h2>Cómo funciona</h2>
+          <div className="bm-pasos">
+            <div className="bm-paso"><b>1</b><h3>Elige un sitio</h3><p>Toca un sitio del Mac. Cuanto más grande, más se ve en los vídeos.</p></div>
+            <div className="bm-paso"><b>2</b><h3>Puja</h3><p>Escríbeme por Instagram. Desde 1&nbsp;€, o {SUBIDA}&nbsp;€ más que la puja actual.</p></div>
+            <div className="bm-paso"><b>3</b><h3>A tu Mac… bueno, al mío</h3><p>Al llegar a 1.500&nbsp;€ pego las pegatinas de verdad y lo enseño en vídeo.</p></div>
+          </div>
+        </div>
       </section>
 
-      <section className="mp-card">
-        <h2>💬 El sitio del comentario</h2>
-        <p>El sitio 11 no se compra: se lo queda el comentario con más likes entre todos los vídeos de la serie.</p>
-      </section>
-
-      <section className="mp-card preguntas">
+      <section className="bm-sec bm-faq">
         <h2>Preguntas</h2>
         {PREGUNTAS.map(([p, r]) => (
-          <details key={p}>
-            <summary>{p}</summary>
-            <p>{r}</p>
-          </details>
+          <details key={p}><summary>{p}</summary><p>{r}</p></details>
         ))}
       </section>
 
-      <div className="mp-redes">
-        <a href={SITIO.tiktok} rel="noopener">TikTok</a>
-        <a href={SITIO.instagram} rel="noopener">Instagram</a>
+      <section className="bm-sec" id="esquina" style={{ paddingTop: 10 }}>
+        <h2>La esquina</h2>
+        <p className="bm-texto">Un hueco arriba a la izquierda de esta web que no se compra: se lo queda el comentario con más likes entre todos los vídeos de la serie. Si otro comentario le supera, le quita el sitio.</p>
+        <div className="bm-caja">
+          {ESQUINA.usuario ? (
+            <div className="bm-fila" style={{ background: "#f3f8ff" }}>
+              <span>@{ESQUINA.usuario} <span className="gris">· «{ESQUINA.texto}»</span></span>
+              <span className="der" style={{ color: "var(--t)" }}>{ESQUINA.likes} likes<br /><small style={{ color: "var(--a)" }}>arriba ahora</small></span>
+            </div>
+          ) : <p className="bm-vacio">Aún vacía. Comenta en mis vídeos de la serie.</p>}
+          {ESQUINA_ANTES.map((e) => (
+            <div className="bm-fila" key={e.usuario}>
+              <span>@{e.usuario}</span>
+              <span className="der" style={{ color: "var(--t)" }}>{e.likes} likes<br /><small className="gris">{e.dias} días arriba</small></span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="bm-bio">
+        <div className="bm-bio-in">
+          <div className="bm-avatar" aria-hidden="true">👋</div>
+          <div>
+            <b>Hola, soy Pertx</b>
+            <p>Tengo 15 años y construyo negocios desde 0: una marca de ropa, webs y ahora una app. Esta subasta es mi nuevo reto. ¿Dudas? Escríbeme por <a href={SITIO.instagram} rel="noopener">Instagram</a> o <a href={SITIO.tiktok} rel="noopener">TikTok</a>.</p>
+          </div>
+        </div>
       </div>
-      <p className="mp-legal">Proyecto personal. No tiene relación con Apple.</p>
-    </main>
+      <div className="bm-pie-fondo">
+        <footer className="bm-pie">
+          <div className="bm-pie-links">
+            <a href="#subasta">La subasta</a><a href="#ranking">Ranking</a><a href="#como">Cómo funciona</a><a href="#esquina">La esquina</a>
+            <a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a>
+          </div>
+          <p>Proyecto personal. No tiene relación con Apple Inc. Mac es una marca de Apple Inc.</p>
+        </footer>
+      </div>
+    </div>
   );
 }

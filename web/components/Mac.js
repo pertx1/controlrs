@@ -1,66 +1,56 @@
 "use client";
 import { useState } from "react";
-import { SITIOS, TALLAS, MINIMO, SUBIDA, COMENTARIO } from "../lib/mac";
+import { SITIOS, TALLAS, MINIMO, SUBIDA, eur } from "../lib/mac";
 import { SITIO } from "../lib/config";
-
-const eur = (n) => String(n).replace(".", ",") + "\u00a0€";
 
 export default function Mac() {
   const [sel, setSel] = useState(null);
   const s = SITIOS.find((x) => x.n === sel);
-  const siguiente = s ? (s.puja ? s.puja + SUBIDA : MINIMO) : 0;
   return (
     <>
       <div className="escena">
         <div className="portatil">
           <div className="tapa">
             <div className="tapa-cara">
+              <span className="marca-centro">@pertx.lab</span>
               {SITIOS.map((x) => (
                 <button
                   key={x.n}
                   type="button"
-                  className={`sitio${x.marca ? " ocupado" : ""}${x.comentario ? " sitio-comentario" : ""}${sel === x.n ? " activo" : ""}`}
-                  style={{ left: `${x.x}%`, top: `${x.y}%`, width: `${x.w}%`, height: `${x.h}%`, "--c": x.color || "#d4ff3a" }}
+                  className={`sitio${x.marca ? " ocupado" : ""}${sel === x.n ? " activo" : ""}`}
+                  style={{ left: `${x.x}%`, top: `${x.y}%`, width: `${x.w}%`, height: `${x.h}%` }}
                   onClick={() => setSel(sel === x.n ? null : x.n)}
-                  aria-label={x.comentario ? "Sitio 11: comentario ganador" : `Sitio ${x.n}, ${TALLAS[x.talla]}: ${x.marca ? `${x.marca}, ${x.puja} €` : "libre"}`}
+                  aria-label={`Sitio ${x.n}, ${TALLAS[x.talla]}: ${x.marca ? `${x.marca}, ${eur(x.puja)}` : "libre, desde 1 €"}`}
                 >
-                  {x.comentario ? (
-                    <span>💬</span>
-                  ) : x.marca ? (
-                    <span>{x.marca}<small>{eur(x.puja)}</small></span>
+                  {x.marca ? (
+                    <>
+                      <span className="pega" style={{ background: x.logo ? "transparent" : x.color }}>
+                        {x.logo ? <img src={x.logo} alt={x.marca} /> : x.marca}
+                      </span>
+                      <span className="sp-precio">{eur(x.puja)}</span>
+                    </>
                   ) : (
-                    <span><i>{x.n}</i><small>{eur(MINIMO)}</small></span>
+                    <>
+                      <span className="num">{x.n}</span>
+                      <span className="sp-precio">{eur(MINIMO)}</span>
+                    </>
                   )}
                 </button>
               ))}
             </div>
             <div className="tapa-pantalla" />
-            <div className="canto canto-arriba" />
-            <div className="canto canto-izq" />
-            <div className="canto canto-der" />
+            <div className="canto-der" />
           </div>
-          <div className="base">
-            <div className="base-arriba" />
-          </div>
+          <div className="base"><div className="base-arriba" /></div>
         </div>
       </div>
-      <p className="toca">Toca un sitio del Mac para ver cómo pujar</p>
-
+      <p className="bm-toca">{s ? "\u00a0" : "Toca cualquier sitio para pujar."}</p>
       {s && (
-        <div className="mp-card ficha" role="status">
-          {s.comentario ? (
-            <>
-              <h2>Sitio 11 · el comentario ganador</h2>
-              <p>{COMENTARIO.texto ? `«${COMENTARIO.texto}» — @${COMENTARIO.usuario}` : "Este no se compra: se lo queda el comentario con más likes de todos los vídeos de la serie."}</p>
-            </>
-          ) : (
-            <>
-              <h2>Sitio {s.n} · {TALLAS[s.talla]}</h2>
-              <p>{s.marca ? <>Ahora lo tiene <b>{s.marca}</b> con <b>{eur(s.puja)}</b>.</> : "Libre. Nadie ha pujado todavía."}</p>
-              <p className="ficha-puja">Puja mínima: <b>{eur(siguiente)}</b></p>
-              <a className="mp-boton" href={SITIO.instagram} rel="noopener">Pujar por Instagram</a>
-            </>
-          )}
+        <div className="bm-ficha" role="status">
+          <h3>Sitio {s.n} · {s.nombre}</h3>
+          <p>{TALLAS[s.talla]}. {s.marca ? <>Ahora lo tiene <b>{s.marca}</b> con <b>{eur(s.puja)}</b>.</> : "Libre: nadie ha pujado todavía."}</p>
+          <p>Para quedártelo: <b>{eur(s.puja ? s.puja + SUBIDA : MINIMO)}</b> o más.</p>
+          <a className="bm-boton" href={SITIO.instagram} rel="noopener">Pujar por Instagram</a>
         </div>
       )}
     </>
