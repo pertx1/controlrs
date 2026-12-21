@@ -129,3 +129,23 @@ button:disabled { opacity: .6; cursor: default; }
 .fuerte { color: var(--violeta); font-weight: 900; }
 
 .prompt { margin: 0; white-space: pre-wrap; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 13px; line-height: 1.55; background: var(--lila); border-left: 4px solid var(--violeta); border-radius: 12px; padding: 14px 16px; color: var(--texto); }
+
+/* Serie «Marcas en mi Mac» */
+.barra { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0 8px; margin: -28px 0 14px; border-bottom: 1px solid var(--line); }
+.barra-cifras { display: flex; align-items: baseline; gap: 8px; }
+.barra-cifras b { font-size: 26px; font-weight: 900; color: var(--violeta); letter-spacing: -0.02em; }
+.barra-cifras span { color: var(--gris); font-weight: 700; }
+.barra-fondo { height: 16px; border-radius: 999px; background: var(--lila); overflow: hidden; margin-top: 6px; }
+.barra-relleno { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--violeta), var(--violeta-2)); transition: width 0.6s ease; }
+.barra-nota { margin: 6px 0 0; font-size: 12.5px; color: var(--gris); font-weight: 600; }
+.mac-cabecera { margin: 8px 0 18px; }
+.mac { margin: 0 auto; max-width: 520px; }
+.mac-tapa { position: relative; aspect-ratio: 16 / 10.4; background: #2b2a30; border: 10px solid #1c1b20; border-radius: 18px 18px 6px 6px; overflow: hidden; box-shadow: var(--sombra); }
+.mac-base { height: 12px; margin: 0 -4%; background: linear-gradient(#cfcdd6, #a9a6b2); border-radius: 0 0 14px 14px; }
+.zona { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; border: 1.5px solid #2b2a30; overflow: hidden; padding: 2px; }
+.zona span { color: #fff; font-weight: 800; font-size: clamp(9px, 2.4vw, 14px); line-height: 1.1; overflow-wrap: anywhere; }
+.zona small { display: block; font-weight: 600; opacity: 0.8; font-size: 0.8em; }
+.zona-libre { background: repeating-linear-gradient(45deg, #34333a 0 8px, #393840 8px 16px); }
+.zona-libre span { color: #9d9aa8; }
+.zona-comentario { background: var(--lila); }
+.zona-comentario span { color: var(--violeta); font-size: clamp(8px, 2vw, 11px); }

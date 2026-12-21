@@ -1,45 +1,54 @@
-import Link from "next/link";
-import { DATOS, SITIO } from "../lib/config";
-
-const ENLACES = [
-  { href: "/regalo", icono: "01", titulo: "Gratis: mi prompt para hacer una web", texto: "El que uso con la IA. Cópialo y pégalo.", destacado: true },
-  { href: "/guia", icono: "02", titulo: "Pack: tu web y tu tienda con IA\u00a0·\u00a09\u00a0€", texto: "10 prompts, calculadora de márgenes y hoja de cuentas." },
-  { href: "/servicios", icono: "03", titulo: "¿Tu negocio o tu marca no tiene web?", texto: "Te la hago yo. Desde 49\u00a0€." },
-  { href: "/creadores", icono: "04", titulo: "Mi web para creadores", texto: "Lleva todas tus redes desde un sitio. Lista de espera." },
-];
+import Mac from "../components/Mac";
+import Barra from "../components/Barra";
+import { PUJAS } from "../lib/mac";
+import { SITIO } from "../lib/config";
 
 export default function Inicio() {
+  const marcas = PUJAS.filter((p) => p.importe > 0).sort((a, b) => b.importe - a.importe);
   return (
     <main className="contenedor">
-      <header className="cabecera">
+      <Barra />
+
+      <header className="mac-cabecera">
         <p className="kicker">@pertx.lab</p>
         <h1>
-          construyo negocios <span className="acento">{"desde\u00a00"}</span>
+          marcas en mi <span className="acento">Mac</span>
         </h1>
-        <p className="sub">Ropa, reventa y apps con IA. Menor de edad y con todos los números, sin humo.</p>
-        <img className="foto" src="/pertx-explica.webp" alt="Pertx sentado en un sillón negro, con la cara pixelada" width="250" height="444" />
+        <p className="sub">Tengo 15 años y voy a llenar mi Mac de marcas. Desde 1&nbsp;€. Cuanto más pujas, más espacio ocupas. No paro hasta llegar a 1.500&nbsp;€.</p>
       </header>
 
-      <section className="datos" aria-label="Mis números">
-        {DATOS.map((d) => (
-          <div className="dato" key={d.texto}>
-            <b>{d.cifra}</b>
-            <span>{d.texto}</span>
-          </div>
-        ))}
+      <Mac />
+
+      <section className="panel">
+        <h2>Cómo entrar</h2>
+        <ol className="lista">
+          <li>Escríbeme por <a href={SITIO.instagram} rel="noopener">Instagram</a> con tu marca y cuánto pones (mínimo 1&nbsp;€).</li>
+          <li>Cuando está pagado, tu marca entra en el Mac. Cada 15&nbsp;€ = 1&nbsp;% del Mac.</li>
+          <li>Sale en el siguiente vídeo, marcado como publicidad.</li>
+        </ol>
+        <p className="aviso">Los pagos los gestiona mi padre o mi madre. No acepto apuestas, alcohol, vapeadores, cripto ni nada para mayores de 18.</p>
       </section>
 
-      <nav className="enlaces">
-        {ENLACES.map((e) => (
-          <Link key={e.href} href={e.href} className={`boton${e.destacado ? " destacado" : ""}`}>
-            <span className="icono" aria-hidden="true">{e.icono}</span>
-            <span>
-              <b>{e.titulo}</b>
-              <small>{e.texto}</small>
-            </span>
-          </Link>
-        ))}
-      </nav>
+      <section className="panel">
+        <h2>💬 El comentario ganador</h2>
+        <p>El comentario con más likes entre todos los vídeos de la serie se queda un hueco en el Mac.</p>
+      </section>
+
+      {marcas.length > 0 && (
+        <section className="panel">
+          <h2>Marcas dentro</h2>
+          <table className="tabla">
+            <tbody>
+              {marcas.map((m) => (
+                <tr key={m.marca}>
+                  <td>{m.web ? <a href={m.web} rel="noopener sponsored">{m.marca}</a> : m.marca}</td>
+                  <td>{m.importe}&nbsp;€</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
 
       <div className="redes">
         <a href={SITIO.tiktok} rel="noopener">TikTok</a>
