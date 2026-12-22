@@ -20,7 +20,8 @@ def moneda(): t = T(.7); return sum(a * np.sin(2 * np.pi * f * t) for f, a in ((
 def nota(f, d=.5): t = T(d); return (np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 7) * np.minimum(1, t / .004)
 def latido(): t = T(.3); return np.sin(2 * np.pi * (48 * t + 3 * (1 - np.exp(-t * 30)))) * np.exp(-t * 15)
 fx = np.zeros(N + SR * 2)
-def pon(t, s, g): i = int(t * SR); fx[i:i + len(s)] += s * g if i + len(s) <= len(fx) else 0
+CORTE, D = 19.9, 2.9  # escena añadida: todo lo que va después se retrasa D (6 golpes de la música)
+def pon(t, s, g, fijo=False): i = int((t + (D if t >= CORTE and not fijo else 0)) * SR); fx[i:i + len(s)] += s * g if i + len(s) <= len(fx) else 0
 pon(0, aire(.6), .5)
 for i in range(10): pon(1.02 + i * .085, pega(.9 + i * .05), .42)
 pon(1.9, golpe(), .8); pon(1.95, aire(.7, 200, 2500), .6); pon(2.75, aire(.55, 500, 9000), .5)
@@ -35,12 +36,17 @@ pon(17.85, moneda(), .22)
 for i in range(12): pon(17.9 + i * .06, pop(1.2 + .06 * i), .12)
 for k, f in enumerate((523, 659, 784, 1047)): pon(18.42 + k * .05, nota(f, .9), .16)
 for b in (18.96, 19.81): pon(b, latido(), .8)
+for b in (20.66, 21.51): pon(b, latido(), .7, True)
+pon(20.0, aire(.35), .4, True); pon(20.04, pop(1.3), .3, True)
+for i in range(3): pon(20.92 + i * .1, pop(1 + .2 * i), .32, True)
+pon(22.0, aire(.3), .5, True); pon(22.3, golpe(), 1.0, True); pon(22.3, moneda(), .25, True)
 pon(20.0, aire(.45), .5)
 for i in range(10): pon(20.5 + i * .075, pop(.9 * 2 ** (i / 12)), .22)
 pon(21.84, aire(.45), .6); pon(22.36, golpe(), .7); pon(22.36, nota(1047, .7), .15)
 fx = fx[:N]
 voz = largo(lee(voz_f)); voz *= .9 / np.abs(voz).max()
-m = lee(mus_f)[int(.55 * SR):]; m = largo(m); t = np.arange(N) / SR
+m = lee(mus_f)[int(.55 * SR):]; c, d, x = int(CORTE * SR), int(D * SR), 1500; r = np.linspace(0, 1, x)
+m = np.concatenate([m[:c - x], m[c - x:c] * (1 - r) + m[c - d - x:c - d] * r, m[c - d:]]); m = largo(m); t = np.arange(N) / SR
 # en el apagón la música suena «tras la pared»; vuelve entera en 3,26 s
 osc = np.interp(t, [1.9, 1.97, 3.2, 3.25], [0, 1, 1, 0]); m = m * (1 - osc) + filtra(m, 1, 260) * osc * .9
 vn = int(.05 * SR); e = np.sqrt(np.convolve(voz ** 2, np.ones(vn) / vn, "same")); habla = np.clip(e / .06, 0, 1); k = int(.16 * SR); habla = np.convolve(habla, np.hanning(k) / np.hanning(k).sum(), "same")
