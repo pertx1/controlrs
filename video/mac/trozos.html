@@ -285,5 +285,9 @@ window.render=vv=>{
   const cg0=vq>=19.35,kc=cg0?back(p01(vq,19.35,19.6))*(1-p01(vq,20.34,20.44)):0;css("cta",{opacity:kc>0?1:0,transform:`translateX(-50%) scale(${kc*(1+.025*Math.sin((vq-19.6)*9))})`});
   css("ej",{top:t>16.7?"1604px":"1508px",opacity:!propia&&((t>14.1&&t<16.5)||(t>16.8&&t<19.9))&&!(tx>.02&&tx<.55)?1:0});css("dedo",{opacity:0});css("flash",{opacity:Math.max(0,...[[GF,.75],[QF,.6],[LF,.5]].map(([a,g])=>vv>=a?g*(1-p01(vv,a,a+.16)):0))});
 };
+// foto de perfil: el Mac con pegatinas, solo y sin fondo
+window.perfil=()=>{ocultar();mac.visible=tapa.visible=man.visible=dentro.visible=true;suelo.visible=false;mac.position.set(0,0,0);mac.rotation.set(0,0,0);mac.scale.setScalar(1);ranuras.forEach(m=>m.visible=false);
+  pegs.forEach((m,i)=>{m.visible=true;m.position.set(SIT[i].x,SIT[i].y,LG/2+.012);m.rotation.set(0,0,(az(i+3)-.5)*.09);m.scale.setScalar(1)});
+  cam.position.set(-1.9,2.3,11.2);cam.lookAt(0,1.12,0);cam.updateMatrixWorld();R.setSize(2160,3840,false);R.render(S,cam);return R.domElement.toDataURL("image/png")};
 window.listo=true;
 </script></body></html>
