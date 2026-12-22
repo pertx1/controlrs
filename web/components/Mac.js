@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { SITIOS as BASE, TALLAS, MINIMO, SUBIDA, eur } from "../lib/mac";
+import { SITIOS as BASE, ESQUINA, TALLAS, MINIMO, SUBIDA, eur } from "../lib/mac";
 import { SITIO } from "../lib/config";
 
 export default function Mac({ sitios: SITIOS = BASE, pagos = "" }) {
@@ -48,6 +48,9 @@ export default function Mac({ sitios: SITIOS = BASE, pagos = "" }) {
                 )}
               </button>
             ))}
+            <a className="sitio-once" href="#esquina" aria-label={`Sitio 11, no se vende: ${ESQUINA.usuario ? `@${ESQUINA.usuario}` : "para el comentario con más likes"}`}>
+              {ESQUINA.usuario ? `@${ESQUINA.usuario}` : "TÚ"}
+            </a>
           </div>
         </div>
       </div>

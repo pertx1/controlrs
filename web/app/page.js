@@ -44,7 +44,7 @@ export default async function Inicio() {
             <a href="#subasta">La subasta</a>
             <a href="#ranking">Ranking</a>
             <a href="#como">Cómo funciona</a>
-            <a href="#esquina">La esquina</a>
+            <a href="#esquina">El sitio 11</a>
           </div>
           <a className="bm-cta" href={SITIO.instagram} rel="noopener">Pujar</a>
         </div>
@@ -53,7 +53,7 @@ export default async function Inicio() {
       <div className="bm-blanco">
         <header className="bm-hero">
           <a className="bm-esquina" href="#esquina">
-            <small>💬 la esquina · comentario con más likes</small>
+            <small>💬 sitio 11 · comentario con más likes</small>
             <b>{ESQUINA.texto ? `«${ESQUINA.texto}»` : "Aquí irá tu comentario"}</b>
             {ESQUINA.usuario ? `@${ESQUINA.usuario} · ${ESQUINA.likes} likes` : "Comenta en mis vídeos"}
           </a>
@@ -149,15 +149,15 @@ export default async function Inicio() {
       </section>
 
       <section className="bm-sec" id="esquina" style={{ paddingTop: 10 }}>
-        <h2>La esquina</h2>
-        <p className="bm-texto">Un hueco arriba a la izquierda de esta web que no se compra: se lo queda el comentario con más likes entre todos los vídeos de la serie. Si otro comentario le supera, le quita el sitio.</p>
+        <h2>El sitio 11</h2>
+        <p className="bm-texto">El sitio 11, al lado de la manzana, no se vende. Es gratis para el comentario con más likes entre todos los vídeos de la serie. Mientras la subasta está abierta, si otro comentario le supera, le quita el sitio. El que vaya primero al cerrar se queda con su pegatina en el Mac. Valen las mismas normas que para las marcas.</p>
         <div className="bm-caja">
           {ESQUINA.usuario ? (
             <div className="bm-fila" style={{ background: "#f3f8ff" }}>
               <span>@{ESQUINA.usuario} <span className="gris">· «{ESQUINA.texto}»</span></span>
               <span className="der" style={{ color: "var(--t)" }}>{ESQUINA.likes} likes<br /><small style={{ color: "var(--a)" }}>arriba ahora</small></span>
             </div>
-          ) : <p className="bm-vacio">Aún vacía. Comenta en mis vídeos de la serie.</p>}
+          ) : <p className="bm-vacio">Aún vacío. Comenta en mis vídeos de la serie.</p>}
           {ESQUINA_ANTES.map((e) => (
             <div className="bm-fila" key={e.usuario}>
               <span>@{e.usuario}</span>
@@ -179,7 +179,7 @@ export default async function Inicio() {
       <div className="bm-pie-fondo">
         <footer className="bm-pie">
           <div className="bm-pie-links">
-            <a href="#subasta">La subasta</a><a href="#ranking">Ranking</a><a href="#como">Cómo funciona</a><a href="#esquina">La esquina</a>
+            <a href="#subasta">La subasta</a><a href="#ranking">Ranking</a><a href="#como">Cómo funciona</a><a href="#esquina">El sitio 11</a>
             <a href="/aviso-legal">Aviso legal</a><a href="/privacidad">Privacidad</a>
           </div>
           <p>Proyecto personal. No tiene relación con Apple Inc. Mac es una marca de Apple Inc.</p>

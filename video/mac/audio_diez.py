@@ -43,10 +43,16 @@ pon(22.0, aire(.3), .5, True); pon(22.3, golpe(), 1.0, True); pon(22.3, moneda()
 pon(20.0, aire(.45), .5)
 for i in range(10): pon(20.5 + i * .075, pop(.9 * 2 ** (i / 12)), .22)
 pon(21.84, aire(.45), .6); pon(22.36, golpe(), .7); pon(22.36, nota(1047, .7), .15)
+Z = 25.62  # final: el comentario con más likes se pega al lado de la manzana
+pon(Z, aire(.4), .5, True); pon(Z + .24, pega(1.2), .5, True)
+for i in range(12): pon(Z + .62 + i * .07, pop(1.1 * 2 ** (i / 12)), .2, True)
+pon(Z + 1.6, aire(.34), .6, True); pon(Z + 1.92, golpe(), 1.1, True); pon(Z + 1.92, pega(), .7, True); pon(Z + 2.27, moneda(), .22, True)
 fx = fx[:N]
 voz = largo(lee(voz_f)); voz *= .9 / np.abs(voz).max()
 m = lee(mus_f)[int(.55 * SR):]; c, d, x = int(CORTE * SR), int(D * SR), 1500; r = np.linspace(0, 1, x)
-m = np.concatenate([m[:c - x], m[c - x:c] * (1 - r) + m[c - d - x:c - d] * r, m[c - d:]]); m = largo(m); t = np.arange(N) / SR
+m = np.concatenate([m[:c - x], m[c - x:c] * (1 - r) + m[c - d - x:c - d] * r, m[c - d:]])
+c = int(24.6 * SR); m = np.concatenate([m[:c - x], m[c - x:c] * (1 - r) + m[c - d - x:c - d] * r, m[c - d:]])  # otros 6 golpes para el final
+m = largo(m); t = np.arange(N) / SR
 # en el apagón la música suena «tras la pared»; vuelve entera en 3,26 s
 osc = np.interp(t, [1.9, 1.97, 3.2, 3.25], [0, 1, 1, 0]); m = m * (1 - osc) + filtra(m, 1, 260) * osc * .9
 vn = int(.05 * SR); e = np.sqrt(np.convolve(voz ** 2, np.ones(vn) / vn, "same")); habla = np.clip(e / .06, 0, 1); k = int(.16 * SR); habla = np.convolve(habla, np.hanning(k) / np.hanning(k).sum(), "same")

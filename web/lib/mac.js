@@ -24,7 +24,7 @@ export const SITIOS = [
 // Historial de pujas cobradas: { fecha: "2026-12-22", sitio: 2, marca: "…", importe: 5 }
 export const HISTORIAL = [];
 
-// La esquina: el comentario con más likes de todos los vídeos de la serie. Sale arriba a la izquierda de la web.
+// La esquina: el comentario con más likes de todos los vídeos de la serie. Tiene el sitio 11 (al lado de la manzana, no se vende) y sale arriba a la izquierda de la web.
 export const ESQUINA = { texto: "", usuario: "", likes: 0 };
 export const ESQUINA_ANTES = []; // { usuario, likes, dias }
 
