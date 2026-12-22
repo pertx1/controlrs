@@ -136,7 +136,7 @@ function Puja({ s, pagos, cerrar }) {
       <div className="bm-modal" role="dialog" aria-modal="true" aria-labelledby="puja-titulo" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="bm-cerrar" onClick={cerrar} aria-label="Cerrar">×</button>
         <h3 id="puja-titulo">Sitio {s.n} · {s.nombre}</h3>
-        <p className="bm-sub">Pegatina {TALLAS[s.talla].toLowerCase()} · sale en todos los vídeos de la serie</p>
+        <p className="bm-lema">Pegatina {{ G: "grande", M: "mediana", P: "pequeña" }[s.talla]} · sale en todos los vídeos de la serie</p>
         <p className="bm-actual">{s.marca ? <>Ahora lo tiene <b>{s.marca}</b> con <b>{eur(s.puja)}</b></> : <>Libre · desde <b>{eur(MINIMO)}</b></>}</p>
 
         {hecho ? (
@@ -171,7 +171,7 @@ function Puja({ s, pagos, cerrar }) {
               ) : (
                 <button type="button" className="bm-pujar" disabled={!valida} onClick={porInstagram}>Pujar {eur(Math.max(importe || 0, 0))}</button>
               )}
-              {aviso && <p className="bm-aviso">{aviso}</p>}
+              {aviso && <p className="bm-error">{aviso}</p>}
               <p>{pagos ? "Pagas con tarjeta o PayPal y el sitio es tuyo al momento. Si otra marca puja más, te devolvemos el dinero solo." : "De momento la puja se confirma por mensaje en Instagram. No pagas nada hasta que lo confirmemos."}</p>
               <p className="bm-prohibido">Entran todas las marcas menos las que fomentan el odio y las que la ley no deja anunciar a un menor (apuestas, alcohol, tabaco/vapeo y +18). Si una pegatina no cumple, se quita y se devuelve el dinero.</p>
             </div>

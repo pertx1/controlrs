@@ -264,7 +264,7 @@ body:has(.bm) .pie { display: none; }
 .bm-modal-fondo { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .bm-modal { position: relative; width: min(100%, 460px); max-height: calc(100dvh - 32px); overflow: auto; background: #fff; color: var(--t); border-radius: 24px; padding: 26px 26px 20px; box-shadow: 0 30px 80px rgba(0,0,0,0.3); text-align: left; }
 .bm-modal h3 { margin: 0 32px 4px 0; font-size: 20px; font-weight: 700; text-transform: none; }
-.bm-sub { margin: 0 0 10px; color: var(--g); font-size: 14px; }
+.bm-lema { margin: 0 0 10px; color: var(--g); font-size: 14px; }
 .bm-actual { margin: 0 0 16px; font-size: 15px; }
 .bm .bm-cerrar, .bm-cerrar { position: absolute; top: 18px; right: 18px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--g); font-size: 24px; line-height: 1; padding: 0; cursor: pointer; box-shadow: none; }
 .bm-cerrar:hover { background: #f2f2f7; }
@@ -288,7 +288,7 @@ body:has(.bm) .pie { display: none; }
 .bm-pie p { margin: 10px 0 0; font-size: 12.5px; color: var(--g); line-height: 1.45; }
 .bm-pie .bm-prohibido { margin-top: 4px; }
 .bm-paypal { min-height: 48px; }
-.bm-aviso { color: #c4271c !important; font-weight: 600; font-size: 14px !important; }
+.bm-error { color: #c4271c !important; font-weight: 600; font-size: 14px !important; }
 .bm-hecho { margin: 18px 0 6px; padding: 18px; border-radius: 14px; background: #e8f6ec; color: var(--v); font-weight: 700; font-size: 18px; text-align: center; }
 .bm-admin { max-width: 720px; margin: 40px auto; padding: 0 16px; }
 .bm-admin input { font: inherit; padding: 10px 12px; border: 1px solid #d2d2d7; border-radius: 10px; width: 100%; box-sizing: border-box; }

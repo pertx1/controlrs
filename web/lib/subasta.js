@@ -47,12 +47,15 @@ export const leerPuja = async (id) => (await leerJSON(`subasta/pujas/${id}.json`
 export const guardarPuja = (p) => guardarJSON(`subasta/pujas/${p.id}.json`, p);
 export const minimoDe = (estado, n) => (estado.sitios[n] ? estado.sitios[n].importe + SUBIDA : MINIMO);
 
+// Las marcas escriben «tumarca.com»: sin https:// el navegador lo tomaría como una página de esta web.
+export const enlace = (w) => (w ? `https://${String(w).replace(/^https?:\/\//i, "")}` : "");
+
 // Lo que ve la web: el diseño de los sitios + quién los tiene.
 export async function cargarSubasta() {
   const { datos } = await leerEstado();
   const sitios = SITIOS.map((s) => {
     const d = datos.sitios[s.n];
-    return d ? { ...s, marca: d.marca, puja: d.importe, web: d.web, logo: d.logo ? `/api/mac/logo/${s.n}?v=${d.id}` : "" } : s;
+    return d ? { ...s, marca: d.marca, puja: d.importe, web: enlace(d.web), logo: d.logo ? `/api/mac/logo/${s.n}?v=${d.id}` : "" } : s;
   });
   return { sitios, historial: datos.historial || [], activa: activa() };
 }

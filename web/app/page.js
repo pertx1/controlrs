@@ -60,7 +60,7 @@ export default async function Inicio() {
           <div className="bm-stats">
             <span><b>{SITIOS.length}</b> sitios</span>
             <span><b>{ocupados}/{SITIOS.length}</b> ocupados</span>
-            <span><b>{HISTORIAL.length}</b> pujas</span>
+            <span><b>{HISTORIAL.length}</b> {HISTORIAL.length === 1 ? "puja" : "pujas"}</span>
           </div>
           <h1>Tu marca, en mi Mac.</h1>
           <p className="bm-sub">Tengo 15 años y no tengo Mac. Subasto los sitios de su tapa: tu logo sale en todos los vídeos de la serie. Lo que pase de 1.500&nbsp;€, para una asociación benéfica.</p>
@@ -88,7 +88,7 @@ export default async function Inicio() {
           {ranking.length ? ranking.slice(0, 3).map((s, i) => (
             <div className="bm-fila" key={s.n}>
               <span className={`bm-medalla m${i + 1}`}>{i + 1}</span>
-              <span>{s.web ? <a href={s.web} rel="noopener sponsored">{s.marca}</a> : s.marca} <span className="gris">· {s.nombre}</span></span>
+              <span>{s.web ? <a href={s.web} target="_blank" rel="noopener sponsored">{s.marca}</a> : s.marca} <span className="gris">· {s.nombre}</span></span>
               <span className="der">{eur(s.puja)}</span>
             </div>
           )) : <p className="bm-vacio">Todavía no hay ninguna marca. La primera puja sale en el próximo vídeo.</p>}
