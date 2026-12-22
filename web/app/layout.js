@@ -1,5 +1,6 @@
 import "./globals.css";
 import Link from "next/link";
+import Script from "next/script";
 import { SITIO } from "../lib/config";
 import { Inter, Instrument_Serif } from "next/font/google";
 
@@ -28,6 +29,8 @@ export default function RootLayout({ children }) {
             <Link href="/aviso-legal">Aviso legal</Link>·<Link href="/privacidad">Privacidad</Link>
           </p>
         </footer>
+        {/* Contador de visitas de Vercel: sin cookies. Solo existe en producción */}
+        {process.env.VERCEL_ENV === "production" && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   );

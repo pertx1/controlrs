@@ -17,6 +17,7 @@ export default function Privacidad() {
         <li><b>Formulario de servicios:</b> nombre del negocio, email y tu mensaje, para responderte y preparar un presupuesto. Base legal: tu solicitud (medidas precontractuales).</li>
       </ul>
       <p>No usamos cookies de publicidad ni de seguimiento.</p>
+      <p>Contamos las visitas con Vercel Web Analytics, que no usa cookies. Vemos datos generales, como cuánta gente entra, desde qué web o red, qué páginas mira, el país y el tipo de dispositivo. No los usamos para saber quién eres.</p>
       <h2>Con quién se comparten</h2>
       <p>Solo con los proveedores que necesitamos para funcionar, que actúan como encargados del tratamiento: <b>MailerLite</b> (envío de emails), <b>Resend</b> (avisos del formulario), <b>Vercel</b> (alojamiento de la web), <b>Supabase</b> (base de datos donde se guarda el email que pones para desbloquear la calculadora, servidores en la UE) y <b>Gumroad</b> (venta de productos). Algunos pueden tratar datos fuera de la UE con las garantías del RGPD (cláusulas contractuales tipo). No vendemos tus datos a nadie.</p>
       <h2>Cuánto tiempo</h2>
