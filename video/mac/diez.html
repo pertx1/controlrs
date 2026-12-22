@@ -168,7 +168,8 @@ function ocultar(){[mac,quince,bar,coraz,devo,webM,...mov,...trozos,...gotas].fo
 /* ---------- cada fotograma ---------- */
 window.render=t=>{
   const css=(id,o)=>Object.assign(document.getElementById(id).style,o);
-  ocultar();camara(t);fondo(t);subs(t);
+  const tq=Math.floor(t*30+1e-4)/30; // los textos no llevan desenfoque
+  ocultar();camara(t);fondo(t);subs(tq);
   const osc=p01(t,1.9,1.99)*(1-p01(t,3.2,3.27));S.environmentIntensity=lerp(1,.16,osc);sol.intensity=lerp(1.5,.25,osc);suelo.material.opacity=lerp(.16,.4,osc);
   mac.visible=true;mac.position.set(0,0,0);mac.rotation.set(0,0,0);mac.scale.setScalar(1);tapa.visible=man.visible=true;
   let verR=0;
@@ -228,10 +229,10 @@ window.render=t=>{
   // 9 · la web de verdad en el móvil
   if(t>=21.8){const k=out3(p01(t,21.86,22.3));webM.visible=true;webM.position.copy(ante(540,1000+(1-k)*1500,7.3));webM.quaternion.copy(cam.quaternion).multiply(new T.Quaternion().setFromEuler(new T.Euler((1-k)*-.6,(1-k)*2.4-.1+Math.sin(t*1.6)*.08,0)));
     mac.position.z=-5*k;mac.position.y=-.6*k;
-    const f=cl(Math.floor((t-22.2)*30),0,NWEB-1);if(webM.f!==f){const g=webM.cv.getContext("2d"),im=web[f];g.fillStyle="#fff";g.fillRect(0,0,720,1539);g.drawImage(im,0,0,im.width,im.height,0,80,720,1280);const p=g.getImageData(4,1355,1,1).data;g.fillStyle=`rgb(${p[0]},${p[1]},${p[2]})`;g.fillRect(0,1358,720,181);const u=g.getImageData(4,82,1,1).data;g.fillStyle=`rgb(${u[0]},${u[1]},${u[2]})`;g.fillRect(0,0,720,81);webM.tx.needsUpdate=true;webM.f=f}}
+    const f=cl(Math.round((tq-22.2)*30),0,NWEB-1);if(webM.f!==f){const g=webM.cv.getContext("2d"),im=web[f];g.fillStyle="#fff";g.fillRect(0,0,720,1539);g.drawImage(im,0,0,im.width,im.height,0,80,720,1280);const p=g.getImageData(4,1355,1,1).data;g.fillStyle=`rgb(${p[0]},${p[1]},${p[2]})`;g.fillRect(0,1358,720,181);const u=g.getImageData(4,82,1,1).data;g.fillStyle=`rgb(${u[0]},${u[1]},${u[2]})`;g.fillRect(0,0,720,81);webM.tx.needsUpdate=true;webM.f=f}}
   ranuras.forEach((m,i)=>{m.visible=verR>0&&!((i===1)&&t>=11.4&&t<16.7);m.material.opacity=osc?.0+.9*(1-osc)+.35*osc:1});
   R.render(S,cam);
-  const kc=back(p01(t,22.3,22.55));css("cta",{opacity:kc>0?1:0,transform:`translateX(-50%) scale(${kc*(1+.025*Math.sin((t-22.5)*9))})`});
+  const kc=back(p01(tq,22.3,22.55));css("cta",{opacity:kc>0?1:0,transform:`translateX(-50%) scale(${kc*(1+.025*Math.sin((tq-22.5)*9))})`});
   css("ej",{top:t>16.7?"1604px":"1508px",opacity:(t>14.1&&t<16.5)||(t>16.8&&t<19.9)?1:0});css("dedo",{opacity:0});css("flash",{opacity:t>=3.2&&t<3.5?.9*(1-p01(t,3.24,3.5)):0});
 };
 window.listo=true;
