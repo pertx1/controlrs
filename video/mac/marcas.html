@@ -183,7 +183,7 @@ function subs(t){const g=G.filter(x=>x[0].s-.04<=t).pop();const osc=false;
 /* ---------- fotogramas de la web ---------- */
 window.cargar=async w=>{W=w;let c=[];W.forEach((x,i)=>{c.push(x);const n=W[i+1],largo=c.map(y=>y.w).join(" ").length;if(/[.,?]$/.test(x.w)&&x.w!=="1.500,"||(c.length>=4&&n?.w!=="€.")||(n&&n.w!=="€."&&n.w!=="1"&&largo+n.w.length>15)||!n){G.push(c);c=[]}});
   // foto del Mac con la pegatina para las pantallas de los móviles
-  ocultar();mac.visible=true;tapa.visible=man.visible=true;ranuras.forEach((m,i)=>m.visible=i!==1);tuya.visible=true;tuya.position.set(SIT[1].x,SIT[1].y,LG/2+.012);tuya.rotation.set(0,0,0);tuya.scale.setScalar(1);
+  ocultar();ocu.visible=true;ocu.position.set(SIT[0].x,SIT[0].y,LG/2+.012);ocu.rotation.set(0,0,-.03);ocu.scale.setScalar(1);mac.visible=true;tapa.visible=man.visible=true;ranuras.forEach((m,i)=>m.visible=i!==1);tuya.visible=true;tuya.position.set(SIT[1].x,SIT[1].y,LG/2+.012);tuya.rotation.set(0,0,0);tuya.scale.setScalar(1);
   const tonos=["#ffffff","#dfeaff","#ffe9d6","#e2f7e7","#f1e4ff","#ffe1e8","#e4f6fa"];
   for(let i=0;i<NM;i++){mov.forEach(m=>m.visible=false);const y=(-.75+i*.26);cam.position.set(Math.sin(y)*10.6,2.6+(i%3)*.5,Math.cos(y)*10.6);cam.lookAt(0,1.15,0);cam.updateMatrixWorld();R.render(S,cam);
     const t=tex(540,1154,(g,a,b)=>{g.fillStyle=tonos[i];g.fillRect(0,0,a,b);g.drawImage(R.domElement,0,0,1080,1920,-20,110,580,1031);g.fillStyle="#1d1d1f";g.font="800 74px "+F;g.textAlign="center";g.letterSpacing="-3px";g.fillText("Vídeo "+(i+1),a/2,190)});
@@ -204,7 +204,9 @@ const KV=[[0,camPos(-.42,.15,11.6,0,1.42),out3],[1.05,camPos(-.24,.13,11,0,1.42)
 const IV=[[LOGO,1.8],[2.06,.6],[8.52,1.2],[OCUP,1],[OTRA,1.8],[GR,1.6],[COM+1.25,1.1],[16.46,.9]];
 const tramo=(v,L)=>{let i=0;while(i<L.length-2&&v>=L[i+1][0])i++;const[a,A]=L[i],[b,B]=L[i+1];return A+(B-A)*cl((v-a)/(b-a))};
 const lerpq=(e)=>new T.Quaternion().setFromEuler(new T.Euler(...e));
-const ocu=peg(SIT[0].w*1.04,SIT[0].h*1.04,"#6e7078","OCUPADO","");lid.add(ocu);
+// sitio 1: el logo de verdad de quien lo tiene; sale en todo el vídeo, como se promete
+const ocu=peg(SIT[0].w*1.04,SIT[0].h*1.04,"#f5f3ee"," ","");lid.add(ocu);
+{const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src="logos/bertakoa.png"});ocu.children[1].material.map=tex(Math.round(SIT[0].w*540),Math.round(SIT[0].h*540),(g,W,H)=>{g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#f5f3ee";g.beginPath();g.roundRect(16,16,W-32,H-32,30);g.fill();const h=H*.76,w=h*250/334;g.drawImage(im,131,89,250,334,W/2-w/2,H/2-h/2,w,h)})}
 const euro1=moneda(.3);S.add(euro1);euro1.traverse(o=>o.castShadow=false);
 // tarjeta «1 comentario»
 const uno=new T.Mesh(plano(3,1.0,.2),new T.MeshBasicMaterial({toneMapped:false,transparent:true,map:tex(1500,500,(g,W,H)=>{g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#ff2d55";g.beginPath();g.roundRect(80,120,270,205,62);g.fill();g.beginPath();g.moveTo(130,300);g.lineTo(130,400);g.lineTo(235,310);g.fill();g.fillStyle="#fff";for(const x of[150,215,280]){g.beginPath();g.arc(x,222,20,0,7);g.fill()}
@@ -245,7 +247,8 @@ window.render=v=>{
         if(g.euro){g.euro.visible=true;g.euro.scale.setScalar(1.15*(1-in3(p01(v,8.44,8.6))));g.euro.rotation.y=v*5+i}})}}
   if(v>=8.62&&v<9.0)mac.scale.setScalar(1+.05*Math.exp(-(v-8.62)*12)*Math.sin((v-8.62)*42));
   // 4 · quedan 9 sitios: uno está ocupado y los otros nueve saltan
-  if(v>=OCUP-.2&&v<18.6){pega(ocu,SIT[0],OCUP,v,{d:.2,dz:2.4,rz:-.03})}
+  if(v<MONTA){ocu.visible=true;ocu.position.set(SIT[0].x,SIT[0].y,LG/2+.012);ocu.rotation.set(0,0,-.03);ocu.scale.setScalar(1)}
+  if(v>=OCUP-.2){pega(ocu,SIT[0],OCUP,v,{d:.2,dz:2.4,rz:-.03})}
   ranuras.forEach((m,i)=>{const q=i&&v>=9&&v<9.9?p01(v,9.12+i*.05,9.4+i*.05):0,z=Math.sin(Math.PI*q);m.scale.setScalar(1+.18*z);m.position.z=LG/2+.006+.2*z});
   // 5 · otra marca puja más → te devuelvo tu dinero
   if(v>=9.8&&v<11.95){const t=tramo(v,[[9.8,13.9],[OTRA,14.42],[11.0,15.4],[11.46,16.1],[11.76,16.4],[11.93,16.62]]);libre2=v<9.98;
@@ -263,8 +266,8 @@ window.render=v=>{
   if(v>=WEB){const k=out3(p01(v,16.98,17.34)),f=in3(p01(v,18.0,18.3)),w=1-io(p01(v,18.0,FIN-.03));webM.visible=f<1;webM.position.copy(ante(540,1000+(1-k)*1500,7.3));webM.position.y-=f*5;webM.quaternion.copy(cam.quaternion).multiply(lerpq([(1-k)*-.6,(1-k)*2.4-.1+Math.sin(v*1.6)*.08,0]));
     mac.position.z=-5*k*w;mac.position.y+=-.6*k*w;
     const n=cl(Math.round((vq-17.1)*42)+13,13,NWEB-1);if(webM.f!==n){const g=webM.cv.getContext("2d"),im=web[n];g.fillStyle="#fff";g.fillRect(0,0,720,1539);g.drawImage(im,0,0,im.width,im.height,0,80,720,1280);const p=g.getImageData(4,1355,1,1).data;g.fillStyle=`rgb(${p[0]},${p[1]},${p[2]})`;g.fillRect(0,1358,720,181);const u=g.getImageData(4,82,1,1).data;g.fillStyle=`rgb(${u[0]},${u[1]},${u[2]})`;g.fillRect(0,0,720,81);webM.tx.needsUpdate=true;webM.f=n}}
-  if(v>18.3){const s=1-p01(v,18.3,18.42);ocu.visible=s>0;ocu.scale.setScalar(Math.max(.001,s));tu.visible=s>0;tu.scale.setScalar(Math.max(.001,s))}
-  ranuras.forEach((m,i)=>{m.visible=ran&&!(i===1&&!libre2)&&!(i===0&&ocu.visible&&v>=OCUP);m.material.opacity=1});
+  if(v>18.3){const s=1-p01(v,18.3,18.42);tu.visible=s>0;tu.scale.setScalar(Math.max(.001,s))}
+  ranuras.forEach((m,i)=>{m.visible=ran&&!(i===1&&!libre2)&&!(i===0&&ocu.visible&&(v<MONTA||v>=OCUP));m.material.opacity=1});
   R.render(S,cam);
   const kc=vq>=17.3?back(p01(vq,17.3,17.55))*(1-p01(vq,18.0,18.12)):0;css("cta",{opacity:kc>0?1:0,transform:`translateX(-50%) scale(${kc*(1+.025*Math.sin((vq-17.6)*9))})`});
   css("ej",{top:"1508px",opacity:(vq>=10.1&&vq<11.8)?1:0});css("dedo",{opacity:0});css("flash",{opacity:Math.max(0,...[[5.42,.7]].map(([a,g])=>v>=a?g*(1-p01(v,a,a+.16)):0))});
