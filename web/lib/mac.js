@@ -25,7 +25,9 @@ export const SITIOS = [
 export const HISTORIAL = [];
 
 // La esquina: el comentario con más likes de todos los vídeos de la serie. Tiene el sitio 11 (al lado de la manzana, no se vende) y sale arriba a la izquierda de la web.
-export const ESQUINA = { texto: "", usuario: "", likes: 0 };
+// Va ganando ahora (cambiar a mano cuando otro le supere; el anterior pasa a ESQUINA_ANTES)
+export const ESQUINA = { texto: "Yo", usuario: "tortugardoramirez1", likes: 1, foto: "/m/sitio11.jpg" };
+export const likes = (n) => `${n} ${n === 1 ? "like" : "likes"}`;
 export const ESQUINA_ANTES = []; // { usuario, likes, dias }
 
 export const TALLAS = { G: "Grande", M: "Mediano", P: "Pequeño" };

@@ -255,6 +255,7 @@ body:has(.bm) .pie { display: none; }
 .mac-tapa .sitio { gap: 6px; border-radius: 16px; border-width: 3px; background: rgba(255,255,255,0.18); }
 .mac-tapa .sitio .num { font-size: 40px; }
 .mac-tapa .sitio-once { position: absolute; left: 57.6%; top: 43.6%; width: 78px; height: 78px; border-radius: 50%; border: 5px solid #fff; background: #ff2d55; color: #fff; font-size: 28px; font-weight: 800; line-height: 1; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.mac-tapa .sitio-once img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .mac-tapa .sitio .sp-precio { font-size: 26px; }
 .mac-tapa .sitio .sp-pujar { font-size: 26px; padding: 10px 20px; }
 .mac-tapa .sitio .pega { font-size: 34px; border-radius: 12px; padding: 8px 14px; }

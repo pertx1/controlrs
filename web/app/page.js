@@ -1,5 +1,5 @@
 import Mac from "../components/Mac";
-import { ESQUINA, ESQUINA_ANTES, TALLAS, META, SUBIDA, DIAS_EXTRA, eur } from "../lib/mac";
+import { ESQUINA, ESQUINA_ANTES, TALLAS, META, SUBIDA, DIAS_EXTRA, eur, likes } from "../lib/mac";
 import { SITIO } from "../lib/config";
 import { cargarSubasta } from "../lib/subasta";
 
@@ -55,7 +55,7 @@ export default async function Inicio() {
           <a className="bm-esquina" href="#esquina">
             <small>💬 sitio 11 · comentario con más likes</small>
             <b>{ESQUINA.texto ? `«${ESQUINA.texto}»` : "Aquí irá tu comentario"}</b>
-            {ESQUINA.usuario ? `@${ESQUINA.usuario} · ${ESQUINA.likes} likes` : "Comenta en mis vídeos"}
+            {ESQUINA.usuario ? `@${ESQUINA.usuario} · ${likes(ESQUINA.likes)}` : "Comenta en mis vídeos"}
           </a>
           <div className="bm-stats">
             <span><b>{SITIOS.length}</b> sitios</span>
@@ -155,7 +155,7 @@ export default async function Inicio() {
           {ESQUINA.usuario ? (
             <div className="bm-fila" style={{ background: "#f3f8ff" }}>
               <span>@{ESQUINA.usuario} <span className="gris">· «{ESQUINA.texto}»</span></span>
-              <span className="der" style={{ color: "var(--t)" }}>{ESQUINA.likes} likes<br /><small style={{ color: "var(--a)" }}>arriba ahora</small></span>
+              <span className="der" style={{ color: "var(--t)" }}>{likes(ESQUINA.likes)}<br /><small style={{ color: "var(--a)" }}>arriba ahora</small></span>
             </div>
           ) : <p className="bm-vacio">Aún vacío. Comenta en mis vídeos de la serie.</p>}
           {ESQUINA_ANTES.map((e) => (

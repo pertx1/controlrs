@@ -49,7 +49,7 @@ export default function Mac({ sitios: SITIOS = BASE, pagos = "" }) {
               </button>
             ))}
             <a className="sitio-once" href="#esquina" aria-label={`Sitio 11, no se vende: ${ESQUINA.usuario ? `@${ESQUINA.usuario}` : "para el comentario con más likes"}`}>
-              {ESQUINA.usuario ? `@${ESQUINA.usuario}` : "TÚ"}
+              {ESQUINA.foto ? <img src={ESQUINA.foto} alt="" /> : "TÚ"}
             </a>
           </div>
         </div>
