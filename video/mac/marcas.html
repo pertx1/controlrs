@@ -208,9 +208,11 @@ const lerpq=(e)=>new T.Quaternion().setFromEuler(new T.Euler(...e));
 const ocu=peg(SIT[0].w*1.04,SIT[0].h*1.04,"#f5f3ee"," ","");lid.add(ocu);
 {const im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src="logos/bertakoa.png"});ocu.children[1].material.map=tex(Math.round(SIT[0].w*540),Math.round(SIT[0].h*540),(g,W,H)=>{g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#f5f3ee";g.beginPath();g.roundRect(16,16,W-32,H-32,30);g.fill();const h=H*.76,w=h*250/334;g.drawImage(im,131,89,250,334,W/2-w/2,H/2-h/2,w,h)})}
 const euro1=moneda(.3);S.add(euro1);euro1.traverse(o=>o.castShadow=false);
-// tarjeta «1 comentario»
-const uno=new T.Mesh(plano(3,1.0,.2),new T.MeshBasicMaterial({toneMapped:false,transparent:true,map:tex(1500,500,(g,W,H)=>{g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#ff2d55";g.beginPath();g.roundRect(80,120,270,205,62);g.fill();g.beginPath();g.moveTo(130,300);g.lineTo(130,400);g.lineTo(235,310);g.fill();g.fillStyle="#fff";for(const x of[150,215,280]){g.beginPath();g.arc(x,222,20,0,7);g.fill()}
-  g.textAlign="left";g.textBaseline="middle";g.fillStyle="#1d1d1f";g.font="800 150px "+F;g.letterSpacing="-6px";g.fillText("1 comentario",420,H/2+6)})}));S.add(uno);[ocu,euro1,uno].forEach(o=>o.visible=false);tuya.children[1].material.envMapIntensity=.4;
+// el comentario de verdad del primer vídeo (con su usuario, sin su foto)
+const uno=new T.Mesh(plano(3,1.0,.2),new T.MeshBasicMaterial({toneMapped:false,transparent:true,map:tex(1500,500,(g,W,H)=>{g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#8e5a34";g.beginPath();g.arc(165,H/2,100,0,7);g.fill();g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.font="800 116px "+F;g.fillText("T",165,H/2+8);
+  g.textAlign="left";g.fillStyle="#86868b";g.font="600 66px "+F;g.letterSpacing="-1px";g.fillText("@tortugardoramirez1",310,160);g.fillStyle="#1d1d1f";g.font="800 170px "+F;g.letterSpacing="-6px";g.fillText("Yo",305,320);
+  g.save();g.translate(1335,220);g.scale(70,-70);g.fillStyle="#ff2d55";g.beginPath();g.moveTo(0,-.95);g.bezierCurveTo(-.35,-.6,-1.1,-.15,-1.1,.4);g.bezierCurveTo(-1.1,.85,-.75,1.05,-.5,1.05);g.bezierCurveTo(-.25,1.05,-.08,.9,0,.68);g.bezierCurveTo(.08,.9,.25,1.05,.5,1.05);g.bezierCurveTo(.75,1.05,1.1,.85,1.1,.4);g.bezierCurveTo(1.1,-.15,.35,-.6,0,-.95);g.fill();g.restore();
+  g.textAlign="center";g.fillStyle="#1d1d1f";g.font="800 92px "+F;g.fillText("1",1333,365)})}));S.add(uno);[ocu,euro1,uno].forEach(o=>o.visible=false);tuya.children[1].material.envMapIntensity=.4;
 FUERTE["marca,"]="#0a6cff";FUERTE["marca?"]="#ff375f";FUERTE["más,"]="#ff375f";FUERTE["vosotros."]="#1a9a3f";FUERTE["9"]="#1a9a3f";FUERTE["sitios."]="#1a9a3f";FUERTE["gratis,"]="#ff2d55";FUERTE["uno."]="#ff2d55";FUERTE["vídeos"]="#0a6cff";
 const ocultaTodo=()=>{ocultar();[ocu,euro1,uno].forEach(o=>o.visible=false)};
 window.render=v=>{
@@ -261,7 +263,7 @@ window.render=v=>{
   if(v>=IG){gra.visible=false;tu.visible=true;tu.position.set(ONCE.x,ONCE.y,LG/2+.012);tu.rotation.set(0,0,-.12);tu.scale.setScalar(1)}
   // 7 · en Instagram solo hay 1 comentario
   if(v>=15.22&&v<17.05){const k=back(p01(v,15.26,15.56)),s=in3(p01(v,16.82,17.04));uno.visible=k>.01&&s<1;const g=v>16.44?Math.exp(-(v-16.44)*7)*Math.sin((v-16.44)*30)*.16:0;
-    uno.position.copy(ante(540-s*1300,790,9.4));uno.quaternion.copy(cam.quaternion).multiply(lerpq([0,Math.sin(tv*2)*.1+(1-k)*1.5,Math.sin(tv*1.7)*.025]));uno.scale.setScalar(Math.max(.001,k*.84*(1+g)));mac.position.y=-.5*io(p01(v,15.22,15.6))*(1-io(p01(v,16.9,17.2)))}
+    uno.position.copy(ante(540-s*1300,790,9.4));uno.quaternion.copy(cam.quaternion).multiply(lerpq([0,Math.sin(tv*2)*.1+(1-k)*1.5,Math.sin(tv*1.7)*.025]));uno.scale.setScalar(Math.max(.001,k*.78*(1+g)));mac.position.y=-.5*io(p01(v,15.22,15.6))*(1-io(p01(v,16.9,17.2)))}
   // 8 · la web de verdad en el móvil
   if(v>=WEB){const k=out3(p01(v,16.98,17.34)),f=in3(p01(v,18.0,18.3)),w=1-io(p01(v,18.0,FIN-.03));webM.visible=f<1;webM.position.copy(ante(540,1000+(1-k)*1500,7.3));webM.position.y-=f*5;webM.quaternion.copy(cam.quaternion).multiply(lerpq([(1-k)*-.6,(1-k)*2.4-.1+Math.sin(v*1.6)*.08,0]));
     mac.position.z=-5*k*w;mac.position.y+=-.6*k*w;
